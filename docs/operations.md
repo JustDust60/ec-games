@@ -2,6 +2,8 @@
 
 The interface text is Russian. These operator/development notes are English.
 
+For the screen-by-screen teaching/operator workflow, read the **[Teacher's user guide](user-guide.md)**. This document covers installation, builds, and network operation.
+
 ## One-time setup
 
 From the repository root, while online:

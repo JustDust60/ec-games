@@ -4,6 +4,8 @@ A local Rust application for six teams playing Conway's Game of Life and a genet
 
 Conversation, code, and technical documentation are English. Every game-facing message is simple Russian.
 
+For launch instructions and a complete walkthrough of the controls, phone scanning, both games, demos, rehearsal data, and recovery, read the **[Teacher's user guide](docs/user-guide.md)**.
+
 ## Setup and start
 
 Run once while online:
