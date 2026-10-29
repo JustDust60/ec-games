@@ -1,302 +1,210 @@
 # Teacher's guide to the DB-2 games
 
-This guide explains everyday operation. The guide is English; quoted button names match the Russian interface. The teacher operates the Mac and phone. Children fill in the supplied paper forms.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children fill in the supplied paper forms. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
-## Quick start
+## Launch and stop
 
-The application is already built on this Mac, and its private Tailscale address is configured.
-
-| Device | Open |
-| --- | --- |
-| Mac: all six teams | [http://127.0.0.1:3000](http://127.0.0.1:3000) |
-| Phone, with Tailscale connected | [https://macos.tail5ba253.ts.net/capture](https://macos.tail5ba253.ts.net/capture) |
-| Optional large view for team 3 | [http://127.0.0.1:3000/team/3](http://127.0.0.1:3000/team/3) |
-
-If the Mac page opens, the server is already running. Start using it; another server is unnecessary.
-
-If the server has stopped, open Terminal and run:
+Open Terminal and run:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
 ./scripts/run.sh
 ```
 
-Leave that terminal open. Open the Mac link in Chrome or another current browser. Stop the server with **Control-C in its terminal**. The same command starts it again with the same stored attempts.
+Leave that terminal open. The Rust server serves the whole app and runs simulations and local recognition. Normal operation needs no Node server, Python process, model download, or cloud service.
 
-Normal operation needs no build command, Node server, model download, or cloud inference. One-time installation/rebuilding is covered in [operations.md](operations.md).
-
-### First five-minute walkthrough
-
-1. Open the Mac page.
-2. Select **Показ** at the top.
-3. Choose **Мигалка**, then press **Дальше** several times. Try **Назад** and the reset arrow.
-4. Choose **Показ мышей** to step through a successful bats example.
-5. Return to **Жизнь** or **Летучие мыши** when you want to use the team runners.
-
-These demos are unscored and do not use team attempts. Use a separate rehearsal store before practicing regular Start actions, as described next.
-
-## Rehearsal data and a fresh lesson
-
-Pressing **Старт** in a normal runner registers an attempt. Reloading the page or restarting the server does not erase it. Life has three attempts per team/group; bats has two.
-
-For practice, stop the running server first and launch:
-
-```sh
-cd /Users/melikhov/Repos/ec-games
-./scripts/run.sh --data-dir .local/rehearsal
-```
-
-For the actual lesson, stop the practice server and choose a fresh directory:
-
-```sh
-cd /Users/melikhov/Repos/ec-games
-./scripts/run.sh --data-dir .local/classroom-2026-10-31
-```
-
-Use that same classroom command when restarting during the lesson: it restores that lesson's state. For another clean rehearsal/lesson, use another new directory name. Existing directories retain their attempts.
-
-The default command without `--data-dir` uses `.local/state`. Changing a folder name preserves the old folder; it does not erase earlier work. Run one server at a time on port 3000.
-
-### If the existing server has no visible terminal
-
-Find its process:
-
-```sh
-lsof -nP -iTCP:3000 -sTCP:LISTEN
-```
-
-Find the row whose **COMMAND is `ec-games`**. Stop that verified process using its PID:
-
-```sh
-kill PID_FROM_EC_GAMES_ROW
-```
-
-Replace `PID_FROM_EC_GAMES_ROW` with the number in that row. Then launch the desired command above. The lock file is normal; deleting it is not a way to stop a server.
-
-## Know the main screen
-
-![Six team runners with example rehearsal results](images/user-guide-overview.png)
-
-The screenshot contains example rehearsal results, not children's results.
-
-| Control | Use |
+| Purpose | URL on the Mac |
 | --- | --- |
-| **Жизнь** | Show Life inputs and replays. |
-| **Летучие мыши** | Show bats settings and replays. |
-| **Показ** | Open the separate click-through demos. |
-| **Группа: Пи1 / Пи2** | Select the classroom group whose runners you are operating. |
-| **Всё готово** | The browser is connected to the local server. |
-| **Загрузить бланк** | Import an image already on the Mac. |
-| **Снять бланк** | Open the capture page; use its private URL on the phone. |
-| **Команда 1–6** | Each team's independent runner. |
-| **↗** beside a team | Open a larger dedicated view for that team. |
-| **Быстрый ввод** | Type the concise input command instead of scanning. |
+| Teacher controls | [http://127.0.0.1:3000/](http://127.0.0.1:3000/) |
+| Projected six-team wall | [http://127.0.0.1:3000/wall](http://127.0.0.1:3000/wall) |
+| Direct team view, example team 3 | [http://127.0.0.1:3000/team/3](http://127.0.0.1:3000/team/3) |
+| Direct demonstration view | [http://127.0.0.1:3000/demo](http://127.0.0.1:3000/demo) |
+| Phone capture over private Tailscale | [https://macos.tail5ba253.ts.net/capture](https://macos.tail5ba253.ts.net/capture) |
 
-One overview is enough to display all six teams on a classroom screen. Separate team windows are optional.
+The private phone URL needs Tailscale connected on both devices, the Mac awake, and this server running. Network setup and the shared-Wi-Fi/hotspot fallback are in [operations.md](operations.md).
 
-**Choose the same group on the Mac and phone.** The group is not printed in the QR and is not automatically synchronized between devices. After switching to Пи2, change the phone's group too. Check the group in any already-open dedicated windows; refresh them or change their selector as needed.
+To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-Changing the game tab changes the display/input mode. It does not erase previous attempts or cancel calculations. A newly arriving form may show its own game in the relevant runner.
+If you have just changed source code, build before launching:
 
-## Normal workflow: paper → phone → Mac → Start
+```sh
+./scripts/build.sh
+```
 
-### 1. Prepare the sheet
+This uses cached dependencies offline. On a fresh installation, run `./scripts/setup.sh` once while online instead. See [operations.md](operations.md) for build-cache options.
 
-Use the unchanged whole, portrait A4 DB-2 input forms:
+## Set up the teacher and projector windows
 
-- **01 — Life:** one team, one attempt, and 1–12 marked cells in the 8×8 grid.
-- **02 — Bats:** one team, one attempt, one changes option, and one parents option.
+1. Use the Mac's extended-display mode.
+2. Keep the teacher page on the Mac.
+3. Click **Экран команд** (or open the wall URL) in another browser window and move it to the projected display.
+4. Use **На весь экран** on the wall if desired. Browsers require an explicit click for fullscreen; Escape exits it.
+5. Choose the game and control the teams from the teacher page. The wall follows shared server state.
 
-Use the supplied forms at their intended 100% print size. Keep the entire page, four corner targets, and QR visible. The two-page player reference is not an input form.
+The wall uses six panes in a 3×2 layout. Thin dividers divide the available viewport. Drag a divider to give adjacent panes more space. Use **Развернуть команду N** to fill the wall with that team; **Все 6** restores the grid. Other runners continue. Direct `/team/N` URLs are useful on an additional display.
 
-The QR identifies the template. It is not a web address, team number, or unique sheet ID. Open the capture page first; do not use the phone's ordinary QR reader to launch the game.
+The clean wall is for viewing. Inputs, uploads, settings, and playback controls live on the teacher page. Keep the teacher window open while operating; you can reload the wall without starting runs again.
 
-### 2. Take the photo on the phone
+## First five-minute walkthrough
 
-![Phone capture page](images/user-guide-phone.png)
+1. Start the app and open both teacher and wall pages.
+2. Use the teacher's demonstration controls and choose **Мигалка** under **Паттерны**.
+3. Press **Дальше** several times to explain births and disappearances; try **Назад**.
+4. Press **В движении** to show the pattern cycling; enable **Повторять** to loop it, then pause it.
+5. Open an advanced pattern, such as **Пульсар**, and try its motion control.
+6. Select the bats demo to see a genuine evolved route through the castle.
+7. Return to the team wall and run a simple Life seed. Practice does not consume an allowance.
 
-1. Connect both devices to Tailscale and keep the Mac server running.
-2. Open [the phone capture page](https://macos.tail5ba253.ts.net/capture).
-3. Select the correct **Группа**.
-4. Tap **Снять бланк**. Depending on the browser, this opens the camera or a photo/file chooser.
-5. Photograph the entire sheet. Accept the picture in the phone's camera dialog.
-6. Upload starts automatically. Wait for **Готово · команда …** or the message asking you to choose a team on the computer.
-7. For the next sheet, tap **Следующий бланк**.
+## Paper → phone → preview → Start
 
-Use an evenly lit, reasonably flat page with all four targets in frame. Keep the photo below the displayed 15 MB limit. JPEG and PNG are convenient choices; WebP and TIFF are also supported. HEIC conversion is implemented on this Mac, but the actual phone's HEIC behavior still needs rehearsal.
+### Prepare the sheet
 
-The phone uploads only. Reviewing, editing, and **Старт** happen on the Mac.
+Use the unchanged whole portrait A4 DB-2 forms at their intended 100% print size:
 
-### 3. Check the preview on the Mac
+- **01 — Life:** mark one team and 1–12 cells in the 8×8 grid.
+- **02 — Bats:** mark one team, one changes option, and one parents option.
 
-The draft appears in its detected team's card without starting a simulation. Check:
+Ignore the old printed attempt boxes. Blank, marked, or conflicting attempt boxes do not affect recognition. You track scored runs yourself.
 
-1. Group, team, game, and attempt.
-2. The Life cells, or both bats choices.
-3. Any highlighted cells or warning text.
+Keep the whole page, four corner targets, and QR visible. The player reference is not an input form. The QR identifies the form template; it is not a website link, team number, or unique sheet ID. Open the capture page first.
 
-For Life, click a cell to fill or clear it. Letters A–H are rows from top to bottom; numbers 1–8 are columns from left to right. **A1 is top-left.** The counter must show 1–12 selected cells.
+### Upload from the phone
 
-For bats, click the required option in each block. A missing attempt or missing choice must be selected before Start becomes available.
+1. Connect both devices to Tailscale and start the Mac server.
+2. Open [the private capture page](https://macos.tail5ba253.ts.net/capture).
+3. Tap **Снять бланк**. Depending on the browser, this opens the camera or a photo/file chooser.
+4. Photograph the entire sheet and accept the picture. Upload starts automatically.
+5. Wait for the success message. If no team was confidently read, choose it on the Mac.
+6. Use **Следующий бланк** for another sheet.
 
-If the team is wrong, use **Команда** in the preview's footer to move the sheet to the correct runner. **Move it first, then make the cell/choice corrections in its destination card.** Check the preview again after moving it.
+Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. This Mac supports HEIC conversion, but the actual phone's camera/HEIC path still needs rehearsal. The phone only uploads; it never starts a simulation automatically.
 
-That move stays within the current group. If the upload went to the wrong group, select the intended group on the phone and upload it again.
+To import an image already on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow.
 
-### 4. Start that team
+### Review and correct on the Mac
 
-Press **Старт** in that team's card. This confirms the displayed values, registers the attempt, and starts it immediately. Other teams can continue independently; there is no six-sheet batch-start requirement.
+Check the team, game, and selected cells or both bats choices. Compare warnings with the actual sheet. Confidence is not proof that every mark is correct.
 
-The calculation finishes independently of playback. Results appear automatically when calculated, while the replay may still be running. There is no separate scoring action.
+For Life, click a cell to fill or clear it. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
 
-The teacher records any results/winners they need. The app shows the current runner/result; record earlier results before replacing them with later attempts.
+For bats, choose one option for **Изменения** and one for **Родители**. If the team is wrong, move the preview to the correct team before making further edits. If no team was read, use the unassigned-sheet area to choose a destination.
 
-## When the scan needs help
+A move into a team with another pending sheet is refused so both previews remain available. Review the existing sheet first, or deliberately replace an incorrect preview with a new upload/manual preview. Do not Start incorrect input just to clear it.
 
-### No team was read
+When everything is correct, press that team's **Старт** once. This confirms the displayed input and starts that team immediately. The other teams operate independently. Results appear prominently when visual playback ends, or you can jump to the result from the teacher controls.
 
-On the Mac, find **Нужно выбрать команду** below the import area. Choose the team and press **Передать**. Review the sheet in that runner, correct any other missing fields, and press **Старт** only when ready.
+A fresh preview and Start can repeat exactly the same input as often as wanted. An accidental second confirmation of an already-consumed preview is rejected. There are no attempt limits.
 
-### The destination team already has a pending sheet
+### Unreadable QR or uncertain marks
 
-The move is refused and both previews are preserved. Check the existing sheet first. Complete that team's legitimate pending attempt before moving the other sheet there.
+On the phone, expand **Если код не читается**, choose the form type and clockwise rotation (0°, 90°, 180°, or 270°), and retry the selected image. The Mac upload offers equivalent fallback controls. A decoded unknown form/version is rejected; use the DB-2 sheets.
 
-To replace an incorrect pending preview deliberately, import the correct sheet for that team again or enter a correct **Быстрый ввод** command. A new preview replaces that team's previous pending preview without using an attempt. Do not Start incorrect input just to clear a card.
+Retake cropped/blurred pages with all targets visible, or use manual input. Correct uncertain cells/options on the teacher page before Start. Obsolete attempt markings need no correction.
 
-### The QR cannot be read
+## Manual input
 
-On the phone, expand **Если код не читается**:
+Choose a team and game on the teacher page, edit the Life seed or bats choices, then press **Старт**. **Очистить** clears a seed; the pattern picker loads an example. Large patterns belong to endless/free mode rather than scored 40-step input.
 
-1. Choose **Жизнь** or **Летучие мыши** under **Бланк**.
-2. Choose the clockwise correction under **Повернуть фото**: none, 90°, 180°, or 270°.
-3. Press **Прочитать ещё раз** to retry the selected image.
-4. Check the reconstruction on the Mac before Start.
+**Быстрый ввод** produces a preview; it does not skip teacher confirmation:
 
-The Mac import control offers equivalent type/rotation correction after an unreadable-code error. A decoded unknown layout/version is rejected; use the correct DB-2 sheet.
-
-### Uncertain cells or multiple marked options
-
-Read the warning and compare the preview with the paper. Correct cells directly, select exactly one option per bats block, and select the actual attempt. A warning is a request to review; confidence is not proof that every mark is correct.
-
-### The sheet is already an image on the Mac
-
-Click **Загрузить бланк**, choose the image, and follow the same preview → corrections → **Старт** flow. This also works without phone networking.
-
-## Manual input without a camera
-
-### Graphical input
-
-Choose the game, use the team's cell grid or choice buttons, select **Попытка**, then press **Старт**. For Life, **Образец…** loads one of the six ordinary example patterns; **Очистить** clears the selected seed cells.
-
-### Fast input
-
-Type a command into **Быстрый ввод** at the bottom and press **Показать**. That produces a preview in the named runner. Check/edit it, then press the runner's **Старт**.
-
-| Example | Meaning |
+| Command | Meaning |
 | --- | --- |
-| `3 L 2 C4 D5 E3 E4 E5` | Team 3, Life, attempt 2, those five live cells. |
-| `3 L 2 P6` | Team 3, Life, attempt 2, the exact glider preset. |
-| `3 E 1 2 1` | Team 3, bats, attempt 1, changes option 2 and parents option 1. |
+| `3 L C4 D5 E3 E4 E5` | Team 3, Life, those five cells. |
+| `3 L P6` | Team 3, Life, the glider preset. |
+| `3 E 2 1` | Team 3, bats, changes option 2 and parents option 1. |
 
-The order is **team → L/E → attempt → cells/preset or two option numbers**. Case and extra spaces do not matter. Coordinates use Latin A–H. The fast-input box does not require children to write coordinates on their forms.
+The order is **team → L/E → cells/preset or two option numbers**. There is no attempt number. Case/extra spaces do not matter. Coordinates use Latin A–H. Children do not need to write coordinates on their paper forms.
 
-## Reading results and controlling playback
+## Life: scored runs and endless exploration
 
-### Life
+Choose **40 шагов** for a scored run. Only the seed is limited to the paper grid; subsequent evolution has unbounded coordinates and does not wrap or hit an edge. The finite replay uses a stable view fitted to the whole 40-step result.
 
-Life runs for 40 steps. The paper's 8×8 grid defines the start; the simulated pattern can grow or move beyond it.
+At the end, the large colored values show:
 
-| Display | Meaning |
+| Goal | Meaning |
 | --- | --- |
-| **Нашествие** | Largest live population from step 0 through 40. The small **шаг** underneath is the first step attaining that maximum. |
-| **Пульс** | Exact repeat period greater than one, without shifting position. A still pattern does not earn Pulse. |
-| **Беглец** | Whole-pattern travel score after 40 steps: the larger horizontal/vertical displacement, rather than their sum. Detached moving pieces do not qualify by themselves. |
-| **—** | The pattern did not qualify for that nomination. |
+| **Нашествие** | Largest population from step 0 through 40; the first step reaching it is also available. |
+| **Пульс** | Exact repeat period greater than one, without moving. A still pattern does not qualify. |
+| **Беглец** | If the complete final pattern is the original translated after 40 steps, the larger horizontal/vertical displacement. A detached glider alone does not qualify. |
+| **—** | No qualifying result for that goal. |
 
-The animated caption's current cell count can differ from the final **Нашествие** score. They describe different things.
+Choose **Без конца** for free exploration. Larger presets and editing beyond the paper area are allowed. This advances the actual Rust Life world past generation 40; it does not replay the same 40 frames. Current population and peak are observations for free play, not a finite competition score.
 
-### Bats
+Use the free editor's pan/zoom controls to place or inspect cells beyond the starting area. During endless playback, pan/zoom keeps the source readable; Fit frames the current pattern. If all active cells leave the viewport, the camera follows their center at the current zoom. Cells outside the visible area continue evolving. A glider gun can keep emitting gliders without forcing the source to shrink continually.
 
-The application evaluates 80 bats over 60 generations and three shared starting seeds. Each individual follows an inherited movement plan; improvement occurs between generations.
+Teacher controls pause/resume, reset to the original seed, or stop endless evolution. The app retains a bounded recent frame buffer rather than an accumulating history. A resource safety pause is explicit; it never silently deletes off-screen cells. If a safety pause appears, reset or simplify the seed.
 
-| Option number | **Изменения** | **Родители** |
+## Bats: castle maze and shared starts
+
+All teams use the same current maze and three shared starting populations. Each run evaluates 80 bats over 60 generations, with 120 inherited movements per individual. Improvement occurs between generations; a bat does not learn a new movement plan during its flight.
+
+| Option | **Изменения** | **Родители** |
 | --- | --- | --- |
-| 1 | **Редкие**: 1% change probability per movement | **Из 40 лучших** |
+| 1 | **Редкие**: 1% per movement | **Из 40 лучших** |
 | 2 | **Средние**: 5% | **Из 20 лучших** |
 | 3 | **Частые**: 20% | **Из 8 лучших** |
 
-**Три старта** lists the three final arrival counts. **У выхода · итог** is their median, out of 80. For example, counts 10, 20, 15 have median 15. The replay initially selects the repeat corresponding to the median; use the **Старт …** selector to watch another one.
+The final score is the median arrival count of three repeats, out of 80. Counts 10, 20, 15 therefore give 15. Playback follows a real repeat and real evolved trajectories through the visible castle walls.
 
-The generation selector offers **1, 10, 20, 40, 60 пок.** Normal playback shows selected generations as a short overview. The second attempt may change both settings and always begins afresh.
+Repeating identical settings on the same maze with unchanged shared starts gives the same result. Press **Новые старты** for a new comparison set. If enabled, **Новый лабиринт** changes the shared course for future runs. Keep one setup for all runs you want to compare fairly. A run already started retains its original course and seeds, so its replay does not change afterward.
 
-### Shared replay controls
+The castle textures, sprites, wing animation, and torches are bundled locally. Decoration does not add invisible collision obstacles.
 
-| Control | Effect |
-| --- | --- |
-| **Ⅱ / ▶** | Pause or continue the animation. |
-| **↺** | Replay from the beginning. |
-| **½× / 1× / 2× / 4×** | Change playback speed. |
-| **Изменить** | Return to input editing for a later attempt. |
+## Playback and results
 
-These controls do not change the calculated result or consume another attempt. **Изменить does not undo a registered attempt.** When preparing another regular run, choose its actual unused attempt number.
+Teacher playback controls are shared with the wall. **Пауза / Продолжить**, **Сначала**, speed, and **Результат** control the selected current run. **Стоп** stops endless Life; **Изменить** returns to editing. Reset/replay of a finite run does not calculate a new score; starting a fresh run uses the current input/settings.
 
-At **1×**, normal Life playback lasts about 30 seconds and the bats overview about 35 seconds. The result is calculated independently; you can prepare another team's input while these replays continue.
+Calculation can finish before playback. The large result overlay appears when visual playback finishes or you explicitly jump to it, and remains until the next run. The final scene stays underneath. Record the results you choose before replacing a run or restarting the server.
 
-## Presenting the demos
+## Demonstrations
 
-Choose **Показ**. Demos leave team attempts and current runs untouched.
+Use the teacher's demo controls to put the explanation on the wall; the direct `/demo` page is another view. Demos are unscored and leave team inputs/runs separate.
 
-### Life examples
+### Life patterns
 
-![Annotated Life demo](images/user-guide-life-demo.png)
+**Паттерны** visibly exposes basic and advanced choices:
 
-Select **Блок**, **Улей**, **Мигалка**, **Жаба**, **Маяк**, or **Глайдер**. Use **Дальше**, **Назад**, and the reset arrow. Stages highlight births, disappearances, repeats, and movement; some clicks reveal an explanation before advancing the actual generation.
+- Original eight: block, beehive, blinker, toad, beacon, glider, lightweight spaceship, and R-pentomino.
+- Added examples: Pulsar (period 3), pentadecathlon (period 15), Acorn (long development), Diehard (empty at step 130), and the canonical Gosper gun (a moving glider every 30 steps).
 
-Keyboard/clicker controls while the demo is visible:
+Select a pattern and use **Дальше**, **Назад**, or reset for annotated explanations. Highlights/arrows show births, disappearances, repeats, and displacement. **В движении** animates the selected example quickly so children can see it moving; **Повторять** enables repetition. Pause motion to return to explanation steps. Looping an example resets its presentation; endless free Life is the separate real continuing simulation.
 
-- **Right arrow, Page Down, or Space:** next stage.
-- **Left arrow or Page Up:** previous stage.
+Keyboard/clicker shortcuts when not typing:
 
-Keyboard shortcuts are ignored while typing in an input/select control. **Свободная игра** reveals P7/P8; keep those reserve examples for the agreed free-play portion.
+- Right arrow, Page Down, or Space: next stage.
+- Left arrow or Page Up: previous stage.
+
+Manual stepping pauses automatic playback. Selecting a different pattern cancels the previous presentation's timers/requests. Large presets can be used in free mode without weakening scored-run restrictions.
 
 ### Bats example
 
-![Bats inheritance and mutation demo](images/user-guide-bats-demo.png)
-
-Click **Показ мышей**, then step through with the same navigation. The five stages show initial flights, selected parents, a new movement plan with marked changes, later progress, and a successful flight. This is a genuine evolved example using a separate demo start, not a guaranteed winning competition setting.
-
-## Changing groups, restarting, and preserving work
-
-- Change **Группа** to move between Пи1 and Пи2. They have independent attempts/results within the chosen data folder. Switching does not erase either group.
-- Set the same group on the phone and in each relevant Mac window.
-- Restarting with the same `--data-dir` restores registered runs and their results; interrupted calculations resume.
-- A browser refresh reconnects. Recheck pending previews afterward: cell/choice corrections made locally before Start may need to be repeated.
-- A fresh data folder creates a clean session. Returning to an older folder restores its existing attempts; it does not reset them.
-
-The interface does not offer an attempt-overwrite/reset button or a historical-results browser. Keep the teacher's score notes as results appear.
+The bats demo shows genuine initial flights, selected parents, crossover/mutation, later generations, and an evolved successful route. The inheritance diagram uses actual engine data. Motion can repeat the selected flights; the example does not claim a guaranteed winning competition setting or evolution beyond generation 60.
 
 ## Troubleshooting
 
-| Symptom | What to do |
+| Symptom | Action |
 | --- | --- |
-| Mac page will not open | Start the server in Terminal; wait for `DB-2 server: http://127.0.0.1:3000`. |
-| `Cannot lock runtime directory` / address already in use | A server may already be running. Open its page or stop the verified `ec-games` process before restarting. |
-| Phone cannot open its URL | Check Tailscale on both devices and the running Mac server. Try the shared-Wi-Fi/hotspot procedure in [operations.md](operations.md#same-wi-fi-or-hotspot-fallback). |
-| Phone says uploaded but nothing appears | Check that Mac and phone show the same group; check all six cards and **Нужно выбрать команду**. |
-| **Старт** is disabled | Select an attempt; Life needs 1–12 cells, bats needs both choices. Wait if that runner is still calculating. |
-| Duplicate-attempt message | That group/team/game/attempt is already registered. Check the actual sheet/attempt number. Reloading does not make it unused. Use a separate rehearsal folder for fresh practice. |
-| Photo is too large or unsupported | Use an image below 15 MB; try JPEG/PNG or import a converted image on the Mac. |
-| Cropped targets / unreadable sheet | Retake the whole page with all four targets visible, or use manual input. |
-| **Нет связи · пробуем снова** | Keep the page open; it retries. Check/restart the server with the same data directory. Recheck the preview before Start. |
-| Animation stopped but results are visible | It may be paused or finished. Press **▶** or **↺**. |
+| Mac page will not open | Run the launch command and wait for the server URL in Terminal. |
+| Address already in use | Open the existing server or stop the verified `ec-games` process before launching another. Use `lsof -nP -iTCP:3000 -sTCP:LISTEN` to inspect. |
+| Old interface after an update | Run the offline build, restart the server, and reload the browser. |
+| Wall differs from teacher | Use the same server/port; keep the connection active. Reopen `/wall` after a server restart. |
+| Phone URL will not open | Check Tailscale on both devices, the Mac server, and the Mac's sleep state. Use the rehearsed LAN/hotspot fallback if needed. |
+| Uploaded sheet is missing | Check all team previews and the unassigned-sheet area. No group selector is needed. |
+| Start is unavailable | Check finite Life's 1–12-cell/paper rules, or both bats choices. Resolve team warnings and wait for current work if necessary. |
+| Stale/used preview message | Create a fresh preview or reupload; identical intentional runs are allowed. |
+| Photo rejected | Use a supported image below 15 MB, keep all page targets visible, or try JPEG/PNG. |
+| Lost connection | Keep the page open to reconnect. A server restart clears transient runs; review inputs again. |
+| All projected Life cells moved away | Use Fit, or let the camera follow when the view contains no active cells. |
+| Large seed refused in 40-step mode | Switch to **Без конца**, or use 1–12 cells within the paper area. |
+| Score vanished after restarting | Expected: no data persistence. Keep competition scores in your own notes. |
 
 ## Before the lesson
 
-1. Rehearse with the actual phone and real printed sheets, including pencil/pen marks and a correction.
-2. Confirm the chosen Wi-Fi/hotspot or Tailscale path works in the room.
-3. Check all six cards are readable on the actual display; the optional dedicated views can make one team larger.
-4. Stop preparation and start the intended fresh lesson data folder.
-5. Match the group on Mac and phone, and open the desired game/demo.
-6. Keep the Mac awake, the server terminal open, and your manual score notes ready.
+1. Rehearse the actual phone and printed sheets, including pencil/pen marks and one correction.
+2. Confirm the room's Tailscale or shared-Wi-Fi/hotspot path.
+3. Check six-up and expanded readability on the real projector; test teacher-to-wall controls.
+4. Choose the common bats maze/starts and decide when you will shuffle them.
+5. Keep the Mac awake, the server terminal open, and manual score notes ready.
+6. Start a fresh server if you want empty slots, then open the desired game/demo.
 
-Synthetic scans and browser tests have passed. Actual printed-photo accuracy, the phone camera/HEIC path, and classroom conditions remain the physical checks to finish with your examples. Detailed measured results are in [integration validation](validation/integration.md).
+Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the revision-2 validation notes; physical rehearsal remains necessary with your real examples.

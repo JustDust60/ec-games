@@ -24,9 +24,9 @@ If a different Node installation is needed, set `EC_GAMES_NODE_BIN` to its `bin`
 
 Open `http://127.0.0.1:3000` on the Mac. The finished app serves its built assets itself; no Node server, cloud inference, or internet connection is required. Keep the terminal running. Stop with Control-C.
 
-The normal flow is: choose the group and game, import a sheet or use manual input, check/edit the preview in its team panel, and press that panel's Start button. Results appear for that run. The teacher records winners separately.
+Open `/` (or `/teacher`) for teacher control and `/wall` on the extended/projected display. Choose the game, import a sheet or use manual input, check/edit the preview, and press that team's Start button. Large results appear after playback, or use the result control to skip. Runs are unlimited; record the chosen competition results manually. There are no group, attempt, or saved-classroom-state controls.
 
-Use a dedicated team URL such as `/team/3` when a larger team view is useful. Use `/capture` on the phone. The phone uploads the sheet; review and Start stay on the Mac.
+Expand a pane in the wall and return with **Все 6**. A dedicated URL such as `/team/3` is also available. Use `/capture` on the phone. The phone uploads the sheet; review and Start stay on the Mac.
 
 ## Phone over private Tailscale HTTPS
 
@@ -43,7 +43,7 @@ The commands above are an operator procedure. Service configuration is recorded 
 
 ## Same Wi-Fi or hotspot fallback
 
-Stop the existing server first, then restart with an explicit LAN listener (keep the same data directory to recover the current runners):
+Stop the existing server first, then restart with an explicit LAN listener. A server restart clears the current runners:
 
 ```sh
 ./scripts/run.sh --bind 0.0.0.0:3000
@@ -53,15 +53,15 @@ Find the Mac's address on the shared network, then open `http://MAC_LAN_IP:3000/
 
 The native photo/file picker is the fallback on local HTTP. A custom live browser camera requires trusted HTTPS; Tailscale encryption alone does not make an HTTP IP address a browser secure context. Actual phone behavior remains a physical acceptance check.
 
-## Recovery and fallback
+## Transient state and fallback
 
+- Each server launch starts empty. A browser reload reconnects to the current server; a server restart clears all runners, previews, shared maze/starts, and demo controls.
+- There is no database, attempt history, group selector, or restart recovery. Existing legacy state files are not read or removed. No `--data-dir` is required.
+- Intentional identical runs are allowed indefinitely. Preview and Start again; accidental reuse of a consumed draft is rejected.
 - If capture or recognition fails, enter the concise command or edit cells/choices directly on the Mac.
-- Invalid input or an unconfirmed preview must not consume an attempt.
-- A duplicate import or repeated confirmation must not start the same registered attempt twice.
-- Restart with the same data directory for lightweight current-run recovery. Use `--data-dir` to choose an independent rehearsal store.
+- The printed attempt boxes are ignored. Team identification and editable preview confirmation remain required.
 - Keep teacher PDFs, the full source JSON, photos, generated data, and model weights out of public issue attachments and static web assets.
-
-For preparation, stop the existing process and start with `./scripts/run.sh --data-dir .local/rehearsal`. To begin the lesson with clean attempts while preserving preparation data, stop it and use a fresh directory, for example `./scripts/run.sh --data-dir .local/classroom-2026-10-31`.
+- Reopening the wall does not restart a run. Teacher playback and demo commands are shared through the current server.
 
 ## Rebuild after a source change
 
@@ -73,13 +73,15 @@ This rebuild is explicitly offline and expects the setup dependencies already in
 
 ## Rehearsal checklist
 
-1. Launch without internet; check fonts, six runners, both games, manual input, and demos.
-2. Import each form type and verify group, team, attempt, and fields before Start.
-3. Check a duplicate scan, an unreadable QR/manual orientation, and an uncertain mark.
+1. Launch without internet. Open teacher and wall pages on the intended displays; test focus/restore and resizing.
+2. Import each form type, verify team/game/fields, correct an input, and press Start.
+3. Run identical input repeatedly; no attempt allowance should be consumed. Record selected results manually.
 4. Run all six teams and import another photo while replays are visible.
-5. Hide and restore a dedicated team view; verify the actual result and replay remain available.
-6. Restart with the same rehearsal data directory and verify current state and duplicate protection.
-7. Rehearse phone transfer on the actual classroom Wi-Fi/hotspot and private Tailscale URL.
-8. Check real pencil, pen, marker, shadows, and erasures when real photos are available. Synthetic checks do not establish camera accuracy.
+5. Use teacher pause/reset/result controls and confirm the projected wall follows them.
+6. Run endless Life past step 40; test pan/zoom, Fit, reset, and stop. Try the glider gun.
+7. Open **Паттерны**, select an advanced example, and test fast motion/looping and manual explanation steps.
+8. Shuffle shared bats starts, and change the shared maze if enabled; previous replays must keep their original setup.
+9. Stop and restart the server; current slots must be empty. Keep any needed score notes first.
+10. Rehearse real phone transfer, pencil/pen/erasures, room lighting, and the classroom projector. Synthetic checks do not establish physical-photo accuracy.
 
-Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed.
+Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. Revision-1 validation reports describe historical behavior; current acceptance is recorded separately for revision 2.

@@ -1,5 +1,6 @@
 # DB-2 implementation task graph
 
+> Historical revision-1 document. [Revision 2](classroom-revision-2.md) supersedes attempt/group/persistence, projection, Life free-play, and demo behavior.
 Status: software implementation, review fixes, and automated acceptance are complete on `integration/db2-system`. The local app and private HTTPS capture link are running. Specification [#1](https://github.com/JustDust60/ec-games/issues/1) and integration [#6](https://github.com/JustDust60/ec-games/issues/6) remain open for real-paper/actual-phone rehearsal. Root `AGENTS.md` and `docs/agents/` are active.
 
 The specification is [db2-system.md](db2-system.md). This planning document can name concrete development artifacts; the issue specification describes stable behavior instead of source filenames.
