@@ -23,9 +23,11 @@ STYLES = {"train": ["fill", "cross", "tick", "scribble"],
 GLIDER = [[3, 2], [4, 3], [2, 4], [3, 4], [4, 4]]
 
 
-def field_definitions(template):
+def field_definitions(template, include_obsolete=False):
     fields = []
     for name, specification in GEOMETRY["templates"][template]["fields"].items():
+        if name == "attempt" and not include_obsolete:
+            continue
         if specification["kind"] == "single_choice":
             for choice in specification["choices"]:
                 fields.append({"field": name, "value": choice["value"], "bbox_mm": choice["bbox_mm"]})
@@ -59,7 +61,7 @@ def blank_form(template, forms_dir=None):
         x, y = marker["center_mm"]
         for half, color in [(3, 0), (2, 255), (1, 0)]:
             draw.rectangle(box_pixels([x - half, y - half, 2 * half, 2 * half]), fill=color)
-    for field in field_definitions(template):
+    for field in field_definitions(template, include_obsolete=True):
         draw.rectangle(box_pixels(field["bbox_mm"]), outline=0, width=2)
     replace_qr(image, GEOMETRY["templates"][template]["qr_payload"])
     return image
@@ -147,12 +149,12 @@ def perspective(image, rng, augment, rotation):
 
 def submission_for(rng, fixture):
     if fixture in ["life-glider", "missing-team", "multiple-team", "unknown-qr", "missing-qr", "faint"]:
-        return {"team": 3, "game": "life", "attempt": 2, "cells": GLIDER,
+        return {"team": 3, "game": "life", "life_mode": "finite", "cells": GLIDER,
                 "mutation": None, "selection": None}
     if fixture == "bats":
-        return {"team": 4, "game": "bats", "attempt": 1, "cells": [], "mutation": 2, "selection": 1}
+        return {"team": 4, "game": "bats", "life_mode": "finite", "cells": [], "mutation": 2, "selection": 1}
     game = rng.choice(["life", "bats"])
-    return {"team": rng.randint(1,6), "game": game, "attempt": rng.randint(1, 3 if game == "life" else 2),
+    return {"team": rng.randint(1,6), "game": game, "life_mode": "finite",
             "cells": rng.sample([[x,y] for y in range(8) for x in range(8)], rng.randint(1,12)) if game == "life" else [],
             "mutation": rng.randint(1,3) if game == "bats" else None,
             "selection": rng.randint(1,3) if game == "bats" else None}
@@ -180,6 +182,21 @@ def generate(args):
             if args.fixture == "multiple-team" and field == "team" and value == 4: marked = True
             if marked: mark(page, definition["bbox_mm"], style, rng)
             fields.append({**definition, "marked": marked, "ambiguous": marked and style == "eraser", "split": split})
+        # These boxes are still printed, but no longer describe a submission.
+        # Use an independent RNG so changing nuisance marks cannot change the
+        # actual input, its labeled crops, or later examples' split assignment.
+        nuisance = random.Random(f"db2-attempts:{args.seed}:{index}")
+        choices = GEOMETRY["templates"][template]["fields"]["attempt"]["choices"]
+        if args.attempt_marks == "single":
+            selected = [nuisance.choice(choices)]
+        elif args.attempt_marks == "multiple":
+            selected = choices
+        elif args.attempt_marks == "random":
+            selected = [choice for choice in choices if nuisance.getrandbits(1)]
+        else:
+            selected = []
+        for choice in selected:
+            mark(page, choice["bbox_mm"], style, nuisance)
         for variant in range(args.variants):
             sample_id = f"{base_id}-v{variant}"
             directory = output / split / sample_id; directory.mkdir(parents=True, exist_ok=True)
@@ -200,7 +217,7 @@ def generate(args):
                       "submission": submission, "fields": crop_entries, "page_quad_before_rotation": corners,
                       "expected_validation": "needs_edit" if args.fixture in ["missing-team","multiple-team","unknown-qr","missing-qr"] or style == "eraser" else "valid"}
             samples.append(sample)
-    manifest = {"version": 1, "generator": "db2-synthetic-v1", "seed": args.seed,
+    manifest = {"version": 2, "generator": "db2-synthetic-v2", "seed": args.seed,
                 "actual_printed_forms": bool(args.forms_dir), "style_families": STYLES,
                 "samples": samples}
     (output / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
@@ -211,6 +228,9 @@ def validate(args):
     path = Path(args.manifest).resolve()
     root = path.parent
     manifest = json.loads(path.read_text())
+    version = manifest.get("version", 1)
+    if version not in [1, 2]:
+        raise ValueError(f"Unsupported manifest version: {version}")
     groups = {}
     count = 0
     for sample in manifest["samples"]:
@@ -227,7 +247,7 @@ def validate(args):
             if not image.is_relative_to(root) or not image.is_file():
                 raise ValueError(f"Missing/unsafe image path: {item['image']}")
             count += 1
-        expected_count = 73 if sample["template"] == "DB2-L" else 14
+        expected_count = ({"DB2-L": 73, "DB2-E": 14} if version == 1 else {"DB2-L": 70, "DB2-E": 12})[sample["template"]]
         if len(sample["fields"]) != expected_count:
             raise ValueError(f"Wrong field count: {sample['id']}")
     print(json.dumps({"valid": True, "samples": len(manifest["samples"]), "images": count, "base_groups": len(groups)}))
@@ -246,6 +266,8 @@ def main():
     command.add_argument("--style", choices=sum(STYLES.values(), []))
     command.add_argument("--rotation", type=int, choices=[0,90,180,270])
     command.add_argument("--no-augment", action="store_true")
+    command.add_argument("--attempt-marks", choices=["blank", "single", "multiple", "random"], default="random",
+                         help="independent nuisance marks in obsolete printed attempt boxes (never labels)")
     check = sub.add_parser("validate")
     check.add_argument("--manifest", required=True)
     args = parser.parse_args()
