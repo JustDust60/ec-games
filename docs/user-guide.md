@@ -130,7 +130,7 @@ At the end, the large colored values show:
 
 Choose **Без конца** for free exploration. Larger presets and editing beyond the paper area are allowed. This advances the actual Rust Life world past generation 40; it does not replay the same 40 frames. Current population and peak are observations for free play, not a finite competition score.
 
-Use the free editor's pan/zoom controls to place or inspect cells beyond the starting area. During endless playback, pan/zoom keeps the source readable; Fit frames the current pattern. If all active cells leave the viewport, the camera follows their center at the current zoom. Cells outside the visible area continue evolving. A glider gun can keep emitting gliders without forcing the source to shrink continually.
+In the free editor, click the scene to toggle a cell. **Shift-drag** pans; the mouse wheel/trackpad scroll zooms around the pointer. During playback, ordinary dragging pans too. **Вместить** fits the current living pattern. These gestures let you place or inspect cells beyond the starting area. During endless playback, pan/zoom keeps the source readable; Fit frames the current pattern. If all active cells leave the viewport, the camera follows their center at the current zoom. Cells outside the visible area continue evolving. A glider gun can keep emitting gliders without forcing the source to shrink continually.
 
 Teacher controls pause/resume, reset to the original seed, or stop endless evolution. The app retains a bounded recent frame buffer rather than an accumulating history. A resource safety pause is explicit; it never silently deletes off-screen cells. If a safety pause appears, reset or simplify the seed.
 
@@ -146,7 +146,7 @@ All teams use the same current maze and three shared starting populations. Each 
 
 The final score is the median arrival count of three repeats, out of 80. Counts 10, 20, 15 therefore give 15. Playback follows a real repeat and real evolved trajectories through the visible castle walls.
 
-Repeating identical settings on the same maze with unchanged shared starts gives the same result. Press **Новые старты** for a new comparison set. If enabled, **Новый лабиринт** changes the shared course for future runs. Keep one setup for all runs you want to compare fairly. A run already started retains its original course and seeds, so its replay does not change afterward.
+Repeating identical settings on the same maze with unchanged shared starts gives the same result. Press **Новые старты** for a new comparison set. **Новый лабиринт** changes the shared course for future runs. Keep one setup for all runs you want to compare fairly. A run already started retains its original course and seeds, so its replay does not change afterward.
 
 The castle textures, sprites, wing animation, and torches are bundled locally. Decoration does not add invisible collision obstacles.
 
@@ -174,7 +174,7 @@ Keyboard/clicker shortcuts when not typing:
 - Right arrow, Page Down, or Space: next stage.
 - Left arrow or Page Up: previous stage.
 
-Manual stepping pauses automatic playback. Selecting a different pattern cancels the previous presentation's timers/requests. Large presets can be used in free mode without weakening scored-run restrictions.
+**Авто** advances annotated stages at a teaching pace; **В движении** is the faster view of actual evolution. Manual stepping pauses automatic playback. Selecting a different pattern cancels the previous presentation's timers/requests. Large presets can be used in free mode without weakening scored-run restrictions.
 
 ### Bats example
 
