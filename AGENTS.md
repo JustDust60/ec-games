@@ -32,6 +32,10 @@ The user has requested a substantial revision after trying the first implementat
 
 Round 2 is answered and the user explicitly authorized proceeding. Follow `docs/specs/classroom-revision-2.md` and `docs/specs/revision-2-plan.md`; research lives in `docs/research/revision-2-*.md`. Separate routed teacher and projected-wall pages are required. Include draggable pane dividers, in-place expansion, shared shuffle-starts control, and per-example fast demo motion. Use “Паттерны” for the pattern picker. Keep the 1–12-cell/8×8 seed restriction for scored 40-step Life; larger/unbounded seeds belong to endless/free mode. Free camera follows the population center at readable zoom when no living cell remains visible. Include constrained procedural mazes only after successful calibration.
 
+### Latest feedback (revision 3)
+
+The user now wants branching bats mazes with genuine dead ends, more meaningful difficulty, help/hurt challenges and parameters, and restoration of the intended older demo with a loop button. Research is in `docs/research/revision-3-*.md`; required choices are in Round 3 of `docs/discovery/questions.md`. Do not implement those unsettled maze/demo rules before their answers and go-ahead. The clear, independent equal-pane wall reset is already requested and specified in `docs/specs/wall-equal-pane-reset.md` (GitHub #12); it has no unanswered design decision and may proceed separately through the normal implementation/test/review pipeline. Do not interpret restoring the demo as permission to restore obsolete attempts/groups/persistence or lose recent correctness fixes.
+
 ## Workflow
 
 - Use `grilling` to settle design decisions. Record questions with options and answers in `docs/discovery/questions.md`; the user prefers answering in Markdown. Never treat a blank answer as approval.
