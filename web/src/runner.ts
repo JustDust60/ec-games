@@ -7,8 +7,8 @@ export class Runner {
     game: Game = 'life';
     private lifeMode: LifeMode = 'finite';
     private cells = new Set<string>();
-    private mutation = 2;
-    private selection = 2;
+    private mutation: number | null = 2;
+    private selection: number | null = 2;
     private draft: Draft | null = null;
     private presets: Preset[] = [];
     private run: Run | null = null;
@@ -64,7 +64,7 @@ export class Runner {
         this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.addEventListener('click', () => { if (button.dataset.option === 'mutation')
             this.mutation = Number(button.dataset.value);
         else
-            this.selection = Number(button.dataset.value); this.dirty = true; this.updateEditor(); }));
+            this.selection = Number(button.dataset.value); if (this.draft) this.draft.warnings = this.draft.warnings.filter(warning => warning.field !== button.dataset.option); this.dirty = true; this.updateEditor(); }));
         this.find('.start-button').addEventListener('click', () => this.start());
         this.find('.edit-button').addEventListener('click', () => { this.editing = true; this.dirty = true; this.cells = new Set((this.run?.submission.game === 'life' ? this.run.submission.cells : this.seedCells()).map(c => c.join(','))); this.camera.fit(this.seedCells()); this.updateEditor(); });
         this.find('.pause-button').addEventListener('click', () => this.control(this.run?.playback.paused ? 'resume' : 'pause'));
@@ -133,7 +133,7 @@ export class Runner {
     setClock(offset: number) { this.nowOffset = offset; }
     reset() { this.runTarget = null; this.run = null; this.draft = null; this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
-        return; this.draft = draft; this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); this.mutation = draft.mutation ?? 2; this.selection = draft.selection ?? 2; this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
+        return; this.draft = draft; this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); if (draft.game === 'bats') { this.mutation = draft.mutation; this.selection = draft.selection; } this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
     applySlot(slot: Slot) {
         if (slot.draft)
             this.acceptDraft(slot.draft);
@@ -171,17 +171,18 @@ export class Runner {
         this.find<HTMLElement>('.cell-count').textContent = `${this.cells.size}${this.lifeMode === 'finite' ? ' / 12' : ''}`;
         this.element.querySelectorAll<HTMLButtonElement>('.seed-cell').forEach(button => button.setAttribute('aria-pressed', String(this.cells.has(`${button.dataset.x},${button.dataset.y}`))));
         this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.value) === (button.dataset.option === 'mutation' ? this.mutation : this.selection))));
-        const valid = this.game === 'bats' || this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
+        const valid = this.game === 'bats' ? [1, 2, 3].includes(this.mutation ?? 0) && [1, 2, 3].includes(this.selection ?? 0) : this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
         this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid;
         this.find<HTMLElement>('.start-button').hidden = !this.editing;
         this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
         this.find<HTMLElement>('.play-controls').hidden = this.editing || !this.run?.result;
         this.find<HTMLElement>('.draft-team').hidden = !this.draft || !this.editing;
         this.find<HTMLElement>('.run-status').textContent = this.busy ? 'Считаем…' : this.draft ? 'Бланк готов' : '';
-        this.find<HTMLElement>('.finish-button').hidden = this.run?.submission.life_mode === 'endless';
-        this.find<HTMLElement>('.stop-button').hidden = this.run?.submission.life_mode !== 'endless';
+        const endlessRun = this.run?.submission.game === 'life' && this.run.submission.life_mode === 'endless';
+        this.find<HTMLElement>('.finish-button').hidden = endlessRun;
+        this.find<HTMLElement>('.stop-button').hidden = !endlessRun;
         const warning = this.find<HTMLElement>('.runner-warning');
-        warning.textContent = this.error || this.draft?.warnings.map(w => w.message).join(' ') || '';
+        warning.textContent = this.error || (!this.editing ? this.runError() : '') || this.draft?.warnings.map(w => w.message).join(' ') || '';
         warning.hidden = !warning.textContent;
         this.lastFrame = '';
         this.draw();
@@ -193,7 +194,8 @@ export class Runner {
     }
     else
         this.find<HTMLElement>('.scene-status').textContent = this.error; }
-    private submission(): Submission { return { team: this.team, game: this.game, life_mode: this.lifeMode, cells: this.game === 'life' ? this.seedCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null }; }
+    private runError() { const error = this.run?.error; return typeof error === 'string' ? error : error?.message || ''; }
+    private submission(): Submission { return { team: this.team, game: this.game, life_mode: this.game === 'life' ? this.lifeMode : 'finite', cells: this.game === 'life' ? this.seedCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null }; }
     private async start() {
         if (this.busy)
             return;
@@ -202,7 +204,7 @@ export class Runner {
         this.updateEditor();
         const submission = this.submission();
         try {
-            if (!this.draft) {
+            if (!this.draft || this.draft.game !== submission.game) {
                 const preview = await post<{
                     draft: Draft;
                 }>('/api/preview', { submission });
@@ -289,11 +291,12 @@ export class Runner {
             else if (this.settings)
                 drawBats(this.canvas, { repeat: 0, generation: 0, course: this.settings.course, individuals: [], best_genome: [] }, 0, performance.now());
             this.find<HTMLElement>('.run-metrics').hidden = true;
+            this.find<HTMLElement>('.scene-status').textContent = '';
             return;
         }
         const run = this.run, result = run.result!;
         const pos = this.position(run.playback);
-        const endless = run.submission.life_mode === 'endless';
+        const endless = result.kind === 'life' && run.submission.life_mode === 'endless';
         const finished = !endless && (run.playback.finished || pos >= run.playback.duration_ms);
         if (!this.readOnly) {
             this.find<HTMLButtonElement>('.pause-button').textContent = run.playback.paused ? 'Продолжить' : 'Пауза';
@@ -317,7 +320,7 @@ export class Runner {
                 this.camera.draw(frame.cells);
                 this.lastFrame = key;
             }
-            this.find<HTMLElement>('.scene-status').textContent = endless ? `Шаг ${frame.generation} · Клеток ${frame.cells.length} · Больше всего ${result.peak_population}` : finished ? '' : `Шаг ${frame.generation}`;
+            this.find<HTMLElement>('.scene-status').textContent = this.runError() || (endless ? `Шаг ${frame.generation} · Клеток ${frame.cells.length} · Больше всего ${result.peak_population}` : finished ? '' : `Шаг ${frame.generation}`);
         }
         else {
             const segment = Math.min(4, Math.floor(pos / Math.max(1, run.playback.duration_ms) * 5));
@@ -328,7 +331,7 @@ export class Runner {
             if (replay) {
                 const portion = finished ? 120 : (pos / (run.playback.duration_ms / 5) % 1) * 120;
                 drawBats(this.canvas, replay, portion, Date.now() + this.nowOffset);
-                this.find<HTMLElement>('.scene-status').textContent = finished ? '' : `Поколение ${generation}`;
+                this.find<HTMLElement>('.scene-status').textContent = this.runError() || (finished ? '' : `Поколение ${generation}`);
             }
             else
                 this.loadReplay(key, repeat, generation);

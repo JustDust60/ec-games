@@ -54,20 +54,25 @@ export class Demos {
                 this.back();
             }
         });
-        new ResizeObserver(() => this.render()).observe(this.canvas);
+        new ResizeObserver(() => {
+            if (this.shared.playing && this.shared.motion) {
+                this.lastMotionFrame = -1;
+                this.tick(performance.now());
+            } else this.render();
+        }).observe(this.canvas);
     }
     setPresets(presets: Preset[]) {
         this.presets = presets;
         const options = (advanced: boolean) => presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
         this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.innerHTML = `<optgroup label="Простые">${options(false)}</optgroup><optgroup label="Сложнее">${options(true)}</optgroup>`;
-        if (!this.current) this.select(this.shared.preset, false);
+        if (this.shared.kind === 'life' && !this.current) this.select(this.shared.preset, false);
     }
     applyRemote(shared: DemoState, offset: number) {
         this.clockOffset = offset;
         const changed = shared.kind !== this.shared.kind || shared.preset !== this.shared.preset;
         const timelineChanged = shared.updated_at_ms !== this.shared.updated_at_ms;
         this.shared = { ...shared };
-        if (changed || (shared.kind === 'life' && this.current?.id !== shared.preset)) {
+        if (changed || this.kind !== shared.kind || (shared.kind === 'life' && this.current?.id !== shared.preset)) {
             if (shared.kind === 'bats') this.startBats(false);
             else this.select(shared.preset, false);
         }
@@ -91,7 +96,7 @@ export class Demos {
     }
     show(visible: boolean) {
         this.element.hidden = !visible;
-        if (visible && !this.current && this.presets.length)
+        if (visible && this.shared.kind === 'life' && !this.current && this.presets.length)
             this.select(this.shared.preset, false);
         if (visible)
             requestAnimationFrame(() => this.render());
