@@ -2,13 +2,8 @@
 /.local/
 /.cache/
 /.tools/
-/models/*.onnx
-/models/*.pt
-/models/*.pth
-/models/*.dylib
-/models/*.so
-/models/*.tar.gz
-/models/runtime/
+/models/*
+!/models/README.md
 /data/
 /web/node_modules/
 /web/dist/
