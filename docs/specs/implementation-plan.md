@@ -90,5 +90,6 @@ flowchart LR
 
 - Specification issue: pending test-seam confirmation.
 - Implementation issues: pending specification publication.
-- Integration branch: pending initial commit.
+- Initial setup commit: `768a52c`.
+- Integration branch: `integration/db2-system` (created).
 - Real photos / phone rehearsal: not yet performed.

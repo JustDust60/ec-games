@@ -1,6 +1,6 @@
 # Repository setup draft
 
-This is a review document, not active repository configuration. Edit it freely. Approval is Q7 in [questions.md](questions.md). The destination is `AGENTS.md`, as requested.
+Approved in Q7 and applied to `AGENTS.md` and `docs/agents/`. The active files incorporate the user's round-one corrections: independent starts, a small TypeScript frontend, Mac-side confirmation, and no tournament scoreboard. The text below preserves the reviewed draft; the active files are authoritative.
 
 ## Proposed `AGENTS.md`
 
