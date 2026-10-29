@@ -5,6 +5,10 @@
 /models/*.onnx
 /models/*.pt
 /models/*.pth
+/models/*.dylib
+/models/*.so
+/models/*.tar.gz
+/models/runtime/
 /data/
 /web/node_modules/
 /web/dist/
