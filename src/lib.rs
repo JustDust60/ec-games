@@ -1,4 +1,6 @@
+mod bats;
 pub mod contracts;
+mod life;
 pub mod runtime;
 pub mod scanner;
 
