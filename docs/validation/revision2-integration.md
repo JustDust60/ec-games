@@ -1,6 +1,6 @@
-# Revision 2 integration checkpoint — paused
+# Revision 2 integration checkpoint — in progress
 
-The user requested a pause on 2026-10-29. This is saved work, **not final acceptance**. The app and temporary test servers are stopped. Do not resume implementation or launch the app until the user asks.
+The user resumed work after the pause on 2026-10-29. This remains a development checkpoint, **not final acceptance**. Review fixes and final verification are in progress. Keep the user-facing app stopped; temporary test servers are stopped after each check.
 
 ## Saved implementation and verification
 
