@@ -13,7 +13,8 @@ from PIL import Image
 
 
 def equivalent(actual, expected):
-    return (all(actual.get(field) == expected.get(field) for field in ["team","attempt","game","mutation","selection"])
+    return (all(actual.get(field) == expected.get(field) for field in ["team","game","mutation","selection"])
+            and actual.get("life_mode", "finite") == expected.get("life_mode", "finite")
             and sorted(actual.get("cells", [])) == sorted(expected.get("cells", [])))
 
 
@@ -30,11 +31,15 @@ def main():
     samples = [s for s in manifest["samples"] if args.split=="all" or s["split"]==args.split]
     options = ort.SessionOptions(); options.intra_op_num_threads = 2
     session = ort.InferenceSession(args.model, sess_options=options, providers=["CPUExecutionProvider"])
-    fields=errors=ambiguous=sheet_errors=identity_errors=0
+    fields=errors=ambiguous=sheet_errors=identity_errors=obsolete_fields=0
     results=[]; neural_times=[]
     for sample in samples:
         values=[]
-        for field in sample["fields"]:
+        # Historical v1 datasets remain readable, but obsolete printed attempt
+        # crops no longer affect application-relevant accuracy or identity.
+        active_fields = [field for field in sample["fields"] if field["field"] != "attempt"]
+        obsolete_fields += len(sample["fields"]) - len(active_fields)
+        for field in active_fields:
             image_path=(root/field["image"]).resolve()
             if not image_path.is_relative_to(root): raise ValueError("Unsafe crop path")
             image=Image.open(image_path).convert("L").resize((64,64),Image.Resampling.BILINEAR)
@@ -45,12 +50,12 @@ def main():
         neural_times.append((time.perf_counter()-before)*1000)
         # Threshold raw logits at zero. No extra/double sigmoid is involved.
         wrong=[]
-        for field,logit in zip(sample["fields"],logits):
+        for field,logit in zip(active_fields,logits):
             if field.get("ambiguous",False): ambiguous+=1;continue
             fields+=1
             if bool(logit>=0)!=field["marked"]:
                 errors+=1;wrong.append(field.get("coordinate",field["field"]))
-                identity_errors+=int(field["field"]in["team","attempt"])
+                identity_errors+=int(field["field"] == "team")
         sheet_errors+=int(bool(wrong))
         result={"id":sample["id"],"crop_model_errors":wrong}
         if args.native_binary:
@@ -61,6 +66,7 @@ def main():
         results.append(result)
     report={"domain":"synthetic","real_photos_validated":False,"split":args.split,"sheets":len(samples),
             "nonambiguous_fields":fields,"ambiguous_fields_excluded":ambiguous,"field_errors":errors,
+            "obsolete_attempt_fields_excluded":obsolete_fields,
             "field_accuracy":None if not fields else 1-errors/fields,"identity_field_errors":identity_errors,
             "sheets_with_any_crop_model_error":sheet_errors,"neural_batch_p50_ms":statistics.median(neural_times)if neural_times else None,
             "timing_excludes":"crop preprocessing, phone transfer, rendering; native CLI runs are fresh processes",
