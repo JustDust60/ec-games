@@ -1,7 +1,5 @@
 # Teacher's guide to the DB-2 games
 
-> Revision-2 draft saved at the user's pause. Final review fixes and one demo screenshot remain unfinished; see [resume checkpoint](resume-checkpoint.md).
-
 This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children fill in the supplied paper forms. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop

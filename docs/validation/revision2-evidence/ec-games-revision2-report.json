@@ -8,19 +8,19 @@
     7
   ],
   "six_computation_ms": [
-    22.120916,
-    14.63575,
-    22.233584,
-    14.608375,
-    14.891375,
-    14.926708
+    20.487833000000002,
+    20.363916999999997,
+    14.518457999999999,
+    14.322415999999999,
+    14.332125,
+    14.259208000000001
   ],
-  "emulated_capture_to_visible_preview_ms": 266,
+  "emulated_capture_to_visible_preview_ms": 205,
   "scan": {
-    "elapsed_ms": 95.640709,
+    "elapsed_ms": 110.786583,
     "fields": 14,
     "model_available": true,
-    "neural_ms": 77.042792,
+    "neural_ms": 88.433833,
     "template": "DB2-E",
     "warning_count": 1
   },
@@ -50,11 +50,11 @@
       "height": 449
     }
   ],
-  "server_rss_mb": 46,
-  "headless_animation_frame_median_ms": 16.699999999999818,
-  "headless_animation_frame_p95_ms": 16.799999999999955,
+  "server_rss_mb": 32,
+  "headless_animation_frame_median_ms": 16.699999999999932,
+  "headless_animation_frame_p95_ms": 16.700000000000045,
   "external_app_requests": 0,
   "browser_errors": 0,
   "uploaded_draft_never_started": true,
-  "work": "/var/folders/_h/ztp2r9z937z0ln5fv3sptm5r0000gn/T/ec-games-revision2-acceptance-Z2QcMr"
+  "work": "/var/folders/_h/ztp2r9z937z0ln5fv3sptm5r0000gn/T/ec-games-revision2-acceptance-v4fB1B"
 }

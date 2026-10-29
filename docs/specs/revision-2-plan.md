@@ -10,3 +10,7 @@ The parent specification is `classroom-revision-2.md`, published as [GitHub #7](
 No PR is required by tracker convention. Close validated issues explicitly and report the integration branch. Issue 6's physical rehearsal remains open unless actual phone/photo evidence is supplied.
 
 Tracker mapping: runtime [#8](https://github.com/JustDust60/ec-games/issues/8), interface [#9](https://github.com/JustDust60/ec-games/issues/9), castle [#10](https://github.com/JustDust60/ec-games/issues/10), integrated acceptance [#11](https://github.com/JustDust60/ec-games/issues/11). Issue 11 has native blocking edges to 8, 9, and 10; the parent issue records the task checklist.
+
+## Completion
+
+All four tasks are implemented and verified. Runtime merged at `d552017`, castle assets at `fcfb46e`, interface at `eb452d3`, synthetic-tool updates at `eb0bdee`, and the single review-fix implementation at `da44a1a`. Final acceptance totals 68 behavior checks, an offline release build, and the six-run/upload rehearsal. See [current acceptance](../validation/revision2-integration.md) and [teacher guide](../user-guide.md). Physical rehearsal remains separate under #1/#6.

@@ -1,41 +1,54 @@
-# Revision 2 integration checkpoint — in progress
+# Revision 2 integration acceptance
 
-The user resumed work after the pause on 2026-10-29. This remains a development checkpoint, **not final acceptance**. Review fixes and final verification are in progress. Keep the user-facing app stopped; temporary test servers are stopped after each check.
+The agreed software revision is implemented on `integration/classroom-revision-2`; review fixes are merged through `da44a1a`. The release is built, its guide and screenshots are updated, and the app is left stopped for the teacher to launch. Physical phone/photo/projector rehearsal remains separate.
 
-## Saved implementation and verification
+## Automated verification
 
-- Integration branch: `integration/classroom-revision-2`, implementation merged through `eb452d3`.
-- Runtime, castle renderer, browser interface, and synthetic-tool changes are committed. The agreed specification and task graph are published as GitHub #7–#11.
-- Normal documented offline release build passed after the pinned dependencies were populated in the normal Cargo cache. No dependency versions changed.
-- Integrated Rust suite: **39 passed**, no ignored tests; Clippy with warnings denied and formatting passed.
-- Browser implementer: 13 cases passed together, plus the additional free-camera case passed individually. Final complete browser acceptance must be rerun after review fixes.
-- Synthetic/data/native-model tools: **7 CLI tests passed, no skips**, including actual optimizer/export and real native scanner evaluation. See [tools evidence](revision-2-tools.md).
-- Bats maze calibration: nine constrained parameter-generated variants; genuine demo succeeds on all nine. Median optimized three-repeat calculation was 14.06 ms. See [runtime report](revision2-runtime.md).
-
-## Combined release rehearsal before review fixes
-
-An isolated release process ran under a child-only macOS profile denying non-loopback networking. Real Chrome used teacher/wall views and a phone-sized capture page, with external app requests blocked. Six simultaneous bats runs and a real native scan completed; the process/browser were stopped afterward.
-
-| Observation | Result |
+| Boundary/check | Result |
 | --- | --- |
-| Six same-input medians | 7, 7, 7, 7, 7, 7 |
-| Individual full calculation times | 14.61–22.23 ms |
-| Emulated phone file selection to teacher preview | 266 ms |
-| Native scanner/model available | Yes; 95.64 ms including first model work |
+| Real application HTTP/startup/scanner tests | 39 passed; none ignored |
+| Real Chrome browser flows | 22 passed together in 34.4 seconds; no skips |
+| Public synthetic-data/model/native-scanner CLI tests | 7 passed; no skips |
+| Strict TypeScript and production build | Passed |
+| Rust Clippy, warnings denied | Passed |
+| Rust formatting | Passed |
+| Final documented offline release build | Passed |
+
+The **68 behavior checks** use the previously agreed public boundaries. They cover transient restarts, unlimited intentional runs, unchanged finite scores, genuine endless Life, shared teacher/wall control, immutable maze/start snapshots, scanning and explicit correction, all 13 patterns, fast/annotated demo playback, resizing/focus, and offline art. The Rust/model/tool sources were unchanged by the final browser-only review fixes; their passing checks carry forward.
+
+The independent review found six concrete workflow/presentation bugs. All were fixed in the single review-fix worktree with public-flow regressions: unresolved bats scan choices, cross-game pending drafts, endless-mode leakage into bats, delayed catalogue loading, hidden resource-pause explanations, and captions covering pattern highlights. A related motion/resize regression was also fixed. See [original review](revision2-review.md) and [red/green evidence](revision2-review-fixes.md). The reviewed resource case uses real evolution to pause at 100,000 cells and verifies an explicit explanation without deleting the world.
+
+## Final combined release rehearsal
+
+An isolated optimized release process ran under a child-only macOS sandbox profile denying non-loopback networking. Real Chrome opened separate teacher/wall views and a phone-sized capture page. External app requests were intercepted and blocked. Six bats runs and the actual native scanner/model were exercised together. The server and browser were stopped in cleanup.
+
+| Observation | Measured result |
+| --- | --- |
+| Six same-input bats medians | 7, 7, 7, 7, 7, 7 |
+| Full three-repeat calculation per run | 14.26–20.49 ms |
+| Emulated phone file selection to teacher preview | 205 ms |
+| Native scanner construction/work | 110.79 ms, including 88.43 ms first neural work |
+| Model available | Yes |
 | Six canvas sizes at 1440×900 | 479×449 each; approximately 99.6% combined viewport area |
-| Server RSS | Approximately 46 MiB; browser excluded |
-| Headless browser animation-frame median/p95 | 16.7/16.8 ms; application drawing is throttled separately |
+| Server resident memory | Approximately 32 MiB; browser excluded |
+| Browser animation-frame callback median/p95 | 16.7/16.7 ms; application painting is throttled separately |
 | External app requests / browser exceptions | 0 / 0 |
-| Uploaded preview automatically started | No |
+| Uploaded preview automatically started | No; the current run remained unchanged |
 
-These are developer-machine/synthetic checks, not real phone latency or physical-photo accuracy. The [saved rehearsal report and helpers](revision2-evidence/) retain the underlying measurements. Screenshots in the user guide show generated rehearsal inputs.
+These timings describe generated fixtures and browsers on this Mac. They exclude a physical camera and actual phone-to-Mac transport. A single RSS sample is not a memory ceiling; a headless callback interval is not a projector performance guarantee. Raw measurements and reproduction helpers are retained in [revision2-evidence](revision2-evidence/).
 
-## Required next work
+The separate maze calibration covers all nine members of the constrained parameter-generated family and all nine settings with shared starts, plus additional shuffled starts. Median optimized calculation was 14.06 ms; genuine separate-seed demos succeed on every member. Arbitrary random branching mazes are not claimed. See [calibration report](revision2-runtime.md).
 
-Independent review found six material issues; [the full review](revision2-review.md) contains exact locations and public reproductions. They concern unresolved scan choices, cross-game drafts, endless-mode leakage into bats, delayed demo catalogue loading, visible resource-limit messages, and captions covering highlighted cells.
+## Visual and operator verification
 
-One implementer was fixing all findings in `/private/tmp/ec-games-revision2-fixes` on `revision2/fixes`. The user pause interrupted it. Partial work is committed as `ae32c18` and **has not been merged or fully validated**. It preserves null scanned choices, gates Start on valid choices, and adds initial scan/cross-game regression cases and two synthetic fixtures. Remaining fixes and the tests' red/green status must be checked before continuing. The temporary node_modules symlink was removed; recreate it or install dependencies when resuming.
+Actual screenshots were inspected for the six-up wall, focused castle, teacher controls, phone capture, annotated Pulsar transition, and real bats inheritance diagram. Panes fill the projected viewport with thin separators. The wall keeps input controls on the teacher page. Final results use large colored numbers. Caption space now leaves the complete demo pattern and transition highlights visible; browser regressions also cover the gun and smaller viewports.
 
-Resume from [the checkpoint](../resume-checkpoint.md), finish every finding with the same implementer, integrate through the separate merger, rerun relevant acceptance, update the clipped Pulsar screenshot, complete the guide, close validated tracker issues, and clean verified worktrees. Leave the app stopped afterward unless the user asks otherwise.
+The [English teacher guide](../user-guide.md) documents launch/stop, separate teacher/wall routes, phone capture and corrections, manual input, 40-step versus endless Life, camera gestures, shared maze/starts, demo controls, and troubleshooting. Screenshots show generated rehearsal inputs rather than children's results.
 
-Real printed photographs, the actual phone camera/HEIC path, actual classroom networking, and the projector remain physical acceptance work under the existing tracking issues. No new physical validation is claimed.
+Runtime art is a locally bundled CC0 subset of 2,458 PNG bytes, with provenance/legal files. The final browser bundle is approximately 60.24 kB JavaScript and 13.93 kB CSS before compression. No new game framework or cloud runtime was introduced.
+
+## Remaining physical rehearsal
+
+Real printed photographs, actual phone camera/HEIC behavior, classroom Wi-Fi/hotspot conditions, actual transfer latency, and the physical projector remain unverified. Keep an untouched real-photo subset for evaluation when examples arrive. Synthetic fixture checks do not establish real-paper accuracy. Existing physical-rehearsal tracking remains open under #1/#6; software revision #7–#11 can be closed independently.
+
+The app is intentionally stopped. Existing Tailscale Serve configuration was not changed by this revision; it needs the manually launched server on loopback port 3000. No legacy state files were read, overwritten, or removed by the transient runtime.

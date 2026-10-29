@@ -1,5 +1,7 @@
 # Independent revision-2 code review
 
+**Resolved:** all six findings below are fixed and integrated through `da44a1a`. The findings and original ratings are retained as review evidence. See [review-fix verification](revision2-review-fixes.md) and [final acceptance](revision2-integration.md).
+
 Reviewed integration `eb452d3` against completed revision-1 branch `integration/db2-system`. Read the agreed specification/current HTTP contract, implementation reports, runtime/scanner changes, browser state and demos, synthetic tools, and asset loading. Application source was not edited. Focused reproductions used real public HTTP, the actual native scanner/model, and real Chrome on disposable loopback servers; every review server/browser was stopped afterward.
 
 ## Findings
