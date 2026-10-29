@@ -1,4 +1,6 @@
-# Design questions — round 1
+# Design questions
+
+**Current work: [Round 2](#round-2).** Round 1 below is the history of the first implementation. The latest user corrections and round 2 supersede its attempt/group/persistence and interface decisions.
 
 Edit this file in place. Check one option per question or write an answer in your own words. You can add constraints under any question. Leave unanswered questions blank; they will not be treated as approval.
 
@@ -155,3 +157,142 @@ The draft specification and task graph will be in `docs/specs/db2-system.md` and
 This question is required by the [TDD skill](/Users/melikhov/.agents/skills/tdd/SKILL.md): “No test is written at an unconfirmed seam.” The [to-spec skill](/Users/melikhov/.agents/skills/to-spec/SKILL.md) also says to check the seams with the user before publishing. Setup, source research, model evaluation, and preparation of the draft can continue while this answer is pending.
 
 **Confirmation recorded:** the user's explicit instruction “Answered, go ahead” confirms proceeding with the proposed seams. No additional edits were supplied in the file.
+
+## Round 2
+
+The app remains stopped. Answer here by checking an option or writing a different choice. **A is the recommendation in every question.** You can accept all A choices and note only exceptions. Blank answers are not decisions.
+
+### Confirmed changes — no need to approve again
+
+- Unlimited intentional runs. Remove attempt numbers/limits, Pi1/Pi2 groups, saved state, and restart recovery. The teacher chooses and records the three scored runs manually.
+- Keep per-run goal calculations. Results should be much larger and colorful.
+- Replace the single bats obstacle with a simple labyrinth and a Halloween castle scene using locally bundled assets.
+- Give simulation panes the desktop space. Remove branding, repeated instructions, and unnecessary permanent controls. Panes must expand.
+- Life needs an unbounded editor/view and an endless-run option. The underlying Life rules already use unbounded coordinates; editor, camera, and duration need changes.
+- Demos need looping and an obvious way to choose advanced patterns. Keep useful explanation arrows/text in demos.
+- English conversation/code/docs, simple Russian product text, Rust runtime, small TypeScript frontend, offline operation, phone scanning and Mac-side edit/Start remain in scope.
+- Existing printed forms stay unchanged; their attempt boxes become irrelevant. Team identification still routes a scan to the right pane.
+- The previously confirmed HTTP, tool-CLI, and browser test interfaces carry forward. Tests for obsolete bookkeeping will be replaced with unlimited-run/transient-state checks; this is not another test-permission gate.
+- You still want to launch the app yourself. We will build and test using temporary servers, then leave the main app stopped.
+
+Research: [interface critique and references](../research/revision-2-interface.md), [free castle/bat assets](../research/revision-2-assets.md), [Life/maze behavior and feasibility](../research/revision-2-simulations.md).
+
+### ❓ Q11 — How should panes fill and expand?
+
+➡️ **Recommended: six equal edge-to-edge panes (3×2), thin separators, no card padding/header/footer rows. Expand one pane inside the same window; “Все 6” restores the grid. Other runners keep operating. Browser fullscreen is a separate explicit control.**
+
+- [ ] **A — Recommended:** equal six-pane wall; one pane can fill the whole viewport.
+- [ ] **B:** expand one pane but keep five small live thumbnails visible.
+- [ ] **C:** choose 1/2/4/6 visible panes and automatically divide all space between them.
+
+**Answer / target screen resolution, if known:**
+
+### ❓ Q12 — Where should operator controls live?
+
+➡️ **Recommended: a compact floating “Управление” trigger opens a drawer for game choice, import, text input, and settings. Each pane keeps its number/expand affordance and only its relevant primary action (Start, pause, or rerun). No permanent instruction copy.**
+
+- [ ] **A — Recommended:** operator drawer plus contextual controls over the same display.
+- [ ] **B:** a very small toolbar stays visible; less-used controls open a drawer.
+- [ ] **C:** a separate teacher-control window on the Mac and a clean projected wall on an extended display.
+
+**Answer / controls that must always be visible:**
+
+### ❓ Q13 — When and where should the big results appear?
+
+➡️ **Recommended: at the end of that pane's visual playback, place large colored goal numbers across its top, with short Russian labels and the final scene underneath. Keep them until the next run. Provide a way to jump to the result immediately. Life shows all three goals; bats shows its arrival median.**
+
+- [ ] **A — Recommended:** per-pane results after playback finishes; hold until the next run.
+- [ ] **B:** per-pane results as soon as calculation finishes, while playback continues.
+- [ ] **C:** a shared results strip at the top of the entire desktop; describe its contents below.
+
+**Answer / labels or timing changes:**
+
+### ❓ Q14 — What sort of labyrinth?
+
+➡️ **Recommended: one shared fixed castle labyrinth with broad passages and two or three clear alternating turns. Calibrate it so evolution visibly improves and some settings produce escapes within the current 80 bats / 60 generations / 120 movements. Keep the same map for everyone.**
+
+Research confirms candidate two/three-gate routes fit in 37/45 movements; that proves reachability, not that evolution will solve them. Calibration comes after choosing the task.
+
+- [ ] **A — Recommended:** one readable medium labyrinth with a few turns.
+- [ ] **B:** one harder labyrinth with branches and dead ends; occasional no-escape runs are acceptable.
+- [ ] **C:** two or three selectable labyrinths/difficulties, with one shared choice for all teams.
+
+**Answer / how challenging should it feel?:**
+
+### ❓ Q15 — Which Halloween art direction?
+
+➡️ **Recommended: dark pixel-art stone castle using [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii), animated warm-orange torches, clearly visible purple/bright bats, and restrained Halloween accents. Selected assets will be bundled locally with provenance.**
+
+- [ ] **A — Recommended:** dark castle pixel art, animated wings/flames, friendly-spooky mood.
+- [ ] **B:** brighter, friendlier [Kenney Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) style with the same animations.
+- [ ] **C:** crisp illustrated/vector art instead of pixel art; describe a reference below.
+
+**Answer / palette or visual reference:**
+
+### ❓ Q16 — How should finite and endless Life runs work?
+
+➡️ **Recommended: a simple “40 шагов / Без конца” choice. The normal run finishes at 40 with the existing goal scores. Endless mode evolves the actual world until stopped; its displayed population/peak are for free play, not a 40-step competition result. Pause, reset to the seed, and stop remain available.**
+
+- [ ] **A — Recommended:** fixed 40-step runs plus a separate endless option.
+- [ ] **B:** an editable finite step limit (40 by default) plus endless mode.
+- [ ] **C:** start with 40 steps and offer “Продолжить” to continue that same world indefinitely.
+
+**Answer / what numbers should endless mode show?:**
+
+### ❓ Q17 — Should software enforce the 12-cell starting limit?
+
+➡️ **Recommended: remove that software cap and allow painting anywhere in the unbounded editor. Printed scans still cover their existing 8×8 area. You enforce any competition seed rules manually; large presets also work for free exploration.**
+
+- [ ] **A — Recommended:** no 12-cell software limit; unbounded manual placement and larger presets.
+- [ ] **B:** keep 1–12 cells within the paper area for 40-step runs; allow larger/unbounded seeds in endless/free mode.
+
+**Answer / starting-pattern restrictions:**
+
+### ❓ Q18 — How should the Life camera follow the world?
+
+➡️ **Recommended: fit the finite 40-step run to a stable view. In endless mode, keep a readable zoom and let the teacher pan/zoom, with a clear fit-to-pattern control. Cells continue evolving outside the viewport. This keeps a glider gun readable as emitted gliders travel far away.**
+
+- [ ] **A — Recommended:** stable fit for finite runs; manual pan/zoom plus Fit in endless mode.
+- [ ] **B:** always auto-fit all living cells, accepting that spreading patterns become smaller.
+- [ ] **C:** automatically follow the moving pattern, with manual pan/zoom override.
+
+**Answer / preferred mouse or trackpad gestures:**
+
+### ❓ Q19 — What should a looping demo do?
+
+➡️ **Recommended: the current annotated example fills the window; Play advances its explanatory stages every ~2 seconds, pauses briefly at the end, then repeats while Loop is enabled. Manual Next/Back pauses autoplay. Bats loops its genuine example; Life's real endless evolution is the separate mode in Q16.**
+
+- [ ] **A — Recommended:** repeat the currently chosen annotated example.
+- [ ] **B:** automatically cycle a chosen playlist of examples, then repeat it.
+- [ ] **C:** show six examples simultaneously in the pane wall, each looping, with individual expansion.
+- [ ] **D:** provide both a focused annotated loop and a six-example gallery; describe priorities below.
+
+**Answer / automatic pace / captions:**
+
+### ❓ Q20 — Which advanced patterns should be easy to find?
+
+➡️ **Recommended: a clearly labeled “Узоры” picker showing all available patterns, with obvious basic/advanced sections. Include P7/P8 and add Pulsar, pentadecathlon, Acorn, Diehard, and the Gosper glider gun. No hidden “Свободная игра” reveal link.**
+
+These add a larger oscillator, a 15-step cycle, long-lived changing seeds, and a continuously emitting gun. Some exceed the original paper dimensions/cell cap; Q17 settles their use as normal inputs.
+
+- [ ] **A — Recommended:** existing eight plus these five advanced examples.
+- [ ] **B:** existing P1–P8 only, all immediately discoverable.
+- [ ] **C:** a smaller/additional selection; name the patterns below.
+
+**Answer / examples you especially want:**
+
+### ❓ Q21 — Should repeated bats settings give the same outcome?
+
+➡️ **Recommended: retain three shared fixed starting seeds for every run and team. Repeating the same settings on the same maze gives the same result; changing settings is directly comparable. Unlimited runs still let teams explore freely.**
+
+- [ ] **A — Recommended:** shared fixed starts; identical input is reproducible.
+- [ ] **B:** fresh random starts on each run; keep the median of three repeats.
+- [ ] **C:** a teacher “new shared starts” control changes the common seed set for everyone.
+
+**Answer / randomness and fairness preferences:**
+
+### Next step
+
+After this round, I will synthesize the agreed replacement specification, publish its GitHub task graph, implement it in isolated worktrees with TDD, review it, update the guide, and leave the main app stopped. Research facts are recorded in the linked notes; implementation details that do not change these decisions can be resolved during development.
+
+The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) requires: “Do not act on it until the user confirms you have reached a shared understanding.” Your answers and go-ahead supply that confirmation; there is no additional approval round merely for the already-agreed test interfaces.

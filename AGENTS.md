@@ -7,7 +7,7 @@
 
 ## Project and source materials
 
-Build a lightweight local system for six teams playing Conway's Game of Life and a genetic-algorithm bats game. The teacher operates it; children submit the existing paper forms. The system calculates and displays each run's results automatically. The teacher tracks winners manually; do not build a tournament scoreboard.
+Build a lightweight local system for six teams playing Conway's Game of Life and a genetic-algorithm bats game. The teacher operates it; children submit the existing paper forms. The system calculates and displays each run's results. The teacher handles scoring decisions and recordkeeping manually.
 
 Authoritative local inputs:
 
@@ -16,7 +16,21 @@ Authoritative local inputs:
 - Printed forms and player reference: `/Users/melikhov/Documents/Claude/Projects/Gymnasium/output/pdf/Лаборатория_31-10-2026/Печать/`
 - Local teacher guide: `/Users/melikhov/Documents/Claude/Projects/Gymnasium/output/pdf/Лаборатория_31-10-2026/Материалы_учителю_локально/03_Учителю_план_и_ответы.pdf`
 
-Do not modify the printed forms or silently change the DB-2 numerical contract. Keep the local-only brief, full JSON, and teacher guide out of public issues and shipped browser assets. Refer to local paths when needed.
+Keep the printed forms unchanged. The latest user direction explicitly supersedes the original contract's attempt/group/persistence workflow and extends Life/demo modes. Treat the original numerical game budgets as the baseline until a subsequent agreed decision changes them. Keep the local-only brief, full JSON, and teacher guide out of public issues and shipped browser assets. Refer to local paths when needed.
+
+## Current revision
+
+The user has requested a substantial revision after trying the first implementation. These are confirmed requirements, not open questions:
+
+- Remove attempt tracking, Pi1/Pi2 groups, attempt limits, and data persistence. Runs are unlimited; the teacher chooses the three scored runs and records results manually. Keep only transient state needed to operate the current runners.
+- Keep goal scoring and present large, colorful results at the end. Exact placement/timing is being settled through grilling.
+- Give bats a simple, interesting labyrinth and a Halloween medieval-castle presentation with torches and sprites. Research existing free assets and record their licenses.
+- Remove unnecessary interface copy and controls from the main display. Simulation panes should use the available desktop space and be expandable.
+- Provide an unbounded Life editing/viewing experience and a genuine endless-run option, alongside finite-step operation.
+- Add demo looping and make advanced patterns easy to find. Preserve useful demo explanations/arrows without adding routine-game clutter.
+- Keep the user-facing app stopped unless the user explicitly asks to start it. The user wants to launch it themselves. Automated checks may use isolated temporary servers that are stopped afterward.
+
+The implementation and older specification/user guide still describe revision 1 until this revision is implemented. New decisions are recorded in round 2 of `docs/discovery/questions.md`; research lives in `docs/research/revision-2-*.md`.
 
 ## Workflow
 
@@ -29,12 +43,12 @@ Do not modify the printed forms or silently change the DB-2 numerical contract. 
 ## Runtime requirements
 
 - Prefer Rust/C and small dependencies for an efficient local runtime on the M1 Pro Mac.
-- Bundle runtime assets and any model weights. Simulations, inference, demos, and saved results must not require cloud services or CDNs. Phone transfer is the networking exception; evaluate Tailscale and a local-network fallback.
+- Bundle runtime assets and any model weights. Simulations, inference, demos, and transient results must not require cloud services or CDNs. Phone transfer is the networking exception; retain Tailscale and a local-network fallback.
 - Prefer an existing lightweight neural solution when it fits the task. Provide synthetic-data generation for training and scanner validation. Distinguish synthetic results from validation on real photographs.
-- Camera recognition must produce an editable preview and require teacher confirmation. Never silently choose a team/attempt or launch a duplicate registered attempt.
-- Keep manual and graphical input independent of scanning. Separate simulation calculation from animation. Keep runner recovery and duplicate confirmation protection lightweight; do not add tournament scoring/history management.
-- Show six independent team runners together. Phone capture sends an editable preview to the corresponding Mac runner. One explicit Start action confirms and runs that team immediately.
-- Keep annotated demos separate from scored attempts. Do not add mandatory teaching questions or written result copying to gameplay.
+- Camera recognition must produce an editable preview and require teacher confirmation. Never silently choose a team. Ignore obsolete attempt markings; intentional repeated runs of the same sheet/settings are allowed.
+- Keep manual and graphical input independent of scanning. Separate simulation calculation from animation. Do not add persistence, groups, attempt administration, or tournament/history management. Removing persistence must not delete the user's existing state files.
+- Show six independent team runners together with as much simulation area as possible and an expandable view. Phone capture sends an editable preview to the corresponding Mac runner. One explicit Start action confirms and runs that team immediately.
+- Keep demos separate from team runs and add looping. Do not add mandatory teaching questions or written result copying to gameplay.
 
 ## Agent skills
 
