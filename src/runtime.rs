@@ -535,6 +535,20 @@ async fn start_run(
             .drafts
             .get(&request.draft_id)
             .ok_or_else(|| AppError::bad("missing_draft", "Сначала проверьте введённый лист."))?;
+        if !is_pending_draft(store, draft) {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "draft_not_pending",
+                "Этот лист уже использован. Загрузите новый лист.",
+            ));
+        }
+        if draft.team != Some(request.submission.team) {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "draft_team_mismatch",
+                "Сначала перенесите лист в нужную команду.",
+            ));
+        }
         if draft.session != request.session || draft.game != request.submission.game {
             return Err(AppError::bad(
                 "draft_mismatch",
@@ -608,6 +622,16 @@ async fn life_demo(
     Ok(Json(result))
 }
 
+fn is_pending_draft(store: &Store, draft: &Draft) -> bool {
+    store
+        .sessions
+        .get(&draft.session)
+        .is_some_and(|session| match draft.team {
+            Some(team) => session.drafts.get(&team) == Some(&draft.id),
+            None => session.unassigned.contains(&draft.id),
+        })
+}
+
 #[derive(Deserialize)]
 struct AssignRequest {
     session: String,
@@ -624,28 +648,52 @@ async fn assign_draft(
         return Err(AppError::bad("invalid_team", "Выберите команду от 1 до 6."));
     }
     let draft = state.change(|store| {
-        let draft = store.drafts.get_mut(&request.draft_id).ok_or_else(|| {
-            AppError::bad("missing_draft", "Лист не найден. Загрузите его ещё раз.")
-        })?;
+        let mut draft = store
+            .drafts
+            .get(&request.draft_id)
+            .cloned()
+            .ok_or_else(|| {
+                AppError::bad("missing_draft", "Лист не найден. Загрузите его ещё раз.")
+            })?;
         if draft.session != request.session {
             return Err(AppError::bad(
                 "draft_mismatch",
                 "Выберите правильную группу.",
             ));
         }
-        if draft.team.is_some() {
-            return Err(AppError::bad(
-                "already_assigned",
-                "Этот лист уже у команды.",
+        if !is_pending_draft(store, &draft) {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "draft_not_pending",
+                "Этот лист уже использован. Загрузите новый лист.",
             ));
         }
-        draft.team = Some(request.team);
-        let draft = draft.clone();
-        let session = store.sessions.entry(request.session).or_default();
-        session.unassigned.retain(|id| id != &request.draft_id);
-        if let Some(old) = session.drafts.insert(request.team, request.draft_id) {
-            store.drafts.remove(&old);
+        if store
+            .sessions
+            .get(&request.session)
+            .and_then(|session| session.drafts.get(&request.team))
+            .is_some_and(|id| id != &request.draft_id)
+        {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "target_occupied",
+                "У этой команды уже есть лист. Сначала проверьте его.",
+            ));
         }
+        let previous_team = draft.team;
+        draft.team = Some(request.team);
+        draft
+            .warnings
+            .retain(|warning| warning.field.as_deref() != Some("team"));
+        let session = store.sessions.entry(request.session).or_default();
+        if let Some(team) = previous_team {
+            session.drafts.remove(&team);
+        }
+        session.unassigned.retain(|id| id != &request.draft_id);
+        session
+            .drafts
+            .insert(request.team, request.draft_id.clone());
+        store.drafts.insert(request.draft_id, draft.clone());
         Ok(draft)
     })?;
     Ok(Json(json!({"draft":draft})))
