@@ -41,3 +41,15 @@ The shared upload helper covers both phone capture and desktop import. Original 
 - Clippy with warnings denied, Rust formatting, strict TypeScript checking, and the production frontend build passed.
 
 Both temporary review servers on ports 3048/3049 and the two-process regression's child servers were stopped. No real phone, paper, projector, or private-network availability claim follows from these automated checks.
+
+## Live wirecheck — Successful HTML status for browser entry routes
+
+The live private HTTPS check exposed `/capture` and dedicated team URLs returning HTML with HTTP 404. The pinned tower-http 0.6.11 primary source confirms `ServeDir::not_found_service` deliberately overrides its fallback response to 404; it is not a successful single-page-app entry handler.
+
+Added a public-process HTTP regression with a known HTML file under a temporary working directory. It starts only its owned server and checks `/capture`, `/capture/`, `/team/3`, and `/team/3/` for HTTP 200, HTML content type, and the literal fixture body. Missing JavaScript assets and unknown API routes must remain 404; the health API remains 200.
+
+- Red: `/capture` returned HTTP 404 with the exact HTML fixture body.
+- Fix: explicit `ServeFile` routes for capture and the six valid team entry paths, with optional trailing slashes; ordinary assets retain the plain `ServeDir` fallback.
+- Green: both process/startup regressions and all 33 Rust HTTP checks passed, along with Clippy (warnings denied) and formatting.
+
+The frontend source/build was unchanged. The temporary server is cleaned up by its own child-process guard; no live application or Tailscale configuration was changed by this fix. The operator must rebuild/restart the live release before repeating the private HTTPS wirecheck.
