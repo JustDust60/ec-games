@@ -15,7 +15,7 @@ Vertical slices observed before implementation:
 - Actual bats replay: HTTP 404, then green.
 - Successful unscored bats demo: HTTP 405, then green.
 
-The completed suite contains thirteen runtime behavior checks plus the foundation's six-runner check. It covers all eight independently audited Life preset results, negative coordinates beyond the seed grid, whole-pattern travel rather than a moving fragment, invalid-input correction, concurrent duplicate confirmation, independent six-runner completion, compact state polls, normal-restart recovery and group separation, shared initial bats flights, sixty evaluated generations, actual replay geometry, and observable crossover/mutation examples.
+The completed suite contains sixteen runtime behavior checks plus the foundation's six-runner check. It covers all eight independently audited Life preset results, negative coordinates beyond the seed grid, whole-pattern travel rather than a moving fragment, invalid-input correction, concurrent duplicate confirmation, independent six-runner completion, compact state polls, normal-restart recovery and group separation, shared initial bats flights, sixty evaluated generations, actual replay geometry, and observable crossover/mutation examples.
 
 Commands:
 
@@ -97,3 +97,7 @@ The first persistence experiment took about two seconds for the same six-run wor
 - Actual phone transfer and real printed-sheet photographs.
 
 No tournament scoreboard or winner aggregation was implemented. The store retains only runner/draft/run information needed for recovery, replay, and duplicate protection.
+
+## Integration correction: explicit team moves
+
+Added three HTTP behavior cases after UI integration exposed the need to correct a single wrongly read team. Observed red responses: assigned moves returned 400; occupied-target moves incorrectly returned 200; cross-team confirmation incorrectly returned 202. The fixes now allow explicit moves of pending drafts without changing ID/session, clear the old slot and resolved team warnings, keep same-team assignment idempotent, reject occupied targets without losing either sheet, and reject stale/consumed or different-team source drafts on Start. All sixteen runtime HTTP checks pass. The scanner and frontend were unchanged in this correction.
