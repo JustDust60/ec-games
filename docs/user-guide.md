@@ -45,6 +45,8 @@ This uses cached dependencies offline. On a fresh installation, run `./scripts/s
 
 The wall uses six panes in a 3×2 layout. Thin dividers divide the available viewport. Drag a divider to give adjacent panes more space. Use **Развернуть команду N** to fill the wall with that team; **Все 6** restores the grid. Other runners continue. Direct `/team/N` URLs are useful on an additional display.
 
+Press **Поровну** on the main wall to restore six equal panes after resizing. It resets both row and column dividers and exits an expanded pane. **Все 6** only leaves the expanded view and keeps your previous pane sizes. Neither action changes runs, results, drafts, playback, or fullscreen.
+
 ![Six-pane projected wall with example results](images/user-guide-overview.png)
 
 These screenshots use generated rehearsal inputs, not children's results.

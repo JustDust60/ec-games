@@ -1,5 +1,7 @@
 # Equal-pane wall reset
 
+Tracked as [GitHub #12](https://github.com/JustDust60/ec-games/issues/12). Implemented on `integration/classroom-revision-3`, merged at `d1ab241`; focused browser checks, independent review, and the offline release build passed. Maze/demo discovery remains separate in Round 3 of the question file.
+
 ## Problem Statement
 
 After resizing the wall dividers, the teacher cannot return all six panes to equal sizes with one action. “Все 6” clears focus but preserves unequal divider positions.

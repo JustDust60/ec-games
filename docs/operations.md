@@ -28,6 +28,8 @@ Open `/` (or `/teacher`) for teacher control and `/wall` on the extended/project
 
 Expand a pane in the wall and return with **Все 6**. A dedicated URL such as `/team/3` is also available. Use `/capture` on the phone. The phone uploads the sheet; review and Start stay on the Mac.
 
+Use **Поровну** on `/wall` to restore all six panes to equal sizes, including after an expanded view. This changes only layout and focus; current games and playback continue.
+
 ## Phone over private Tailscale HTTPS
 
 After the app is running on loopback and both devices are connected to the existing tailnet:
