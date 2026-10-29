@@ -1,6 +1,6 @@
-# Paused classroom revision 2
+# Classroom revision 2 recovery checkpoint
 
-User instruction: “Save your work, we need to pause for a moment.” Recorded 2026-10-29. **Do not continue or start the app until the user resumes.**
+The user paused work on 2026-10-29 and subsequently resumed with “Ok, proceed”. Development is active again. Keep the user-facing app stopped; isolated temporary test servers remain authorized.
 
 ## Current state
 
@@ -9,7 +9,7 @@ User instruction: “Save your work, we need to pause for a moment.” Recorded 
 - All primary implementation branches are integrated through `eb452d3`. Runtime/source/tool tests and the initial combined rehearsal passed as described in `docs/validation/revision2-integration.md`.
 - Independent review is saved at `docs/validation/revision2-review.md`. Six findings remain to finish; do not claim the revision complete.
 - Review-fix worktree `/private/tmp/ec-games-revision2-fixes`, branch `revision2/fixes`, has checkpoint commit `ae32c18`. It is partial, intentionally unmerged. Review its diff and tests before proceeding. Do not overwrite or reset it.
-- The active implementer `/root/revision2_interface` was interrupted at the pause; merger `/root/revision2_merger` and reviewer `/root/revision2_review` are idle/completed. Continue all six review fixes in one implementer, as required by implement-spec.
+- The previous worker disappeared during a daemon restart after resuming. Its latest integration merge is `fdb9834`, with additional uncommitted runner changes retained. `/root/revision2_fixes_resume` continues the single review-fix implementer role in the same worktree. Preserve the partial work and complete all six findings before merging.
 - Source language/docs/conversation English; game-facing UI simple Russian. Exact agreed label is “Паттерны”. Keep main app stopped for manual launch.
 
 ## Resume sequence
