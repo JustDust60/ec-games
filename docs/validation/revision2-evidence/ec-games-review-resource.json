@@ -1,0 +1,13 @@
+{
+  "status": "running",
+  "error": {
+    "code": "life_resource_limit",
+    "message": "Слишком много клеток. Игра на паузе. Уменьшите паттерн."
+  },
+  "paused": true,
+  "generation": 17,
+  "population": 100000,
+  "visible_warning": false,
+  "warning_text": "",
+  "scene_status": "Шаг 17 · Клеток 100000 · Больше всего 100000"
+}

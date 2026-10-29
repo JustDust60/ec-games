@@ -1,0 +1,55 @@
+{
+  "switch_game": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "draft_mismatch",
+        "message": "Проверьте игру перед стартом."
+      }
+    },
+    "warning": "Проверьте игру перед стартом."
+  },
+  "missing_scan": {
+    "status": 200,
+    "body": {
+      "draft": {
+        "cells": [],
+        "game": "bats",
+        "id": "48895-1793297795422320000-draft-2",
+        "life_mode": "finite",
+        "mutation": null,
+        "selection": null,
+        "source": "scan",
+        "team": 4,
+        "warnings": [
+          {
+            "code": "invalid_choice",
+            "field": "mutation",
+            "message": "Выберите один вариант: изменения."
+          },
+          {
+            "code": "invalid_choice",
+            "field": "selection",
+            "message": "Выберите один вариант: отбор."
+          }
+        ]
+      },
+      "scan": {
+        "elapsed_ms": 76.374916,
+        "fields": 14,
+        "model_available": true,
+        "neural_ms": 58.860041,
+        "template": "DB2-E",
+        "warning_count": 2
+      }
+    }
+  },
+  "missing_choice_ui": {
+    "start_enabled": true,
+    "selected": [
+      "Средние",
+      "Из 20 лучших"
+    ],
+    "warning": "Выберите один вариант: изменения. Выберите один вариант: отбор."
+  }
+}

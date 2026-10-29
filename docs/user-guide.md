@@ -1,5 +1,7 @@
 # Teacher's guide to the DB-2 games
 
+> Revision-2 draft saved at the user's pause. Final review fixes and one demo screenshot remain unfinished; see [resume checkpoint](resume-checkpoint.md).
+
 This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children fill in the supplied paper forms. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
@@ -35,6 +37,8 @@ This uses cached dependencies offline. On a fresh installation, run `./scripts/s
 
 ## Set up the teacher and projector windows
 
+![Teacher controls on the Mac](images/user-guide-teacher.png)
+
 1. Use the Mac's extended-display mode.
 2. Keep the teacher page on the Mac.
 3. Click **Экран команд** (or open the wall URL) in another browser window and move it to the projected display.
@@ -42,6 +46,10 @@ This uses cached dependencies offline. On a fresh installation, run `./scripts/s
 5. Choose the game and control the teams from the teacher page. The wall follows shared server state.
 
 The wall uses six panes in a 3×2 layout. Thin dividers divide the available viewport. Drag a divider to give adjacent panes more space. Use **Развернуть команду N** to fill the wall with that team; **Все 6** restores the grid. Other runners continue. Direct `/team/N` URLs are useful on an additional display.
+
+![Six-pane projected wall with example results](images/user-guide-overview.png)
+
+These screenshots use generated rehearsal inputs, not children's results.
 
 The clean wall is for viewing. Inputs, uploads, settings, and playback controls live on the teacher page. Keep the teacher window open while operating; you can reload the wall without starting runs again.
 
@@ -69,6 +77,8 @@ Ignore the old printed attempt boxes. Blank, marked, or conflicting attempt boxe
 Keep the whole page, four corner targets, and QR visible. The player reference is not an input form. The QR identifies the form template; it is not a website link, team number, or unique sheet ID. Open the capture page first.
 
 ### Upload from the phone
+
+![Phone capture after a successful upload](images/user-guide-phone.png)
 
 1. Connect both devices to Tailscale and start the Mac server.
 2. Open [the private capture page](https://macos.tail5ba253.ts.net/capture).
@@ -136,6 +146,8 @@ Teacher controls pause/resume, reset to the original seed, or stop endless evolu
 
 ## Bats: castle maze and shared starts
 
+![Expanded castle labyrinth with a genuine evolved path](images/user-guide-castle.png)
+
 All teams use the same current maze and three shared starting populations. Each run evaluates 80 bats over 60 generations, with 120 inherited movements per individual. Improvement occurs between generations; a bat does not learn a new movement plan during its flight.
 
 | Option | **Изменения** | **Родители** |
@@ -162,6 +174,8 @@ Use the teacher's demo controls to put the explanation on the wall; the direct `
 
 ### Life patterns
 
+![Annotated Pulsar transition with births and disappearances](images/user-guide-life-demo.png)
+
 **Паттерны** visibly exposes basic and advanced choices:
 
 - Original eight: block, beehive, blinker, toad, beacon, glider, lightweight spaceship, and R-pentomino.
@@ -177,6 +191,8 @@ Keyboard/clicker shortcuts when not typing:
 **Авто** advances annotated stages at a teaching pace; **В движении** is the faster view of actual evolution. Manual stepping pauses automatic playback. Selecting a different pattern cancels the previous presentation's timers/requests. Large presets can be used in free mode without weakening scored-run restrictions.
 
 ### Bats example
+
+![Actual bats crossover and mutation explanation](images/user-guide-bats-demo.png)
 
 The bats demo shows genuine initial flights, selected parents, crossover/mutation, later generations, and an evolved successful route. The inheritance diagram uses actual engine data. Motion can repeat the selected flights; the example does not claim a guaranteed winning competition setting or evolution beyond generation 60.
 
@@ -207,4 +223,4 @@ The bats demo shows genuine initial flights, selected parents, crossover/mutatio
 5. Keep the Mac awake, the server terminal open, and manual score notes ready.
 6. Start a fresh server if you want empty slots, then open the desired game/demo.
 
-Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the revision-2 validation notes; physical rehearsal remains necessary with your real examples.
+Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the [revision-2 integration report](validation/revision2-integration.md); physical rehearsal remains necessary with your real examples.
