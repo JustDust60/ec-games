@@ -1,10 +1,10 @@
 # Design questions
 
-**Current work: [Round 2](#round-2).** Round 1 below is the history of the first implementation. The latest user corrections and round 2 supersede its attempt/group/persistence and interface decisions.
+**Current work: [Round 3](#round-3).** Rounds 1–2 record earlier decisions. The latest feedback requests harder branching bats mazes, meaningful help/hurt mechanics, an older demo presentation with a loop button, and equal-pane reset.
 
 Edit this file in place. Check one option per question or write an answer in your own words. You can add constraints under any question. Leave unanswered questions blank; they will not be treated as approval.
 
-The questions form the current decision frontier. Questions about model selection, course geometry, and test boundaries will follow when the research and these answers make them actionable. Application implementation has not started.
+Each round records its decision frontier at that time. Revision 2 is implemented; the new maze/demo rules in Round 3 are awaiting decisions. The independently requested equal-pane reset has no unanswered design choices and is handled separately. Existing confirmed test boundaries carry forward.
 
 ## Already agreed
 
@@ -304,3 +304,116 @@ Let's add a "shuffle seed" button, though
 After this round, I will synthesize the agreed replacement specification, publish its GitHub task graph, implement it in isolated worktrees with TDD, review it, update the guide, and leave the main app stopped. Research facts are recorded in the linked notes; implementation details that do not change these decisions can be resolved during development.
 
 The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) requires: “Do not act on it until the user confirms you have reached a shared understanding.” Your answers and go-ahead supply that confirmation; there is no additional approval round merely for the already-agreed test interfaces.
+
+## Round 3
+
+Research date: 2026-10-30. Check an option or write your answer below each question. **A is recommended throughout.** You can write “all A” and list exceptions. Your existing HTTP/browser/model-CLI test approvals remain valid; this round asks about product behavior rather than permission to test.
+
+### Already settled
+
+- Bats need actual branching routes and dead ends; the current two-gate slalom is insufficient.
+- The challenge should distinguish useful parameter choices rather than merely look more complicated.
+- Investigate meaningful help/hurt mechanics and additional parameters, preserving the lightweight offline Rust runtime and castle theme.
+- Restore the intended older demo experience with a per-example loop button. The exact scope/reference is resolved below.
+- Add **Поровну** to the main wall: restore equal columns and rows, return from focus to all six, preserve runs/results/playback/fullscreen. The existing **Все 6** can still return without changing divider sizes. This independent, fully specified feature is being implemented separately; no answer is required for it.
+- Unlimited runs, no attempts/groups/persistence, manual scorekeeping, separate teacher/wall pages, and simple Russian UI remain.
+- Keep the existing printed forms. Their two bats choices are mutation and parent selection; they cannot encode a new trait automatically. Q25 resolves any additional manual input.
+- Baseline simulation budgets remain 80 bats, 60 generations, 120 movements, and three shared repeats unless you explicitly choose a change. Reject/calibrate unsuitable maps rather than quietly raising those budgets.
+
+Research: [maze patterns and mechanics](../research/revision-3-maze-and-mechanics.md), [demo history and wall reset](../research/revision-3-demo-and-layout-history.md). Primary visual references: [Buck's maze gallery](https://www.jamisbuck.org/mazes/), [Growing Tree examples](https://weblog.jamisbuck.org/2011/1/27/maze-generation-growing-tree-algorithm), and [Pullen's maze types](https://www.astrolog.org/labyrnth/algrithm.htm).
+
+### ❓ Q22 — What should “smarter” mean during a flight?
+
+The current bat follows an inherited movement plan. It does not see a wall and decide what to do next; a collision ends its flight. Evolution improves plans **between generations**. Making it sense a dead end and turn around deliberately is a different controller, not just a new maze. The camera-recognition neural network is unrelated.
+
+➡️ **Recommended: keep the genetic movement-plan lesson. Add meaningful wrong branches, detours and resources, and show failed plans improving across generations. A successful inherited plan can include turning back before a collision.**
+
+- [ ] **A — Recommended:** better evolved plans and meaningful route choices; preserve the current genetic-game concept.
+- [ ] **B:** bats must sense nearby obstacles and react/backtrack during the same flight; discuss a new evolving controller.
+- [ ] **C:** the main issue is presentation: make existing progress/failed routes clearer, with only modest rule changes.
+
+**Answer / what would make them feel smarter to you:**
+
+### ❓ Q23 — What sort of branching castle?
+
+All choices include real dead ends. These are layout proposals, not maps already proven to evolve successfully.
+
+➡️ **Recommended: a small, readable castle with a longer safe route, a shorter risky route, and several dead-end side corridors—including a tempting wrong turn near the exit. Generate/filter a family rather than accept arbitrary random mazes. This gives resources in Q24 a useful purpose.**
+
+- [ ] **A — Recommended:** forked castle: safe/risky routes, some loops, and several dead ends.
+- [ ] **B:** traditional branching maze with one correct route and many wrong branches; broad passages so it remains readable six-up.
+- [ ] **C:** a few hand-designed teaching mazes with distinct challenges instead of procedural variants initially.
+
+**Answer / a reference from the linked galleries, if one matches your idea:**
+
+### ❓ Q24 — Which help/hurt system should be added first?
+
+➡️ **Recommended: one energy-and-food system. Movement consumes “Силы”; red rune zones consume extra energy; food restores some once per bat per flight. Food is independent for each bat, so one bat cannot deprive the other 79. Running out of energy stops the bat. Torches stay decorative. No extra score for collecting items: the goal remains getting out.**
+
+An initial prototype could use 100 energy, a 120 cap, normal cost 1, dangerous-ground cost 3, and food restoring 15. These are transparent calibration starting values, not measured final balance. The 120-gene maximum remains. New rules/items are snapshotted per run.
+
+- [ ] **A — Recommended:** energy-draining runes plus one-time food; visible energy and exhaustion.
+- [ ] **B:** lethal floor traps plus a collectible shield that absorbs one trap hit; no energy system.
+- [ ] **C:** first make the branching mazes good; postpone objects/resources to a later iteration.
+
+**Answer / another concrete help-or-hurt interaction you prefer:**
+
+### ❓ Q25 — Who chooses the extra parameters?
+
+The current paper only has mutation and parent-selection fields. This is a workflow choice; a new parameter must have a real effect and a clear input route.
+
+➡️ **Recommended: keep the children's two paper choices and put shared environment presets on the teacher page: maze difficulty plus resource/hazard strength. If Q24 chooses energy, expose starting energy there too. A few named presets keep setup quick and all teams comparable.**
+
+- [ ] **A — Recommended:** teacher-global environment parameters; children keep the two existing paper choices.
+- [ ] **B:** also let each team choose one new trait; I will enter it manually on the teacher page. Define the exact tradeoff after Q24.
+- [ ] **C:** give teams several additional manual parameters; I accept the extra explanation/input work.
+
+**Answer / which choices should the children themselves experiment with:**
+
+### ❓ Q26 — What should count as solving the harder task?
+
+The raw result is the median number of arrivals out of 80. One arrival and 40 arrivals currently both show a large green number, which can make both feel like “solved”. The new maze still needs genuine calibration; neither extra walls nor a target number proves good difficulty.
+
+➡️ **Recommended: preserve the raw median and add a shared visible target, initially 30/80, adjustable by the teacher. Use the result color to distinguish below-target/partial/target reached. Calibrate normal courses so weak choices fail or get very few out, while good choices show clear improvement and can reach the target. Do not regard one escape as completion. You still decide which runs count.**
+
+- [ ] **A — Recommended:** a meaningful escaped-flock target plus the original median; aim for useful failures and substantial success.
+- [ ] **B:** just finding one escape route should be hard and count as success; make arrivals rare rather than adding a target.
+- [ ] **C:** keep only the raw median with no completion threshold; harder routes/resources should create the separation.
+
+**Answer / desired difficulty or target (30 is only the proposed default):**
+
+### ❓ Q27 — Which old demo should return?
+
+These are exact screenshots of the original implementation:
+
+- [Original Life demo](images/revision3-demo-v1-life.png)
+- [Original bats demo](images/revision3-demo-v1-bats.png)
+
+Compare the [current Life demo](../images/user-guide-life-demo.png) and [current bats demo](../images/user-guide-bats-demo.png). The examples/stages differ, so use these to identify layout/style rather than compare the simulated result.
+
+The old design had a light sidebar with miniature pattern cards, manual Back/Next/reset, and separate explanations. Bats flights were also slower (about 8 seconds rather than about 2 seconds per repeating scene). The old groups/header in the archived pictures would **not** return. The 13 discoverable patterns, label **Паттерны**, teacher/wall separation and correctness fixes would remain.
+
+➡️ **Recommended: restore the original teaching layout/manual flow for both demos, with one clear button that starts/stops repeated motion of the selected example. Manual steps retain the explanations/arrows. This carries forward your earlier request to press a button and see a chosen example moving; remove the current competing “Авто”/motion/loop-control combination.**
+
+- [ ] **A — Recommended:** original teaching presentation for both Life and bats, with a simple per-example motion-loop button.
+- [ ] **B:** restore only the bats demonstration; keep the current Life presentation, adding/simplifying its loop button as needed.
+- [ ] **C:** keep the current visual layout; I mean restoring the original manual behavior and readable pace, with a loop button.
+
+**Answer / which pictured version or specific feature you meant:**
+
+### ❓ Q28 — Should the bats demo use a simpler teaching map?
+
+Layout and teaching-course difficulty are separate decisions. Currently the demo follows the shared team maze. A harder resource maze could obscure the simple inheritance/selection explanation and require a successful demo for every setup.
+
+➡️ **Recommended: restore a fixed simple teaching course for the five original bats explanation stages, separate from team challenge mazes. Use a genuine evolved successful run. Team maze/seed changes would not rewrite this lesson. Keep the castle artwork while making the route easy to explain.**
+
+- [ ] **A — Recommended:** a fixed simple teaching course, like the original single-wall explanation; harder mazes belong to team runs.
+- [ ] **B:** demonstrate the currently selected harder team maze and its active mechanics; find a genuine successful demo for that setup.
+
+**Answer / teaching-course or animation-pace preferences:**
+
+### What follows
+
+These are the current independent decisions. Detailed sensing/fitness/trait questions depend on your choices and will only be asked if needed; accepting the recommended preserved-controller package avoids a new controller-design round. Proposed harder maps and resources have not been calibrated yet and are not being implemented before this agreement. The wall-reset task is independent and already fully specified.
+
+After your answers and go-ahead, I will publish the agreed maze/demo specification, implement through isolated worktrees with TDD, calibrate real outcomes, review, update the guide and leave test processes stopped. The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “Do not act on it until the user confirms you have reached a shared understanding.” It is why the new maze rules and exact demo restoration wait for this design round; it is not another test-permission request.
