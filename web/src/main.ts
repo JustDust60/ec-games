@@ -1,5 +1,5 @@
 import './style.css';
-import { api, message, post } from './api';
+import { api, message, post, stateWriteEpoch } from './api';
 import { Runner } from './runner';
 import { Demos } from './demos';
 import { renderCapture } from './capture';
@@ -53,9 +53,13 @@ function classroom() {
         runners.forEach(runner => runner.setGame(mode));
     }));
     document.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-pressed', String((tab as HTMLElement).dataset.mode === mode)));
+    let appliedRevision = -1;
     async function poll() {
+        const epoch = stateWriteEpoch();
         try {
             const state = await api<ClassroomState>(`/api/state?session=${encodeURIComponent(session)}`);
+            if (epoch !== stateWriteEpoch() || state.revision < appliedRevision) return;
+            appliedRevision = state.revision;
             for (const slot of state.teams)
                 runners.get(slot.team)?.applySlot(slot);
             imports.update(state.unassigned);

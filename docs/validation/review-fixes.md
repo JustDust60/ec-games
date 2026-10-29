@@ -11,3 +11,13 @@ Added a regression through the public server-startup/HTTP lifecycle. It starts t
 - Green: startup regression passed; all sixteen existing runtime HTTP checks passed.
 
 Normal runner recovery and duplicate protection remain covered. No private lock functions are tested and no internal implementation is mocked.
+
+## P2 — Ignore state snapshots that span a mutation
+
+A browser regression delays delivery of an actual `/api/state` response for draft A, creates draft B through the real fast-input endpoint, edits B in the runner, then releases A and allows a fresh B poll. The old implementation replaced B with A and then reapplied unedited B, losing the teacher's extra cell.
+
+- Red: the edited E3 cell became unselected after delayed A and fresh B arrived.
+- Fix: the shared HTTP client increments a write epoch before and after every mutation. State polls reject snapshots spanning a write and reject revision rollback. This covers preview, file import, assignment, and Start through their existing shared request path.
+- Green: the real-response-delay browser regression passed; TypeScript checking and the production frontend build passed.
+
+No fake backend response or private frontend function was used in the regression.

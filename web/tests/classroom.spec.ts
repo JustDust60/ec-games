@@ -166,3 +166,37 @@ test('a pending draft can move to another team without starting either runner', 
     const after = await (await page.request.get('/api/state')).json();
     expect(after.teams.map((team: { run: { id: string } | null }) => team.run?.id)).toEqual(before.teams.map((team: { run: { id: string } | null }) => team.run?.id));
 });
+
+test('a delayed real state snapshot cannot replace a new preview or erase its edits', async ({ page }) => {
+    await page.request.post('/api/preview', { data: { session: 'Пи1', input: '6 L 3 P6' } });
+    await page.goto('/');
+    const sixth = page.getByTestId('runner').nth(5);
+    await expect(sixth.getByRole('button', { name: 'C4', exact: true })).toHaveAttribute('aria-pressed', 'true');
+
+    let release!: () => void;
+    let captured!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const capturedState = new Promise<void>(resolve => { captured = resolve; });
+    let held = false;
+    await page.route('**/api/state?*', async route => {
+        if (held) { await route.continue(); return; }
+        held = true;
+        const response = await route.fetch(); // Fetch the real backend; only delay delivery.
+        captured();
+        await gate;
+        await route.fulfill({ response });
+    });
+    try {
+        await capturedState;
+        await page.getByRole('textbox', { name: 'Быстрый ввод' }).fill('6 L 3 D3 D4 D5');
+        await page.getByRole('button', { name: 'Показать', exact: true }).click();
+        await expect(sixth.getByRole('button', { name: 'D3', exact: true })).toHaveAttribute('aria-pressed', 'true');
+        await sixth.getByRole('button', { name: 'E3', exact: true }).click();
+        release();
+        await page.waitForTimeout(1100); // Deliver old A, then a fresh B poll.
+        await expect(sixth.getByRole('button', { name: 'C4', exact: true })).toHaveAttribute('aria-pressed', 'false');
+        await expect(sixth.getByRole('button', { name: 'E3', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    } finally {
+        release();
+    }
+});
