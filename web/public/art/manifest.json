@@ -1,0 +1,40 @@
+{
+  "license": "CC0-1.0",
+  "sources": [
+    {
+      "creator": "0x72",
+      "page": "https://0x72.itch.io/dungeontileset-ii",
+      "download": "0x72_DungeonTilesetII_v1.7.zip",
+      "sha256": "a5b23341ebc831d7798bfb9666d864a08c079bb7aed18e3cf023a27d517c1512"
+    },
+    {
+      "creator": "MoikMellah",
+      "page": "https://opengameart.org/content/bat-32x32",
+      "download": "https://opengameart.org/sites/default/files/bat.32x32.gif",
+      "sha256": "260d01d356c3371c4be09913fbde46d226c1f2b5de512cb5fd9f52a2e289261f"
+    },
+    {
+      "creator": "XLIVE99",
+      "page": "https://opengameart.org/content/animated-pixel-torch",
+      "download": "https://opengameart.org/sites/default/files/Pixel_Torch_Discarded_Gifs_0.zip",
+      "sha256": "b4e2c04f8204904da356cf1c854e949d35bcaa3275b7ff54de73a084030de8e3"
+    }
+  ],
+  "runtime_files": [
+    {
+      "file": "castle.png",
+      "bytes": 928,
+      "sha256": "1f99dad614e04709d6a02c5b724e894e6c8148331268c415314ae239340ae5ee"
+    },
+    {
+      "file": "bat.png",
+      "bytes": 1008,
+      "sha256": "029da818fa777798747eff8c746749cf4cbac25aab431f3ff972a03aa2d0ed3c"
+    },
+    {
+      "file": "torch.png",
+      "bytes": 522,
+      "sha256": "2ed4deda6b984554066288d5a1ff870bc277728eaf6840efe7c4fab77708e321"
+    }
+  ]
+}
