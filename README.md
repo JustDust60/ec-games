@@ -58,6 +58,6 @@ cargo +1.88.0 fmt --all --check
 npm --prefix web test
 ```
 
-Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See [development verification](docs/validation/development.md) and subsequent files in `docs/validation/` for actual results and physical checks still outstanding.
+Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See [current acceptance](docs/validation/revision2-integration.md) for measured results and physical checks still outstanding. The earlier development/revision-1 reports are historical context.
 
 The current behavior is defined by the [revision-2 specification](docs/specs/classroom-revision-2.md), with a [shared HTTP contract](docs/specs/http-interface.md) and [implementation task graph](docs/specs/revision-2-plan.md). The [original specification](docs/specs/db2-system.md) is retained as historical context; revision 2 supersedes its attempt, group, persistence, display, and demo rules. Repository skill configuration lives in `docs/agents/` and can be edited directly.

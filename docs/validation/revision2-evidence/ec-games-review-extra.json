@@ -1,0 +1,31 @@
+{
+  "bats_after_endless": {
+    "submission": {
+      "cells": [],
+      "game": "bats",
+      "life_mode": "endless",
+      "mutation": 2,
+      "selection": 2,
+      "team": 1
+    },
+    "result_kind": "bats",
+    "finished": true,
+    "metrics_visible": false,
+    "finish_visible": false,
+    "stop_visible": true
+  },
+  "delayed_presets_bats_demo": {
+    "server_demo": {
+      "kind": "bats",
+      "loop": false,
+      "motion": false,
+      "playing": false,
+      "preset": "P1",
+      "stage": 0,
+      "updated_at_ms": 1793297948276
+    },
+    "visible_name": "Блок",
+    "caption": "Начало",
+    "bats_pressed": "false"
+  }
+}
