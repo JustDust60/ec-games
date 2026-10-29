@@ -1,0 +1,345 @@
+{
+  "version": "DB-2",
+  "page_mm": [
+    210,
+    297
+  ],
+  "templates": {
+    "DB2-L": {
+      "qr_payload": "DB2|L|A4P",
+      "qr_bbox_mm": [
+        173,
+        17,
+        25,
+        25
+      ],
+      "registration_markers": [
+        {
+          "center_mm": [
+            10,
+            10
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            200,
+            10
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            200,
+            287
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            10,
+            287
+          ],
+          "outer_size_mm": 6
+        }
+      ],
+      "fields": {
+        "team": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                68,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                89,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                110,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 4,
+              "bbox_mm": [
+                131,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 5,
+              "bbox_mm": [
+                152,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 6,
+              "bbox_mm": [
+                173,
+                53,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        "attempt": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                68,
+                76,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                89,
+                76,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                110,
+                76,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        "cells": {
+          "kind": "binary_grid",
+          "bbox_mm": [
+            33,
+            116,
+            140,
+            140
+          ],
+          "rows": 8,
+          "columns": 8,
+          "cell_mm": 17.5,
+          "row_labels": "ABCDEFGH",
+          "column_labels": "12345678",
+          "origin": "top-left",
+          "min_filled": 1,
+          "max_filled": 12
+        }
+      }
+    },
+    "DB2-E": {
+      "qr_payload": "DB2|E|A4P",
+      "qr_bbox_mm": [
+        173,
+        17,
+        25,
+        25
+      ],
+      "registration_markers": [
+        {
+          "center_mm": [
+            10,
+            10
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            200,
+            10
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            200,
+            287
+          ],
+          "outer_size_mm": 6
+        },
+        {
+          "center_mm": [
+            10,
+            287
+          ],
+          "outer_size_mm": 6
+        }
+      ],
+      "fields": {
+        "team": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                68,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                89,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                110,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 4,
+              "bbox_mm": [
+                131,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 5,
+              "bbox_mm": [
+                152,
+                53,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 6,
+              "bbox_mm": [
+                173,
+                53,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        "attempt": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                68,
+                76,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                89,
+                76,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        "mutation": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                41.5,
+                151,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                100.5,
+                151,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                159.5,
+                151,
+                9,
+                9
+              ]
+            }
+          ]
+        },
+        "selection": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                41.5,
+                230,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                100.5,
+                230,
+                9,
+                9
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                159.5,
+                230,
+                9,
+                9
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+use ec_games::scanner::{recognize, ScanOptions};
+
+fn main() -> anyhow::Result<()> {
+    let mut options = ScanOptions::default();
+    let mut image = None;
+    let mut args = std::env::args().skip(1);
+    while let Some(argument) = args.next() {
+        match argument.as_str() {
+            "--image" => image = args.next(),
+            "--template" => options.template = args.next(),
+            "--rotation" => {
+                options.rotation = Some(
+                    args.next()
+                        .ok_or_else(|| anyhow::anyhow!("Missing rotation"))?
+                        .parse()?,
+                )
+            }
+            "--session" => {
+                options.session = args
+                    .next()
+                    .ok_or_else(|| anyhow::anyhow!("Missing session"))?
+            }
+            "--help" | "-h" => {
+                println!("ec-games-scan --image FILE [--template DB2-L|DB2-E --rotation 0|90|180|270] [--session Пи1]");
+                return Ok(());
+            }
+            other => anyhow::bail!("Unknown argument: {other}"),
+        }
+    }
+    let bytes = std::fs::read(image.ok_or_else(|| anyhow::anyhow!("--image is required"))?)?;
+    match recognize(&bytes, &options) {
+        Ok(result) => println!("{}", serde_json::to_string(&result)?),
+        Err(error) => {
+            println!(
+                "{}",
+                serde_json::json!({"error":{"code":error.code,"message":error.message}})
+            );
+            std::process::exit(1);
+        }
+    }
+    Ok(())
+}
