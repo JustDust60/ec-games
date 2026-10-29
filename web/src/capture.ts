@@ -1,8 +1,8 @@
 import { api, ApiError, message } from './api';
 import type { Draft } from './types';
 export async function uploadImage(file: File, session: string, template = '', rotation = '0') {
-    if (file.size > 20 * 1024 * 1024)
-        throw new Error('Снимок слишком большой. Выберите фото меньше 20 МБ.');
+    if (file.size > 15 * 1024 * 1024)
+        throw new Error('Снимок слишком большой. Выберите фото не больше 15 МБ.');
     if (!file.type.startsWith('image/') && !/\.(heic|heif|jpe?g|png|webp)$/i.test(file.name))
         throw new Error('Нужна фотография бланка. Выберите изображение.');
     const data = new FormData();

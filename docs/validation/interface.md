@@ -23,13 +23,13 @@ The first complete runtime-only browser pass had eight passing cases and two exp
 
 ## Final acceptance
 
-Final combined acceptance passed on 2026-10-29: **12 real-browser cases, no skips, 13.2 seconds** with the actual Rust router, native scanner, pinned local ONNX model/runtime, and repository synthetic fixtures.
+Pre-review combined acceptance passed on 2026-10-29: **12 real-browser cases, no skips, 13.2 seconds** with the actual Rust router, native scanner, pinned local ONNX model/runtime, and repository synthetic fixtures. After the final polling/upload-limit review fixes, **14 real-browser cases passed with no skips in 16.4 seconds**, including a delayed real-response regression and local oversized-photo rejection.
 
 Command: `npm --prefix web test`, with the working Node directory on PATH and `EC_GAMES_MODEL` / `ORT_DYLIB_PATH` pointing to the existing trusted local model setup. The test runner started a fresh isolated application and state directory automatically.
 
 This includes native photo upload to the correct Mac runner without Start, ambiguous-team photo assignment, explicit movement of an already-assigned pending draft, independent starts, actual scores/replays, demo behavior, and both restore regressions.
 
-The production build passed strict TypeScript checks and contains 48.34 kB JavaScript and 20.05 kB CSS (15.00/5.05 kB gzip), plus the small HTML entry. Source maps are separate development diagnostics. There are no production npm dependencies or required external asset requests.
+The production build passed strict TypeScript checks and contains 48.52 kB JavaScript and 20.05 kB CSS (15.09/5.05 kB gzip), plus the small HTML entry. Source maps are separate development diagnostics. There are no production npm dependencies or required external asset requests.
 
 ## Visual inspection
 

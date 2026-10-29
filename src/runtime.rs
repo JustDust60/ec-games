@@ -93,7 +93,7 @@ impl AppState {
             inner: Arc::new(Mutex::new(store)),
             directory: Some(Arc::new(directory)),
             workers: Arc::new(Semaphore::new(2)),
-            _lock_file: None,
+            _lock_file: Some(Arc::new(lock)),
         };
         let interrupted = state
             .inner
