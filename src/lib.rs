@@ -9,11 +9,20 @@ pub use runtime::AppState;
 use tower_http::services::{ServeDir, ServeFile};
 
 pub fn router(state: AppState) -> Router {
-    Router::new()
+    let mut routes = Router::new()
         .merge(runtime::routes())
         .merge(scanner::routes())
-        .fallback_service(
-            ServeDir::new("web/dist").not_found_service(ServeFile::new("web/dist/index.html")),
-        )
+        .route_service("/capture", ServeFile::new("web/dist/index.html"))
+        .route_service("/capture/", ServeFile::new("web/dist/index.html"));
+    for team in 1..=6 {
+        for suffix in ["", "/"] {
+            routes = routes.route_service(
+                &format!("/team/{team}{suffix}"),
+                ServeFile::new("web/dist/index.html"),
+            );
+        }
+    }
+    routes
+        .fallback_service(ServeDir::new("web/dist"))
         .with_state(state)
 }
