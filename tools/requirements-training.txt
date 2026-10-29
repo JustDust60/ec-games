@@ -1,0 +1,4 @@
+-r requirements.txt
+onnx>=1.17,<2
+onnxruntime==1.23.2
+torch>=1.13,<3
