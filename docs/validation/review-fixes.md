@@ -32,3 +32,12 @@ The browser accepted photos up to 20 MiB while the server limited the entire mul
 - Green: the at-limit HTTP recognition case and local browser guard passed. An additional HTTP check confirms envelope headroom cannot admit an oversized file.
 
 The shared upload helper covers both phone capture and desktop import. Original printed materials and model behavior are unchanged.
+
+## Combined verification after all three fixes
+
+- 32 Rust HTTP/startup behavior checks passed: one foundation, sixteen runtime, fourteen scanner, and one two-process startup case. The scanner used the existing trusted local ONNX model/runtime.
+- Four public Python CLI checks passed, including the one-epoch training/export parity smoke case. Reused `/private/tmp/ec-games-model-evaluation/venv/bin/python` and the existing pinned base model; no packages were installed.
+- Fourteen real-browser cases passed, with no skips, against the updated application and fresh temporary state (16.4 seconds).
+- Clippy with warnings denied, Rust formatting, strict TypeScript checking, and the production frontend build passed.
+
+Both temporary review servers on ports 3048/3049 and the two-process regression's child servers were stopped. No real phone, paper, projector, or private-network availability claim follows from these automated checks.

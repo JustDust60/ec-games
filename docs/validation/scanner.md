@@ -26,7 +26,7 @@ The following public-interface slices were observed failing before their impleme
 - Projected/blurred QR regressions fixed whole-photo finder failures.
 - Scan-to-slot/no-auto-start initially failed against the foundation's placeholder publisher, then passed after merging the actual runtime.
 
-Current Rust checks pass, including twelve scanner HTTP behavior tests plus the foundation/runtime suite. `cargo +1.90.0 clippy --all-targets -- -D warnings` passes. Four Python CLI checks pass in the isolated training environment, including a one-epoch export smoke run. All Rust behavior tests use the real application router and public requests; there are no scanner-private function tests or mocks of runtime modules.
+Current Rust checks pass, including fourteen scanner HTTP behavior tests plus the foundation/runtime/startup suite. `cargo +1.90.0 clippy --all-targets -- -D warnings` passes. Four Python CLI checks pass in the isolated training environment, including a one-epoch export smoke run. All Rust behavior tests use the real application router and public requests; there are no scanner-private function tests or mocks of runtime modules.
 
 Test images committed under `tests/fixtures/` are procedural fixtures generated from the geometry, not copies of the teacher's original PDFs. Actual-form synthetic images, full evaluation data, adapted weights, and local native libraries remain outside source control.
 
