@@ -181,27 +181,29 @@ Research: [interface critique and references](../research/revision-2-interface.m
 
 ➡️ **Recommended: six equal edge-to-edge panes (3×2), thin separators, no card padding/header/footer rows. Expand one pane inside the same window; “Все 6” restores the grid. Other runners keep operating. Browser fullscreen is a separate explicit control.**
 
-- [ ] **A — Recommended:** equal six-pane wall; one pane can fill the whole viewport.
+- [X] **A — Recommended:** equal six-pane wall; one pane can fill the whole viewport.
 - [ ] **B:** expand one pane but keep five small live thumbnails visible.
 - [ ] **C:** choose 1/2/4/6 visible panes and automatically divide all space between them.
 
 **Answer / target screen resolution, if known:**
+Also like dragging and expanding one of the windows maybe should downsize the other ones
 
 ### ❓ Q12 — Where should operator controls live?
 
 ➡️ **Recommended: a compact floating “Управление” trigger opens a drawer for game choice, import, text input, and settings. Each pane keeps its number/expand affordance and only its relevant primary action (Start, pause, or rerun). No permanent instruction copy.**
 
-- [ ] **A — Recommended:** operator drawer plus contextual controls over the same display.
+- [] **A — Recommended:** operator drawer plus contextual controls over the same display.
 - [ ] **B:** a very small toolbar stays visible; less-used controls open a drawer.
-- [ ] **C:** a separate teacher-control window on the Mac and a clean projected wall on an extended display.
+- [X] **C:** a separate teacher-control window on the Mac and a clean projected wall on an extended display.
 
 **Answer / controls that must always be visible:**
+I like option C with separate pages and routing basically 
 
 ### ❓ Q13 — When and where should the big results appear?
 
 ➡️ **Recommended: at the end of that pane's visual playback, place large colored goal numbers across its top, with short Russian labels and the final scene underneath. Keep them until the next run. Provide a way to jump to the result immediately. Life shows all three goals; bats shows its arrival median.**
 
-- [ ] **A — Recommended:** per-pane results after playback finishes; hold until the next run.
+- [X] **A — Recommended:** per-pane results after playback finishes; hold until the next run.
 - [ ] **B:** per-pane results as soon as calculation finishes, while playback continues.
 - [ ] **C:** a shared results strip at the top of the entire desktop; describe its contents below.
 
@@ -213,27 +215,29 @@ Research: [interface critique and references](../research/revision-2-interface.m
 
 Research confirms candidate two/three-gate routes fit in 37/45 movements; that proves reachability, not that evolution will solve them. Calibration comes after choosing the task.
 
-- [ ] **A — Recommended:** one readable medium labyrinth with a few turns.
+- [X] **A — Recommended:** one readable medium labyrinth with a few turns.
 - [ ] **B:** one harder labyrinth with branches and dead ends; occasional no-escape runs are acceptable.
 - [ ] **C:** two or three selectable labyrinths/difficulties, with one shared choice for all teams.
 
 **Answer / how challenging should it feel?:**
+If you think it could train reasonably quickly, maybe procedurally generated labyrinths with some simple rules could be cool as well
 
 ### ❓ Q15 — Which Halloween art direction?
 
 ➡️ **Recommended: dark pixel-art stone castle using [0x72 DungeonTileset II](https://0x72.itch.io/dungeontileset-ii), animated warm-orange torches, clearly visible purple/bright bats, and restrained Halloween accents. Selected assets will be bundled locally with provenance.**
 
-- [ ] **A — Recommended:** dark castle pixel art, animated wings/flames, friendly-spooky mood.
+- [X] **A — Recommended:** dark castle pixel art, animated wings/flames, friendly-spooky mood.
 - [ ] **B:** brighter, friendlier [Kenney Tiny Dungeon](https://kenney.nl/assets/tiny-dungeon) style with the same animations.
 - [ ] **C:** crisp illustrated/vector art instead of pixel art; describe a reference below.
 
 **Answer / palette or visual reference:**
 
+
 ### ❓ Q16 — How should finite and endless Life runs work?
 
 ➡️ **Recommended: a simple “40 шагов / Без конца” choice. The normal run finishes at 40 with the existing goal scores. Endless mode evolves the actual world until stopped; its displayed population/peak are for free play, not a 40-step competition result. Pause, reset to the seed, and stop remain available.**
 
-- [ ] **A — Recommended:** fixed 40-step runs plus a separate endless option.
+- [X] **A — Recommended:** fixed 40-step runs plus a separate endless option.
 - [ ] **B:** an editable finite step limit (40 by default) plus endless mode.
 - [ ] **C:** start with 40 steps and offer “Продолжить” to continue that same world indefinitely.
 
@@ -244,7 +248,7 @@ Research confirms candidate two/three-gate routes fit in 37/45 movements; that p
 ➡️ **Recommended: remove that software cap and allow painting anywhere in the unbounded editor. Printed scans still cover their existing 8×8 area. You enforce any competition seed rules manually; large presets also work for free exploration.**
 
 - [ ] **A — Recommended:** no 12-cell software limit; unbounded manual placement and larger presets.
-- [ ] **B:** keep 1–12 cells within the paper area for 40-step runs; allow larger/unbounded seeds in endless/free mode.
+- [X] **B:** keep 1–12 cells within the paper area for 40-step runs; allow larger/unbounded seeds in endless/free mode.
 
 **Answer / starting-pattern restrictions:**
 
@@ -252,11 +256,12 @@ Research confirms candidate two/three-gate routes fit in 37/45 movements; that p
 
 ➡️ **Recommended: fit the finite 40-step run to a stable view. In endless mode, keep a readable zoom and let the teacher pan/zoom, with a clear fit-to-pattern control. Cells continue evolving outside the viewport. This keeps a glider gun readable as emitted gliders travel far away.**
 
-- [ ] **A — Recommended:** stable fit for finite runs; manual pan/zoom plus Fit in endless mode.
+- [X] **A — Recommended:** stable fit for finite runs; manual pan/zoom plus Fit in endless mode.
 - [ ] **B:** always auto-fit all living cells, accepting that spreading patterns become smaller.
 - [ ] **C:** automatically follow the moving pattern, with manual pan/zoom override.
 
 **Answer / preferred mouse or trackpad gestures:**
+If all active cells are exiting the viewport, however I'd have the pan follow their "center of mass" essentially
 
 ### ❓ Q19 — What should a looping demo do?
 
@@ -268,6 +273,7 @@ Research confirms candidate two/three-gate routes fit in 37/45 movements; that p
 - [ ] **D:** provide both a focused annotated loop and a six-example gallery; describe priorities below.
 
 **Answer / automatic pace / captions:**
+For each of the exampels there should be a button I could press for it to start cycling through the animations relatively quickly so that kids can see it in motion
 
 ### ❓ Q20 — Which advanced patterns should be easy to find?
 
@@ -275,21 +281,23 @@ Research confirms candidate two/three-gate routes fit in 37/45 movements; that p
 
 These add a larger oscillator, a 15-step cycle, long-lived changing seeds, and a continuously emitting gun. Some exceed the original paper dimensions/cell cap; Q17 settles their use as normal inputs.
 
-- [ ] **A — Recommended:** existing eight plus these five advanced examples.
+- [X] **A — Recommended:** existing eight plus these five advanced examples.
 - [ ] **B:** existing P1–P8 only, all immediately discoverable.
 - [ ] **C:** a smaller/additional selection; name the patterns below.
 
 **Answer / examples you especially want:**
+Don't call them "Узоры", call them "Паттерны"
 
 ### ❓ Q21 — Should repeated bats settings give the same outcome?
 
 ➡️ **Recommended: retain three shared fixed starting seeds for every run and team. Repeating the same settings on the same maze gives the same result; changing settings is directly comparable. Unlimited runs still let teams explore freely.**
 
-- [ ] **A — Recommended:** shared fixed starts; identical input is reproducible.
+- [X] **A — Recommended:** shared fixed starts; identical input is reproducible.
 - [ ] **B:** fresh random starts on each run; keep the median of three repeats.
 - [ ] **C:** a teacher “new shared starts” control changes the common seed set for everyone.
 
 **Answer / randomness and fairness preferences:**
+Let's add a "shuffle seed" button, though
 
 ### Next step
 

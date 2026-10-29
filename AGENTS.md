@@ -23,14 +23,14 @@ Keep the printed forms unchanged. The latest user direction explicitly supersede
 The user has requested a substantial revision after trying the first implementation. These are confirmed requirements, not open questions:
 
 - Remove attempt tracking, Pi1/Pi2 groups, attempt limits, and data persistence. Runs are unlimited; the teacher chooses the three scored runs and records results manually. Keep only transient state needed to operate the current runners.
-- Keep goal scoring and present large, colorful results at the end. Exact placement/timing is being settled through grilling.
+- Keep goal scoring and present large, colorful per-pane results after visual playback finishes, or an explicit jump to results.
 - Give bats a simple, interesting labyrinth and a Halloween medieval-castle presentation with torches and sprites. Research existing free assets and record their licenses.
 - Remove unnecessary interface copy and controls from the main display. Simulation panes should use the available desktop space and be expandable.
 - Provide an unbounded Life editing/viewing experience and a genuine endless-run option, alongside finite-step operation.
 - Add demo looping and make advanced patterns easy to find. Preserve useful demo explanations/arrows without adding routine-game clutter.
 - Keep the user-facing app stopped unless the user explicitly asks to start it. The user wants to launch it themselves. Automated checks may use isolated temporary servers that are stopped afterward.
 
-The implementation and older specification/user guide still describe revision 1 until this revision is implemented. New decisions are recorded in round 2 of `docs/discovery/questions.md`; research lives in `docs/research/revision-2-*.md`.
+Round 2 is answered and the user explicitly authorized proceeding. Follow `docs/specs/classroom-revision-2.md` and `docs/specs/revision-2-plan.md`; research lives in `docs/research/revision-2-*.md`. Separate routed teacher and projected-wall pages are required. Include draggable pane dividers, in-place expansion, shared shuffle-starts control, and per-example fast demo motion. Use “Паттерны” for the pattern picker. Keep the 1–12-cell/8×8 seed restriction for scored 40-step Life; larger/unbounded seeds belong to endless/free mode. Free camera follows the population center at readable zoom when no living cell remains visible. Include constrained procedural mazes only after successful calibration.
 
 ## Workflow
 
