@@ -18,7 +18,7 @@ export default defineConfig({
     },
   },
   webServer: externalServer ? undefined : {
-    command: `cd .. && CARGO_HOME=/private/tmp/ec-games-cargo CARGO_TARGET_DIR=/private/tmp/ec-games-interface-target cargo +1.90.0 run --bin ec-games -- --bind 127.0.0.1:3015 --data-dir /private/tmp/ec-games-ui-state-${process.pid}`,
+    command: `cd .. && CARGO_HOME=/private/tmp/ec-games-cargo CARGO_TARGET_DIR=/private/tmp/ec-games-interface-target cargo +1.90.0 run --bin ec-games -- --bind 127.0.0.1:3015`,
     url: 'http://127.0.0.1:3015/api/state',
     reuseExistingServer: false,
     timeout: 120_000,
