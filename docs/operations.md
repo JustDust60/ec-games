@@ -41,7 +41,7 @@ The commands above are an operator procedure. Service configuration is recorded 
 
 ## Same Wi-Fi or hotspot fallback
 
-Start with an explicit LAN listener:
+Stop the existing server first, then restart with an explicit LAN listener (keep the same data directory to recover the current runners):
 
 ```sh
 ./scripts/run.sh --bind 0.0.0.0:3000
