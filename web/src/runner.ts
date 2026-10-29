@@ -178,10 +178,11 @@ export class Runner {
         this.find<HTMLElement>('.play-controls').hidden = this.editing || !this.run?.result;
         this.find<HTMLElement>('.draft-team').hidden = !this.draft || !this.editing;
         this.find<HTMLElement>('.run-status').textContent = this.busy ? 'Считаем…' : this.draft ? 'Бланк готов' : '';
-        this.find<HTMLElement>('.finish-button').hidden = this.run?.submission.life_mode === 'endless';
-        this.find<HTMLElement>('.stop-button').hidden = this.run?.submission.life_mode !== 'endless';
+        const endlessRun = this.run?.submission.game === 'life' && this.run.submission.life_mode === 'endless';
+        this.find<HTMLElement>('.finish-button').hidden = endlessRun;
+        this.find<HTMLElement>('.stop-button').hidden = !endlessRun;
         const warning = this.find<HTMLElement>('.runner-warning');
-        warning.textContent = this.error || this.draft?.warnings.map(w => w.message).join(' ') || '';
+        warning.textContent = this.error || (!this.editing ? this.runError() : '') || this.draft?.warnings.map(w => w.message).join(' ') || '';
         warning.hidden = !warning.textContent;
         this.lastFrame = '';
         this.draw();
@@ -193,7 +194,8 @@ export class Runner {
     }
     else
         this.find<HTMLElement>('.scene-status').textContent = this.error; }
-    private submission(): Submission { return { team: this.team, game: this.game, life_mode: this.lifeMode, cells: this.game === 'life' ? this.seedCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null }; }
+    private runError() { const error = this.run?.error; return typeof error === 'string' ? error : error?.message || ''; }
+    private submission(): Submission { return { team: this.team, game: this.game, life_mode: this.game === 'life' ? this.lifeMode : 'finite', cells: this.game === 'life' ? this.seedCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null }; }
     private async start() {
         if (this.busy)
             return;
@@ -202,7 +204,7 @@ export class Runner {
         this.updateEditor();
         const submission = this.submission();
         try {
-            if (!this.draft) {
+            if (!this.draft || this.draft.game !== submission.game) {
                 const preview = await post<{
                     draft: Draft;
                 }>('/api/preview', { submission });
@@ -289,11 +291,12 @@ export class Runner {
             else if (this.settings)
                 drawBats(this.canvas, { repeat: 0, generation: 0, course: this.settings.course, individuals: [], best_genome: [] }, 0, performance.now());
             this.find<HTMLElement>('.run-metrics').hidden = true;
+            this.find<HTMLElement>('.scene-status').textContent = '';
             return;
         }
         const run = this.run, result = run.result!;
         const pos = this.position(run.playback);
-        const endless = run.submission.life_mode === 'endless';
+        const endless = result.kind === 'life' && run.submission.life_mode === 'endless';
         const finished = !endless && (run.playback.finished || pos >= run.playback.duration_ms);
         if (!this.readOnly) {
             this.find<HTMLButtonElement>('.pause-button').textContent = run.playback.paused ? 'Продолжить' : 'Пауза';
@@ -317,7 +320,7 @@ export class Runner {
                 this.camera.draw(frame.cells);
                 this.lastFrame = key;
             }
-            this.find<HTMLElement>('.scene-status').textContent = endless ? `Шаг ${frame.generation} · Клеток ${frame.cells.length} · Больше всего ${result.peak_population}` : finished ? '' : `Шаг ${frame.generation}`;
+            this.find<HTMLElement>('.scene-status').textContent = this.runError() || (endless ? `Шаг ${frame.generation} · Клеток ${frame.cells.length} · Больше всего ${result.peak_population}` : finished ? '' : `Шаг ${frame.generation}`);
         }
         else {
             const segment = Math.min(4, Math.floor(pos / Math.max(1, run.playback.duration_ms) * 5));
@@ -328,7 +331,7 @@ export class Runner {
             if (replay) {
                 const portion = finished ? 120 : (pos / (run.playback.duration_ms / 5) % 1) * 120;
                 drawBats(this.canvas, replay, portion, Date.now() + this.nowOffset);
-                this.find<HTMLElement>('.scene-status').textContent = finished ? '' : `Поколение ${generation}`;
+                this.find<HTMLElement>('.scene-status').textContent = this.runError() || (finished ? '' : `Поколение ${generation}`);
             }
             else
                 this.loadReplay(key, repeat, generation);

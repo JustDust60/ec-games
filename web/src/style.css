@@ -742,10 +742,12 @@ button.primary {
   flex:1;
   position:relative;
   min-height:0;
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
 }
 .demo-board {
-  position:absolute;
-  inset:0;
+  position:relative;
+  min-height:0;
   overflow:hidden;
 }
 .demo-canvas {
@@ -764,10 +766,9 @@ button.primary {
   color:#d3e6de;
 }
 .demo-explanation {
-  position:absolute;
-  bottom:16px;
-  left:50%;
-  transform:translateX(-50%);
+  position:relative;
+  justify-self:center;
+  margin:8px 0 16px;
   padding:12px 22px;
   background:#0c182aeb;
   border:1px solid #3b556266;
@@ -810,7 +811,7 @@ button.primary {
 }
 .gene-panel {
   position:absolute;
-  inset:40px 5% 130px;
+  inset:40px 5% 16px;
   display:grid;
   place-items:center;
 }
