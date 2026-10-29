@@ -14,7 +14,7 @@ function classroom() {
     document.body.className = wall ? 'projection-page' : 'teacher-page';
     let display = { ...defaultDisplay };
     let focusTeam: number | null = dedicated || null;
-    root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button><button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><button class="shuffle-seeds">Новые старты</button><button class="new-maze">Новый лабиринт</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
+    root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button>${dedicated ? '' : '<button class="equal-panes" aria-label="Сделать все окна равными">Поровну</button>'}<button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><button class="shuffle-seeds">Новые старты</button><button class="new-maze">Новый лабиринт</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
     const grid = root.querySelector<HTMLElement>(wall ? '.wall-grid' : '.team-grid')!;
     const runners = new Map<number, Runner>();
     const demos = new Demos(wall, change => changeDisplay({ demo: change }));
@@ -63,8 +63,13 @@ function classroom() {
     } });
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && focusTeam && !dedicated)
         setFocus(null); });
-    if (wall && !dedicated)
-        installDividers(grid);
+    if (wall && !dedicated) {
+        const resetDividers = installDividers(grid);
+        root.querySelector('.equal-panes')!.addEventListener('click', () => {
+            resetDividers();
+            setFocus(null);
+        });
+    }
     let imports: Imports | null = null;
     if (!wall) {
         imports = new Imports(root.querySelector('.toolbar-links')!, draft => { if (draft.team)
@@ -182,6 +187,7 @@ function classroom() {
 function installDividers(grid: HTMLElement) {
     let columns = [1 / 3, 2 / 3], row = .5;
     const handles = [['column', 0], ['column', 1], ['row', 0]] as const;
+    const apply = () => { grid.style.gridTemplateColumns = `${columns[0]}fr ${columns[1] - columns[0]}fr ${1 - columns[1]}fr`; grid.style.gridTemplateRows = `${row}fr ${1 - row}fr`; grid.querySelectorAll<HTMLElement>('.divider-column').forEach((item, i) => item.style.left = `${columns[i] * 100}%`); grid.querySelector<HTMLElement>('.divider-row')!.style.top = `${row * 100}%`; };
     for (const [axis, index] of handles) {
         const handle = document.createElement('div');
         handle.className = `divider divider-${axis}`;
@@ -191,7 +197,6 @@ function installDividers(grid: HTMLElement) {
         handle.setAttribute('aria-orientation', axis === 'row' ? 'horizontal' : 'vertical');
         grid.append(handle);
         let dragging = false;
-        const apply = () => { grid.style.gridTemplateColumns = `${columns[0]}fr ${columns[1] - columns[0]}fr ${1 - columns[1]}fr`; grid.style.gridTemplateRows = `${row}fr ${1 - row}fr`; grid.querySelectorAll<HTMLElement>('.divider-column').forEach((item, i) => item.style.left = `${columns[i] * 100}%`); grid.querySelector<HTMLElement>('.divider-row')!.style.top = `${row * 100}%`; };
         handle.addEventListener('pointerdown', event => { dragging = true; handle.setPointerCapture(event.pointerId); });
         handle.addEventListener('pointermove', event => { if (!dragging)
             return; const rect = grid.getBoundingClientRect(); if (axis === 'row')
@@ -206,8 +211,12 @@ function installDividers(grid: HTMLElement) {
         else
             columns[index] = Math.max(index === 0 ? .15 : columns[0] + .15, Math.min(index === 0 ? columns[1] - .15 : .85, columns[index] + delta)); apply(); });
     }
-    grid.querySelectorAll<HTMLElement>('.divider-column').forEach((item, i) => item.style.left = `${columns[i] * 100}%`);
-    grid.querySelector<HTMLElement>('.divider-row')!.style.top = '50%';
+    apply();
+    return () => {
+        columns = [1 / 3, 2 / 3];
+        row = .5;
+        apply();
+    };
 }
 if (/^\/capture\/?$/.test(location.pathname))
     renderCapture(root);
