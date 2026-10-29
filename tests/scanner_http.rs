@@ -68,7 +68,7 @@ async fn multipart_headroom_does_not_raise_the_photo_file_size_limit() {
 }
 
 #[tokio::test]
-async fn a_life_sheet_reconstructs_the_marked_team_attempt_and_glider() {
+async fn a_life_sheet_reads_team_and_glider_while_ignoring_attempt_marks() {
     let response = router(AppState::memory())
         .oneshot(upload(include_bytes!("fixtures/life-glider.png"), ""))
         .await
@@ -78,7 +78,12 @@ async fn a_life_sheet_reconstructs_the_marked_team_attempt_and_glider() {
     let response: Value = serde_json::from_slice(&body).unwrap();
     let draft = &response["draft"];
     assert_eq!(draft["team"], 3);
-    assert_eq!(draft["attempt"], 2);
+    assert!(draft.get("attempt").is_none());
+    assert!(draft["warnings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|w| w["field"] != "attempt"));
     assert_eq!(draft["game"], "life");
     assert_eq!(
         draft["cells"],
@@ -111,7 +116,7 @@ async fn a_bats_sheet_reads_both_option_blocks() {
     let body = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
     let response: Value = serde_json::from_slice(&body).unwrap();
     assert_eq!(response["draft"]["team"], 4);
-    assert_eq!(response["draft"]["attempt"], 1);
+    assert!(response["draft"].get("attempt").is_none());
     assert_eq!(response["draft"]["mutation"], 2);
     assert_eq!(response["draft"]["selection"], 1);
 }

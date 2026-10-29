@@ -19,7 +19,8 @@ pub struct Warning {
 pub struct Submission {
     pub team: u8,
     pub game: Game,
-    pub attempt: u8,
+    #[serde(default)]
+    pub life_mode: LifeMode,
     #[serde(default)]
     pub cells: Vec<[i32; 2]>,
     #[serde(default)]
@@ -31,10 +32,10 @@ pub struct Submission {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Draft {
     pub id: String,
-    pub session: String,
     pub team: Option<u8>,
     pub game: Game,
-    pub attempt: Option<u8>,
+    #[serde(default)]
+    pub life_mode: LifeMode,
     #[serde(default)]
     pub cells: Vec<[i32; 2]>,
     #[serde(default)]
@@ -44,4 +45,12 @@ pub struct Draft {
     #[serde(default)]
     pub warnings: Vec<Warning>,
     pub source: String,
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum LifeMode {
+    #[default]
+    Finite,
+    Endless,
 }

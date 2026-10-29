@@ -1,118 +1,40 @@
-# Shared application interface
+# Current revision-2 HTTP interface
 
-This is the implementation contract for the parallel runtime, scanner, and TypeScript tasks. It is covered by the confirmed application-HTTP test seam. Coordinates are `[x, y]` integers: x is the paper column, y is the row, zero-based.
+All JSON errors contain `{error:{code,message}}` with simple Russian messages. Runtime state is transient. No API requires or emits group/session or attempt data. Existing printed attempt boxes are ignored.
 
-## Shared values
+## Submission and draft
 
-`game` is `"life"` or `"bats"`; `session` is `"Пи1"` or `"Пи2"` initially. Every JSON error has shape `{ "error": { "code": "stable_english_code", "message": "Простое сообщение по-русски" } }` and an appropriate non-2xx HTTP status.
+Submission: `{team:1..6,game:"life"|"bats",life_mode:"finite"|"endless",cells:[[x,y]],mutation:null|1..3,selection:null|1..3}`. `life_mode` defaults to `finite`. Finite Life requires 1–12 unique cells inside `[0,7]²`; endless seeds may have up to 20,000 cells and coordinates ±1,000,000. Evolution is not bounded to the paper. A draft adds `id`, `source`, `warnings`, and permits null team/choices until teacher correction.
 
-```json
-{
-  "team": 3,
-  "game": "life",
-  "attempt": 2,
-  "cells": [[3,2],[4,3],[2,4],[3,4],[4,4]],
-  "mutation": null,
-  "selection": null
-}
-```
+- `POST /api/preview` accepts `{input:"3 L P6"}`, `{input:"3 L C4 D5 E3 E4 E5"}`, `{input:"3 E 2 1"}`, or `{submission}`; returns `{draft}` without starting.
+- `POST /api/scans` multipart `image`, optional `template` and `rotation`; returns `{draft,scan}`. No auto-start.
+- `POST /api/drafts/assign` accepts `{draft_id,team}`; returns `{draft}`. Reject occupied targets or consumed drafts.
+- `POST /api/run` accepts `{draft_id,submission}`; returns HTTP202 `{run_id,status:"running"}`. Fresh deliberate preview/Start cycles are unlimited. Reusing a consumed draft conflicts.
 
-That is a `Submission`. A bats submission uses empty cells and mutation/selection numbers 1–3. A `Draft` adds `id`, `session`, `source` (`manual`/`scan`), and `warnings`; team/attempt are nullable until corrected. Warnings contain `code`, Russian `message`, and optional `field` (`team`, `attempt`, `mutation`, `selection`, or a cell coordinate such as `C4`). Drafts may contain invalid input; starting must validate everything again.
+## State and display
 
-## State and previews
+`GET /api/state` returns `{boot_id,revision,server_time_ms,teams,unassigned,display,settings}`. Six slots contain `{team,draft,run}`. Run summaries include `id,game,status,error,playback,generation`; full simulation frames are omitted. IDs are unique across boots. Poll without overlap, honor changed boot IDs, and preserve local edits. Limit pending unassigned sheets to 12; current runs/drafts replace previous data for that slot.
 
-- `GET /api/health` → `{ "status": "ok" }`.
-- `GET /api/state?session=Пи1` → `{ "revision": 1, "session": "Пи1", "teams": [ ...six slots... ], "unassigned": [] }`.
-- Each slot is `{ "team": 1, "draft": null, "run": null }`. A run summary has `id`, `status` (`running`/`complete`/`failed`), `game`, `attempt`, and optionally a result summary/error. Clients can fetch the full run separately.
-- `POST /api/preview` with `{ "session": "Пи1", "input": "3 L 2 P6" }`, or `{ "session": "Пи1", "submission": { ... } }` → `{ "draft": { ... } }`. Store/publish the draft into its team slot; parsing/validation never starts a run. Parser errors do not consume attempts.
-- `POST /api/scans` multipart with `image` and `session`; optional `template` (`DB2-L`/`DB2-E`) and `rotation` (clockwise degrees 0/90/180/270) for QR fallback → `{ "draft": { ... } }`. Publish into the detected team slot or the unassigned inbox. Phone displays success; Mac reviews/edits. No run starts.
-- `POST /api/drafts/assign` with `{ "draft_id": "...", "session": "Пи1", "team": 3 }` → `{ "draft": { ... } }` for unassigned scans or an explicit correction of an assigned pending draft. Preserve the draft ID/session, clear the old slot, and remove resolved team warnings. Assignment to the same team is idempotent. A different pending draft already occupying the target produces HTTP 409 `target_occupied` and preserves both drafts. Consumed/stale drafts produce HTTP 409 `draft_not_pending`. No silent team choice.
+`POST /api/display` partially updates `{view:"teams"|"demo",game:"life"|"bats",focus_team:null|1..6,demo:{kind:"life"|"bats",preset:"P1".."P13",stage:0..10000,motion:boolean,loop:boolean,playing:boolean}}`; returns `{display}`. Omitted fields remain unchanged. Each demo update sets `updated_at_ms` for shared autoplay clocks. Changing pattern should include stage0 and motion/playing false. Default display is all teams/Life. Browser routes: `/` or `/teacher` for controls, `/wall` for projection, `/team/1`..`/team/6`, `/demo`, `/capture` (trailing slashes accepted). Unknown assets/API paths remain404.
 
-Use a bounded 500 ms state poll initially, with no concurrent overlapping polls. Preserve local in-progress edits while polling; apply a new server draft only when its ID changes. Six clients are small enough that a separate live-event infrastructure is unnecessary before measurements justify it.
+## Runs and shared playback
 
-## Confirm, compute, and replay
+`GET /api/runs/{id}` returns `{id,submission,status,result,error,demo,playback}`. Status is `running` while finite calculation is in progress, `complete` after calculation; visual completion is separately represented by playback. Endless status stays running until stopped.
 
-- `POST /api/run` with `{ "session": "Пи1", "draft_id": "...", "submission": { ...edited values... } }` → HTTP 202 `{ "run_id": "...", "status": "running" }`. This is the single confirmation/start action. Validate source/session/identity, require the draft to be current and pending for the submitted team, reserve the attempt transactionally, then calculate off the async executor. Change team through the explicit assignment route first (`draft_team_mismatch` otherwise). A duplicate identity cannot start again automatically; return the existing run reference with an explicit duplicate code/status or a conflict. Consumed/stale drafts cannot source a new attempt. Corrections do not consume attempts until successful confirmation.
-- `GET /api/runs/{id}` → `{ "id", "session", "submission", "status", "result": null, "error": null }`. Completed results use the shapes below. Include `elapsed_ms` from actual computation.
-- `GET /api/runs/{id}/replay?repeat=0&generation=60` → actual bats replay for one repeat/generation. See below. Validate repeat and generation.
+Playback is `{paused,position_ms,updated_at_ms,speed,finished,duration_ms}`. Calculate visual position as `position_ms + (server_now-updated_at_ms)*speed` unless paused/finished. Clamp finite position to duration; reaching duration means visual completion even before a poll. The server starts this clock when finite calculation finishes. Finite Life duration is7200ms; bats6000ms. Align client time using `server_time_ms`. Show large goal results at visual completion or explicit finish.
 
-Life result:
+`POST /api/runs/{id}/control` accepts `{action:"pause"|"resume"|"reset"|"stop"|"finish"|"speed",speed?:0.25..8}` and returns `{run}`. Reset restarts the same seed/replay. Stop freezes endless simulation and finish jumps finite playback to results. Pause/resume is shared across all browser windows. Endless runs advance in Rust at20 steps/second times speed, retaining at most8 recent frames, plus the initial seed/current world. A resource limit pauses visibly without deleting cells.
 
-```json
-{
-  "kind": "life",
-  "peak_population": 5,
-  "first_peak_generation": 0,
-  "pulse_period": null,
-  "travel": { "dx": 10, "dy": 10, "score": 10 },
-  "frames": [{ "generation": 0, "cells": [[3,2],[4,3],[2,4],[3,4],[4,4]] }],
-  "elapsed_ms": 1.2
-}
-```
+Finite Life result remains `{kind:"life",peak_population,first_peak_generation,pulse_period,travel,frames,elapsed_ms}` with generations0–40. Endless result adds `mode:"endless",population,generation` and `frames` contains only the latest bounded window; free observations are not 40-step scored goals. Full run retrieval updates continuously with the current frames.
 
-Frames contain generations 0–40; `travel` and `pulse_period` are null if ineligible. The example deliberately shows only frame zero; actual responses include all 41.
+Bats result remains `{kind:"bats",repeats,median_arrivals,median_repeat_index,progress,course,elapsed_ms}`. `GET /api/runs/{id}/replay?repeat=0&generation=60` returns80 true trajectories and reproduction metadata, using the run's snapshotted course/seeds even after shared settings change. Replay cache keys must include run ID. Remove old run caches when a slot is replaced.
 
-Bats result:
+## Shared bats setup
 
-```json
-{
-  "kind": "bats",
-  "repeats": [
-    { "seed": 314159, "arrivals": 12 },
-    { "seed": 271828, "arrivals": 16 },
-    { "seed": 161803, "arrivals": 14 }
-  ],
-  "median_arrivals": 14,
-  "median_repeat_index": 2,
-  "progress": [
-    { "repeat": 0, "generation": 1, "arrivals": 0 },
-    { "repeat": 0, "generation": 60, "arrivals": 12 }
-  ],
-  "course": {
-    "width": 120,
-    "height": 90,
-    "start": [12,45],
-    "target": [108,45],
-    "target_radius": 5,
-    "walls": [[54,0,10,65]]
-  },
-  "elapsed_ms": 25.0
-}
-```
-
-The values above illustrate the response shape, not measured/evolved results. Course geometry may be calibrated before it is frozen; keep the response shape stable. `progress` contains the actual arrival count for all evaluated generations/repeats.
-
-Bats replay:
-
-```json
-{
-  "repeat": 2,
-  "generation": 60,
-  "course": { "width": 120, "height": 90, "start": [12,45], "target": [108,45], "target_radius": 5, "walls": [[54,0,10,65]] },
-  "individuals": [
-    { "points": [[12,45],[13,46]], "arrived": false, "crashed": false }
-  ],
-  "best_genome": [[1,1],[1,0]],
-  "elapsed_ms": 0.3
-}
-```
-
-Return eighty actual individuals. Trajectory lengths depend on collision/arrival. Keep full per-tick trajectories out of the state poll and ordinary run summary. Cache or deterministically reproduce only requested generation/repeat detail; normal browser playback can request a few generation snapshots. A replay must correspond to the actual run.
-
-The runtime also returns each individual's actual zero-based `rank`, `parent_pool_size`, `eligible_parent_indices`, and an optional `breeding_example` for the next reproduction. That example includes `parent_indices`, `parent_genomes`, `crossover_at`, `child_genome`, and `mutated_indices`. It is absent for generation 60. These are genuine engine outputs for demo annotations; eligibility does not imply that every listed parent was sampled for a particular child.
+Settings contain `{seeds:[u64,u64,u64],course:{width,height,start,target,target_radius,walls},maze_seed}`. `POST /api/settings/shuffle` makes a new shared set of starts for future team runs and returns `{settings}`. `POST /api/settings/maze` changes the shared constrained calibrated maze for future runs and returns `{settings}`. Neither changes existing runs or clears results. The maze endpoint is enabled only after calibration succeeds.
 
 ## Presets and demos
 
-- `GET /api/presets` → `{ "presets": [{ "id": "P1", "name": "Блок", "cells": [[3,3],[4,3],[3,4],[4,4]] }, ...] }`, preserving all eight contractual patterns. UI initially shows only P1–P6; P7/P8 require the free-play control.
-- `GET /api/demos/life/{preset}` → an unscored Life result in the same shape as run result.
-- `POST /api/demos/bats` → `{ "run_id": "...", "status": "running" }`. An unscored separate-seed run that uses the genuine evolution engine and does not reserve an attempt. Retrieve through normal run/replay routes. Pick a calibrated successful setting/seed, document it, and do not claim it is a guaranteed competition winner.
+`GET /api/presets` returns all13 `{id,name,cells,advanced,demo_steps}` entries. P1–P8 retain the original seeds, P9Pulsar, P10pentadecathlon, P11Acorn, P12Diehard, P13Gosper glider gun. Use the Russian picker label “Паттерны”. Larger seeds are valid only in endless/free mode or unscored demos.
 
-## Rust integration between tasks
-
-- `src/contracts.rs` defines shared `Game`, `Submission`, `Draft`, and `Warning` serializable types. Keep these stable; coordinate additions before changing them.
-- Runtime owns `AppState`, a cloneable shared handle with `memory()` for public-interface tests and `open(directory)` for local recovery.
-- Scanner exposes `scanner::routes() -> Router<AppState>`. Its upload handler calls `AppState::publish_draft(Draft) -> Result<Draft, AppError>` after recognition. The runtime assigns a nonempty ID when necessary, increments revision, persists and places the draft appropriately.
-- Runtime owns all other HTTP routes/state/engine code. Scanner owns recognition/data/model tooling. Frontend owns `web/` and browser-flow checks.
-- The composition root merges runtime and scanner routes and serves local `web/dist` assets. The CLI starts on loopback by default; LAN binding is explicit.
-
-Changes needed after implementation evidence should be documented here and communicated to other implementers. Do not silently change a shape that another task uses.
+`GET /api/demos/life/{preset}` returns the unscored Life result with sufficient frames for that example's `demo_steps` (at least40; up to160 for long examples). The original goals are meaningful only over40 steps; demos may have a longer motion horizon. `POST /api/demos/bats` returns `{run_id,status}` for one genuine successful separate-seed example on the shared current maze. Changing shared maze discards the old demo cache; actual team runs remain immutable. Shared display.demo controls select annotated stage or fast repeating motion; timers are based on its timestamp and must cancel on mode changes.

@@ -15,13 +15,10 @@ fn main() -> anyhow::Result<()> {
                         .parse()?,
                 )
             }
-            "--session" => {
-                options.session = args
-                    .next()
-                    .ok_or_else(|| anyhow::anyhow!("Missing session"))?
-            }
             "--help" | "-h" => {
-                println!("ec-games-scan --image FILE [--template DB2-L|DB2-E --rotation 0|90|180|270] [--session Пи1]");
+                println!(
+                    "ec-games-scan --image FILE [--template DB2-L|DB2-E --rotation 0|90|180|270]"
+                );
                 return Ok(());
             }
             other => anyhow::bail!("Unknown argument: {other}"),

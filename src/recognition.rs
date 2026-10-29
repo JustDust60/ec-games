@@ -1,6 +1,6 @@
 use super::{error, scan_model};
 use crate::{
-    contracts::{Draft, Game, Warning},
+    contracts::{Draft, Game, LifeMode, Warning},
     runtime::AppError,
 };
 use image::{imageops, DynamicImage, GrayImage, ImageDecoder, ImageReader, Luma};
@@ -12,22 +12,11 @@ const SCALE: f64 = 4.0;
 const WIDTH: u32 = 840;
 const HEIGHT: u32 = 1188;
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct ScanOptions {
-    pub session: String,
     pub template: Option<String>,
     /// Clockwise correction applied before reading an unreadable QR.
     pub rotation: Option<u16>,
-}
-
-impl Default for ScanOptions {
-    fn default() -> Self {
-        Self {
-            session: "Пи1".into(),
-            template: None,
-            rotation: None,
-        }
-    }
 }
 
 #[derive(Serialize)]
@@ -705,6 +694,9 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     let mut selected: std::collections::BTreeMap<String, Vec<Value>> =
         std::collections::BTreeMap::new();
     for (index, field) in definitions.iter().enumerate() {
+        if field.name == "attempt" {
+            continue;
+        }
         let (strong, weak) = ink(&page, field.bbox);
         let marked = strong > 0.025;
         let neural = predictions
@@ -754,7 +746,6 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
         None
     };
     let team = choice("team", "команда");
-    let attempt = choice("attempt", "попытка");
     let game = if template == "DB2-L" {
         Game::Life
     } else {
@@ -789,10 +780,9 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     let warning_count = warnings.len();
     let draft = Draft {
         id: String::new(),
-        session: options.session.clone(),
         team,
         game,
-        attempt,
+        life_mode: LifeMode::Finite,
         cells,
         mutation,
         selection,

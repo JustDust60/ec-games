@@ -1,3 +1,4 @@
+use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::{collections::VecDeque, time::Instant};
 
@@ -11,7 +12,30 @@ const HEIGHT: i32 = 80;
 const START: [i32; 2] = [10, 40];
 const TARGET: [i32; 2] = [88, 40];
 const RADIUS: i32 = 5;
-const WALL: [i32; 4] = [44, 0, 8, 54];
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub(crate) struct CourseSpec {
+    pub width: i32,
+    pub height: i32,
+    pub start: [i32; 2],
+    pub target: [i32; 2],
+    pub target_radius: i32,
+    pub walls: Vec<[i32; 4]>,
+}
+impl CourseSpec {
+    pub fn for_seed(seed: u64) -> Self {
+        let shift = (seed % 3) as i32 * 2;
+        let height = 46 + ((seed / 3) % 3) as i32 * 2;
+        Self {
+            width: WIDTH,
+            height: HEIGHT,
+            start: START,
+            target: TARGET,
+            target_radius: RADIUS,
+            walls: vec![[30 + shift, 0, 6, height], [62 - shift, 30, 6, 50]],
+        }
+    }
+}
+
 const MOVES: [[i32; 2]; 8] = [
     [2, 0],
     [2, 2],
@@ -51,16 +75,17 @@ impl Random {
     }
 }
 struct Course {
+    spec: CourseSpec,
     distances: Vec<u16>,
 }
 impl Course {
-    fn new() -> Self {
+    fn new(spec: CourseSpec) -> Self {
         let mut distances = vec![u16::MAX; ((WIDTH / 2 + 1) * (HEIGHT / 2 + 1)) as usize];
         let mut queue = VecDeque::new();
         for x in (0..=WIDTH).step_by(2) {
             for y in (0..=HEIGHT).step_by(2) {
                 let p = [x, y];
-                if !blocked(p) && arrived(p) {
+                if !blocked(p, &spec) && arrived(p) {
                     distances[index(p)] = 0;
                     queue.push_back(p);
                 }
@@ -70,13 +95,13 @@ impl Course {
             let next_distance = distances[index(p)] + 1;
             for direction in MOVES {
                 let q = [p[0] + direction[0], p[1] + direction[1]];
-                if legal_move(p, q) && distances[index(q)] == u16::MAX {
+                if legal_move(p, q, &spec) && distances[index(q)] == u16::MAX {
                     distances[index(q)] = next_distance;
                     queue.push_back(q);
                 }
             }
         }
-        Self { distances }
+        Self { spec, distances }
     }
     fn distance(&self, p: [i32; 2]) -> u16 {
         self.distances[index(p)]
@@ -85,21 +110,20 @@ impl Course {
 fn index([x, y]: [i32; 2]) -> usize {
     (y / 2 * (WIDTH / 2 + 1) + x / 2) as usize
 }
-fn blocked([x, y]: [i32; 2]) -> bool {
+fn blocked([x, y]: [i32; 2], spec: &CourseSpec) -> bool {
     x < 0
         || y < 0
         || x > WIDTH
         || y > HEIGHT
-        || (x >= WALL[0] && x <= WALL[0] + WALL[2] && y >= WALL[1] && y <= WALL[1] + WALL[3])
+        || spec.walls.iter().any(|wall| {
+            x >= wall[0] && x <= wall[0] + wall[2] && y >= wall[1] && y <= wall[1] + wall[3]
+        })
 }
-fn legal_move(p: [i32; 2], q: [i32; 2]) -> bool {
-    !blocked(q) && !blocked([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2])
+fn legal_move(p: [i32; 2], q: [i32; 2], spec: &CourseSpec) -> bool {
+    !blocked(q, spec) && !blocked([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], spec)
 }
 fn arrived(p: [i32; 2]) -> bool {
     (p[0] - TARGET[0]).pow(2) + (p[1] - TARGET[1]).pow(2) <= RADIUS * RADIUS
-}
-fn course_json() -> Value {
-    json!({"width":WIDTH,"height":HEIGHT,"start":START,"target":TARGET,"target_radius":RADIUS,"walls":[WALL]})
 }
 
 struct Flight {
@@ -127,7 +151,7 @@ fn fly(genome: &Genome, course: &Course, trace: bool) -> Flight {
     for (step, &gene) in genome.iter().enumerate() {
         let direction = MOVES[gene as usize];
         let next = [position[0] + direction[0], position[1] + direction[1]];
-        if !legal_move(position, next) {
+        if !legal_move(position, next, &course.spec) {
             flight.crashed = true;
             break;
         }
@@ -226,9 +250,16 @@ struct Repeat {
     progress: Vec<Value>,
     replay: Option<Value>,
 }
-fn repeat(seed: u64, mutation: u8, selection: u8, until: usize, trace: bool) -> Repeat {
+fn repeat(
+    seed: u64,
+    mutation: u8,
+    selection: u8,
+    until: usize,
+    trace: bool,
+    spec: &CourseSpec,
+) -> Repeat {
     let started = Instant::now();
-    let course = Course::new();
+    let course = Course::new(spec.clone());
     let mut random = Random::new(seed);
     let mut population = initial(&mut random);
     let mut progress = Vec::with_capacity(until);
@@ -256,7 +287,7 @@ fn repeat(seed: u64, mutation: u8, selection: u8, until: usize, trace: bool) -> 
                 (vec![], None)
             };
             replay = Some(
-                json!({"generation":generation,"seed":seed,"course":course_json(),"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":f.crashed,"rank":ranks[i]})).collect::<Vec<_>>(),"best_genome":movements(&population[order[0]]),"parent_pool_size":pool,"eligible_parent_indices":order[..pool].to_vec(),"breeding_example":example,"elapsed_ms":started.elapsed().as_secs_f64()*1000.0}),
+                json!({"generation":generation,"seed":seed,"course":spec,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":f.crashed,"rank":ranks[i]})).collect::<Vec<_>>(),"best_genome":movements(&population[order[0]]),"parent_pool_size":pool,"eligible_parent_indices":order[..pool].to_vec(),"breeding_example":example,"elapsed_ms":started.elapsed().as_secs_f64()*1000.0}),
             );
         }
         if generation < until {
@@ -269,13 +300,12 @@ fn repeat(seed: u64, mutation: u8, selection: u8, until: usize, trace: bool) -> 
         replay,
     }
 }
-pub(crate) fn calculate(mutation: u8, selection: u8, demo: bool) -> Value {
+pub(crate) fn calculate(mutation: u8, selection: u8, seeds: [u64; 3], spec: &CourseSpec) -> Value {
     let started = Instant::now();
-    let seeds = if demo { DEMO_SEEDS } else { SEEDS };
     let mut results = Vec::new();
     let mut progress = Vec::new();
     for (index, seed) in seeds.into_iter().enumerate() {
-        let result = repeat(seed, mutation, selection, GENERATIONS, false);
+        let result = repeat(seed, mutation, selection, GENERATIONS, false, spec);
         results.push(json!({"seed":seed,"arrivals":result.arrivals}));
         for mut value in result.progress {
             value["repeat"] = json!(index);
@@ -292,21 +322,18 @@ pub(crate) fn calculate(mutation: u8, selection: u8, demo: bool) -> Value {
         .iter()
         .position(|r| r["arrivals"] == median)
         .unwrap();
-    json!({"kind":"bats","repeats":results,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":course_json(),"engine_version":"db2-discrete-v1","elapsed_ms":started.elapsed().as_secs_f64()*1000.0})
+    json!({"kind":"bats","repeats":results,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"engine_version":"db2-maze-v2","elapsed_ms":started.elapsed().as_secs_f64()*1000.0})
 }
 pub(crate) fn replay(
     mutation: u8,
     selection: u8,
-    demo: bool,
+    seeds: [u64; 3],
+    spec: &CourseSpec,
     repeat_index: usize,
     generation: usize,
 ) -> Value {
-    let seed = if demo {
-        DEMO_SEEDS[repeat_index]
-    } else {
-        SEEDS[repeat_index]
-    };
-    let mut value = repeat(seed, mutation, selection, generation, true)
+    let seed = seeds[repeat_index];
+    let mut value = repeat(seed, mutation, selection, generation, true, spec)
         .replay
         .unwrap();
     value["repeat"] = json!(repeat_index);
