@@ -1,6 +1,6 @@
 # DB-2 local classroom game system
 
-Status: specification draft; round-one decisions are confirmed. Public test seams are proposed in discovery question Q10 and await confirmation before publication and TDD implementation.
+Status: approved for publication and implementation. Round-one decisions and the public test seams in discovery question Q10 are confirmed.
 
 ## Problem Statement
 
@@ -139,7 +139,7 @@ Calculate scores independently of animation and display each run's results autom
 
 ## Testing Decisions
 
-Pending confirmation in discovery Q10. Tests will verify observable behavior through public interfaces and independent known examples, not private implementation structure. Follow one failing behavior test → minimal implementation → passing test for each slice.
+Confirmed in discovery Q10. Tests will verify observable behavior through public interfaces and independent known examples, not private implementation structure. Follow one failing behavior test → minimal implementation → passing test for each slice.
 
 The proposed automated seams are the application HTTP interface; synthetic-data/model-tool command-line interfaces; and the browser's real user flows. Use the real engine, scanner, router, and a temporary local store. Do not mock internal modules. There are no existing tests in this empty project to reuse.
 

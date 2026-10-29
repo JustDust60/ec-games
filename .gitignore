@@ -1,0 +1,14 @@
+/target/
+/.local/
+/.cache/
+/.tools/
+/models/*.onnx
+/models/*.pt
+/models/*.pth
+/data/
+/web/node_modules/
+/web/dist/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store

@@ -1,0 +1,47 @@
+use serde::{Deserialize, Serialize};
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Game {
+    Life,
+    Bats,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct Warning {
+    pub code: String,
+    pub message: String,
+    #[serde(default)]
+    pub field: Option<String>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct Submission {
+    pub team: u8,
+    pub game: Game,
+    pub attempt: u8,
+    #[serde(default)]
+    pub cells: Vec<[i32; 2]>,
+    #[serde(default)]
+    pub mutation: Option<u8>,
+    #[serde(default)]
+    pub selection: Option<u8>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+pub struct Draft {
+    pub id: String,
+    pub session: String,
+    pub team: Option<u8>,
+    pub game: Game,
+    pub attempt: Option<u8>,
+    #[serde(default)]
+    pub cells: Vec<[i32; 2]>,
+    #[serde(default)]
+    pub mutation: Option<u8>,
+    #[serde(default)]
+    pub selection: Option<u8>,
+    #[serde(default)]
+    pub warnings: Vec<Warning>,
+    pub source: String,
+}

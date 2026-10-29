@@ -1,6 +1,6 @@
 # DB-2 implementation task graph
 
-Status: prepared for `to-spec` / `implement-spec`. Publication and application TDD wait for the proposed test seams in discovery Q10. Root `AGENTS.md` and `docs/agents/` are active from the approved setup.
+Status: specification published as [#1](https://github.com/JustDust60/ec-games/issues/1); public test seams confirmed. `implement-spec` is active. Root `AGENTS.md` and `docs/agents/` are active from the approved setup.
 
 The specification is [db2-system.md](db2-system.md). This planning document can name concrete development artifacts; the issue specification describes stable behavior instead of source filenames.
 
@@ -88,8 +88,12 @@ flowchart LR
 
 ## Issue and validation pointers
 
-- Specification issue: pending test-seam confirmation.
-- Implementation issues: pending specification publication.
+- Specification issue: [#1](https://github.com/JustDust60/ec-games/issues/1).
+- Shared foundation and HTTP contract: [#2](https://github.com/JustDust60/ec-games/issues/2). The foundation is a separate predecessor so the three implementation tasks can proceed in parallel against a stable interface.
+- Runtime: [#3](https://github.com/JustDust60/ec-games/issues/3), blocked by #2.
+- Scanner/data: [#4](https://github.com/JustDust60/ec-games/issues/4), blocked by #2.
+- Interface/demos: [#5](https://github.com/JustDust60/ec-games/issues/5), blocked by #2.
+- Integration/review: [#6](https://github.com/JustDust60/ec-games/issues/6), blocked by #3, #4, and #5.
 - Initial setup commit: `768a52c`.
 - Integration branch: `integration/db2-system` (created).
 - Real photos / phone rehearsal: not yet performed.
