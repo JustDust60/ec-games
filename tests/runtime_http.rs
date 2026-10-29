@@ -142,6 +142,17 @@ async fn a_bats_attempt_evaluates_sixty_generations_for_three_shared_starts() {
     assert_eq!(result["repeats"][0]["seed"], 314159);
     assert_eq!(result["repeats"][1]["seed"], 271828);
     assert_eq!(result["repeats"][2]["seed"], 161803);
+    // Frozen course calibration was separately exercised through the release HTTP server.
+    assert_eq!(
+        result["repeats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|r| r["arrivals"].as_u64().unwrap())
+            .collect::<Vec<_>>(),
+        vec![48, 45, 45]
+    );
+    assert_eq!(result["median_arrivals"], 45);
     assert!(result["repeats"]
         .as_array()
         .unwrap()

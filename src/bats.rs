@@ -40,7 +40,14 @@ impl Random {
         x.wrapping_mul(2685821657736338717)
     }
     fn index(&mut self, n: usize) -> usize {
-        (self.next() % n as u64) as usize
+        let n = n as u64;
+        let threshold = n.wrapping_neg() % n;
+        loop {
+            let value = self.next();
+            if value >= threshold {
+                return (value % n) as usize;
+            }
+        }
     }
 }
 struct Course {
