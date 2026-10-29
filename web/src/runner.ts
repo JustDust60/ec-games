@@ -7,8 +7,8 @@ export class Runner {
     game: Game = 'life';
     private lifeMode: LifeMode = 'finite';
     private cells = new Set<string>();
-    private mutation = 2;
-    private selection = 2;
+    private mutation: number | null = 2;
+    private selection: number | null = 2;
     private draft: Draft | null = null;
     private presets: Preset[] = [];
     private run: Run | null = null;
@@ -64,7 +64,7 @@ export class Runner {
         this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.addEventListener('click', () => { if (button.dataset.option === 'mutation')
             this.mutation = Number(button.dataset.value);
         else
-            this.selection = Number(button.dataset.value); this.dirty = true; this.updateEditor(); }));
+            this.selection = Number(button.dataset.value); if (this.draft) this.draft.warnings = this.draft.warnings.filter(warning => warning.field !== button.dataset.option); this.dirty = true; this.updateEditor(); }));
         this.find('.start-button').addEventListener('click', () => this.start());
         this.find('.edit-button').addEventListener('click', () => { this.editing = true; this.dirty = true; this.cells = new Set((this.run?.submission.game === 'life' ? this.run.submission.cells : this.seedCells()).map(c => c.join(','))); this.camera.fit(this.seedCells()); this.updateEditor(); });
         this.find('.pause-button').addEventListener('click', () => this.control(this.run?.playback.paused ? 'resume' : 'pause'));
@@ -133,7 +133,7 @@ export class Runner {
     setClock(offset: number) { this.nowOffset = offset; }
     reset() { this.runTarget = null; this.run = null; this.draft = null; this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
-        return; this.draft = draft; this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); this.mutation = draft.mutation ?? 2; this.selection = draft.selection ?? 2; this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
+        return; this.draft = draft; this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); if (draft.game === 'bats') { this.mutation = draft.mutation; this.selection = draft.selection; } this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
     applySlot(slot: Slot) {
         if (slot.draft)
             this.acceptDraft(slot.draft);
@@ -171,7 +171,7 @@ export class Runner {
         this.find<HTMLElement>('.cell-count').textContent = `${this.cells.size}${this.lifeMode === 'finite' ? ' / 12' : ''}`;
         this.element.querySelectorAll<HTMLButtonElement>('.seed-cell').forEach(button => button.setAttribute('aria-pressed', String(this.cells.has(`${button.dataset.x},${button.dataset.y}`))));
         this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.value) === (button.dataset.option === 'mutation' ? this.mutation : this.selection))));
-        const valid = this.game === 'bats' || this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
+        const valid = this.game === 'bats' ? [1, 2, 3].includes(this.mutation ?? 0) && [1, 2, 3].includes(this.selection ?? 0) : this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
         this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid;
         this.find<HTMLElement>('.start-button').hidden = !this.editing;
         this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
