@@ -98,7 +98,7 @@ async fn a_confirmed_glider_runs_beyond_the_seed_grid_and_reports_whole_pattern_
 
 #[tokio::test]
 async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
-    use ec_games::contracts::{Draft, Game};
+    use ec_games::contracts::{Draft, Game, Warning};
     let state = AppState::memory();
     // Scanner and keyboard adapters publish through the same application handle.
     let draft = state
@@ -111,7 +111,18 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
             cells: vec![[3, 3]],
             mutation: None,
             selection: None,
-            warnings: vec![],
+            warnings: vec![
+                Warning {
+                    code: "team_ambiguous".into(),
+                    message: "Выберите команду.".into(),
+                    field: Some("team".into()),
+                },
+                Warning {
+                    code: "cell_uncertain".into(),
+                    message: "Проверьте клетку.".into(),
+                    field: Some("D4".into()),
+                },
+            ],
             source: "scan".into(),
         })
         .unwrap();
@@ -127,7 +138,134 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
     let (_, state) = request(&app, "GET", "/api/state", None).await;
     assert!(state["unassigned"].as_array().unwrap().is_empty());
     assert_eq!(state["teams"][3]["draft"]["team"], 4);
+    assert_eq!(
+        state["teams"][3]["draft"]["warnings"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(state["teams"][3]["draft"]["warnings"][0]["field"], "D4");
     assert!(state["teams"][3]["run"].is_null());
+}
+
+#[tokio::test]
+async fn the_teacher_can_move_a_wrongly_assigned_preview_without_starting_or_changing_its_identity()
+{
+    let app = router(AppState::memory());
+    let (_, preview) = request(
+        &app,
+        "POST",
+        "/api/preview",
+        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+    )
+    .await;
+    let id = &preview["draft"]["id"];
+    let (status, moved) = request(
+        &app,
+        "POST",
+        "/api/drafts/assign",
+        Some(json!({"session":"Пи1","draft_id":id,"team":5})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK, "{moved}");
+    assert_eq!(moved["draft"]["id"], *id);
+    assert_eq!(moved["draft"]["session"], "Пи1");
+    let (status, unchanged) = request(
+        &app,
+        "POST",
+        "/api/drafts/assign",
+        Some(json!({"session":"Пи1","draft_id":id,"team":5})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(unchanged["draft"]["id"], *id);
+    let (_, state) = request(&app, "GET", "/api/state", None).await;
+    assert!(state["teams"][1]["draft"].is_null());
+    assert_eq!(state["teams"][4]["draft"]["id"], *id);
+    assert_eq!(state["teams"][4]["draft"]["team"], 5);
+    assert!(state["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|slot| slot["run"].is_null()));
+}
+
+#[tokio::test]
+async fn moving_a_preview_cannot_silently_discard_another_teams_pending_sheet() {
+    let app = router(AppState::memory());
+    let (_, source) = request(
+        &app,
+        "POST",
+        "/api/preview",
+        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+    )
+    .await;
+    let (_, target) = request(
+        &app,
+        "POST",
+        "/api/preview",
+        Some(json!({"session":"Пи1","input":"5 L 1 P3"})),
+    )
+    .await;
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/api/drafts/assign",
+        Some(json!({"session":"Пи1","draft_id":source["draft"]["id"],"team":5})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(error["error"]["code"], "target_occupied");
+    let (_, state) = request(&app, "GET", "/api/state", None).await;
+    assert_eq!(state["teams"][1]["draft"]["id"], source["draft"]["id"]);
+    assert_eq!(state["teams"][4]["draft"]["id"], target["draft"]["id"]);
+}
+
+#[tokio::test]
+async fn only_the_current_pending_team_preview_can_start_or_be_reassigned() {
+    let app = router(AppState::memory());
+    let (_, preview) = request(
+        &app,
+        "POST",
+        "/api/preview",
+        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+    )
+    .await;
+    let mut wrong_team = preview["draft"].clone();
+    wrong_team["team"] = json!(5);
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/api/run",
+        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":wrong_team})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(error["error"]["code"], "draft_team_mismatch");
+    let (status,started)=request(&app,"POST","/api/run",Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":preview["draft"]}))).await;
+    assert_eq!(status, StatusCode::ACCEPTED);
+    completed(&app, started["run_id"].as_str().unwrap()).await;
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/api/drafts/assign",
+        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"team":5})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(error["error"]["code"], "draft_not_pending");
+    let mut next_attempt = preview["draft"].clone();
+    next_attempt["attempt"] = json!(2);
+    let (status, error) = request(
+        &app,
+        "POST",
+        "/api/run",
+        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":next_attempt})),
+    )
+    .await;
+    assert_eq!(status, StatusCode::CONFLICT);
+    assert_eq!(error["error"]["code"], "draft_not_pending");
 }
 
 #[tokio::test]
