@@ -1,6 +1,6 @@
 # DB-2 local classroom game system
 
-Status: approved for publication and implementation. Round-one decisions and the public test seams in discovery question Q10 are confirmed.
+Status: software implemented and automatically validated. Round-one decisions and the public test seams in discovery Q10 are confirmed. Actual-phone and real-paper rehearsal remains open in [issue #6](https://github.com/JustDust60/ec-games/issues/6).
 
 ## Problem Statement
 

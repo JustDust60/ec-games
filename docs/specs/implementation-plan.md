@@ -1,6 +1,6 @@
 # DB-2 implementation task graph
 
-Status: specification published as [#1](https://github.com/JustDust60/ec-games/issues/1); public test seams confirmed. `implement-spec` is active. Root `AGENTS.md` and `docs/agents/` are active from the approved setup.
+Status: software implementation, review fixes, and automated acceptance are complete on `integration/db2-system`. The local app and private HTTPS capture link are running. Specification [#1](https://github.com/JustDust60/ec-games/issues/1) and integration [#6](https://github.com/JustDust60/ec-games/issues/6) remain open for real-paper/actual-phone rehearsal. Root `AGENTS.md` and `docs/agents/` are active.
 
 The specification is [db2-system.md](db2-system.md). This planning document can name concrete development artifacts; the issue specification describes stable behavior instead of source filenames.
 
@@ -78,12 +78,13 @@ Dependencies: T1, T2, T3. Worktree branch for review fixes: `implement/db2-revie
 
 ```mermaid
 flowchart LR
-  T0[Setup and confirmed specification] --> T1[Runtime and simulation interface]
-  T1 --> T2[Scanner and data tools]
-  T1 --> T3[Six runners and demos]
-  T1 --> T4[Integration and review]
-  T2 --> T4
-  T3 --> T4
+  S[Confirmed specification 1] --> F[Shared foundation 2]
+  F --> R[Runtime 3]
+  F --> C[Scanner and data tools 4]
+  F --> U[Six runners and demos 5]
+  R --> I[Integration and review 6]
+  C --> I
+  U --> I
 ```
 
 ## Issue and validation pointers
@@ -96,4 +97,7 @@ flowchart LR
 - Integration/review: [#6](https://github.com/JustDust60/ec-games/issues/6), blocked by #3, #4, and #5.
 - Initial setup commit: `768a52c`.
 - Integration branch: `integration/db2-system` (created).
-- Real photos / phone rehearsal: not yet performed.
+- Issues #2–#5: merged, validated, and closed.
+- Software code merged through `cb3fa26`; 33 Rust, 4 CLI, and 14 browser checks pass.
+- Worktrees: clean/fully-merged checks completed; all temporary implementation worktrees removed.
+- Real photos / actual phone-camera rehearsal: not yet performed; tracked in #6.

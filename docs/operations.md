@@ -59,6 +59,8 @@ The native photo/file picker is the fallback on local HTTP. A custom live browse
 - Restart with the same data directory for lightweight current-run recovery. Use `--data-dir` to choose an independent rehearsal store.
 - Keep teacher PDFs, the full source JSON, photos, generated data, and model weights out of public issue attachments and static web assets.
 
+For preparation, stop the existing process and start with `./scripts/run.sh --data-dir .local/rehearsal`. To begin the lesson with clean attempts while preserving preparation data, stop it and use a fresh directory, for example `./scripts/run.sh --data-dir .local/classroom-2026-10-31`.
+
 ## Rebuild after a source change
 
 ```sh
