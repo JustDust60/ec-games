@@ -16,12 +16,13 @@ use serde_json::{json, Value};
 use tokio::sync::Semaphore;
 
 const MAX_UPLOAD: usize = 15 * 1024 * 1024;
+const MAX_MULTIPART_BODY: usize = MAX_UPLOAD + 64 * 1024;
 static SCAN_WORKERS: Semaphore = Semaphore::const_new(2);
 
 pub fn routes() -> Router<AppState> {
     Router::new()
         .route("/api/scans", post(upload))
-        .layer(DefaultBodyLimit::max(MAX_UPLOAD))
+        .layer(DefaultBodyLimit::max(MAX_MULTIPART_BODY))
 }
 
 pub(super) fn error(code: &str, message: &str) -> AppError {
@@ -41,7 +42,7 @@ async fn upload(
     while let Some(field) = multipart.next_field().await.map_err(|_| {
         error(
             "invalid_upload",
-            "Не удалось получить фото. Фото должно быть меньше 15 МБ.",
+            "Не удалось получить фото. Нужно не больше 15 МБ.",
         )
     })? {
         let name = field.name().unwrap_or("").to_owned();
@@ -83,7 +84,7 @@ async fn upload(
     }
     let bytes = bytes.ok_or_else(|| error("missing_image", "Выберите фото."))?;
     if bytes.is_empty() || bytes.len() > MAX_UPLOAD {
-        return Err(error("invalid_upload", "Выберите фото меньше 15 МБ."));
+        return Err(error("invalid_upload", "Выберите фото не больше 15 МБ."));
     }
     let permit = SCAN_WORKERS.acquire().await.map_err(|_| {
         error(

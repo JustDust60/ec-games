@@ -21,3 +21,14 @@ A browser regression delays delivery of an actual `/api/state` response for draf
 - Green: the real-response-delay browser regression passed; TypeScript checking and the production frontend build passed.
 
 No fake backend response or private frontend function was used in the regression.
+
+## P2 — Use one photo limit and allow the multipart envelope
+
+The browser accepted photos up to 20 MiB while the server limited the entire multipart request to 15 MiB. A legitimate 15 MiB file therefore exceeded the server limit once form headers/fields were added.
+
+- Red HTTP case: an actual PNG fixture padded to exactly 15 MiB was rejected with HTTP 400.
+- Red browser case: a file one byte over 15 MiB was uploaded and produced a server error instead of being rejected locally with the advertised limit.
+- Fix: browser file cap and message now use 15 MiB; the server retains the 15 MiB file cap and permits 64 KiB of bounded multipart overhead.
+- Green: the at-limit HTTP recognition case and local browser guard passed. An additional HTTP check confirms envelope headroom cannot admit an oversized file.
+
+The shared upload helper covers both phone capture and desktop import. Original printed materials and model behavior are unchanged.

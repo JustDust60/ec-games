@@ -200,3 +200,12 @@ test('a delayed real state snapshot cannot replace a new preview or erase its ed
         release();
     }
 });
+
+test('a phone photo over fifteen MiB is rejected locally before upload', async ({ page }) => {
+    await page.goto('/capture');
+    let uploads = 0;
+    page.on('request', request => { if (request.method() === 'POST' && request.url().includes('/api/scans')) uploads++; });
+    await page.locator('#photo-file').setInputFiles({ name: 'too-large.png', mimeType: 'image/png', buffer: Buffer.alloc(15 * 1024 * 1024 + 1) });
+    await expect(page.locator('.capture-status')).toContainText('не больше 15 МБ');
+    expect(uploads).toBe(0);
+});

@@ -4,7 +4,7 @@ Verified on 2026-10-29 on this M1 Pro Mac. These are synthetic and local interfa
 
 ## Implemented interface
 
-`POST /api/scans` accepts one multipart image (15 MiB request limit), session, and optional manual template/clockwise correction. Recognition runs on at most two blocking workers, apart from the async executor. It publishes an editable draft to its marked team or to the unassigned inbox. It never starts a run. Shared session/submission validation and one-button confirmation remain authoritative in the runtime.
+`POST /api/scans` accepts one multipart image (15 MiB file limit plus 64 KiB of bounded request-envelope headroom), session, and optional manual template/clockwise correction. The phone/desktop helper enforces the same file limit. Recognition runs on at most two blocking workers, apart from the async executor. It publishes an editable draft to its marked team or to the unassigned inbox. It never starts a run. Shared session/submission validation and one-button confirmation remain authoritative in the runtime.
 
 The native scanner decodes image orientation, detects the four nested printed targets, rectifies the page, reads the exact static QR and known field geometry, and combines border-excluding ink measurements with the pretrained classifier. A failed whole-photo QR detection gets a rectified high-resolution QR-region retry and actual module decoding for the known printed DB-2 QR layout. QR decoding/error correction and exact payload validation still run; the fallback never guesses a template from marks.
 

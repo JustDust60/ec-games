@@ -41,6 +41,33 @@ async fn an_unreadable_upload_is_rejected_without_a_draft() {
 }
 
 #[tokio::test]
+async fn a_photo_at_the_file_size_limit_has_room_for_its_multipart_envelope() {
+    let mut image = include_bytes!("fixtures/life-glider.png").to_vec();
+    image.resize(15 * 1024 * 1024, 0); // PNG permits trailing bytes after its image chunks.
+    let response = router(AppState::memory())
+        .oneshot(upload(&image, ""))
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    let response: Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(response["draft"]["team"], 3);
+}
+
+#[tokio::test]
+async fn multipart_headroom_does_not_raise_the_photo_file_size_limit() {
+    let image = vec![0; 15 * 1024 * 1024 + 1];
+    let response = router(AppState::memory())
+        .oneshot(upload(&image, ""))
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    let body = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    let response: Value = serde_json::from_slice(&body).unwrap();
+    assert_eq!(response["error"]["code"], "invalid_upload");
+}
+
+#[tokio::test]
 async fn a_life_sheet_reconstructs_the_marked_team_attempt_and_glider() {
     let response = router(AppState::memory())
         .oneshot(upload(include_bytes!("fixtures/life-glider.png"), ""))
