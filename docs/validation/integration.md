@@ -1,4 +1,6 @@
-# Integration acceptance
+# Revision-1 integration acceptance (historical)
+
+This report records the first implementation. Revision 2 removes persistence/attempts/groups and changes the interface, maze, and free play. Statements below about a running service or previous runtime behavior are historical; the user has since requested that the app remain stopped. See the current revision-2 validation report for current evidence.
 
 ## Runtime process recovery — 2026-10-29
 

@@ -1,5 +1,6 @@
 # DB-2 local classroom game system
 
+> Historical revision-1 document. [Revision 2](classroom-revision-2.md) supersedes attempt/group/persistence, projection, Life free-play, and demo behavior.
 Status: software implemented and automatically validated. Round-one decisions and the public test seams in discovery Q10 are confirmed. Actual-phone and real-paper rehearsal remains open in [issue #6](https://github.com/JustDust60/ec-games/issues/6).
 
 ## Problem Statement
