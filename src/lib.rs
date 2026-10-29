@@ -14,6 +14,16 @@ pub fn router(state: AppState) -> Router {
         .merge(scanner::routes())
         .route_service("/capture", ServeFile::new("web/dist/index.html"))
         .route_service("/capture/", ServeFile::new("web/dist/index.html"));
+    for path in [
+        "/teacher",
+        "/teacher/",
+        "/wall",
+        "/wall/",
+        "/demo",
+        "/demo/",
+    ] {
+        routes = routes.route_service(path, ServeFile::new("web/dist/index.html"));
+    }
     for team in 1..=6 {
         for suffix in ["", "/"] {
             routes = routes.route_service(

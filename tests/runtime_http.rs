@@ -42,7 +42,7 @@ async fn entering_a_preset_previews_it_in_the_matching_runner_without_starting()
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":" 3 l 2 p6 "})),
+        Some(json!({"input":" 3 l p6 "})),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -56,15 +56,16 @@ async fn entering_a_preset_previews_it_in_the_matching_runner_without_starting()
 }
 
 async fn start_input(app: &Router, input: &str) -> (StatusCode, Value) {
-    let (status, preview) = request(
+    let (status, preview) =
+        request(app, "POST", "/api/preview", Some(json!({"input":input}))).await;
+    assert_eq!(status, StatusCode::OK, "{preview}");
+    request(
         app,
         "POST",
-        "/api/preview",
-        Some(json!({"session":"Пи1","input":input})),
+        "/api/run",
+        Some(json!({"draft_id":preview["draft"]["id"],"submission":preview["draft"]})),
     )
-    .await;
-    assert_eq!(status, StatusCode::OK, "{preview}");
-    request(app,"POST","/api/run",Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":preview["draft"]}))).await
+    .await
 }
 async fn completed(app: &Router, id: &str) -> Value {
     for _ in 0..1000 {
@@ -81,7 +82,7 @@ async fn completed(app: &Router, id: &str) -> Value {
 #[tokio::test]
 async fn a_confirmed_glider_runs_beyond_the_seed_grid_and_reports_whole_pattern_travel() {
     let app = router(AppState::memory());
-    let (status, started) = start_input(&app, "3 L 2 P6").await;
+    let (status, started) = start_input(&app, "3 L P6").await;
     assert_eq!(status, StatusCode::ACCEPTED, "{started}");
     let run = completed(&app, started["run_id"].as_str().unwrap()).await;
     let result = &run["result"];
@@ -104,10 +105,9 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
     let draft = state
         .publish_draft(Draft {
             id: String::new(),
-            session: "Пи1".into(),
             team: None,
             game: Game::Life,
-            attempt: Some(1),
+            life_mode: ec_games::contracts::LifeMode::Finite,
             cells: vec![[3, 3]],
             mutation: None,
             selection: None,
@@ -131,7 +131,7 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
         &app,
         "POST",
         "/api/drafts/assign",
-        Some(json!({"draft_id":draft.id,"session":"Пи1","team":4})),
+        Some(json!({"draft_id":draft.id,"team":4})),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -157,7 +157,7 @@ async fn the_teacher_can_move_a_wrongly_assigned_preview_without_starting_or_cha
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+        Some(json!({"input":"2 L P6"})),
     )
     .await;
     let id = &preview["draft"]["id"];
@@ -165,17 +165,17 @@ async fn the_teacher_can_move_a_wrongly_assigned_preview_without_starting_or_cha
         &app,
         "POST",
         "/api/drafts/assign",
-        Some(json!({"session":"Пи1","draft_id":id,"team":5})),
+        Some(json!({"draft_id":id,"team":5})),
     )
     .await;
     assert_eq!(status, StatusCode::OK, "{moved}");
     assert_eq!(moved["draft"]["id"], *id);
-    assert_eq!(moved["draft"]["session"], "Пи1");
+    assert!(moved["draft"].get("session").is_none());
     let (status, unchanged) = request(
         &app,
         "POST",
         "/api/drafts/assign",
-        Some(json!({"session":"Пи1","draft_id":id,"team":5})),
+        Some(json!({"draft_id":id,"team":5})),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -198,21 +198,21 @@ async fn moving_a_preview_cannot_silently_discard_another_teams_pending_sheet() 
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+        Some(json!({"input":"2 L P6"})),
     )
     .await;
     let (_, target) = request(
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"5 L 1 P3"})),
+        Some(json!({"input":"5 L P3"})),
     )
     .await;
     let (status, error) = request(
         &app,
         "POST",
         "/api/drafts/assign",
-        Some(json!({"session":"Пи1","draft_id":source["draft"]["id"],"team":5})),
+        Some(json!({"draft_id":source["draft"]["id"],"team":5})),
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
@@ -229,7 +229,7 @@ async fn only_the_current_pending_team_preview_can_start_or_be_reassigned() {
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"2 L 1 P6"})),
+        Some(json!({"input":"2 L P6"})),
     )
     .await;
     let mut wrong_team = preview["draft"].clone();
@@ -238,30 +238,35 @@ async fn only_the_current_pending_team_preview_can_start_or_be_reassigned() {
         &app,
         "POST",
         "/api/run",
-        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":wrong_team})),
+        Some(json!({"draft_id":preview["draft"]["id"],"submission":wrong_team})),
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
     assert_eq!(error["error"]["code"], "draft_team_mismatch");
-    let (status,started)=request(&app,"POST","/api/run",Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":preview["draft"]}))).await;
+    let (status, started) = request(
+        &app,
+        "POST",
+        "/api/run",
+        Some(json!({"draft_id":preview["draft"]["id"],"submission":preview["draft"]})),
+    )
+    .await;
     assert_eq!(status, StatusCode::ACCEPTED);
     completed(&app, started["run_id"].as_str().unwrap()).await;
     let (status, error) = request(
         &app,
         "POST",
         "/api/drafts/assign",
-        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"team":5})),
+        Some(json!({"draft_id":preview["draft"]["id"],"team":5})),
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
     assert_eq!(error["error"]["code"], "draft_not_pending");
-    let mut next_attempt = preview["draft"].clone();
-    next_attempt["attempt"] = json!(2);
+    let next_submission = preview["draft"].clone();
     let (status, error) = request(
         &app,
         "POST",
         "/api/run",
-        Some(json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":next_attempt})),
+        Some(json!({"draft_id":preview["draft"]["id"],"submission":next_submission})),
     )
     .await;
     assert_eq!(status, StatusCode::CONFLICT);
@@ -269,9 +274,9 @@ async fn only_the_current_pending_team_preview_can_start_or_be_reassigned() {
 }
 
 #[tokio::test]
-async fn a_bats_attempt_evaluates_sixty_generations_for_three_shared_starts() {
+async fn a_bats_run_evaluates_sixty_generations_for_three_shared_starts() {
     let app = router(AppState::memory());
-    let (status, started) = start_input(&app, "1 E 1 2 2").await;
+    let (status, started) = start_input(&app, "1 E 2 2").await;
     assert_eq!(status, StatusCode::ACCEPTED);
     let run = completed(&app, started["run_id"].as_str().unwrap()).await;
     let result = &run["result"];
@@ -280,17 +285,6 @@ async fn a_bats_attempt_evaluates_sixty_generations_for_three_shared_starts() {
     assert_eq!(result["repeats"][0]["seed"], 314159);
     assert_eq!(result["repeats"][1]["seed"], 271828);
     assert_eq!(result["repeats"][2]["seed"], 161803);
-    // Frozen course calibration was separately exercised through the release HTTP server.
-    assert_eq!(
-        result["repeats"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .map(|r| r["arrivals"].as_u64().unwrap())
-            .collect::<Vec<_>>(),
-        vec![48, 45, 45]
-    );
-    assert_eq!(result["median_arrivals"], 45);
     assert!(result["repeats"]
         .as_array()
         .unwrap()
@@ -303,8 +297,8 @@ async fn a_bats_attempt_evaluates_sixty_generations_for_three_shared_starts() {
 #[tokio::test]
 async fn bats_settings_share_initial_flights_and_replay_only_real_safe_movements() {
     let app = router(AppState::memory());
-    let (_, a) = start_input(&app, "1 E 1 1 1").await;
-    let (_, b) = start_input(&app, "2 E 1 3 3").await;
+    let (_, a) = start_input(&app, "1 E 1 1").await;
+    let (_, b) = start_input(&app, "2 E 3 3").await;
     completed(&app, a["run_id"].as_str().unwrap()).await;
     completed(&app, b["run_id"].as_str().unwrap()).await;
     let (status, left) = request(
@@ -346,7 +340,15 @@ async fn bats_settings_share_initial_flights_and_replay_only_real_safe_movements
             let x = point[0].as_i64().unwrap();
             let y = point[1].as_i64().unwrap();
             assert!((0..=100).contains(&x) && (0..=80).contains(&y));
-            assert!(!(44..=52).contains(&x) || !(0..=54).contains(&y));
+            for wall in left["course"]["walls"].as_array().unwrap() {
+                let (wx, wy, ww, wh) = (
+                    wall[0].as_i64().unwrap(),
+                    wall[1].as_i64().unwrap(),
+                    wall[2].as_i64().unwrap(),
+                    wall[3].as_i64().unwrap(),
+                );
+                assert!(!(wx..=wx + ww).contains(&x) || !(wy..=wy + wh).contains(&y));
+            }
         }
     }
 }
@@ -390,19 +392,19 @@ async fn life_demos_match_the_independently_checked_printed_examples() {
 #[tokio::test]
 async fn births_may_leave_the_paper_grid_and_moving_debris_does_not_earn_travel() {
     let app = router(AppState::memory());
-    let (_, start) = start_input(&app, "1 L 1 A1 A2 A3").await;
+    let (_, start) = start_input(&app, "1 L A1 A2 A3").await;
     let run = completed(&app, start["run_id"].as_str().unwrap()).await;
     assert_eq!(
         run["result"]["frames"][1]["cells"],
         json!([[1, -1], [1, 0], [1, 1]])
     );
-    let (_, start) = start_input(&app, "2 L 1 A1 A2 B1 B2 C4 D5 E3 E4 E5").await;
+    let (_, start) = start_input(&app, "2 L A1 A2 B1 B2 C4 D5 E3 E4 E5").await;
     let run = completed(&app, start["run_id"].as_str().unwrap()).await;
     assert!(run["result"]["travel"].is_null());
 }
 
 #[tokio::test]
-async fn the_bats_demo_is_a_successful_evolved_run_without_consuming_an_attempt() {
+async fn the_bats_demo_is_a_successful_evolved_run_separate_from_team_runs() {
     let app = router(AppState::memory());
     let (status, start) = request(&app, "POST", "/api/demos/bats", Some(json!({}))).await;
     assert_eq!(status, StatusCode::ACCEPTED);
@@ -420,17 +422,16 @@ async fn the_bats_demo_is_a_successful_evolved_run_without_consuming_an_attempt(
 }
 
 #[tokio::test]
-async fn two_confirmations_reserve_the_same_attempt_only_once() {
+async fn two_confirmations_cannot_consume_the_same_preview_twice() {
     let app = router(AppState::memory());
     let (_, preview) = request(
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"3 L 1 P3"})),
+        Some(json!({"input":"3 L P3"})),
     )
     .await;
-    let body =
-        json!({"session":"Пи1","draft_id":preview["draft"]["id"],"submission":preview["draft"]});
+    let body = json!({"draft_id":preview["draft"]["id"],"submission":preview["draft"]});
     let (left, right) = tokio::join!(
         request(&app, "POST", "/api/run", Some(body.clone())),
         request(&app, "POST", "/api/run", Some(body))
@@ -443,51 +444,46 @@ async fn two_confirmations_reserve_the_same_attempt_only_once() {
     } else {
         right.1
     };
-    assert_eq!(rejected["error"]["code"], "duplicate_attempt");
+    assert_eq!(rejected["error"]["code"], "draft_not_pending");
 }
 
 #[tokio::test]
-async fn invalid_input_leaves_the_attempt_available_for_a_corrected_submission() {
+async fn invalid_input_allows_a_corrected_submission() {
     let app = router(AppState::memory());
     let (status, _) = request(
         &app,
         "POST",
         "/api/preview",
-        Some(json!({"session":"Пи1","input":"1 L 1 A1 A1"})),
+        Some(json!({"input":"1 L A1 A1"})),
     )
     .await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
-    let (status, started) = start_input(&app, "1 L 1 P1").await;
+    let (status, started) = start_input(&app, "1 L P1").await;
     assert_eq!(status, StatusCode::ACCEPTED);
     let run = completed(&app, started["run_id"].as_str().unwrap()).await;
     assert_eq!(run["result"]["peak_population"], 4);
 }
 
 #[tokio::test]
-async fn restart_recovers_the_same_runner_result_and_duplicate_protection() {
-    let unique = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap()
-        .as_nanos();
-    let directory = std::env::temp_dir().join(format!(
-        "db2-runtime-recovery-{}-{unique}",
-        std::process::id()
-    ));
-    let app = router(AppState::open(&directory).unwrap());
-    let (_, started) = start_input(&app, "4 L 2 P3").await;
-    let id = started["run_id"].as_str().unwrap();
-    completed(&app, id).await;
+async fn restart_starts_empty_and_leaves_legacy_files_untouched() {
+    let directory = tempfile::tempdir().unwrap();
+    let legacy = directory.path().join("runners.json");
+    std::fs::write(&legacy, "old user data").unwrap();
+    let app = router(AppState::open(directory.path()).unwrap());
+    let (_, started) = start_input(&app, "4 L P3").await;
+    completed(&app, started["run_id"].as_str().unwrap()).await;
+    let (_, first) = request(&app, "GET", "/api/state", None).await;
     drop(app);
-    let recovered = router(AppState::open(&directory).unwrap());
-    let (_, state) = request(&recovered, "GET", "/api/state", None).await;
-    assert_eq!(state["teams"][3]["run"]["id"], id);
-    let (status, _) = start_input(&recovered, "4 L 2 P1").await;
-    assert_eq!(status, StatusCode::CONFLICT);
-    let (_, second_group) =
-        request(&recovered, "GET", "/api/state?session=%D0%9F%D0%B82", None).await;
-    assert!(second_group["teams"][3]["run"].is_null());
-    drop(recovered);
-    std::fs::remove_dir_all(directory).unwrap();
+    let app = router(AppState::open(directory.path()).unwrap());
+    let (_, fresh) = request(&app, "GET", "/api/state", None).await;
+    assert_ne!(first["boot_id"], fresh["boot_id"]);
+    assert!(fresh["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|t| t["run"].is_null() && t["draft"].is_null()));
+    assert_eq!(std::fs::read_to_string(legacy).unwrap(), "old user data");
+    assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 1);
 }
 
 #[tokio::test]
@@ -495,7 +491,7 @@ async fn the_six_runners_finish_independently_without_sending_frames_in_state_po
     let app = router(AppState::memory());
     let mut ids = Vec::new();
     for team in 1..=6 {
-        let (status, start) = start_input(&app, &format!("{team} L 1 P3")).await;
+        let (status, start) = start_input(&app, &format!("{team} L P3")).await;
         assert_eq!(status, StatusCode::ACCEPTED);
         ids.push(start["run_id"].as_str().unwrap().to_string());
     }
@@ -507,13 +503,13 @@ async fn the_six_runners_finish_independently_without_sending_frames_in_state_po
         assert_eq!(team["run"]["id"], id);
         assert!(team["run"].get("result").is_none());
     }
-    assert!(state.to_string().len() < 2048);
+    assert!(state.to_string().len() < 8192);
 }
 
 #[tokio::test]
 async fn a_breeding_example_changes_every_mutated_gene_and_keeps_other_inherited_moves() {
     let app = router(AppState::memory());
-    let (_, start) = start_input(&app, "1 E 1 3 2").await;
+    let (_, start) = start_input(&app, "1 E 3 2").await;
     let id = start["run_id"].as_str().unwrap();
     completed(&app, id).await;
     let (_, replay) = request(

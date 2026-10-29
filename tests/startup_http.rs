@@ -51,48 +51,31 @@ fn launch(address: SocketAddr, directory: &std::path::Path) -> OwnServer {
 }
 
 #[test]
-fn a_second_server_refuses_shared_state_while_the_first_keeps_serving_http() {
+fn two_servers_can_use_independent_transient_state_without_touching_old_files() {
     let directory = tempfile::tempdir().unwrap();
-    let first_address = available_address();
-    let mut first = launch(first_address, directory.path());
-    let deadline = Instant::now() + Duration::from_secs(5);
-    loop {
-        assert!(first.0.try_wait().unwrap().is_none(), "first server exited");
-        if health(first_address).is_ok_and(|response| response.contains("\"status\":\"ok\"")) {
-            break;
+    let legacy = directory.path().join("runners.json");
+    std::fs::write(&legacy, "legacy classroom file").unwrap();
+    let addresses = [available_address(), available_address()];
+    let mut servers = addresses
+        .iter()
+        .map(|address| launch(*address, directory.path()))
+        .collect::<Vec<_>>();
+    for (server, address) in servers.iter_mut().zip(addresses) {
+        let deadline = Instant::now() + Duration::from_secs(5);
+        loop {
+            assert!(server.0.try_wait().unwrap().is_none());
+            if health(address).is_ok_and(|r| r.contains("\"status\":\"ok\"")) {
+                break;
+            }
+            assert!(Instant::now() < deadline);
+            thread::sleep(Duration::from_millis(10));
         }
-        assert!(
-            Instant::now() < deadline,
-            "first server did not become healthy"
-        );
-        thread::sleep(Duration::from_millis(10));
     }
-
-    let second_address = available_address();
-    assert_ne!(first_address, second_address);
-    let mut second = launch(second_address, directory.path());
-    let deadline = Instant::now() + Duration::from_secs(2);
-    let status = loop {
-        if let Some(status) = second.0.try_wait().unwrap() {
-            break status;
-        }
-        assert!(
-            Instant::now() < deadline,
-            "second server accepted an already-used state directory"
-        );
-        thread::sleep(Duration::from_millis(10));
-    };
-    assert!(!status.success());
-    let mut error = String::new();
-    second
-        .0
-        .stderr
-        .take()
-        .unwrap()
-        .read_to_string(&mut error)
-        .unwrap();
-    assert!(error.contains("Cannot lock runtime directory"), "{error}");
-    assert!(health(first_address).unwrap().contains("\"status\":\"ok\""));
+    assert_eq!(
+        std::fs::read_to_string(legacy).unwrap(),
+        "legacy classroom file"
+    );
+    assert_eq!(std::fs::read_dir(directory.path()).unwrap().count(), 1);
 }
 
 #[test]
@@ -122,7 +105,16 @@ fn browser_entry_routes_serve_html_successfully_without_masking_missing_assets_o
         assert!(Instant::now() < deadline, "server did not become healthy");
         thread::sleep(Duration::from_millis(10));
     }
-    for path in ["/capture", "/capture/", "/team/3", "/team/3/"] {
+    for path in [
+        "/capture",
+        "/capture/",
+        "/team/3",
+        "/team/3/",
+        "/teacher",
+        "/wall",
+        "/demo",
+        "/wall/",
+    ] {
         let response = get(address, path).unwrap();
         assert_eq!(
             response.split_whitespace().nth(1),

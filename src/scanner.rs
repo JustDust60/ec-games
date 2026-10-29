@@ -65,7 +65,6 @@ async fn upload(
                 return Err(error("invalid_upload", "Проверьте данные фото."));
             }
             match name.as_str() {
-                "session" => options.session = value,
                 "template" if !value.is_empty() => options.template = Some(value),
                 "rotation" if !value.is_empty() => {
                     options.rotation = Some(value.parse().map_err(|_| {
@@ -78,9 +77,6 @@ async fn upload(
                 _ => {}
             }
         }
-    }
-    if !["Пи1", "Пи2"].contains(&options.session.as_str()) {
-        return Err(error("invalid_session", "Выберите группу Пи1 или Пи2."));
     }
     let bytes = bytes.ok_or_else(|| error("missing_image", "Выберите фото."))?;
     if bytes.is_empty() || bytes.len() > MAX_UPLOAD {
