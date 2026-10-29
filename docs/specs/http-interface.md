@@ -99,6 +99,8 @@ Bats replay:
 
 Return eighty actual individuals. Trajectory lengths depend on collision/arrival. Keep full per-tick trajectories out of the state poll and ordinary run summary. Cache or deterministically reproduce only requested generation/repeat detail; normal browser playback can request a few generation snapshots. A replay must correspond to the actual run.
 
+The runtime also returns each individual's actual zero-based `rank`, `parent_pool_size`, `eligible_parent_indices`, and an optional `breeding_example` for the next reproduction. That example includes `parent_indices`, `parent_genomes`, `crossover_at`, `child_genome`, and `mutated_indices`. It is absent for generation 60. These are genuine engine outputs for demo annotations; eligibility does not imply that every listed parent was sampled for a particular child.
+
 ## Presets and demos
 
 - `GET /api/presets` → `{ "presets": [{ "id": "P1", "name": "Блок", "cells": [[3,3],[4,3],[3,4],[4,4]] }, ...] }`, preserving all eight contractual patterns. UI initially shows only P1–P6; P7/P8 require the free-play control.
