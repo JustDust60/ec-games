@@ -52,3 +52,5 @@ Runtime art is a locally bundled CC0 subset of 2,458 PNG bytes, with provenance/
 Real printed photographs, actual phone camera/HEIC behavior, classroom Wi-Fi/hotspot conditions, actual transfer latency, and the physical projector remain unverified. Keep an untouched real-photo subset for evaluation when examples arrive. Synthetic fixture checks do not establish real-paper accuracy. Existing physical-rehearsal tracking remains open under #1/#6; software revision #7–#11 can be closed independently.
 
 The app is intentionally stopped. Existing Tailscale Serve configuration was not changed by this revision; it needs the manually launched server on loopback port 3000. No legacy state files were read, overwritten, or removed by the transient runtime.
+
+Final housekeeping confirmed the existing tailnet-only proxy at `https://macos.tail5ba253.ts.net` still targets `http://127.0.0.1:3000`. Software issues #7–#11 are closed. Every implementation worktree was checked clean and fully merged before removal; its branch/commits remain available. Only the root integration checkout remains, and no app/test server is left running.

@@ -10,3 +10,5 @@ The user paused revision 2 on 2026-10-29 and later resumed it. The saved work ha
 - Real phone/printed-photo/projector rehearsal remains separate under the existing tracking issues.
 
 The user-facing app is stopped for manual launch. Do not automatically start it when resuming future development. Use the root integration checkout for new work; completed implementation branches remain available after their clean merged worktrees are removed.
+
+Housekeeping is complete: software issues #7–#11 are closed, all clean merged implementation worktrees were removed, and their branches remain. Physical-rehearsal issues #1/#6 remain open.
