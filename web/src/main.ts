@@ -4,115 +4,210 @@ import { Runner } from './runner';
 import { Demos } from './demos';
 import { renderCapture } from './capture';
 import { Imports } from './imports';
-import type { ClassroomState, Draft, Game, Preset } from './types';
+import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset } from './types';
 const root = document.getElementById('app')!;
+const defaultDisplay: DisplayState = { view: 'teams', game: 'life', focus_team: null, demo: { kind: 'life', preset: 'P1', stage: 0, motion: false, loop: true, playing: false, updated_at_ms: 0 } };
 function classroom() {
     const dedicated = Number(location.pathname.match(/^\/team\/([1-6])\/?$/)?.[1] || 0);
-    let mode: Game = localStorage.getItem('db2-mode') === 'bats' ? 'bats' : 'life';
-    let session = localStorage.getItem('db2-session') === 'Пи2' ? 'Пи2' : 'Пи1';
-    root.innerHTML = `<header class="topbar"><a class="brand-link" href="/" aria-label="Все команды"><div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div><span class="eyebrow">ЦИФРОВАЯ БИОЛОГИЯ</span><h1>Лаборатория игр</h1></div></a><nav class="mode-tabs" aria-label="Игра"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="header-end"><label class="group-label">Группа <select id="session" aria-label="Группа"><option>Пи1</option><option>Пи2</option></select></label><span class="connection" role="status">Подключаемся…</span></div></header>
-  <main class="workspace ${dedicated ? 'dedicated' : ''}"><div class="workspace-caption"><div><span class="section-label">${dedicated ? `КОМАНДА ${dedicated}` : 'ШЕСТЬ КОМАНД · ОДИН ЭКРАН'}</span><p>Проверьте бланк. Нажмите «Старт».</p></div><a class="capture-link" href="/capture" target="_blank">Снять бланк <span aria-hidden="true">↗</span></a></div><div class="global-notice" role="alert" hidden></div><div class="runners" aria-label="Команды"></div><form class="fast-input"><label for="fast-input">Быстрый ввод</label><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L 2 C4 D5 E3 E4 E5" autocomplete="off" spellcheck="false"><button type="submit">Показать</button><span>Сначала проверка — потом «Старт»</span></form></main>`;
+    const wall = location.pathname.startsWith('/wall') || !!dedicated;
+    const demoOnly = location.pathname.startsWith('/demo');
+    document.body.className = wall ? 'projection-page' : 'teacher-page';
+    let display = { ...defaultDisplay };
+    let focusTeam: number | null = dedicated || null;
+    root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button><button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><button class="shuffle-seeds">Новые старты</button><button class="new-maze">Новый лабиринт</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
+    const grid = root.querySelector<HTMLElement>(wall ? '.wall-grid' : '.team-grid')!;
     const runners = new Map<number, Runner>();
-    const grid = document.querySelector('.runners')!;
-    const demos = new Demos();
-    document.querySelector('.workspace')!.append(demos.element);
+    const demos = new Demos(wall, change => changeDisplay({ demo: change }));
+    root.append(demos.element);
     for (let team = 1; team <= 6; team++) {
         if (dedicated && dedicated !== team)
             continue;
-        const runner = new Runner(team, () => session);
-        runner.setGame(mode);
+        const runner = new Runner(team, wall, () => setFocus(team));
         runners.set(team, runner);
         grid.append(runner.element);
     }
-    const imports = new Imports(document.querySelector('.workspace-caption')!, () => session, draft => {
-        if (draft.team)
-            runners.get(draft.team)?.acceptDraft(draft);
-    });
-    const sessionSelect = document.getElementById('session') as HTMLSelectElement;
-    sessionSelect.value = session;
-    sessionSelect.addEventListener('change', () => { session = sessionSelect.value; localStorage.setItem('db2-session', session); location.reload(); });
-    document.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => button.addEventListener('click', () => {
-        const next = button.dataset.mode;
-        if (next === 'demo') {
-            document.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-pressed', String((tab as HTMLElement).dataset.mode === 'demo')));
-            (grid as HTMLElement).hidden = true;
-            document.querySelector<HTMLElement>('.fast-input')!.hidden = true;
-            document.querySelector<HTMLElement>('.workspace-caption')!.hidden = true;
-            demos.show(true);
-            return;
-        }
-        if (next !== 'life' && next !== 'bats')
-            return;
-        demos.show(false);
-        (grid as HTMLElement).hidden = false;
-        document.querySelector<HTMLElement>('.fast-input')!.hidden = false;
-        document.querySelector<HTMLElement>('.workspace-caption')!.hidden = false;
-        mode = next;
-        localStorage.setItem('db2-mode', mode);
-        document.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-pressed', String((tab as HTMLElement).dataset.mode === mode)));
-        runners.forEach(runner => runner.setGame(mode));
-    }));
-    document.querySelectorAll('[data-mode]').forEach(tab => tab.setAttribute('aria-pressed', String((tab as HTMLElement).dataset.mode === mode)));
-    let appliedRevision = -1;
-    async function poll() {
-        const epoch = stateWriteEpoch();
-        try {
-            const state = await api<ClassroomState>(`/api/state?session=${encodeURIComponent(session)}`);
-            if (epoch !== stateWriteEpoch() || state.revision < appliedRevision) return;
-            appliedRevision = state.revision;
-            for (const slot of state.teams)
-                runners.get(slot.team)?.applySlot(slot);
-            imports.update(state.unassigned);
-            const connection = document.querySelector<HTMLElement>('.connection')!;
-            connection.textContent = 'Всё готово';
-            connection.classList.remove('disconnected');
-        }
-        catch {
-            const connection = document.querySelector<HTMLElement>('.connection')!;
-            connection.textContent = 'Нет связи · пробуем снова';
-            connection.classList.add('disconnected');
-        }
-        finally {
-            window.setTimeout(poll, 500);
-        }
+    const notice = root.querySelector<HTMLElement>('.global-notice,.connection-error')!;
+    let connectionFailed = false;
+    const showError = (error: unknown) => { notice.textContent = message(error); notice.hidden = false; };
+    async function changeDisplay(patch: {
+        view?: DisplayState['view'];
+        game?: Game;
+        focus_team?: number | null;
+        demo?: Partial<DemoState>;
+    }) { try {
+        await post('/api/display', patch);
     }
-    api<{
-        presets: Preset[];
-    }>('/api/presets').then(data => { runners.forEach(runner => runner.setPresets(data.presets)); demos.setPresets(data.presets); }).catch(() => { });
-    document.querySelector<HTMLFormElement>('.fast-input')!.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const input = document.getElementById('fast-input') as HTMLInputElement;
-        const button = document.querySelector<HTMLButtonElement>('.fast-input button')!;
-        const notice = document.querySelector<HTMLElement>('.global-notice')!;
-        button.disabled = true;
-        notice.hidden = true;
-        try {
+    catch (error) {
+        showError(error);
+    } }
+    function setFocus(team: number | null) { focusTeam = team; applyFocus(); if (!dedicated)
+        changeDisplay({ focus_team: team }); }
+    function applyFocus() { grid.classList.toggle('has-focus', !!focusTeam); for (const [team, runner] of runners) {
+        runner.element.classList.toggle('focused', team === focusTeam);
+        runner.element.hidden = !!focusTeam && team !== focusTeam;
+    } const restore = root.querySelector<HTMLButtonElement>('.restore-all'); if (restore)
+        restore.hidden = !focusTeam; }
+    root.querySelector('.restore-all')?.addEventListener('click', () => { if (dedicated)
+        location.href = '/wall';
+    else
+        setFocus(null); });
+    root.querySelector('.fullscreen-button')?.addEventListener('click', async () => { try {
+        if (document.fullscreenElement)
+            await document.exitFullscreen();
+        else
+            await document.documentElement.requestFullscreen();
+    }
+    catch {
+        notice.textContent = 'Полный экран недоступен. Разверните окно браузера.';
+        notice.hidden = false;
+    } });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && focusTeam && !dedicated)
+        setFocus(null); });
+    if (wall && !dedicated)
+        installDividers(grid);
+    let imports: Imports | null = null;
+    if (!wall) {
+        imports = new Imports(root.querySelector('.toolbar-links')!, draft => { if (draft.team)
+            runners.get(draft.team)?.acceptDraft(draft); });
+        root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => button.addEventListener('click', () => { const mode = button.dataset.mode!; display = { ...display, view: mode === 'demo' ? 'demo' : 'teams', game: mode === 'demo' ? display.game : mode as Game }; applyDisplay(); changeDisplay({ view: display.view, game: display.game }); }));
+        root.querySelector('.shuffle-seeds')?.addEventListener('click', async () => { try {
+            await post('/api/settings/shuffle', {});
+            const button = root.querySelector<HTMLButtonElement>('.shuffle-seeds')!;
+            button.textContent = 'Старты готовы ✓';
+            window.setTimeout(() => button.textContent = 'Новые старты', 1800);
+        }
+        catch (error) {
+            showError(error);
+        } });
+        root.querySelector('.new-maze')?.addEventListener('click', async () => { try {
+            await post('/api/settings/maze', {});
+            const button = root.querySelector<HTMLButtonElement>('.new-maze')!;
+            button.textContent = 'Лабиринт готов ✓';
+            window.setTimeout(() => button.textContent = 'Новый лабиринт', 1800);
+        }
+        catch (error) {
+            showError(error);
+        } });
+        root.querySelector<HTMLFormElement>('.fast-input')!.addEventListener('submit', async (event) => { event.preventDefault(); const input = root.querySelector<HTMLInputElement>('#fast-input')!, button = root.querySelector<HTMLButtonElement>('.fast-input button')!; button.disabled = true; notice.hidden = true; try {
             const response = await post<{
                 draft: Draft;
-            }>('/api/preview', { session, input: input.value });
+            }>('/api/preview', { input: input.value });
             if (response.draft.team)
                 runners.get(response.draft.team)?.acceptDraft(response.draft);
             input.value = '';
         }
         catch (error) {
-            notice.textContent = message(error);
-            notice.hidden = false;
+            showError(error);
         }
         finally {
             button.disabled = false;
-        }
-    });
-    let lastPaint = 0;
-    function animate(now: number) {
-        if (now - lastPaint > 30) {
-            runners.forEach(runner => runner.tick(now));
-            demos.tick(now);
-            lastPaint = now;
-        }
-        requestAnimationFrame(animate);
+        } });
     }
+    function applyDisplay() { const showingDemo = demoOnly || display.view === 'demo'; grid.hidden = showingDemo; const workspace = root.querySelector<HTMLElement>('.teacher-workspace'); if (workspace) workspace.hidden = showingDemo; demos.show(showingDemo); root.querySelector<HTMLElement>('.operator-tools')?.toggleAttribute('hidden', showingDemo); root.querySelector<HTMLElement>('.wall-tools')?.toggleAttribute('hidden', showingDemo); root.querySelectorAll<HTMLElement>('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === (showingDemo ? 'demo' : display.game)))); if (!showingDemo) {
+        for (const runner of runners.values())
+            runner.setGame(display.game);
+    } const bats = root.querySelector<HTMLElement>('.bats-global'); if (bats)
+        bats.hidden = showingDemo || display.game !== 'bats'; }
+    let appliedRevision = -1, boot = '', mazeSeed: number | undefined;
+    async function poll() {
+        const epoch = stateWriteEpoch();
+        try {
+            const state = await api<ClassroomState>('/api/state');
+            if (epoch !== stateWriteEpoch())
+                return;
+            if (boot !== state.boot_id) {
+                boot = state.boot_id;
+                appliedRevision = -1;
+                runners.forEach(runner => runner.reset());
+                demos.reset();
+            }
+            if (state.revision < appliedRevision)
+                return;
+            appliedRevision = state.revision;
+            const offset = state.server_time_ms - Date.now();
+            if (state.display) {
+                const modeChanged = display.game !== state.display.game || display.view !== state.display.view;
+                display = state.display;
+                if (modeChanged)
+                    applyDisplay();
+                if (!dedicated && focusTeam !== display.focus_team) {
+                    focusTeam = display.focus_team;
+                    applyFocus();
+                }
+            }
+            if (state.settings && mazeSeed !== undefined && mazeSeed !== state.settings.maze_seed)
+                demos.invalidateBats();
+            mazeSeed = state.settings?.maze_seed;
+            if (state.display)
+                demos.applyRemote(state.display.demo, offset);
+            for (const slot of state.teams) {
+                const runner = runners.get(slot.team);
+                if (runner) {
+                    runner.setClock(offset);
+                    if (state.settings)
+                        runner.setSettings(state.settings);
+                    runner.applySlot(slot);
+                }
+            }
+            imports?.update(state.unassigned);
+            if (connectionFailed) {
+                notice.hidden = true;
+                connectionFailed = false;
+            }
+        }
+        catch (error) {
+            connectionFailed = true;
+            showError(error);
+        }
+        finally {
+            window.setTimeout(poll, 400);
+        }
+    }
+    api<{
+        presets: Preset[];
+    }>('/api/presets').then(({ presets }) => { runners.forEach(runner => runner.setPresets(presets)); demos.setPresets(presets); }).catch(showError);
+    applyFocus();
+    applyDisplay();
+    if (demoOnly)
+        changeDisplay({ view: 'demo' });
+    let lastPaint = 0;
+    function animate(now: number) { if (now - lastPaint > 32) {
+        runners.forEach(runner => runner.tick());
+        demos.tick(now);
+        lastPaint = now;
+    } requestAnimationFrame(animate); }
     requestAnimationFrame(animate);
     poll();
+}
+function installDividers(grid: HTMLElement) {
+    let columns = [1 / 3, 2 / 3], row = .5;
+    const handles = [['column', 0], ['column', 1], ['row', 0]] as const;
+    for (const [axis, index] of handles) {
+        const handle = document.createElement('div');
+        handle.className = `divider divider-${axis}`;
+        handle.setAttribute('role', 'separator');
+        handle.setAttribute('tabindex', '0');
+        handle.setAttribute('aria-label', axis === 'row' ? 'Высота экранов' : `Ширина экранов ${index + 1}`);
+        handle.setAttribute('aria-orientation', axis === 'row' ? 'horizontal' : 'vertical');
+        grid.append(handle);
+        let dragging = false;
+        const apply = () => { grid.style.gridTemplateColumns = `${columns[0]}fr ${columns[1] - columns[0]}fr ${1 - columns[1]}fr`; grid.style.gridTemplateRows = `${row}fr ${1 - row}fr`; grid.querySelectorAll<HTMLElement>('.divider-column').forEach((item, i) => item.style.left = `${columns[i] * 100}%`); grid.querySelector<HTMLElement>('.divider-row')!.style.top = `${row * 100}%`; };
+        handle.addEventListener('pointerdown', event => { dragging = true; handle.setPointerCapture(event.pointerId); });
+        handle.addEventListener('pointermove', event => { if (!dragging)
+            return; const rect = grid.getBoundingClientRect(); if (axis === 'row')
+            row = Math.max(.2, Math.min(.8, (event.clientY - rect.top) / rect.height));
+        else
+            columns[index] = Math.max(index === 0 ? .15 : columns[0] + .15, Math.min(index === 0 ? columns[1] - .15 : .85, (event.clientX - rect.left) / rect.width)); apply(); });
+        handle.addEventListener('pointerup', () => { dragging = false; });
+        handle.addEventListener('pointercancel', () => { dragging = false; });
+        handle.addEventListener('keydown', event => { if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key))
+            return; event.preventDefault(); const delta = ['ArrowLeft', 'ArrowUp'].includes(event.key) ? -.025 : .025; if (axis === 'row')
+            row = Math.max(.2, Math.min(.8, row + delta));
+        else
+            columns[index] = Math.max(index === 0 ? .15 : columns[0] + .15, Math.min(index === 0 ? columns[1] - .15 : .85, columns[index] + delta)); apply(); });
+    }
+    grid.querySelectorAll<HTMLElement>('.divider-column').forEach((item, i) => item.style.left = `${columns[i] * 100}%`);
+    grid.querySelector<HTMLElement>('.divider-row')!.style.top = '50%';
 }
 if (/^\/capture\/?$/.test(location.pathname))
     renderCapture(root);

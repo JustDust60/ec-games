@@ -1,6 +1,6 @@
 import { api, escape, message, post } from './api';
 import { canvasContext, drawBats, drawLife, lifeBounds, type Bounds } from './drawing';
-import type { BatsResult, Cell, LifeResult, Preset, Replay, Run } from './types';
+import type { BatsResult, Cell, DemoState, LifeResult, Preset, Replay, Run } from './types';
 export class Demos {
     readonly element = document.createElement('section');
     private presets: Preset[] = [];
@@ -9,19 +9,25 @@ export class Demos {
     private stage = 0;
     private maxStage = 2;
     private request = 0;
-    private free = false;
+    private shared: DemoState = { kind: 'life', preset: 'P1', stage: 0, motion: false, playing: false, loop: true, updated_at_ms: 0 };
+    private clockOffset = 0;
+    private emitting = Promise.resolve();
+    private lastPaintedStage = -1;
+    private lastMotionFrame = -1;
+    private loadingPattern = '';
     private canvas: HTMLCanvasElement;
     private bounds: Bounds = { left: -2, top: -2, size: 12 };
+    private motionBounds: Bounds = { left: -2, top: -2, size: 12 };
     private kind: 'life' | 'bats' = 'life';
     private batsRun: Run | null = null;
     private batsReplays = new Map<number, Replay>();
-    private batsPending = new Set<number>();
+    private batsPending = new Set<string>();
     private genePanel: HTMLElement;
-    constructor() {
+    constructor(private readOnly = false, private onChange: (change: Partial<DemoState>) => Promise<void> = async () => {}) {
         this.element.className = 'demo-view';
         this.element.hidden = true;
-        this.element.innerHTML = `<div class="demo-side"><span class="section-label">ПО СЛЕДАМ УЗОРА</span><h2>Образцы «Жизни»</h2><p class="demo-help">Один щелчок — один маленький шаг.</p><div class="preset-list"></div><button class="free-play-toggle" aria-label="Свободная игра" aria-pressed="false">Свободная игра</button><div class="free-presets" hidden></div><button class="bats-demo-link">Показ мышей <span aria-hidden="true">→</span></button></div>
-      <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Узор в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите образец</h3><p class="demo-description">Начнём с простого узора.</p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><div class="demo-navigation"><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></div></div>`;
+        this.element.innerHTML = `<div class="demo-toolbar" ${readOnly ? 'hidden' : ''}><label>Паттерны <select class="pattern-picker" aria-label="Паттерны"><option value="P1">Блок</option></select></label><button class="bats-demo-link">Показ мышей</button><button class="demo-motion" aria-pressed="false">В движении</button><button class="demo-auto" aria-pressed="false">Авто</button><label class="loop-control"><input class="demo-loop" type="checkbox" checked>Повторять</label><div class="demo-navigation"><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-next">Дальше</button></div></div>
+        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div></div>`;
         this.canvas = this.element.querySelector('canvas')!;
         this.genePanel = document.createElement('div');
         this.genePanel.className = 'gene-panel';
@@ -31,14 +37,13 @@ export class Demos {
         this.element.querySelector('.bats-demo-link')!.addEventListener('click', () => this.startBats());
         this.element.querySelector('.demo-next')!.addEventListener('click', () => this.next());
         this.element.querySelector('.demo-back')!.addEventListener('click', () => this.back());
-        this.element.querySelector('.demo-reset')!.addEventListener('click', () => { this.stage = 0; this.render(); });
-        this.element.querySelector('.free-play-toggle')!.addEventListener('click', () => {
-            this.free = !this.free;
-            this.element.querySelector<HTMLElement>('.free-presets')!.hidden = !this.free;
-            this.element.querySelector('.free-play-toggle')!.setAttribute('aria-pressed', String(this.free));
-        });
+        this.element.querySelector('.demo-reset')!.addEventListener('click', () => { this.stage = 0; this.emit({ stage: 0, motion: false, playing: false }); this.render(); });
+        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.addEventListener('change', event => this.select((event.target as HTMLSelectElement).value));
+        this.element.querySelector('.demo-motion')!.addEventListener('click', () => { this.emit({ motion: !this.shared.motion, playing: !this.shared.motion, stage: this.stage }); this.renderControls(); });
+        this.element.querySelector('.demo-auto')!.addEventListener('click', () => { this.emit({ motion: false, playing: !this.shared.playing, stage: this.stage }); this.renderControls(); });
+        this.element.querySelector<HTMLInputElement>('.demo-loop')!.addEventListener('change', event => this.emit({ loop: (event.target as HTMLInputElement).checked, stage: this.stage }));
         document.addEventListener('keydown', event => {
-            if (this.element.hidden || (event.target as HTMLElement).closest('input,select,textarea'))
+            if (this.readOnly || this.element.hidden || (event.target as HTMLElement).closest('input,select,textarea'))
                 return;
             if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
                 event.preventDefault();
@@ -53,59 +58,79 @@ export class Demos {
     }
     setPresets(presets: Preset[]) {
         this.presets = presets;
-        const buttons = (list: Preset[]) => list.map(preset => {
-            const keys = new Set(preset.cells.map(cell => cell.join(',')));
-            const picture = Array.from({ length: 64 }, (_, i) => `<i class="${keys.has(`${i % 8},${Math.floor(i / 8)}`) ? 'on' : ''}"></i>`).join('');
-            return `<button class="demo-preset" data-preset="${escape(preset.id)}" aria-label="${escape(preset.name)}"><span class="mini-pattern" aria-hidden="true">${picture}</span><span>${escape(preset.name)}</span><span class="preset-arrow" aria-hidden="true">↗</span></button>`;
-        }).join('');
-        this.element.querySelector('.preset-list')!.innerHTML = buttons(presets.filter(p => Number(p.id.slice(1)) <= 6));
-        this.element.querySelector('.free-presets')!.innerHTML = buttons(presets.filter(p => Number(p.id.slice(1)) > 6));
-        this.element.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach(button => button.addEventListener('click', () => this.select(button.dataset.preset!)));
-        if (!this.current && !this.element.hidden)
-            this.select('P1');
+        const options = (advanced: boolean) => presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
+        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.innerHTML = `<optgroup label="Простые">${options(false)}</optgroup><optgroup label="Сложнее">${options(true)}</optgroup>`;
+        if (!this.current) this.select(this.shared.preset, false);
+    }
+    applyRemote(shared: DemoState, offset: number) {
+        this.clockOffset = offset;
+        const changed = shared.kind !== this.shared.kind || shared.preset !== this.shared.preset;
+        const timelineChanged = shared.updated_at_ms !== this.shared.updated_at_ms;
+        this.shared = { ...shared };
+        if (changed || (shared.kind === 'life' && this.current?.id !== shared.preset)) {
+            if (shared.kind === 'bats') this.startBats(false);
+            else this.select(shared.preset, false);
+        }
+        if (timelineChanged) { this.stage = Math.min(this.maxStage, shared.stage); this.lastPaintedStage = -1; this.lastMotionFrame = -1; }
+        this.renderControls();
+        if (!shared.playing) this.render();
+    }
+    reset() { this.request++; this.loadingPattern = '';  this.current = null; this.life = null; this.batsRun = null; this.batsReplays.clear(); this.batsPending.clear(); this.lastPaintedStage = -1; this.lastMotionFrame = -1; }
+    invalidateBats() { this.batsRun = null; this.batsReplays.clear(); this.batsPending.clear(); if (this.kind === 'bats') this.startBats(false); }
+    private emit(change: Partial<DemoState>) {
+        this.shared = { ...this.shared, ...change, updated_at_ms: Date.now() + this.clockOffset };
+        this.lastPaintedStage = -1; this.lastMotionFrame = -1;
+        this.emitting = this.emitting.then(() => this.onChange(change)).catch(error => { this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error); });
+        this.renderControls();
+    }
+    private renderControls() {
+        this.element.querySelector('.demo-motion')!.setAttribute('aria-pressed', String(this.shared.motion && this.shared.playing));
+        this.element.querySelector('.demo-auto')!.setAttribute('aria-pressed', String(!this.shared.motion && this.shared.playing));
+        this.element.querySelector<HTMLInputElement>('.demo-loop')!.checked = this.shared.loop;
+        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.value = this.shared.preset;
     }
     show(visible: boolean) {
         this.element.hidden = !visible;
         if (visible && !this.current && this.presets.length)
-            this.select('P1');
+            this.select(this.shared.preset, false);
         if (visible)
             requestAnimationFrame(() => this.render());
     }
-    private async select(id: string) {
+    private async select(id: string, publish = true) {
         const preset = this.presets.find(p => p.id === id);
-        if (!preset)
+        if (!preset || (!publish && this.loadingPattern === id))
             return;
+        this.loadingPattern = id;
+        if (publish) this.emit({ kind: 'life', preset: id, stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'life';
         this.canvas.hidden = false;
         this.genePanel.hidden = true;
         this.element.querySelector('.bats-demo-link')!.setAttribute('aria-pressed', 'false');
-        this.element.querySelector('[data-testid="demo-caption"]')!.textContent = 'Открываем узор…';
+        this.element.querySelector('[data-testid="demo-caption"]')!.textContent = 'Открываем паттерн…';
         try {
             const result = await api<LifeResult>(`/api/demos/life/${encodeURIComponent(id)}`);
             if (request !== this.request)
                 return;
+            this.loadingPattern = '';
             this.current = preset;
             this.life = result;
-            this.stage = 0;
-            const generations = ['P1', 'P2'].includes(id) ? 1 : ['P3', 'P4', 'P5'].includes(id) ? 2 : id === 'P8' ? 8 : 4;
+            this.stage = publish ? 0 : this.shared.stage;
+            const generations = ['P1', 'P2'].includes(id) ? 1 : ['P3', 'P4', 'P5'].includes(id) ? 2 : id === 'P9' ? 3 : id === 'P10' ? 15 : id === 'P12' ? 130 : id === 'P13' ? 30 : ['P8', 'P11'].includes(id) ? 20 : 4;
             this.maxStage = generations * 2;
+            this.stage = Math.max(0, Math.min(this.maxStage, this.stage));
             this.bounds = lifeBounds(result.frames.slice(0, generations + 1));
+            this.motionBounds = lifeBounds(result.frames);
             this.element.querySelectorAll<HTMLElement>('[data-preset]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.preset === id)));
             this.render();
         }
         catch (error) {
+            if (request !== this.request) return;
             this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error);
         }
     }
-    private next() { if (this.stage < this.maxStage) {
-        this.stage++;
-        this.render();
-    } }
-    private back() { if (this.stage > 0) {
-        this.stage--;
-        this.render();
-    } }
+    private next() { this.stage = Math.min(this.maxStage, this.stage + 1); this.emit({ stage: this.stage, motion: false, playing: false }); this.render(); }
+    private back() { this.stage = Math.max(0, this.stage - 1); this.emit({ stage: this.stage, motion: false, playing: false }); this.render(); }
     private render() {
         if (this.kind === 'bats') {
             this.renderBats();
@@ -134,17 +159,18 @@ export class Demos {
                 description = 'У них мало или слишком много соседей.';
             }
             else {
-                title = 'Узор остаётся';
+                title = 'Паттерн остаётся';
                 description = 'У живых клеток 2 или 3 соседа. Все остаются на месте.';
             }
         }
         else if (generation > 0) {
             const initial = new Set(this.life.frames[0].cells.map(cell => cell.join(',')));
             if (cells.length === initial.size && cells.every(cell => initial.has(cell.join(',')))) {
-                description = generation === 1 ? 'Ничего не изменилось. Это устойчивый узор.' : `Узор вернулся. Он повторяется через ${generation} шага.`;
+                const period = ['P1','P2'].includes(this.current.id) ? 1 : ['P3','P4','P5'].includes(this.current.id) ? 2 : this.current.id === 'P9' ? 3 : this.current.id === 'P10' ? 15 : null;
+                description = period === 1 ? 'Ничего не изменилось. Клетки остаются на месте.' : period ? `Паттерн вернулся. Он повторяется через ${period} ${period < 5 ? 'шага' : 'шагов'}.` : 'Паттерн вернулся в начало.';
             }
             if (generation === 4 && ['P6', 'P7'].includes(this.current.id)) {
-                title = 'Узор сдвинулся';
+                title = 'Паттерн сдвинулся';
                 description = this.current.id === 'P6' ? 'За 4 шага — на 1 клетку вправо и вниз.' : 'За 4 шага — на 2 клетки влево.';
                 this.showDisplacement(this.life.frames[0].cells, cells);
             }
@@ -158,10 +184,11 @@ export class Demos {
         this.element.querySelector<HTMLButtonElement>('.demo-next')!.disabled = this.stage === this.maxStage;
         this.element.querySelector<HTMLElement>('.demo-legend')!.hidden = !transition;
     }
-    private async startBats() {
+    private async startBats(publish = true) {
+        if (publish) this.emit({ kind: 'bats', stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'bats';
-        this.stage = 0;
+        this.stage = publish ? 0 : this.shared.stage;
         this.maxStage = 4;
         this.canvas.hidden = false;
         this.genePanel.hidden = true;
@@ -175,7 +202,7 @@ export class Demos {
                 const started = await post<{
                     run_id: string;
                 }>('/api/demos/bats', {});
-                for (let attempt = 0; attempt < 100; attempt++) {
+                for (let poll = 0; poll < 100; poll++) {
                     const run = await api<Run>(`/api/runs/${encodeURIComponent(started.run_id)}`);
                     if (request !== this.request)
                         return;
@@ -193,36 +220,78 @@ export class Demos {
             if (!this.batsRun?.result)
                 throw new Error('Не удалось открыть полёт. Попробуйте ещё раз.');
             await this.loadBatsReplay(1);
+            if (request !== this.request) return;
             this.renderBats();
         }
         catch (error) {
+            if (request !== this.request) return;
             this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error);
         }
     }
     private async loadBatsReplay(generation: number) {
-        if (!this.batsRun || this.batsRun.result?.kind !== 'bats' || this.batsReplays.has(generation) || this.batsPending.has(generation))
-            return;
-        this.batsPending.add(generation);
+        if (!this.batsRun || this.batsRun.result?.kind !== 'bats' || this.batsReplays.has(generation)) return;
+        const runId = this.batsRun.id, key = `${runId}:${generation}`;
+        if (this.batsPending.has(key)) return;
+        this.batsPending.add(key);
         try {
             const replay = await api<Replay>(`/api/runs/${encodeURIComponent(this.batsRun.id)}/replay?repeat=${this.batsRun.result.median_repeat_index}&generation=${generation}`);
+            if (this.batsRun?.id !== runId) return;
             this.batsReplays.set(generation, replay);
             if (this.kind === 'bats')
                 this.renderBats();
         }
         catch (error) {
+            if (this.batsRun?.id !== runId) return;
             this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error);
         }
         finally {
-            this.batsPending.delete(generation);
+            this.batsPending.delete(key);
         }
     }
     tick(now: number) {
-        if (this.element.hidden || this.kind !== 'bats')
+        if (this.element.hidden) return;
+        const elapsed = Math.max(0, Date.now() + this.clockOffset - this.shared.updated_at_ms);
+        if (this.shared.playing && this.shared.motion && this.kind === 'life' && this.life && this.current) {
+            const count = this.life.frames.length;
+            const raw = Math.floor(elapsed / 90);
+            const index = this.shared.loop ? raw % count : Math.min(count - 1, raw);
+            if (index !== this.lastMotionFrame) {
+                this.lastMotionFrame = index;
+                const frame = this.life.frames[index];
+                drawLife(this.canvas, frame.cells, this.motionBounds);
+                this.element.querySelector('.demo-step')!.textContent = `Шаг ${frame.generation}`;
+                this.element.querySelector('.demo-pattern-name')!.textContent = this.current.name;
+                this.element.querySelector('[data-testid="demo-caption"]')!.textContent = 'Смотрим движение';
+                this.element.querySelector('.demo-description')!.textContent = this.current.id === 'P13' ? 'Новые глайдеры появляются каждые 30 шагов.' : 'Все клетки меняются одновременно.';
+                this.element.querySelector<HTMLElement>('.demo-legend')!.hidden = true;
+            }
             return;
+        }
+        if (this.shared.playing && !this.shared.motion) {
+            const raw = this.shared.stage + Math.floor(elapsed / 1600);
+            const stage = this.shared.loop ? raw % (this.maxStage + 2) : Math.min(this.maxStage, raw);
+            this.stage = Math.min(stage, this.maxStage);
+            if (this.stage !== this.lastPaintedStage) { this.lastPaintedStage = this.stage; this.render(); }
+        }
+        if (this.kind !== 'bats') return;
+        if (this.shared.playing && this.shared.motion) {
+            const segment = Math.floor(elapsed / 2100);
+            const index = this.shared.loop ? segment % 5 : Math.min(4, segment);
+            const generation = [1, 10, 20, 40, 60][index];
+            const replay = this.batsReplays.get(generation);
+            if (!replay) this.loadBatsReplay(generation);
+            else {
+                this.canvas.hidden = false; this.genePanel.hidden = true;
+                drawBats(this.canvas, replay, !this.shared.loop && segment >= 5 ? 120 : Math.min(120, elapsed % 2100 / 15), now);
+                this.element.querySelector('.demo-step')!.textContent = `Поколение ${generation}`;
+                this.element.querySelector('[data-testid="demo-caption"]')!.textContent = generation === 60 ? 'Путь найден' : 'Учимся летать';
+                this.element.querySelector('.demo-description')!.textContent = 'Новые поколения всё лучше находят путь к выходу.';
+            }
+            return;
+        }
         const generation = [1, 1, 1, 20, 60][this.stage];
         const replay = this.batsReplays.get(generation);
-        if (replay && this.stage !== 2)
-            drawBats(this.canvas, replay, this.stage === 1 ? 120 : now / 55 % 145, now, this.stage === 1);
+        if (replay && this.stage !== 2) drawBats(this.canvas, replay, this.stage === 1 && !this.shared.motion ? 120 : this.shared.motion && !this.shared.loop ? Math.min(120, elapsed / 15) : now / 15 % 145, now, this.stage === 1);
     }
     private renderBats() {
         if (this.element.hidden || !this.batsRun?.result || this.batsRun.result.kind !== 'bats')

@@ -9,7 +9,7 @@ export class Imports {
     private signature = '';
     private selected: File | null = null;
     private busy = false;
-    constructor(caption: HTMLElement, private session: () => string, private accept: (draft: Draft) => void) {
+    constructor(caption: HTMLElement, private accept: (draft: Draft) => void) {
         const actions = document.createElement('div');
         actions.className = 'import-actions';
         this.upload.className = 'capture-link';
@@ -41,7 +41,7 @@ export class Imports {
         this.notice.textContent = 'Читаем бланк…';
         this.notice.hidden = false;
         try {
-            const response = await uploadImage(this.selected, this.session(), template, rotation);
+            const response = await uploadImage(this.selected, template, rotation);
             this.accept(response.draft);
             this.notice.textContent = response.draft.team ? `Бланк команды ${response.draft.team} готов. Проверьте его и нажмите «Старт».` : 'Бланк прочитан. Выберите команду ниже.';
         }
@@ -74,7 +74,7 @@ export class Imports {
         for (const draft of drafts) {
             const entry = document.createElement('div');
             entry.className = 'unassigned-entry';
-            entry.innerHTML = `<span>${draft.game === 'life' ? 'Жизнь' : 'Мыши'} · попытка ${draft.attempt ?? '—'}</span><select aria-label="Команда для бланка"><option value="">Команда…</option>${[1, 2, 3, 4, 5, 6].map(team => `<option value="${team}">${team}</option>`).join('')}</select><button disabled>Передать</button>`;
+            entry.innerHTML = `<span>${draft.game === 'life' ? 'Жизнь' : 'Мыши'}</span><select aria-label="Команда для бланка"><option value="">Команда…</option>${[1, 2, 3, 4, 5, 6].map(team => `<option value="${team}">${team}</option>`).join('')}</select><button disabled>Передать</button>`;
             const select = entry.querySelector('select')!, button = entry.querySelector('button')!;
             select.addEventListener('change', () => { button.disabled = !select.value; });
             button.addEventListener('click', async () => {
@@ -82,7 +82,7 @@ export class Imports {
                 try {
                     const response = await post<{
                         draft: Draft;
-                    }>('/api/drafts/assign', { session: this.session(), draft_id: draft.id, team: Number(select.value) });
+                    }>('/api/drafts/assign', { draft_id: draft.id, team: Number(select.value) });
                     this.accept(response.draft);
                     entry.remove();
                     if (!items.children.length)

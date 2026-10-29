@@ -1,391 +1,353 @@
 import { api, escape, message, post } from './api';
-import { drawBats, drawLife, lifeBounds, type Bounds } from './drawing';
-import type { Cell, Draft, Game, Preset, Replay, Run, Slot, Submission } from './types';
+import { drawBats, lifeBounds } from './drawing';
+import { LifeCamera } from './life-camera';
+import type { Cell, Draft, Game, LifeMode, Playback, Preset, Replay, Run, Settings, Slot, Submission } from './types';
 export class Runner {
-    readonly element: HTMLElement;
+    readonly element = document.createElement('article');
     game: Game = 'life';
+    private lifeMode: LifeMode = 'finite';
     private cells = new Set<string>();
-    private attempts: Record<Game, number> = { life: 1, bats: 1 };
     private mutation = 2;
     private selection = 2;
     private draft: Draft | null = null;
-    private lifeEditor: HTMLElement;
-    private batsEditor: HTMLElement;
-    private count: HTMLElement;
-    private status: HTMLElement;
-    private warning: HTMLElement;
-    private attempt: HTMLSelectElement;
-    private preset: HTMLSelectElement;
-    private start: HTMLButtonElement;
     private presets: Preset[] = [];
     private run: Run | null = null;
-    private loading = false;
-    private fetchingRun = false;
-    private showingResult = false;
-    private paused = false;
-    private cursor = 0;
-    private lastTick = 0;
-    private speed = 1;
+    private runTarget: string | null = null;
+    private fetching = false;
+    private busy = false;
+    private editing: boolean;
+    private dirty = false;
     private canvas: HTMLCanvasElement;
-    private playback: HTMLElement;
-    private metrics: HTMLElement;
-    private playControls: HTMLElement;
-    private repeat = 0;
-    private replayCache = new Map<string, Replay>();
-    private replayPending = new Set<string>();
-    private replayFailures = new Map<string, number>();
+    private camera: LifeCamera;
     private error = '';
-    private bounds: Bounds = { left: -2, top: -2, size: 12 };
-    private lastDrawing = '';
-    private consumedDrafts = new Set<string>();
-    private edited: Record<Game, boolean> = { life: false, bats: false };
-    constructor(readonly team: number, private session: () => string = () => 'Пи1') {
-        this.element = document.createElement('article');
-        this.element.className = 'runner';
-        this.element.dataset.testid = 'runner';
+    private nowOffset = 0;
+    private repeat = -1;
+    private replays = new Map<string, Replay>();
+    private pending = new Set<string>();
+    private failedReplay = new Map<string, number>();
+    private settings: Settings | null = null;
+    private lastFrame = '';
+    private lastMetrics = '';
+    private consumed = new Set<string>();
+    constructor(readonly team: number, private readonly readOnly = false, onFocus?: () => void) {
+        this.editing = !readOnly;
+        this.element.className = readOnly ? 'wall-pane' : 'runner';
+        this.element.dataset.testid = readOnly ? 'wall-pane' : 'runner';
         this.element.setAttribute('aria-label', `Команда ${team}`);
-        this.element.innerHTML = `<header class="runner-heading"><span class="team-number">${team}</span><h2>Команда ${team}</h2><a class="expand-link" href="/team/${team}" target="_blank" aria-label="Открыть команду ${team}" title="Открыть крупно">↗</a><span class="status-pill">Новый узор</span></header>
-      <div class="runner-stage"><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><div class="seed-tools"><span class="small-label">Стартовый узор</span><p class="cell-count">0 из 12 клеток</p><select class="preset-select" aria-label="Образец команды ${team}"><option value="">Образец…</option></select><button class="quiet clear-seed">Очистить</button><span class="edit-hint">Нажмите на клетки</span></div></div>
-      <div class="bats-editor" hidden><div class="bats-intro"><svg viewBox="0 0 100 45" aria-hidden="true"><path d="M50 19 45 9 40 16C24 5 9 10 2 3c2 21 13 29 23 22l8 13 12-9 5 9 5-9 12 9 8-13c10 7 21-1 23-22-7 7-22 2-38 13L55 9Z"/></svg><span>Найдём путь к выходу</span></div>${this.options('mutation', 'Изменения', ['Редкие', 'Средние', 'Частые'])}${this.options('selection', 'Родители', ['Из 40 лучших', 'Из 20 лучших', 'Из 8 лучших'])}</div></div>
-      <div class="run-metrics" hidden></div><div class="runner-warning" role="status" hidden></div><footer class="runner-bottom"><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label><label class="attempt-label">Попытка <select class="attempt-select" aria-label="Попытка команды ${team}"></select></label><div class="play-controls" hidden><button class="icon-button pause-button" aria-label="Пауза">Ⅱ</button><button class="icon-button replay-button" aria-label="Повтор">↺</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></div><button class="quiet edit-button" hidden>Изменить</button><button class="start-button" disabled>Старт <span aria-hidden="true">→</span></button></footer>`;
-        const find = <T extends Element>(selector: string) => this.element.querySelector<T>(selector)!;
-        this.lifeEditor = find('.life-editor');
-        this.batsEditor = find('.bats-editor');
-        this.count = find('.cell-count');
-        this.status = find('.status-pill');
-        this.warning = find('.runner-warning');
-        this.attempt = find('.attempt-select');
-        this.preset = find('.preset-select');
-        this.start = find('.start-button');
-        this.metrics = find('.run-metrics');
-        this.playControls = find('.play-controls');
-        this.playback = document.createElement('div');
-        this.playback.className = 'playback-panel';
-        this.playback.hidden = true;
-        this.playback.innerHTML = `<canvas class="simulation-canvas" aria-label="Игра команды ${team}"></canvas><span class="playback-caption"></span>`;
-        find('.runner-stage').append(this.playback);
-        this.canvas = this.playback.querySelector('canvas')!;
-        const grid = find<HTMLElement>('.seed-grid');
-        grid.innerHTML = '<span></span>' + '12345678'.split('').map(n => `<span class="axis">${n}</span>`).join('') + 'ABCDEFGH'.split('').map((letter, y) => `<span class="axis">${letter}</span>` + Array.from({ length: 8 }, (_, x) => `<button type="button" class="seed-cell" data-x="${x}" data-y="${y}" aria-label="${letter}${x + 1}" aria-pressed="false"></button>`).join('')).join('');
-        grid.addEventListener('click', event => {
-            const cell = (event.target as HTMLElement).closest<HTMLButtonElement>('.seed-cell');
-            if (!cell)
-                return;
-            const key = `${cell.dataset.x},${cell.dataset.y}`;
-            if (this.cells.has(key))
-                this.cells.delete(key);
-            else
-                this.cells.add(key);
-            this.edited.life = true;
-            this.error = '';
+        this.element.innerHTML = `<div class="scene"><canvas aria-label="Игра команды ${team}"></canvas><div class="team-tag">${team}</div><button class="expand-button" aria-label="Развернуть команду ${team}" title="Развернуть">⛶</button><div class="run-metrics" hidden></div><div class="scene-status" role="status"></div><div class="camera-tools" hidden><button class="fit-button">Вместить</button></div></div>${readOnly ? '' : `<div class="editor"><div class="editor-heading"><h2>Команда ${team}</h2><span class="run-status"></span><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="seed-options"><select class="life-mode" aria-label="Режим Жизни команды ${team}"><option value="finite">40 шагов</option><option value="endless">Без конца</option></select><select class="preset-select" aria-label="Паттерн команды ${team}"><option value="">Паттерны…</option></select><button class="clear-seed">Очистить</button><span class="cell-count"></span></div><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><p class="free-hint" hidden>Нажмите — клетка. Потяните с Shift — двигать. Колесо — масштаб.</p></div><div class="bats-editor" hidden>${this.choices('mutation', 'Изменения', ['Редкие', 'Средние', 'Частые'])}${this.choices('selection', 'Родители', ['Из 40 лучших', 'Из 20 лучших', 'Из 8 лучших'])}</div><div class="runner-warning" role="alert" hidden></div><div class="runner-actions"><button class="start-button primary">Старт</button><button class="edit-button" hidden>Изменить</button><div class="play-controls" hidden><button class="pause-button">Пауза</button><button class="reset-button">Сначала</button><button class="stop-button">Стоп</button><button class="finish-button">Результат</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div></div></div>`}`;
+        this.canvas = this.find('canvas');
+        this.camera = new LifeCamera(this.canvas);
+        this.find<HTMLButtonElement>('.expand-button').addEventListener('click', () => onFocus?.());
+        this.find<HTMLButtonElement>('.fit-button').addEventListener('click', () => { this.camera.fit(this.currentCells()); this.lastFrame = ''; this.draw(); });
+        this.installCamera();
+        if (!readOnly)
+            this.installEditor();
+        new ResizeObserver(() => { this.lastFrame = ''; this.draw(); }).observe(this.canvas);
+        this.updateEditor();
+    }
+    private find<T extends Element>(selector: string): T { return this.element.querySelector<T>(selector)!; }
+    private choices(key: string, label: string, options: string[]) {
+        return `<fieldset><legend>${label}</legend>${options.map((text, i) => `<button type="button" class="choice-button" data-option="${key}" data-value="${i + 1}" aria-pressed="${i === 1}">${text}</button>`).join('')}</fieldset>`;
+    }
+    private installEditor() {
+        this.find('.seed-grid').innerHTML = '<span></span>' + '12345678'.split('').map(n => `<span class="axis">${n}</span>`).join('') + 'ABCDEFGH'.split('').map((letter, y) => `<span class="axis">${letter}</span>` + Array.from({ length: 8 }, (_, x) => `<button class="seed-cell" data-x="${x}" data-y="${y}" aria-label="${letter}${x + 1}" aria-pressed="false"></button>`).join('')).join('');
+        this.find('.seed-grid').addEventListener('click', event => { const cell = (event.target as HTMLElement).closest<HTMLButtonElement>('.seed-cell'); if (cell)
+            this.toggle([Number(cell.dataset.x), Number(cell.dataset.y)]); });
+        this.find('.clear-seed').addEventListener('click', () => { this.cells.clear(); this.dirty = true; this.updateEditor(); });
+        this.find<HTMLSelectElement>('.life-mode').addEventListener('change', event => { this.lifeMode = (event.target as HTMLSelectElement).value as LifeMode; this.dirty = true; this.updatePresets(); this.camera.fit(this.seedCells()); this.updateEditor(); });
+        this.find<HTMLSelectElement>('.preset-select').addEventListener('change', event => { const selected = this.presets.find(p => p.id === (event.target as HTMLSelectElement).value); if (selected) {
+            this.cells = new Set(selected.cells.map(c => c.join(',')));
+            this.dirty = true;
+            this.camera.fit(this.seedCells());
             this.updateEditor();
-        });
-        find<HTMLButtonElement>('.clear-seed').addEventListener('click', () => { this.cells.clear(); this.edited.life = true; this.error = ''; this.updateEditor(); });
-        this.attempt.addEventListener('change', () => { this.attempts[this.game] = Number(this.attempt.value); this.edited[this.game] = true; this.error = ''; this.updateEditor(); });
-        find<HTMLSelectElement>('.draft-team select').addEventListener('change', async (event) => {
+        } });
+        this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.addEventListener('click', () => { if (button.dataset.option === 'mutation')
+            this.mutation = Number(button.dataset.value);
+        else
+            this.selection = Number(button.dataset.value); this.dirty = true; this.updateEditor(); }));
+        this.find('.start-button').addEventListener('click', () => this.start());
+        this.find('.edit-button').addEventListener('click', () => { this.editing = true; this.dirty = true; this.cells = new Set((this.run?.submission.game === 'life' ? this.run.submission.cells : this.seedCells()).map(c => c.join(','))); this.camera.fit(this.seedCells()); this.updateEditor(); });
+        this.find('.pause-button').addEventListener('click', () => this.control(this.run?.playback.paused ? 'resume' : 'pause'));
+        this.find('.reset-button').addEventListener('click', () => this.control('reset'));
+        this.find('.stop-button').addEventListener('click', () => this.control('stop'));
+        this.find('.finish-button').addEventListener('click', () => this.control('finish'));
+        this.find<HTMLSelectElement>('.speed-select').addEventListener('change', event => this.control('speed', Number((event.target as HTMLSelectElement).value)));
+        this.find<HTMLSelectElement>('.draft-team select').addEventListener('change', async (event) => {
             const select = event.target as HTMLSelectElement;
-            const team = Number(select.value);
-            if (!this.draft || team === this.team)
+            if (!this.draft)
                 return;
-            select.disabled = true;
             try {
-                await post('/api/drafts/assign', { session: this.session(), draft_id: this.draft.id, team });
+                await post('/api/drafts/assign', { draft_id: this.draft.id, team: Number(select.value) });
                 this.draft = null;
                 this.cells.clear();
-                this.showingResult = !!this.run?.result;
-                this.error = '';
+                this.dirty = false;
                 this.updateEditor();
-                this.presentation();
-                this.status.textContent = `Передан команде ${team}`;
             }
             catch (error) {
-                this.error = message(error);
-                this.updateEditor();
+                this.showError(error);
             }
             finally {
-                select.disabled = false;
                 select.value = String(this.team);
             }
         });
-        this.preset.addEventListener('change', () => {
-            const selected = this.presets.find(p => p.id === this.preset.value);
-            if (selected) {
-                this.cells = new Set(selected.cells.map(cell => cell.join(',')));
-                this.edited.life = true;
-                this.error = '';
+    }
+    private installCamera() {
+        let pointer: {
+            x: number;
+            y: number;
+            startX: number;
+            startY: number;
+            drag: boolean;
+        } | null = null;
+        this.canvas.addEventListener('contextmenu', event => event.preventDefault());
+        this.canvas.addEventListener('pointerdown', event => { if (!this.isFreeView())
+            return; this.canvas.setPointerCapture(event.pointerId); pointer = { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, drag: event.shiftKey || event.button !== 0 || !this.editing || this.readOnly }; });
+        this.canvas.addEventListener('pointermove', event => { if (!pointer)
+            return; if (Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) > 4)
+            pointer.drag = true; if (pointer.drag) {
+            this.camera.pan(event.clientX - pointer.x, event.clientY - pointer.y);
+            this.lastFrame = '';
+            this.draw();
+        } pointer.x = event.clientX; pointer.y = event.clientY; });
+        this.canvas.addEventListener('pointerup', event => { if (pointer && !pointer.drag && this.editing && !this.readOnly && this.lifeMode === 'endless') {
+            const box = this.canvas.getBoundingClientRect();
+            this.toggle(this.camera.cellAt(event.clientX - box.left, event.clientY - box.top));
+        } pointer = null; });
+        this.canvas.addEventListener('pointercancel', () => { pointer = null; });
+        this.canvas.addEventListener('wheel', event => { if (!this.isFreeView())
+            return; event.preventDefault(); const box = this.canvas.getBoundingClientRect(); this.camera.zoom(Math.exp(Math.max(-1, Math.min(1, event.deltaY / 500))), event.clientX - box.left, event.clientY - box.top); this.lastFrame = ''; this.draw(); }, { passive: false });
+    }
+    private toggle(cell: Cell) { const key = cell.join(','); if (this.cells.has(key))
+        this.cells.delete(key);
+    else
+        this.cells.add(key); this.dirty = true; this.error = ''; this.updateEditor(); }
+    private seedCells(): Cell[] { return [...this.cells].map(key => key.split(',').map(Number) as Cell); }
+    private currentCells(): Cell[] { return !this.editing && this.run?.result?.kind === 'life' ? (this.run.result.frames.at(-1)?.cells || []) : this.seedCells(); }
+    private isFreeView() { return this.game === 'life' && (this.editing ? this.lifeMode === 'endless' : this.run?.submission.life_mode === 'endless'); }
+    setPresets(presets: Preset[]) { this.presets = presets; if (!this.readOnly)
+        this.updatePresets(); }
+    private updatePresets() { const select = this.find<HTMLSelectElement>('.preset-select'); const value = select.value; const group = (advanced: boolean) => this.presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => { const allowed = this.lifeMode === 'endless' || p.cells.length <= 12 && p.cells.every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8); return `<option value="${escape(p.id)}" ${allowed ? '' : 'disabled'}>${escape(p.name)}${allowed ? '' : ' · Без конца'}</option>`; }).join(''); select.innerHTML = `<option value="">Паттерны…</option><optgroup label="Простые">${group(false)}</optgroup><optgroup label="Сложнее">${group(true)}</optgroup>`; select.value = value; }
+    setGame(game: Game) { if (this.game === game || this.readOnly && !!this.run?.result)
+        return; this.game = game; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
+    setSettings(settings: Settings) { this.settings = settings; this.draw(); }
+    setClock(offset: number) { this.nowOffset = offset; }
+    reset() { this.runTarget = null; this.run = null; this.draft = null; this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
+    acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
+        return; this.draft = draft; this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); this.mutation = draft.mutation ?? 2; this.selection = draft.selection ?? 2; this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
+    applySlot(slot: Slot) {
+        if (slot.draft)
+            this.acceptDraft(slot.draft);
+        else if (this.draft && !this.busy) {
+            this.draft = null;
+            if (!this.dirty) {
+                this.cells.clear();
                 this.updateEditor();
             }
-        });
-        this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.addEventListener('click', () => {
-            if (button.dataset.option === 'mutation')
-                this.mutation = Number(button.dataset.value);
-            else
-                this.selection = Number(button.dataset.value);
-            this.edited.bats = true;
-            this.error = '';
-            this.updateEditor();
-        }));
-        this.metrics.addEventListener('change', event => {
-            const select = event.target as HTMLSelectElement;
-            if (select.classList.contains('repeat-select')) {
-                this.repeat = Number(select.value);
-                this.cursor = 0;
-                this.lastTick = 0;
-                this.paused = false;
-            }
-            if (select.classList.contains('generation-select')) {
-                this.cursor = [1, 10, 20, 40, 60].indexOf(Number(select.value)) * 7;
-                this.lastTick = 0;
-                this.paused = false;
-            }
-            this.draw();
-            this.updatePause();
-        });
-        this.start.addEventListener('click', () => this.startRun());
-        find<HTMLButtonElement>('.edit-button').addEventListener('click', () => { this.showingResult = false; this.edited[this.game] = true; this.paused = true; this.presentation(); });
-        find<HTMLButtonElement>('.pause-button').addEventListener('click', () => {
-            this.paused = !this.paused;
-            this.lastTick = 0;
-            this.updatePause();
-        });
-        find<HTMLButtonElement>('.replay-button').addEventListener('click', () => { this.cursor = 0; this.paused = false; this.lastTick = 0; this.updatePause(); this.draw(); });
-        find<HTMLSelectElement>('.speed-select').addEventListener('change', event => { this.speed = Number((event.target as HTMLSelectElement).value); });
-        this.setGame('life');
-    }
-    private options(field: string, label: string, choices: string[]): string {
-        return `<fieldset class="choices"><legend>${label}</legend><div>${choices.map((choice, index) => `<button type="button" class="choice-button" data-option="${field}" data-value="${index + 1}" aria-pressed="${index === 1}">${choice}</button>`).join('')}</div></fieldset>`;
-    }
-    setPresets(presets: Preset[]) {
-        this.presets = presets;
-        this.preset.innerHTML = '<option value="">Образец…</option>' + presets.filter(p => Number(p.id.slice(1)) <= 6).map(p => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
-    }
-    setGame(game: Game) {
-        this.game = game;
-        this.showingResult = !!this.run?.result && this.run.submission.game === game && !this.edited[game] && (!this.draft || this.draft.game !== game);
-        this.element.dataset.game = game;
-        this.lifeEditor.hidden = game !== 'life';
-        this.batsEditor.hidden = game !== 'bats';
-        this.attempt.innerHTML = '<option value="" disabled>—</option>' + Array.from({ length: game === 'life' ? 3 : 2 }, (_, index) => `<option value="${index + 1}">${index + 1}</option>`).join('');
-        this.attempt.value = this.attempts[game] ? String(this.attempts[game]) : '';
-        this.status.textContent = this.showingResult ? 'Готово' : game === 'life' ? 'Новый узор' : 'Выберите план';
-        this.updateEditor();
-        this.presentation();
-    }
-    applySlot(slot: Slot) {
-        if (slot.draft && slot.draft.id !== this.draft?.id && !this.consumedDrafts.has(slot.draft.id)) {
-            this.draft = slot.draft;
-            this.error = '';
-            this.edited[slot.draft.game] = true;
-            this.cells = new Set(slot.draft.cells.map(cell => cell.join(',')));
-            this.attempts[slot.draft.game] = slot.draft.attempt || 0;
-            this.mutation = slot.draft.mutation || 0;
-            this.selection = slot.draft.selection || 0;
-            this.setGame(slot.draft.game);
-            this.showingResult = false;
-            this.presentation();
-            this.status.textContent = slot.draft.source === 'scan' ? 'Бланк готов' : 'Проверьте узор';
         }
-        if (slot.run && (slot.run.id !== this.run?.id || slot.run.status !== this.run?.status))
-            this.fetchRun(slot.run.id);
+        if (slot.run) {
+            const changed = this.runTarget !== slot.run.id;
+            this.runTarget = slot.run.id;
+            if (this.run?.id === slot.run.id)
+                this.run.playback = slot.run.playback;
+            if (changed || !this.run || this.run.status === 'running' || this.run?.submission.life_mode === 'endless')
+                this.fetchRun(slot.run.id);
+        }
     }
     private updateEditor() {
-        this.element.querySelectorAll<HTMLButtonElement>('.seed-cell').forEach(button => {
-            const selected = this.cells.has(`${button.dataset.x},${button.dataset.y}`);
-            button.setAttribute('aria-pressed', String(selected));
-            const field = button.getAttribute('aria-label');
-            button.classList.toggle('uncertain', !!this.draft?.warnings.some(w => w.field === field));
-        });
-        this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.value) === (button.dataset.option === 'mutation' ? this.mutation : this.selection))));
-        this.count.textContent = `${this.cells.size} из 12 клеток`;
-        this.count.classList.toggle('invalid', this.cells.size > 12);
-        const valid = this.attempts[this.game] > 0 && (this.game === 'life' ? this.cells.size >= 1 && this.cells.size <= 12 : this.mutation > 0 && this.selection > 0);
-        this.start.disabled = !valid || this.loading || this.run?.status === 'running';
-        this.warning.textContent = this.error || this.draft?.warnings.map(w => w.message).join(' ') || '';
-        this.warning.hidden = !this.warning.textContent;
-    }
-    getCells(): Cell[] { return Array.from(this.cells, key => key.split(',').map(Number) as Cell); }
-    acceptDraft(draft: Draft) { this.applySlot({ team: this.team, draft, run: null }); }
-    private async startRun() {
-        if (this.loading)
+        this.element.classList.toggle('editing', this.editing && !this.readOnly);
+        this.element.dataset.game = this.game;
+        this.find<HTMLElement>('.camera-tools').hidden = !this.isFreeView();
+        if (this.readOnly) {
+            this.draw();
             return;
-        this.loading = true;
-        this.updateEditor();
+        }
+        this.find<HTMLElement>('.editor').hidden = false;
+        this.find<HTMLElement>('.seed-options').hidden = this.game !== 'life' || !this.editing;
+        this.find<HTMLElement>('.life-editor').hidden = this.game !== 'life' || !this.editing;
+        this.find<HTMLElement>('.bats-editor').hidden = this.game !== 'bats' || !this.editing;
+        this.find<HTMLElement>('.seed-grid').hidden = this.lifeMode === 'endless';
+        this.find<HTMLElement>('.free-hint').hidden = this.lifeMode !== 'endless';
+        this.find<HTMLSelectElement>('.life-mode').value = this.lifeMode;
+        this.find<HTMLElement>('.cell-count').textContent = `${this.cells.size}${this.lifeMode === 'finite' ? ' / 12' : ''}`;
+        this.element.querySelectorAll<HTMLButtonElement>('.seed-cell').forEach(button => button.setAttribute('aria-pressed', String(this.cells.has(`${button.dataset.x},${button.dataset.y}`))));
+        this.element.querySelectorAll<HTMLButtonElement>('.choice-button').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.value) === (button.dataset.option === 'mutation' ? this.mutation : this.selection))));
+        const valid = this.game === 'bats' || this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
+        this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid;
+        this.find<HTMLElement>('.start-button').hidden = !this.editing;
+        this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
+        this.find<HTMLElement>('.play-controls').hidden = this.editing || !this.run?.result;
+        this.find<HTMLElement>('.draft-team').hidden = !this.draft || !this.editing;
+        this.find<HTMLElement>('.run-status').textContent = this.busy ? 'Считаем…' : this.draft ? 'Бланк готов' : '';
+        this.find<HTMLElement>('.finish-button').hidden = this.run?.submission.life_mode === 'endless';
+        this.find<HTMLElement>('.stop-button').hidden = this.run?.submission.life_mode !== 'endless';
+        const warning = this.find<HTMLElement>('.runner-warning');
+        warning.textContent = this.error || this.draft?.warnings.map(w => w.message).join(' ') || '';
+        warning.hidden = !warning.textContent;
+        this.lastFrame = '';
+        this.draw();
+    }
+    private showError(error: unknown) { this.error = message(error); if (!this.readOnly) {
+        const warning = this.find<HTMLElement>('.runner-warning');
+        warning.textContent = this.error;
+        warning.hidden = false;
+    }
+    else
+        this.find<HTMLElement>('.scene-status').textContent = this.error; }
+    private submission(): Submission { return { team: this.team, game: this.game, life_mode: this.lifeMode, cells: this.game === 'life' ? this.seedCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null }; }
+    private async start() {
+        if (this.busy)
+            return;
+        this.busy = true;
         this.error = '';
-        this.start.textContent = 'Запускаем…';
-        const submission: Submission = { team: this.team, game: this.game, attempt: this.attempts[this.game], cells: this.game === 'life' ? this.getCells() : [], mutation: this.game === 'bats' ? this.mutation : null, selection: this.game === 'bats' ? this.selection : null };
+        this.updateEditor();
+        const submission = this.submission();
         try {
-            if (!this.draft || this.draft.game !== this.game || this.draft.session !== this.session()) {
+            if (!this.draft) {
                 const preview = await post<{
                     draft: Draft;
-                }>('/api/preview', { session: this.session(), submission });
+                }>('/api/preview', { submission });
                 this.draft = preview.draft;
             }
             const started = await post<{
                 run_id: string;
-            }>('/api/run', { session: this.session(), draft_id: this.draft.id, submission });
-            this.consumedDrafts.add(this.draft.id);
+            }>('/api/run', { draft_id: this.draft.id, submission });
+            this.consumed.add(this.draft.id);
+            if (this.consumed.size > 8)
+                this.consumed.delete(this.consumed.values().next().value!);
             this.draft = null;
-            this.edited[submission.game] = false;
-            this.status.textContent = 'Считаем…';
-            this.warning.hidden = true;
+            this.dirty = false;
+            this.editing = false;
+            this.runTarget = started.run_id;
             await this.fetchRun(started.run_id);
         }
         catch (error) {
-            this.error = message(error);
-            this.warning.textContent = this.error;
-            this.warning.hidden = false;
+            this.showError(error);
         }
         finally {
-            this.loading = false;
-            this.start.innerHTML = 'Старт <span aria-hidden="true">→</span>';
+            this.busy = false;
             this.updateEditor();
         }
     }
     private async fetchRun(id: string) {
-        if (this.fetchingRun)
+        if (this.fetching)
             return;
-        this.fetchingRun = true;
+        this.fetching = true;
         try {
             const run = await api<Run>(`/api/runs/${encodeURIComponent(id)}`);
-            const newResult = run.status === 'complete' && (this.run?.id !== run.id || this.run?.status !== 'complete');
+            if (this.runTarget !== id)
+                return;
+            const fresh = this.run?.id !== id;
             this.run = run;
-            if (this.game === run.submission.game && !this.draft)
-                this.status.textContent = run.status === 'running' ? 'Считаем…' : run.status === 'failed' ? 'Не получилось' : 'Готово';
-            if (newResult) {
-                this.showingResult = !this.draft && this.game === run.submission.game && !this.edited[this.game];
-                this.cursor = 0;
-                this.paused = false;
-                this.lastTick = 0;
-                this.lastDrawing = '';
-                this.replayCache.clear();
-                this.replayPending.clear();
-                if (run.result?.kind === 'life')
-                    this.bounds = lifeBounds(run.result.frames);
-                if (run.result?.kind === 'bats')
-                    this.repeat = run.result.median_repeat_index;
+            if (this.readOnly) {
+                this.game = run.submission.game;
+                this.editing = false;
             }
-            if (run.status === 'failed') {
-                this.error = typeof run.error === 'string' ? run.error : run.error?.message || 'Не удалось закончить игру';
-                this.warning.textContent = this.error;
-                this.warning.hidden = false;
+            else if (fresh && !this.draft && !this.dirty && this.game === run.submission.game) {
+                this.lifeMode = run.submission.life_mode;
+                this.editing = false;
             }
-            this.presentation();
+            if (fresh) {
+                this.replays.clear();
+                this.repeat = -1;
+                this.lastMetrics = '';
+                if (run.result?.kind === 'life') {
+                    if (run.submission.life_mode === 'endless')
+                        this.camera.fit(run.submission.cells);
+                    else
+                        this.camera.bounds = lifeBounds(run.result.frames);
+                }
+            }
+            if (run.result?.kind === 'life' && run.submission.life_mode !== 'endless')
+                this.camera.bounds = lifeBounds(run.result.frames);
+            if (run.status === 'failed')
+                this.showError(typeof run.error === 'string' ? new Error(run.error) : new Error(run.error?.message || 'Не удалось закончить игру.'));
             this.updateEditor();
-            this.draw();
         }
         catch (error) {
-            this.warning.textContent = message(error);
-            this.warning.hidden = false;
+            this.showError(error);
         }
         finally {
-            this.fetchingRun = false;
+            this.fetching = false;
         }
     }
-    private presentation() {
-        const display = this.showingResult && this.run?.result && this.run.submission.game === this.game;
-        this.lifeEditor.hidden = !!display || this.game !== 'life';
-        this.batsEditor.hidden = !!display || this.game !== 'bats';
-        this.playback.hidden = !display;
-        this.playControls.hidden = !display;
-        this.metrics.hidden = !display;
-        this.element.querySelector<HTMLElement>('.edit-button')!.hidden = !display;
-        this.element.querySelector<HTMLElement>('.draft-team')!.hidden = !!display || !this.draft;
-        this.start.hidden = !!display;
-        if (display && this.run?.result?.kind === 'life') {
-            this.metrics.classList.remove('bats-metrics');
-            const result = this.run.result;
-            this.metrics.innerHTML = `<div><small>Нашествие</small><strong data-metric="peak">${result.peak_population}</strong><span>шаг ${result.first_peak_generation}</span></div><div><small>Пульс</small><strong data-metric="pulse">${result.pulse_period ?? '—'}</strong><span>шагов в круге</span></div><div><small>Беглец</small><strong data-metric="travel">${result.travel?.score ?? '—'}</strong><span>клеток</span></div>`;
-        }
-        if (display && this.run?.result?.kind === 'bats') {
-            const result = this.run.result;
-            this.metrics.classList.add('bats-metrics');
-            this.metrics.innerHTML = `<div class="median-tile"><small>У выхода · итог</small><strong data-metric="median">${result.median_arrivals}</strong><span>из 80 мышей</span></div><div class="repeat-data"><span>Три старта: ${result.repeats.map(repeat => repeat.arrivals).join(' · ')}</span><div><select class="repeat-select" aria-label="Повтор команды ${this.team}">${result.repeats.map((repeat, index) => `<option value="${index}">Старт ${index + 1} — ${repeat.arrivals}</option>`).join('')}</select><select class="generation-select" aria-label="Поколение команды ${this.team}">${[1, 10, 20, 40, 60].map(generation => `<option value="${generation}">${generation} пок.</option>`).join('')}</select></div></div>`;
-            this.metrics.querySelector<HTMLSelectElement>('.repeat-select')!.value = String(this.repeat);
-        }
-        this.updatePause();
+    private async control(action: string, speed?: number) { if (!this.run)
+        return; try {
+        await post(`/api/runs/${encodeURIComponent(this.run.id)}/control`, { action, speed });
+        await this.fetchRun(this.run.id);
     }
-    private updatePause() {
-        const button = this.element.querySelector<HTMLButtonElement>('.pause-button')!;
-        button.textContent = this.paused ? '▶' : 'Ⅱ';
-        button.setAttribute('aria-label', this.paused ? 'Продолжить' : 'Пауза');
-    }
-    tick(now: number) {
-        if (!this.showingResult || !this.run?.result || this.playback.hidden || this.element.closest('[hidden]')) {
-            this.lastTick = 0;
+    catch (error) {
+        this.showError(error);
+    } }
+    private position(playback: Playback) { return Math.min(playback.duration_ms, playback.position_ms + (playback.paused ? 0 : Math.max(0, Date.now() + this.nowOffset - playback.updated_at_ms) * playback.speed)); }
+    tick() { this.draw(); }
+    private draw() {
+        if (!this.canvas.clientWidth || !this.canvas.clientHeight)
+            return;
+        if (this.editing || !this.run?.result) {
+            if (this.game === 'life')
+                this.camera.draw(this.seedCells(), this.editing && this.lifeMode === 'finite');
+            else if (this.settings)
+                drawBats(this.canvas, { repeat: 0, generation: 0, course: this.settings.course, individuals: [], best_genome: [] }, 0, performance.now());
+            this.find<HTMLElement>('.run-metrics').hidden = true;
             return;
         }
-        if (this.lastTick && !this.paused && this.run.result.kind === 'life') {
-            this.cursor += (now - this.lastTick) * this.speed / 750;
-            if (this.cursor >= 40) {
-                this.cursor = 40;
-                this.paused = true;
-                this.updatePause();
-            }
+        const run = this.run, result = run.result!;
+        const pos = this.position(run.playback);
+        const endless = run.submission.life_mode === 'endless';
+        const finished = !endless && (run.playback.finished || pos >= run.playback.duration_ms);
+        if (!this.readOnly) {
+            this.find<HTMLButtonElement>('.pause-button').textContent = run.playback.paused ? 'Продолжить' : 'Пауза';
+            this.find<HTMLSelectElement>('.speed-select').value = String(run.playback.speed);
         }
-        if (this.lastTick && !this.paused && this.run.result.kind === 'bats') {
-            this.cursor += (now - this.lastTick) * this.speed / 1000;
-            if (this.cursor >= 35) {
-                this.cursor = 35;
-                this.paused = true;
-                this.updatePause();
-            }
+        const metrics = this.find<HTMLElement>('.run-metrics');
+        metrics.hidden = !finished;
+        if (finished && this.lastMetrics !== run.id) {
+            metrics.innerHTML = result.kind === 'life' ? `<div><small>Нашествие</small><strong data-metric="peak">${result.peak_population}</strong><span class="metric-detail">шаг ${result.first_peak_generation}</span></div><div><small>Пульс</small><strong data-metric="pulse">${result.pulse_period ?? '—'}</strong></div><div><small>Беглец</small><strong data-metric="travel">${result.travel?.score ?? '—'}</strong></div>` : `<div><small>У выхода</small><strong data-metric="median">${result.median_arrivals}</strong><span class="metric-detail">${result.repeats.map(repeat => repeat.arrivals).join(" · ")}</span></div>`;
+            this.lastMetrics = run.id;
         }
-        this.lastTick = now;
-        this.draw();
-    }
-    private draw() {
-        if (this.run?.result?.kind === 'life' && this.showingResult) {
-            const frames = this.run.result.frames;
-            const frame = frames[Math.min(Math.floor(this.cursor), frames.length - 1)];
+        if (result.kind === 'life') {
+            const index = endless ? result.frames.length - 1 : Math.min(result.frames.length - 1, Math.floor(pos / Math.max(1, run.playback.duration_ms) * 40));
+            const frame = result.frames[index];
             if (!frame)
                 return;
-            const drawing = `${this.run.id}:${frame.generation}:${this.canvas.clientWidth}:${this.canvas.clientHeight}`;
-            if (drawing === this.lastDrawing)
-                return;
-            this.lastDrawing = drawing;
-            drawLife(this.canvas, frame.cells, this.bounds);
-            this.playback.querySelector('.playback-caption')!.textContent = `Шаг ${frame.generation} из 40 · клеток ${frame.cells.length}`;
-        }
-        if (this.run?.result?.kind === 'bats' && this.showingResult) {
-            const index = Math.min(4, Math.floor(this.cursor / 7));
-            const generation = [1, 10, 20, 40, 60][index];
-            const key = `${this.run.id}:${this.repeat}:${generation}`;
-            const replay = this.replayCache.get(key);
-            if (!replay) {
-                this.loadReplay(key, generation);
-                this.playback.querySelector('.playback-caption')!.textContent = 'Открываем полёт…';
-                return;
+            const key = `${run.id}:${frame.generation}:${this.canvas.clientWidth}:${this.canvas.clientHeight}:${JSON.stringify(this.camera.bounds)}`;
+            if (key !== this.lastFrame) {
+                if (endless)
+                    this.camera.follow(frame.cells);
+                this.camera.draw(frame.cells);
+                this.lastFrame = key;
             }
-            const tick = this.cursor >= 35 ? 120 : (this.cursor % 7) / 7 * 120;
-            drawBats(this.canvas, replay, tick, performance.now());
-            this.playback.querySelector('.playback-caption')!.textContent = `Поколение ${generation} · старт ${this.repeat + 1}`;
-            const selector = this.metrics.querySelector<HTMLSelectElement>('.generation-select');
-            if (selector && document.activeElement !== selector)
-                selector.value = String(generation);
+            this.find<HTMLElement>('.scene-status').textContent = endless ? `Шаг ${frame.generation} · Клеток ${frame.cells.length} · Больше всего ${result.peak_population}` : finished ? '' : `Шаг ${frame.generation}`;
+        }
+        else {
+            const segment = Math.min(4, Math.floor(pos / Math.max(1, run.playback.duration_ms) * 5));
+            const generation = [1, 10, 20, 40, 60][segment];
+            const repeat = this.repeat < 0 ? result.median_repeat_index : this.repeat;
+            const key = `${run.id}:${repeat}:${generation}`;
+            const replay = this.replays.get(key);
+            if (replay) {
+                const portion = finished ? 120 : (pos / (run.playback.duration_ms / 5) % 1) * 120;
+                drawBats(this.canvas, replay, portion, Date.now() + this.nowOffset);
+                this.find<HTMLElement>('.scene-status').textContent = finished ? '' : `Поколение ${generation}`;
+            }
+            else
+                this.loadReplay(key, repeat, generation);
         }
     }
-    private async loadReplay(key: string, generation: number) {
-        if (!this.run || this.replayPending.has(key) || (this.replayFailures.get(key) || 0) > performance.now())
+    private async loadReplay(key: string, repeat: number, generation: number) { if (!this.run || this.pending.has(key) || (this.failedReplay.get(key) || 0) > performance.now())
+        return; this.pending.add(key); const id = this.run.id; try {
+        const replay = await api<Replay>(`/api/runs/${encodeURIComponent(id)}/replay?repeat=${repeat}&generation=${generation}`);
+        if (this.run?.id !== id)
             return;
-        this.replayPending.add(key);
-        const id = this.run.id, repeat = this.repeat;
-        try {
-            const replay = await api<Replay>(`/api/runs/${encodeURIComponent(id)}/replay?repeat=${repeat}&generation=${generation}`);
-            if (this.run?.id !== id)
-                return;
-            this.replayCache.set(key, replay);
-            if (this.replayCache.size > 6)
-                this.replayCache.delete(this.replayCache.keys().next().value!);
-            this.draw();
-        }
-        catch (error) {
-            this.error = message(error);
-            this.warning.textContent = this.error;
-            this.warning.hidden = false;
-            this.replayFailures.set(key, performance.now() + 3000);
-        }
-        finally {
-            this.replayPending.delete(key);
-        }
+        this.replays.set(key, replay);
+        if (this.replays.size > 6)
+            this.replays.delete(this.replays.keys().next().value!);
     }
+    catch (error) {
+        this.failedReplay.set(key, performance.now() + 3000);
+        this.showError(error);
+    }
+    finally {
+        this.pending.delete(key);
+    } }
 }

@@ -1,4 +1,5 @@
 export type Game = 'life' | 'bats';
+export type LifeMode = 'finite' | 'endless';
 export type Cell = [
     number,
     number
@@ -11,44 +12,66 @@ export interface Notice {
 export interface Submission {
     team: number;
     game: Game;
-    attempt: number;
+    life_mode: LifeMode;
     cells: Cell[];
     mutation: number | null;
     selection: number | null;
 }
-export interface Draft {
+export interface Draft extends Omit<Submission, 'team'> {
     id: string;
-    session: string;
     team: number | null;
-    game: Game;
-    attempt: number | null;
-    cells: Cell[];
-    mutation: number | null;
-    selection: number | null;
     warnings: Notice[];
     source: string;
+}
+export interface Playback {
+    paused: boolean;
+    position_ms: number;
+    updated_at_ms: number;
+    speed: number;
+    finished: boolean;
+    duration_ms: number;
 }
 export interface RunSummary {
     id: string;
     status: 'running' | 'complete' | 'failed';
     game: Game;
-    attempt: number;
+    playback: Playback;
+    generation?: number;
 }
 export interface Slot {
     team: number;
     draft: Draft | null;
     run: RunSummary | null;
 }
+export interface DemoState {
+    kind: Game;
+    preset: string;
+    stage: number;
+    motion: boolean;
+    loop: boolean;
+    playing: boolean;
+    updated_at_ms: number;
+}
+export interface DisplayState {
+    view: 'teams' | 'demo';
+    game: Game;
+    focus_team: number | null;
+    demo: DemoState;
+}
 export interface ClassroomState {
+    boot_id: string;
     revision: number;
-    session: string;
+    server_time_ms: number;
     teams: Slot[];
     unassigned: Draft[];
+    display: DisplayState;
+    settings: Settings;
 }
 export interface Preset {
     id: string;
     name: string;
     cells: Cell[];
+    advanced?: boolean;
 }
 export interface LifeFrame {
     generation: number;
@@ -56,6 +79,8 @@ export interface LifeFrame {
 }
 export interface LifeResult {
     kind: 'life';
+    mode?: LifeMode;
+    population?: number;
     peak_population: number;
     first_peak_generation: number;
     pulse_period: number | null;
@@ -80,6 +105,12 @@ export interface Course {
         number
     ][];
 }
+export interface Settings {
+    seeds: number[];
+    course: Course;
+    maze_seed: number;
+    procedural?: boolean;
+}
 export interface BatsResult {
     kind: 'bats';
     repeats: {
@@ -98,7 +129,6 @@ export interface BatsResult {
 }
 export interface Run {
     id: string;
-    session: string;
     submission: Submission;
     status: 'running' | 'complete' | 'failed';
     result: LifeResult | BatsResult | null;
@@ -106,6 +136,7 @@ export interface Run {
         code?: string;
         message: string;
     } | null;
+    playback: Playback;
 }
 export interface Replay {
     repeat: number;
@@ -127,4 +158,9 @@ export interface Replay {
         child_genome: Cell[];
         mutated_indices: number[];
     } | null;
+}
+export function message(error: unknown): string {
+    if (error instanceof Error && /[А-Яа-яЁё]/.test(error.message))
+        return error.message;
+    return 'Не получилось. Попробуйте ещё раз.';
 }
