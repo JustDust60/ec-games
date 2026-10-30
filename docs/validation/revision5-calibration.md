@@ -1,6 +1,6 @@
-# Revision 5 independent calibration — development evidence
+# Revision 5 independent calibration and frozen evaluation
 
-This work prepares measurement for GitHub #26 under #23. The selected new engine has **not** been frozen. No revision-5 default, score-band, runtime or teacher outcome is certified here. The current user's server and state are not queried or changed by this harness.
+The preregistered independent evaluation **fails its ranking acceptance gate**. Fresh native initial/resident qualification and independent solvability coverage pass, but no near-top cross-family reversal has the required repeated map support. The prior published ranking implementation independently reproduces that failure. No thresholds, maps, recipes or starts were changed after evaluation. Overall release acceptance is not established. The current user's server and state were not queried or changed by this harness.
 
 ## Current scope
 
@@ -111,6 +111,59 @@ Exact sequential client sources are archived as [v1](revision5-evidence/clients/
 
 ## Artifact verification
 
+### Fresh frozen qualification
+
+The coordinator acknowledged source `69f87e84497a4b2f547b6d5d0d87cf23411d8dd1`, fingerprint `452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027` and immutable executable SHA-256 `0c22abd3d2ad47709e6d397e64f9863dcb6a049e105dedef35bba52a315dd245` before new qualification or independent scoring. An owned public inspection independently matched the source/configuration and recorded [frozen metadata](revision5-evidence/frozen-source.json), signature `451bfea15c1e0f5c10f5cc3ed36c12cb3adc32f7aa9debd0f1d580fdbc22f82f`. Default budgets are 80 bats, 64 generations, horizon 192, normal finite hunger 180, mutation floors `[0.05,0.5,1.0]`, no starting spread and median of three repeats. `budgets.hunger_limit:null` means no per-experiment override; the actual normal course has limit 180.
+
+The [initial native full audits](revision5-evidence/frozen-initial/manifest.json) freshly calculate every recipe on all three offered triplets: 1,458 three-repeat calculations, 4,374 repeat evolutions. The [independent audit verifier](revision5-evidence/verify-audits.py) recomputes every raw median, complete unique menu, per-profile passing count, band presence and certificate field. All six meet the agreed predicates. The default-triplet grade distribution matches the development table above, but these are new source-bound native certificates, not relabeled pilot results.
+
+| Initial physical map | Passing on default triplet | Passing on triplet 2 | Passing on triplet 3 |
+| --- | ---: | ---: | ---: |
+| Corridors 100 | 81 | 78 | 78 |
+| Branches 2 | 59 | 63 | 62 |
+| Foraging 100 | 57 | 57 | 58 |
+| Corridors 107 | 49 | 48 | 55 |
+| Branches 5 | 79 | 81 | 81 |
+| Foraging 103 | 64 | 64 | 62 |
+
+All 18 [direct ordinary-experiment crosschecks](revision5-evidence/frozen-direct-crosscheck-plan.json) reproduce the native low/middle/high benchmark's literal three counts, median, actual progress and geometry. The plan contains teacher-only reproducible examples. The verifier rejects a deliberately tampered native-median copy.
+
+Six [additional historical resident maps](revision5-evidence/frozen-resident/manifest.json) also receive new native early-stop qualification, totaling 123 further three-repeat calculations. All have at least three actual passing recipes on each offered triplet. Their measured bands are reported without requiring all three. This supplies 12 freshly certified resident entries while preserving continued generated admission; it is not a finite catalogue.
+
+The [held-out protocol](revision5-evidence/frozen-evaluation-protocol.json) was preregistered after the freeze and before independent scoring. The ascending admission stream starts at 700001, with first three qualifying physically distinct maps per family. Its 68 forbidden geometry hashes and 63 earlier map identities prevent recycling development cases; all nine independent RNG seeds are disjoint from 72 recorded prior seeds. The first nine candidates qualified, so the selected maps are seeds 700001–700003 in each family. [Native admission evidence](revision5-evidence/frozen-admission/manifest.json) preserves all 210 actual three-repeat calculations and decisions; no candidate was rejected or substituted. The exact [2,187-case matrix](revision5-evidence/frozen-evaluation-plan.json) was committed before independent scoring.
+
+Qualification preparation is separate from the ordinary run limit. Initial exhaustive release preparation took median 81.48 seconds and maximum 104.87 seconds per native audit with six in flight. Additional early-stop residents took median 7.62 seconds, maximum 11.78 seconds with six in flight; new-map admission took median 3.14 seconds, maximum 38.47 seconds with three in flight. These are native preparation requests, not ordinary team-run latency claims.
+
+### Independent evaluation — failed ranking gate
+
+All [2,187 frozen study records](revision5-evidence/frozen-evaluation/manifest.json), 6,561 repeat evolutions and 27 complete map/start menus pass raw integrity checks. The [preregistered assessment](revision5-evidence/frozen-evaluation/assessment.json) finds at least 13 passing recipes in every case, exceeding the required minimum of three. There is no universal exact-best or within-five complete recipe. The strongest reproducible family-level reversal requirement nevertheless fails, so the combined independent acceptance predicate is **false**.
+
+| New physical map | Passing on evaluation triplet 1 / 2 / 3 | Admission-default medians on those triplets |
+| --- | --- | --- |
+| Corridors 700001 | 23 / 17 / 13 | 70 / 1 / 57 |
+| Corridors 700002 | 67 / 66 / 61 | 67 / 78 / 77 |
+| Corridors 700003 | 23 / 33 / 37 | 73 / 58 / 74 |
+| Branches 700001 | 79 / 79 / 80 | 79 / 73 / 79 |
+| Branches 700002 | 80 / 80 / 80 | 76 / 71 / 72 |
+| Branches 700003 | 79 / 79 / 79 | 80 / 76 / 73 |
+| Foraging 700001 | 81 / 81 / 81 | 71 / 76 / 68 |
+| Foraging 700002 | 77 / 77 / 74 | 80 / 80 / 75 |
+| Foraging 700003 | 81 / 81 / 81 | 80 / 78 / 79 |
+
+The three evaluation triplets are exactly those declared in the protocol; their seeds were not tuned. Defaults were fixed from admission evidence before independent scoring, using the highest passing default-profile median and ascending menu-order ties. They pass 26/27 new-start cases. The retained failure is corridors/700001 recipe 1132, median 1 on `[100000049,100000073,100000081]`; the same case has 17 other passing recipes. This does not invalidate its three checked profiles, but it demonstrates why their certification cannot promise arbitrary new starts. Eight map/start cases lack a measured grade band; these are reported in the assessment, without adding an all-bands requirement to additional maps.
+
+[Ranking diagnostics](revision5-evidence/frozen-evaluation/ranking-diagnostics.json) retain the strongest witnesses and each excluding clause. With advantage at least five, a winner within five of case-best and at least two supporting triplets per map:
+
+- No complete pair reaches two supporting maps in **both** families, even before the third-recipe-dominator filter. Corridors/branches has no pair with any qualifying map in both directions; corridors/foraging has two such pairs, each supported by only one map per direction; branches/foraging has 32 such pairs, all with insufficient family support.
+- Strong complete examples are 1333 versus 2232 with branches/foraging support 3/1, 3131 versus 1122 with support 1/3, and 1132 versus 1121 with corridors/foraging support 1/1. They do not satisfy the preregistered 2/2 requirement.
+- Matched single-choice reversals exist at the unchanged thresholds for selection 1111↔1211, echo 1333↔1323 and pace 1313↔1312, each supported by one branch and one foraging map, with at least two independent triplets per direction. The raw scores and case-best gaps are in the diagnostics. There is no comparable mutation witness. Mutation level 1 contains a case-best recipe in every one of the 27 cases; this is an envelope statement, not a universal complete recipe.
+
+The [independent crosscheck](revision5-evidence/frozen-evaluation/ranking-crosscheck.json) runs the prior published analysis over the new literal medians and agrees: no qualifying reversals, no universal near-best recipe, mutation-level-1 envelope dominance. Its older coverage thresholds were not substituted for revision 5's minimum of three. The [descriptive menu analysis](revision5-evidence/frozen-evaluation/menu-analysis.json) remains available without reclassifying the failed gate. No new source tuning or replacement cohort was attempted.
+
+Bounded scanner work overlapped part of this study under coordinator direction. Recorded request median/max were 262/2,133 ms, with no request above ten seconds and six actual overlapping requests independently verified. These loaded study durations are not the coordinator's quiet release latency/progress/upload/playback acceptance. All owned qualification and experiment servers stopped.
+
+### Reproducibility checks
+
 The independent [verifier](revision5-evidence/verify-measurement.py) recomputes actual repeat medians, recipe/start preservation, exact declared case coverage, physical course identity, per-generation progress, metadata signatures and band summaries from retained raw HTTP responses. The reference, both capacity pilots, complete initial development menu and concurrent smoke pass. Their exact measured source hashes remain checkable against the archived clients. A deliberate fabricated-median copy is rejected.
 
 The client rejects an over-budget plan before server startup: a deliberately bounded 79-case invocation of the 80-case plan fails. The unchanged engine rejects unimplemented search fields with HTTP 400. A valid request whose expected metadata incorrectly claims longer budgets fails the client's inspect check before any calculation. Both protocol-error probes retained incomplete manifests and stopped their owned processes. These checks validate measurement safeguards, not game outcomes.
@@ -124,4 +177,4 @@ python3 docs/validation/revision5-evidence/verify-measurement.py \
   --client docs/validation/revision5-evidence/clients/measure-v2.py
 ```
 
-Classroom grade/default guarantees, fresh qualification, held-out evaluation and user trial remain unverified.
+Fresh native qualification is verified for the 12 resident maps on their checked profiles. Independent coverage passes, but the complete held-out ranking gate fails. Quiet release timing, integrated browser behavior and teacher acceptance remain separate and unverified by this report.

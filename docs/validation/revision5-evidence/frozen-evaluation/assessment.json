@@ -1,0 +1,1135 @@
+{
+  "artifact_integrity_verified": true,
+  "outcomes_verified": false,
+  "scope": "Finite preregistered independent cases; default failures on these new starts are reported, not hidden.",
+  "records": 2187,
+  "maps": 9,
+  "map_start_cases": 27,
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 17,
+      "zero_recipes": 27,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "missing_bands": [
+        "very_good"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 1,
+      "default_repeats": [
+        0,
+        68,
+        1
+      ],
+      "default_passed": false
+    },
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 13,
+      "zero_recipes": 28,
+      "bands": {
+        "passing": 8,
+        "middle": 5,
+        "very_good": 0
+      },
+      "missing_bands": [
+        "very_good"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 57,
+      "default_repeats": [
+        54,
+        69,
+        57
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 23,
+      "zero_recipes": 30,
+      "bands": {
+        "passing": 14,
+        "middle": 6,
+        "very_good": 3
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 70,
+      "default_repeats": [
+        75,
+        0,
+        70
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 67,
+      "zero_recipes": 3,
+      "bands": {
+        "passing": 20,
+        "middle": 26,
+        "very_good": 21
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 1
+      },
+      "default_median": 67,
+      "default_repeats": [
+        3,
+        75,
+        67
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 66,
+      "zero_recipes": 2,
+      "bands": {
+        "passing": 15,
+        "middle": 31,
+        "very_good": 20
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 1
+      },
+      "default_median": 78,
+      "default_repeats": [
+        72,
+        80,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 61,
+      "zero_recipes": 3,
+      "bands": {
+        "passing": 12,
+        "middle": 35,
+        "very_good": 14
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 1
+      },
+      "default_median": 77,
+      "default_repeats": [
+        78,
+        75,
+        77
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 33,
+      "zero_recipes": 20,
+      "bands": {
+        "passing": 17,
+        "middle": 14,
+        "very_good": 2
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 58,
+      "default_repeats": [
+        77,
+        51,
+        58
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 37,
+      "zero_recipes": 22,
+      "bands": {
+        "passing": 19,
+        "middle": 13,
+        "very_good": 5
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 74,
+      "default_repeats": [
+        74,
+        73,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 23,
+      "zero_recipes": 24,
+      "bands": {
+        "passing": 10,
+        "middle": 9,
+        "very_good": 4
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 73,
+      "default_repeats": [
+        73,
+        76,
+        69
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 2,
+        "middle": 24,
+        "very_good": 53
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 79,
+      "default_repeats": [
+        80,
+        79,
+        72
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 3,
+        "middle": 24,
+        "very_good": 52
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 73,
+      "default_repeats": [
+        71,
+        73,
+        80
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 80,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 5,
+        "middle": 24,
+        "very_good": 51
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 79,
+      "default_repeats": [
+        80,
+        79,
+        70
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 80,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 5,
+        "middle": 38,
+        "very_good": 37
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 72,
+      "default_repeats": [
+        79,
+        67,
+        72
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 80,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 8,
+        "middle": 38,
+        "very_good": 34
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 71,
+      "default_repeats": [
+        71,
+        69,
+        79
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 80,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 10,
+        "middle": 34,
+        "very_good": 36
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 76,
+      "default_repeats": [
+        76,
+        78,
+        71
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 2,
+        "middle": 23,
+        "very_good": 54
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 73,
+      "default_repeats": [
+        79,
+        70,
+        73
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 5,
+        "middle": 19,
+        "very_good": 55
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 80,
+      "default_repeats": [
+        80,
+        77,
+        80
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 29,
+        "very_good": 50
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 76,
+      "default_repeats": [
+        76,
+        72,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 3,
+        "middle": 19,
+        "very_good": 59
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 71,
+      "default_repeats": [
+        71,
+        69,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 22,
+        "very_good": 59
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 76,
+      "default_repeats": [
+        61,
+        79,
+        76
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 68,
+      "default_repeats": [
+        79,
+        63,
+        68
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 77,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 16,
+        "middle": 21,
+        "very_good": 40
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "default_median": 80,
+      "default_repeats": [
+        80,
+        80,
+        75
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 77,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 14,
+        "middle": 26,
+        "very_good": 37
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "default_median": 80,
+      "default_repeats": [
+        80,
+        80,
+        77
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 74,
+      "zero_recipes": 1,
+      "bands": {
+        "passing": 10,
+        "middle": 27,
+        "very_good": 37
+      },
+      "missing_bands": [],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "default_median": 75,
+      "default_repeats": [
+        75,
+        76,
+        1
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 3,
+        "very_good": 78
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 80,
+      "default_repeats": [
+        80,
+        80,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 80
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 79,
+      "default_repeats": [
+        80,
+        75,
+        79
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 79
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 78,
+      "default_repeats": [
+        80,
+        69,
+        78
+      ],
+      "default_passed": true
+    }
+  ],
+  "minimum_passing_requirement_met": true,
+  "ranking_requirement_met": false,
+  "independent_evaluation_predicates_pass": false,
+  "default_passed_cases": 26,
+  "default_failed_cases": [
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 17,
+      "zero_recipes": 27,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "missing_bands": [
+        "very_good"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 1,
+      "default_repeats": [
+        0,
+        68,
+        1
+      ],
+      "default_passed": false
+    }
+  ],
+  "missing_band_cases": [
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 17,
+      "zero_recipes": 27,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "missing_bands": [
+        "very_good"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 1,
+      "default_repeats": [
+        0,
+        68,
+        1
+      ],
+      "default_passed": false
+    },
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 13,
+      "zero_recipes": 28,
+      "bands": {
+        "passing": 8,
+        "middle": 5,
+        "very_good": 0
+      },
+      "missing_bands": [
+        "very_good"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "default_median": 57,
+      "default_repeats": [
+        54,
+        69,
+        57
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 79,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 29,
+        "very_good": 50
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "default_median": 76,
+      "default_repeats": [
+        76,
+        72,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 22,
+        "very_good": 59
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 76,
+      "default_repeats": [
+        61,
+        79,
+        76
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 68,
+      "default_repeats": [
+        79,
+        63,
+        68
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 3,
+        "very_good": 78
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 80,
+      "default_repeats": [
+        80,
+        80,
+        78
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 80
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 79,
+      "default_repeats": [
+        80,
+        75,
+        79
+      ],
+      "default_passed": true
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "passing_recipes": 81,
+      "zero_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 79
+      },
+      "missing_bands": [
+        "passing"
+      ],
+      "admission_default": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "default_median": 78,
+      "default_repeats": [
+        80,
+        69,
+        78
+      ],
+      "default_passed": true
+    }
+  ],
+  "top_region_cross_family_reversals": [],
+  "universal_exact_best_recipes": [],
+  "universal_near_best_recipes": []
+}

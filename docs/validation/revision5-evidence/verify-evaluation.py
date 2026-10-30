@@ -36,6 +36,8 @@ def main():
     assert admission['complete'] and admission['owned_server_stopped']
     assert manifest['binary_sha256'] == admission['binary_sha256'] == protocol['binary_sha256']
     assert manifest['freeze'] == admission['freeze']
+    assert manifest['freeze']['source_commit'] == protocol['source_commit']
+    assert manifest['freeze']['metadata']['engine_fingerprint'] == protocol['source_fingerprint']
     assert plan['starts'] == protocol['evaluation_starts'] and len(plan['starts']) == 3
     assert not set(protocol['forbidden_start_seeds']).intersection(value for starts in plan['starts'] for value in starts)
     selected = admission['selected_maps']

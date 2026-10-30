@@ -57,6 +57,8 @@ def main():
         identity = (row['family'], row['map_seed'])
         assert identity not in seen
         seen.add(identity)
+        if plan['phase'] == 'admission':
+            assert identity not in {(item['family'], item['seed']) for item in plan['forbidden_map_ids']}
         assert 0 <= row['started_ms'] < row['finished_ms']
         assert math.isclose(row['finished_ms'] - row['started_ms'], row['request_ms'], abs_tol=1e-5)
         timing_events.extend([(row['started_ms'], 1), (row['finished_ms'], -1)])
