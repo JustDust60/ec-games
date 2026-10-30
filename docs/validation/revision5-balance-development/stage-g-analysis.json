@@ -1,0 +1,1178 @@
+{
+  "scope": "Development capacitycomparison, not menu or ranking acceptance",
+  "results": [
+    {
+      "arm": "g64",
+      "passing": 6,
+      "cases": [
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 1,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 45,
+              "best_arrivals": 69,
+              "final_arrivals": 68
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 2,
+              "final_arrivals": 1
+            }
+          ],
+          "request_ms": 358.89558296184987
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 1,
+              "final_arrivals": 1
+            }
+          ],
+          "request_ms": 667.4592079943977
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 22,
+              "best_arrivals": 80,
+              "final_arrivals": 79
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 29,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 48,
+              "best_arrivals": 71,
+              "final_arrivals": 71
+            }
+          ],
+          "request_ms": 268.0692499852739
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 18,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 21,
+              "final_arrivals": 18
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 22,
+              "final_arrivals": 18
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 6,
+              "final_arrivals": 5
+            }
+          ],
+          "request_ms": 623.0684169568121
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 57,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 42,
+              "best_arrivals": 66,
+              "final_arrivals": 64
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 7,
+              "final_arrivals": 7
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 32,
+              "best_arrivals": 68,
+              "final_arrivals": 57
+            }
+          ],
+          "request_ms": 484.67958299443126
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 69,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 12,
+              "best_arrivals": 79,
+              "final_arrivals": 77
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 11,
+              "best_arrivals": 77,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 509.39891702728346
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 2,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 3,
+              "final_arrivals": 1
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 5,
+              "final_arrivals": 2
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 26,
+              "best_arrivals": 78,
+              "final_arrivals": 73
+            }
+          ],
+          "request_ms": 218.48437504377216
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 9,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 10,
+              "best_arrivals": 80,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 8,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            }
+          ],
+          "request_ms": 378.15787497675046
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 230.63175001880154
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 69,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 18,
+              "best_arrivals": 76,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 13,
+              "best_arrivals": 78,
+              "final_arrivals": 63
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 18,
+              "best_arrivals": 79,
+              "final_arrivals": 73
+            }
+          ],
+          "request_ms": 380.7204999611713
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 13,
+              "best_arrivals": 73,
+              "final_arrivals": 66
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 482.37716604489833
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 65,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 53,
+              "best_arrivals": 64,
+              "final_arrivals": 57
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 33,
+              "best_arrivals": 70,
+              "final_arrivals": 65
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 33,
+              "best_arrivals": 73,
+              "final_arrivals": 66
+            }
+          ],
+          "request_ms": 493.75529104145244
+        }
+      ],
+      "max_request_ms": 667.4592079943977
+    },
+    {
+      "arm": "g96",
+      "passing": 10,
+      "cases": [
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 73,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 57,
+              "best_arrivals": 73,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 34,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 496.5282499906607
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 17,
+              "best_arrivals": 57,
+              "final_arrivals": 54
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 23,
+              "best_arrivals": 67,
+              "final_arrivals": 65
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 956.7583749885671
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 74,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 23,
+              "best_arrivals": 80,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 28,
+              "best_arrivals": 80,
+              "final_arrivals": 76
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 31,
+              "best_arrivals": 79,
+              "final_arrivals": 74
+            }
+          ],
+          "request_ms": 373.2388750067912
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 10,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 10,
+              "final_arrivals": 5
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 13,
+              "final_arrivals": 10
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 68,
+              "best_arrivals": 61,
+              "final_arrivals": 59
+            }
+          ],
+          "request_ms": 1027.9694579658099
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 49,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 75,
+              "best_arrivals": 49,
+              "final_arrivals": 49
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 54,
+              "best_arrivals": 67,
+              "final_arrivals": 65
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 2,
+              "final_arrivals": 1
+            }
+          ],
+          "request_ms": 709.6427919459529
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 68,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 12,
+              "best_arrivals": 77,
+              "final_arrivals": 70
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 11,
+              "best_arrivals": 75,
+              "final_arrivals": 68
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 728.5658330074511
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 78,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 14,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 23,
+              "best_arrivals": 80,
+              "final_arrivals": 77
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 32,
+              "best_arrivals": 79,
+              "final_arrivals": 78
+            }
+          ],
+          "request_ms": 336.2700410070829
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 7,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 6,
+              "best_arrivals": 80,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 8,
+              "best_arrivals": 79,
+              "final_arrivals": 72
+            }
+          ],
+          "request_ms": 543.4110419591889
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 360.8976249815896
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 64,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 20,
+              "best_arrivals": 76,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 18,
+              "best_arrivals": 75,
+              "final_arrivals": 64
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 20,
+              "best_arrivals": 78,
+              "final_arrivals": 63
+            }
+          ],
+          "request_ms": 598.0744170374237
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 78,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 14,
+              "best_arrivals": 77,
+              "final_arrivals": 68
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 16,
+              "best_arrivals": 80,
+              "final_arrivals": 79
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 11,
+              "best_arrivals": 80,
+              "final_arrivals": 78
+            }
+          ],
+          "request_ms": 710.715374967549
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 65,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 46,
+              "best_arrivals": 74,
+              "final_arrivals": 65
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 57,
+              "best_arrivals": 69,
+              "final_arrivals": 57
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 36,
+              "best_arrivals": 78,
+              "final_arrivals": 71
+            }
+          ],
+          "request_ms": 711.4741670084186
+        }
+      ],
+      "max_request_ms": 1027.9694579658099
+    },
+    {
+      "arm": "g128",
+      "passing": 11,
+      "cases": [
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 73,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 46,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 28,
+              "best_arrivals": 75,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 69,
+              "best_arrivals": 76,
+              "final_arrivals": 71
+            }
+          ],
+          "request_ms": 789.6178329829127
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 36,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 63,
+              "best_arrivals": 54,
+              "final_arrivals": 36
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 41,
+              "best_arrivals": 73,
+              "final_arrivals": 61
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 66,
+              "best_arrivals": 42,
+              "final_arrivals": 25
+            }
+          ],
+          "request_ms": 1330.6616669869982
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 78,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 57,
+              "best_arrivals": 80,
+              "final_arrivals": 79
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 19,
+              "best_arrivals": 79,
+              "final_arrivals": 77
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 22,
+              "best_arrivals": 80,
+              "final_arrivals": 78
+            }
+          ],
+          "request_ms": 478.81524998228997
+        },
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 37,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 87,
+              "best_arrivals": 55,
+              "final_arrivals": 53
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 121,
+              "best_arrivals": 40,
+              "final_arrivals": 35
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 77,
+              "best_arrivals": 55,
+              "final_arrivals": 37
+            }
+          ],
+          "request_ms": 1318.0998750030994
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 60,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 54,
+              "best_arrivals": 71,
+              "final_arrivals": 60
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 73,
+              "best_arrivals": 67,
+              "final_arrivals": 62
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 31,
+              "best_arrivals": 69,
+              "final_arrivals": 59
+            }
+          ],
+          "request_ms": 913.1929170107469
+        },
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 69,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 24,
+              "best_arrivals": 76,
+              "final_arrivals": 65
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 10,
+              "best_arrivals": 76,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 26,
+              "best_arrivals": 77,
+              "final_arrivals": 73
+            }
+          ],
+          "request_ms": 962.9302080138586
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 75,
+              "best_arrivals": 79,
+              "final_arrivals": 73
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 20,
+              "best_arrivals": 80,
+              "final_arrivals": 76
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 17,
+              "best_arrivals": 80,
+              "final_arrivals": 79
+            }
+          ],
+          "request_ms": 432.2474580258131
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 78,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 8,
+              "best_arrivals": 79,
+              "final_arrivals": 75
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 8,
+              "best_arrivals": 80,
+              "final_arrivals": 79
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 8,
+              "best_arrivals": 80,
+              "final_arrivals": 78
+            }
+          ],
+          "request_ms": 719.7569999843836
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 482.2454999666661
+        },
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 71,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 21,
+              "best_arrivals": 79,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 19,
+              "best_arrivals": 80,
+              "final_arrivals": 71
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 16,
+              "best_arrivals": 77,
+              "final_arrivals": 73
+            }
+          ],
+          "request_ms": 758.6158749763854
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 69,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 16,
+              "best_arrivals": 80,
+              "final_arrivals": 80
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 10,
+              "best_arrivals": 75,
+              "final_arrivals": 69
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": null,
+              "best_arrivals": 0,
+              "final_arrivals": 0
+            }
+          ],
+          "request_ms": 937.8660829970613
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 67,
+          "repeats": [
+            {
+              "repeat": 0,
+              "first_passing_generation": 37,
+              "best_arrivals": 79,
+              "final_arrivals": 75
+            },
+            {
+              "repeat": 1,
+              "first_passing_generation": 26,
+              "best_arrivals": 74,
+              "final_arrivals": 67
+            },
+            {
+              "repeat": 2,
+              "first_passing_generation": 45,
+              "best_arrivals": 75,
+              "final_arrivals": 66
+            }
+          ],
+          "request_ms": 988.9884170261212
+        }
+      ],
+      "max_request_ms": 1330.6616669869982
+    }
+  ]
+}

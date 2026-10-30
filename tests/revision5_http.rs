@@ -432,7 +432,18 @@ async fn generated_map_evidence_contains_three_actual_solutions_for_every_allowe
     }
     let audit=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true})).await;
     assert_eq!(audit["accepted"], true);
+    assert_eq!(
+        audit["course"]["qualification"]["slow_feasible"], true,
+        "a presented level needs an actual slow resource-feasibility witness"
+    );
     let records = audit["evidence"]["recipes"].as_array().unwrap();
+    assert!(records.iter().any(|r| r["recipe"]["pace"] == 1
+        && r["repeats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|counts| counts.as_array().unwrap())
+            .any(|count| count.as_u64().unwrap() > 0)));
     let starts = audit["evidence"]["development_starts"].as_array().unwrap();
     for (index, seeds) in starts.iter().enumerate() {
         let passing = records
@@ -521,9 +532,14 @@ async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed
             "initial certificates must match the frozen engine"
         );
         let mut runs = vec![];
-        for team in benchmarks["teams"].as_array().unwrap() {
+        let state = call(&app, "GET", "/api/state", Value::Null).await;
+        for (index, team) in benchmarks["teams"].as_array().unwrap().iter().enumerate() {
             assert_eq!(team["certified"], true);
             assert_eq!(team["profile_matches_current"], true);
+            let certificate = &state["settings"]["courses"][index]["qualification"];
+            assert_eq!(certificate["slow_feasible"], true);
+            assert!(certificate["dead_ends"].as_u64().unwrap() >= 3);
+            assert!(certificate["physical_shortest"].as_u64().unwrap() <= 192);
             let passing = team["passing_recipes"].as_array().unwrap();
             assert!(passing.len() >= 3);
             if triplet == 0 {
@@ -588,4 +604,157 @@ async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed
         .unwrap()
         .iter()
         .all(|t| t["profile_matches_current"] == false));
+}
+
+#[tokio::test]
+async fn a_long_foraging_profile_uses_a_farther_generated_exit_without_replacing_its_maze() {
+    let app = router(AppState::memory());
+    let mut courses = vec![];
+    for generator in ["classic", "long_foraging"] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"foraging","seed":700003,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":generator,"inspect_only":true}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            body["course"]["qualification"]["generator_profile"],
+            generator
+        );
+        courses.push(body["course"].clone());
+    }
+    assert_eq!(courses[0]["walls"], courses[1]["walls"]);
+    assert_eq!(courses[0]["start"], courses[1]["start"]);
+    assert_ne!(courses[0]["target"], courses[1]["target"]);
+    assert!(
+        courses[1]["qualification"]["room_route"].as_u64().unwrap()
+            > courses[0]["qualification"]["room_route"].as_u64().unwrap()
+    );
+}
+
+#[tokio::test]
+async fn generated_passage_runes_charge_real_flights_without_replacing_the_long_maze() {
+    let app = router(AppState::memory());
+    let mut bodies = vec![];
+    for generator in ["long_foraging", "passage_runes"] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"foraging","seed":700003,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"generator":generator,"search":{"generations":16},"generation":1}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        bodies.push(
+            serde_json::from_slice::<Value>(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+        );
+    }
+    let plain = &bodies[0]["result"]["course"];
+    let runes = &bodies[1]["result"]["course"];
+    for field in ["walls", "start", "target", "food"] {
+        assert_eq!(plain[field], runes[field]);
+    }
+    assert_ne!(plain["runes"], runes["runes"]);
+    assert!(bodies[1]["replay"]["individuals"].as_array().unwrap().iter().any(|bat| {
+        let hunger=bat["hunger"].as_array().unwrap();
+        hunger.windows(2).any(|pair|pair[1].as_f64().unwrap()-pair[0].as_f64().unwrap()>2.0)
+    }),"visible passage runes must actually consume hunger beyond the1.9 ordinary two-cell decision");
+}
+
+#[tokio::test]
+async fn far_echo_energy_is_paid_and_reported_by_actual_two_cell_flights() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":2,"recipe":{"mutation":1,"selection":1,"echo":3,"pace":2},"search":{"generations":16},"generation":1}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert!((body["result"]["traits"]["echo_cost"].as_f64().unwrap() - 1.0).abs() < 1e-9);
+    assert!(
+        body["replay"]["individuals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|bat| {
+                let points = bat["points"].as_array().unwrap();
+                if points.len() < 2 {
+                    return false;
+                }
+                let stride = (0..2)
+                    .map(|axis| {
+                        (points[1][axis].as_i64().unwrap() - points[0][axis].as_i64().unwrap())
+                            .abs()
+                    })
+                    .max()
+                    .unwrap();
+                let hunger = bat["hunger"].as_array().unwrap();
+                stride == 2
+                    && (hunger[1].as_f64().unwrap() - hunger[0].as_f64().unwrap() - 2.5).abs()
+                        < 1e-6
+            }),
+        "a plain two-cell flight must pay1.0 echo +1.5 movement"
+    );
+}
+
+#[tokio::test]
+async fn a_deeper_seeded_castle_keeps_a_slow_recovery_budget() {
+    let app = router(AppState::memory());
+    let mut courses = vec![];
+    for _ in 0..2 {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"corridors","seed":700002,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":"deep_castle","inspect_only":true}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        let distance = body["course"]["qualification"]["physical_shortest"]
+            .as_u64()
+            .unwrap();
+        assert!(
+            distance > 107,
+            "the old107-step corridor is the retained reference"
+        );
+        assert!(
+            body["budgets"]["horizon"].as_u64().unwrap() - distance >= 32,
+            "slow flight needs genuine recovery slack"
+        );
+        courses.push(body["course"].clone());
+    }
+    assert_eq!(
+        courses[0], courses[1],
+        "seeded topology and exits must reproduce"
+    );
+}
+
+#[tokio::test]
+async fn branching_exit_depth_extends_the_same_seeded_castle_for_both_original_maps() {
+    let app = router(AppState::memory());
+    for seed in [2, 5] {
+        let mut courses = vec![];
+        for generator in ["passage_runes", "balanced_castle"] {
+            let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":seed,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":generator,"inspect_only":true}).to_string())).unwrap()).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
+            let body: Value = serde_json::from_slice(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap();
+            courses.push(body["course"].clone());
+        }
+        for field in ["walls", "start"] {
+            assert_eq!(courses[0][field], courses[1][field]);
+        }
+        assert_ne!(courses[0]["target"], courses[1]["target"]);
+        assert!(
+            courses[1]["qualification"]["room_route"].as_u64().unwrap()
+                > courses[0]["qualification"]["room_route"].as_u64().unwrap()
+        );
+    }
 }

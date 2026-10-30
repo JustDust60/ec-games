@@ -1,0 +1,70 @@
+{
+  "phase": "development",
+  "purpose": "CompletegradecheckBOTHoriginalbranchmaps for the singlegeneralbranchdepthrule; keepallmissingbands/failures, no mapreplacement",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "balanced_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "balanced_castle",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "balanced_castle",
+        "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1"
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 162
+  },
+  "candidate": {
+    "source_commit": "8f5f6faac87c4ba0f8092595a9dfb9d499f59a3c",
+    "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1",
+    "binary_sha256": "309db236f209d5a3fa52f7b68606f5d865c6af336a9a0280dfb6ea62925ed0a2",
+    "version": "db2-reactive-v5-balance-pilot4"
+  },
+  "outcomes_verified": false
+}

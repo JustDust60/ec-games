@@ -1,0 +1,88 @@
+{
+  "phase": "development",
+  "purpose": "Declared far-echo affordability ablation, same3 consumed corridors and3 consumed triplets; no thresholds changed",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "far_echo_1.0",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8"
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ],
+    [
+      100000049,
+      100000073,
+      100000081
+    ],
+    [
+      100000123,
+      100000127,
+      100000193
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "corridors",
+        "seed": 700003
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 18
+  },
+  "declared_echo3_cost": 1.0,
+  "outcomes_verified": false
+}

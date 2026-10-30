@@ -1,0 +1,563 @@
+{
+  "scope": "Development ablation: no profile is yet qualified or selected; all failures retained",
+  "results": [
+    {
+      "profile": "classic",
+      "passing": 12,
+      "scores": [
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            76,
+            80,
+            76
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 71,
+          "repeats": [
+            71,
+            69,
+            78
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 69,
+          "repeats": [
+            68,
+            69,
+            70
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 77,
+          "repeats": [
+            77,
+            78,
+            76
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 75,
+          "repeats": [
+            71,
+            80,
+            75
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 76,
+          "repeats": [
+            76,
+            78,
+            73
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 72,
+          "repeats": [
+            72,
+            72,
+            70
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            75
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            79,
+            78,
+            79
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            78
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 74,
+          "repeats": [
+            73,
+            75,
+            74
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 79,
+          "repeats": [
+            80,
+            79,
+            79
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "long_foraging",
+      "passing": 5,
+      "scores": [
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 8,
+          "repeats": [
+            1,
+            77,
+            8
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 76,
+          "repeats": [
+            70,
+            76,
+            78
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 9,
+          "repeats": [
+            48,
+            9,
+            3
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 75,
+          "repeats": [
+            75,
+            75,
+            79
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            15,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 1,
+          "repeats": [
+            1,
+            69,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            74,
+            76,
+            79
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 56,
+          "repeats": [
+            50,
+            56,
+            57
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 74,
+          "repeats": [
+            79,
+            74,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "passage_runes",
+      "passing": 5,
+      "scores": [
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 1,
+          "repeats": [
+            1,
+            79,
+            1
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 77,
+          "repeats": [
+            80,
+            75,
+            77
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 14,
+          "repeats": [
+            1,
+            56,
+            14
+          ]
+        },
+        {
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            80,
+            70,
+            59
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "seed": 700002,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            60,
+            74,
+            73
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 5,
+          "repeats": [
+            0,
+            66,
+            5
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 1,
+          "repeats": [
+            76,
+            0,
+            1
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 51,
+          "repeats": [
+            52,
+            51,
+            15
+          ]
+        },
+        {
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            73,
+            70,
+            80
+          ]
+        }
+      ]
+    }
+  ]
+}

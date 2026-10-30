@@ -1379,6 +1379,8 @@ async fn bats_settings(
 #[serde(deny_unknown_fields)]
 struct ExperimentRequest {
     controller: crate::bats_v4::ControllerKind,
+    #[serde(default)]
+    generator: crate::bats_v4::GeneratorProfile,
     family: String,
     seed: u32,
     recipe: crate::bats_v4::Recipe,
@@ -1423,7 +1425,8 @@ async fn bats_experiment(
             .is_some_and(|g| !(1..=request.search.generations).contains(&g))
         || (request.full_menu && !request.qualify)
         || (request.qualify
-            && (request.search != crate::bats_v4::SearchConfig::default()
+            && (request.generator != crate::bats_v4::SELECTED_GENERATOR
+                || request.search != crate::bats_v4::SearchConfig::default()
                 || request.hunger.as_deref() == Some("off")
                 || request.inspect_only))
     {
@@ -1439,7 +1442,7 @@ async fn bats_experiment(
         .await
         .map_err(|_| AppError::internal())?;
     let output=tokio::task::spawn_blocking(move || {
-        let mut course=crate::bats_v4::generate(request.seed,&request.family);
+        let mut course=crate::bats_v4::generate_profile(request.seed,&request.family,request.generator);
         course.hunger.enabled=request.hunger.as_deref()!=Some("off");
         course=crate::bats_v4::configured_course(&course,request.search);
         if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,request.full_menu,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"initial_bands_complete":crate::bats_maps::teacher_summary(&audit.map.evidence,0)["benchmarks"].as_array().is_some_and(|r|r.len()==3),"evidence":audit.map.evidence,"controller":crate::bats_v4::controller(request.controller),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION});}

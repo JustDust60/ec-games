@@ -11,11 +11,26 @@ use std::{
 pub(crate) const SEEDS: [u64; 3] = [314159, 271828, 161803];
 pub(crate) const DEMO_SEEDS: [u64; 3] = [42424242, 42424243, 42424244];
 pub(crate) const POPULATION: usize = 80;
-pub(crate) const GENERATIONS: usize = 64;
+pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5";
+pub(crate) const VERSION: &str = "db2-reactive-v5-2";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum GeneratorProfile {
+    Classic,
+    LongForaging,
+    PassageRunes,
+    DeepCastle,
+    BalancedCastle,
+}
+pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::BalancedCastle;
+impl Default for GeneratorProfile {
+    fn default() -> Self {
+        SELECTED_GENERATOR
+    }
+}
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct SearchConfig {
@@ -168,6 +183,9 @@ impl CourseSpec {
 }
 
 pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
+    generate_profile(seed, family, SELECTED_GENERATOR)
+}
+pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfile) -> CourseSpec {
     let salt = match family {
         "corridors" => 0x91,
         "branches" => 0x237,
@@ -182,7 +200,9 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
     let mut frontier = vec![random.index(rooms)];
     visited[frontier[0]] = true;
     while !frontier.is_empty() {
-        let pick = if family == "corridors" && random.index(10) < 8 {
+        let pick = if family == "corridors"
+            && (random.index(10) < 8 || profile == GeneratorProfile::DeepCastle)
+        {
             frontier.len() - 1
         } else {
             random.index(frontier.len())
@@ -268,16 +288,33 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
         .map(|row| row * cols + exit_col)
         .collect::<Vec<_>>();
     exits.sort_by_key(|&n| distance[n]);
-    let exit = if family == "corridors" {
+    let mut exit = if family == "corridors" {
         *exits
             .iter()
             .filter(|&&n| distance[n] <= 12)
             .next_back()
             .unwrap_or(&exits[0])
     } else if family == "branches" {
-        exits[0]
+        if profile == GeneratorProfile::BalancedCastle {
+            exits
+                .iter()
+                .copied()
+                .find(|&room| distance[room] > distance[exits[0]])
+                .unwrap_or(exits[0])
+        } else {
+            exits[0]
+        }
     } else {
-        exits[random.index(exits.len())]
+        // Consume the same draw so changing the exit does not replace the maze.
+        let classic = exits[random.index(exits.len())];
+        if profile == GeneratorProfile::Classic {
+            classic
+        } else {
+            (0..rooms)
+                .filter(|&room| room % cols >= 2 && distance[room] <= 12)
+                .max_by_key(|&room| (distance[room], room))
+                .unwrap_or(classic)
+        }
     };
     let mut path = vec![exit];
     while *path.last().unwrap() != start_room {
@@ -293,6 +330,7 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
     let connected = |a: usize, b: usize| graph[a].contains(&b);
     let door_half = if family == "branches" { 3 } else { 4 };
     let mut walls = vec![];
+    let mut passage_runes = vec![];
     for row in 0..rows {
         for col in 0..cols {
             let at = row * cols + col;
@@ -301,6 +339,11 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
                 let y = row as i32 * 20;
                 if connected(at, at + 1) {
                     let door = 7 + random.index(7) as i32;
+                    if path.windows(2).any(|edge| {
+                        (edge[0] == at && edge[1] == at + 1) || (edge[1] == at && edge[0] == at + 1)
+                    }) {
+                        passage_runes.push([x - 1, y + door - door_half + 1, 4, 2 * door_half - 2]);
+                    }
                     walls.push([x, y, 2, door - door_half]);
                     walls.push([x, y + door + door_half, 2, 20 - door - door_half]);
                 } else {
@@ -312,12 +355,48 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
                 let y = row as i32 * 20 + 19;
                 if connected(at, at + cols) {
                     let door = 7 + random.index(7) as i32;
+                    if path.windows(2).any(|edge| {
+                        (edge[0] == at && edge[1] == at + cols)
+                            || (edge[1] == at && edge[0] == at + cols)
+                    }) {
+                        passage_runes.push([x + door - door_half + 1, y - 1, 2 * door_half - 2, 4]);
+                    }
                     walls.push([x, y, door - door_half, 2]);
                     walls.push([x + door + door_half, y, 20 - door - door_half, 2]);
                 } else {
                     walls.push([x, y, 20, 2]);
                 }
             }
+        }
+    }
+    let mut physical_shortest = None;
+    if family == "corridors" && profile == GeneratorProfile::DeepCastle {
+        // Authoring only: these distances never enter the controller observations.
+        let physical = generator_distances(100, 80, center(start_room), &walls);
+        let goal_distance = |room| {
+            let p = center(room);
+            (p[1] - 4..=p[1] + 4)
+                .flat_map(|y| (p[0] - 4..=p[0] + 4).map(move |x| (x, y)))
+                .filter(|&(x, y)| (x - p[0]).pow(2) + (y - p[1]).pow(2) <= 16)
+                .map(|(x, y)| physical[(y * 101 + x) as usize])
+                .min()
+                .unwrap()
+        };
+        let choose = |right_only: bool| {
+            (0..rooms)
+                .filter(|&room| room != start_room && (!right_only || room % cols >= 2))
+                .map(|room| (room, goal_distance(room)))
+                .filter(|&(_, steps)| steps <= 160)
+                .max_by_key(|&(room, steps)| (steps, room))
+        };
+        if let Some((room, steps)) = choose(true).or_else(|| choose(false)) {
+            exit = room;
+            physical_shortest = Some(steps);
+            path = vec![exit];
+            while *path.last().unwrap() != start_room {
+                path.push(parent[*path.last().unwrap()]);
+            }
+            path.reverse();
         }
     }
     let mut food = vec![];
@@ -370,6 +449,16 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
             }
         }
     }
+    if family == "foraging"
+        && matches!(
+            profile,
+            GeneratorProfile::PassageRunes
+                | GeneratorProfile::DeepCastle
+                | GeneratorProfile::BalancedCastle
+        )
+    {
+        runes = passage_runes;
+    }
     food.sort_by_key(|f| f.position);
     food.dedup_by_key(|f| f.position);
     let dead_ends = graph
@@ -382,7 +471,7 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
         id: format!("{family}-{seed}"),
         family: family.into(),
         seed,
-        qualification: json!({"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
+        qualification: json!({"generator_profile":profile,"physical_shortest":physical_shortest,"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
         width: 100,
         height: 80,
         start: center(start_room),
@@ -394,6 +483,33 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
         hunger: normal_hunger(),
         target_arrivals: 30,
     }
+}
+
+fn generator_distances(width: i32, height: i32, start: [i32; 2], walls: &[[i32; 4]]) -> Vec<u16> {
+    let index = |p: [i32; 2]| (p[1] * (width + 1) + p[0]) as usize;
+    let mut blocked = vec![false; ((width + 1) * (height + 1)) as usize];
+    for y in 0..=height {
+        for x in 0..=width {
+            blocked[index([x, y])] = walls.iter().any(|r| in_rect([x, y], r));
+        }
+    }
+    let mut distances = vec![u16::MAX; blocked.len()];
+    distances[index(start)] = 0;
+    let mut queue = VecDeque::from([start]);
+    while let Some(p) = queue.pop_front() {
+        for direction in DIRS {
+            let q = [p[0] + direction[0], p[1] + direction[1]];
+            if q[0] < 0 || q[1] < 0 || q[0] > width || q[1] > height {
+                continue;
+            }
+            let i = index(q);
+            if !blocked[i] && distances[i] == u16::MAX {
+                distances[i] = distances[index(p)] + 1;
+                queue.push_back(q);
+            }
+        }
+    }
+    distances
 }
 
 pub(crate) fn normal_hunger() -> HungerRules {

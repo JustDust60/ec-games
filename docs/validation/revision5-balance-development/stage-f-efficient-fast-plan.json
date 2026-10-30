@@ -1,0 +1,88 @@
+{
+  "phase": "development",
+  "purpose": "Targeted missing control: efficient fast sensing after deep-corridor capability failure; unchanged model/budgets/costs",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "efficient_fast",
+      "request": {
+        "controller": "recurrent",
+        "generator": "deep_castle"
+      },
+      "expect": {
+        "engine_fingerprint": "4a4d2cfdfbbd949cf78c38c9f3c368c35e783af82103255bae5440c0272d90e0",
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000049,
+      100000073,
+      100000081
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "corridors",
+        "seed": 700003
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        1,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        2
+      ],
+      [
+        1,
+        2,
+        1,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 12
+  },
+  "outcomes_verified": false
+}

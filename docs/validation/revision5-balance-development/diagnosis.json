@@ -1,0 +1,348 @@
+{
+  "scope": "Read-only mechanical diagnosis of failed frozen evaluation; now development evidence, not new holdout. Witness path is diagnostic only and never supplied to controllers.",
+  "source_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+  "maps": [
+    {
+      "id": "branches-700001",
+      "room_route": 3,
+      "edges": 19,
+      "shortest_unit_steps": 46,
+      "slow_horizon_slack": 146,
+      "foods": 2,
+      "runes": 2,
+      "shortest_route_rune_cells": 11,
+      "shortest_route_food_pickups": 0,
+      "slow_echo1_shortest_witness_peak_hunger": 59.6,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 68,
+      "at_least75": 69,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 77,
+          "2": 67,
+          "3": 62
+        },
+        "selection": {
+          "1": 71,
+          "2": 70,
+          "3": 61
+        },
+        "echo": {
+          "1": 67,
+          "2": 68,
+          "3": 70
+        },
+        "pace": {
+          "1": 68,
+          "2": 64,
+          "3": 72
+        }
+      }
+    },
+    {
+      "id": "branches-700002",
+      "room_route": 5,
+      "edges": 19,
+      "shortest_unit_steps": 68,
+      "slow_horizon_slack": 124,
+      "foods": 2,
+      "runes": 2,
+      "shortest_route_rune_cells": 0,
+      "shortest_route_food_pickups": 0,
+      "slow_echo1_shortest_witness_peak_hunger": 50.8,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 62,
+      "at_least75": 47,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 76,
+          "2": 59,
+          "3": 54
+        },
+        "selection": {
+          "1": 68,
+          "2": 62,
+          "3": 56
+        },
+        "echo": {
+          "1": 58,
+          "2": 60,
+          "3": 69
+        },
+        "pace": {
+          "1": 62,
+          "2": 60,
+          "3": 62
+        }
+      }
+    },
+    {
+      "id": "branches-700003",
+      "room_route": 3,
+      "edges": 19,
+      "shortest_unit_steps": 36,
+      "slow_horizon_slack": 156,
+      "foods": 2,
+      "runes": 2,
+      "shortest_route_rune_cells": 2,
+      "shortest_route_food_pickups": 0,
+      "slow_echo1_shortest_witness_peak_hunger": 35.6,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 69,
+      "at_least75": 74,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 78,
+          "2": 66,
+          "3": 63
+        },
+        "selection": {
+          "1": 71,
+          "2": 71,
+          "3": 65
+        },
+        "echo": {
+          "1": 65,
+          "2": 67,
+          "3": 73
+        },
+        "pace": {
+          "1": 64,
+          "2": 69,
+          "3": 72
+        }
+      }
+    },
+    {
+      "id": "corridors-700001",
+      "room_route": 11,
+      "edges": 19,
+      "shortest_unit_steps": 138,
+      "slow_horizon_slack": 54,
+      "foods": 5,
+      "runes": 0,
+      "shortest_route_rune_cells": 0,
+      "shortest_route_food_pickups": 0,
+      "slow_echo1_shortest_witness_peak_hunger": 92.8,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 4,
+      "at_least75": 0,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 0,
+          "2": 18,
+          "3": 7
+        },
+        "selection": {
+          "1": 1,
+          "2": 17,
+          "3": 16
+        },
+        "echo": {
+          "1": 0,
+          "2": 16,
+          "3": 22
+        },
+        "pace": {
+          "1": 4,
+          "2": 12,
+          "3": 0
+        }
+      }
+    },
+    {
+      "id": "corridors-700002",
+      "room_route": 8,
+      "edges": 19,
+      "shortest_unit_steps": 107,
+      "slow_horizon_slack": 85,
+      "foods": 4,
+      "runes": 0,
+      "shortest_route_rune_cells": 0,
+      "shortest_route_food_pickups": 1,
+      "slow_echo1_shortest_witness_peak_hunger": 50.2,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 52,
+      "at_least75": 15,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 64,
+          "2": 53,
+          "3": 43
+        },
+        "selection": {
+          "1": 54,
+          "2": 55,
+          "3": 43
+        },
+        "echo": {
+          "1": 32,
+          "2": 51,
+          "3": 65
+        },
+        "pace": {
+          "1": 53,
+          "2": 46,
+          "3": 54
+        }
+      }
+    },
+    {
+      "id": "corridors-700003",
+      "room_route": 8,
+      "edges": 19,
+      "shortest_unit_steps": 125,
+      "slow_horizon_slack": 67,
+      "foods": 4,
+      "runes": 0,
+      "shortest_route_rune_cells": 0,
+      "shortest_route_food_pickups": 1,
+      "slow_echo1_shortest_witness_peak_hunger": 64.8,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 21,
+      "at_least75": 0,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 1,
+          "2": 22,
+          "3": 21
+        },
+        "selection": {
+          "1": 1,
+          "2": 32,
+          "3": 24
+        },
+        "echo": {
+          "1": 0,
+          "2": 23,
+          "3": 40
+        },
+        "pace": {
+          "1": 27,
+          "2": 26,
+          "3": 6
+        }
+      }
+    },
+    {
+      "id": "foraging-700001",
+      "room_route": 4,
+      "edges": 21,
+      "shortest_unit_steps": 56,
+      "slow_horizon_slack": 136,
+      "foods": 4,
+      "runes": 2,
+      "shortest_route_rune_cells": 14,
+      "shortest_route_food_pickups": 0,
+      "slow_echo1_shortest_witness_peak_hunger": 71.6,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 73,
+      "at_least75": 100,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 79,
+          "2": 70,
+          "3": 65
+        },
+        "selection": {
+          "1": 73,
+          "2": 74,
+          "3": 67
+        },
+        "echo": {
+          "1": 66,
+          "2": 73,
+          "3": 75
+        },
+        "pace": {
+          "1": 70,
+          "2": 70,
+          "3": 74
+        }
+      }
+    },
+    {
+      "id": "foraging-700002",
+      "room_route": 7,
+      "edges": 21,
+      "shortest_unit_steps": 96,
+      "slow_horizon_slack": 96,
+      "foods": 4,
+      "runes": 4,
+      "shortest_route_rune_cells": 21,
+      "shortest_route_food_pickups": 1,
+      "slow_echo1_shortest_witness_peak_hunger": 85.6,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 63,
+      "at_least75": 42,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 74,
+          "2": 56,
+          "3": 50
+        },
+        "selection": {
+          "1": 69,
+          "2": 64,
+          "3": 50
+        },
+        "echo": {
+          "1": 44,
+          "2": 63,
+          "3": 69
+        },
+        "pace": {
+          "1": 65,
+          "2": 64,
+          "3": 62
+        }
+      }
+    },
+    {
+      "id": "foraging-700003",
+      "room_route": 4,
+      "edges": 20,
+      "shortest_unit_steps": 64,
+      "slow_horizon_slack": 128,
+      "foods": 5,
+      "runes": 1,
+      "shortest_route_rune_cells": 13,
+      "shortest_route_food_pickups": 1,
+      "slow_echo1_shortest_witness_peak_hunger": 58.2,
+      "slow_echo1_shortest_witness_feasible": true,
+      "median_score": 77,
+      "at_least75": 167,
+      "total": 243,
+      "marginal_medians": {
+        "mutation": {
+          "1": 80,
+          "2": 75,
+          "3": 74
+        },
+        "selection": {
+          "1": 78,
+          "2": 77,
+          "3": 74
+        },
+        "echo": {
+          "1": 75,
+          "2": 78,
+          "3": 76
+        },
+        "pace": {
+          "1": 76,
+          "2": 77,
+          "3": 77
+        }
+      }
+    }
+  ]
+}

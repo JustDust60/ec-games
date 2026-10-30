@@ -1,5 +1,6 @@
 # Frozen revision 5 starter pool
 
+Status: the checked offered-profile promises below remain historical evidence. The frozen independent ranking gate failed, so release acceptance is not established. The active engineering follow-up is in [the balance plan](revision5-balance-development/plan.md); new pilots are development only.
 The [derived bundle](../../assets/bats/qualified-pool.json) contains 12 freshly certified generated maps for the frozen `db2-reactive-v5` engine, fingerprint `452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027`. Its SHA-256 is `9633b753a87949ed83b865bfaf5c3d0069f5140b7f56419b2e3b6f70d6549b08` and its size is 87,561 bytes. The six initial assignments retain their original identities and geometry; the other six resident maps support immediate future-run replacement. Genuine preparation continues beyond this bounded resident inventory.
 
 The selected profile is a four-state recurrent controller with 57 actual inherited connection values, 64 generations, 192 flight decisions, finite hunger 180, mutation floors[0.05,0.5,1.0], and zero pose spread. All repeats contain 80 genuinely evolved bats. Counts remain raw and the result is the median of three real repeats.

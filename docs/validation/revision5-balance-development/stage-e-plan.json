@@ -1,0 +1,119 @@
+{
+  "phase": "development",
+  "purpose": "Declared corridor topology/exit ablation after972case failure; notheldout. Preserve>=32slowdecision slack bytargetdistance cap160 at horizon192. Originalcosts unchanged.",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "passage_runes",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "passage_runes",
+        "engine_fingerprint": "4a4d2cfdfbbd949cf78c38c9f3c368c35e783af82103255bae5440c0272d90e0"
+      }
+    },
+    {
+      "id": "deep_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "deep_castle"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "deep_castle",
+        "engine_fingerprint": "4a4d2cfdfbbd949cf78c38c9f3c368c35e783af82103255bae5440c0272d90e0"
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000049,
+      100000073,
+      100000081
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "corridors",
+        "seed": 700003
+      },
+      {
+        "family": "corridors",
+        "seed": 100
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        2,
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 30
+  },
+  "geometry_precheck": {
+    "cheap_slow_shortest_route_max_steps": 160,
+    "flight_horizon": 192,
+    "minimum_decision_slack": 32,
+    "report_actual_hunger_peak": true
+  },
+  "outcomes_verified": false,
+  "candidate": {
+    "source_commit": "fa2b5fbe04c2f3df5f9b41c4882d57218f37775c",
+    "engine_fingerprint": "4a4d2cfdfbbd949cf78c38c9f3c368c35e783af82103255bae5440c0272d90e0",
+    "binary_sha256": "8f6685fc66ce68e6fb352239e269d0a53ac63228334887bd97bfc73f3d541d4f",
+    "version": "db2-reactive-v5-balance-pilot3"
+  }
+}

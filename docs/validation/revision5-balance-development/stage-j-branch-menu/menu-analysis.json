@@ -1,0 +1,350 @@
+{
+  "phase": "development",
+  "binary_sha256": "309db236f209d5a3fa52f7b68606f5d865c6af336a9a0280dfb6ea62925ed0a2",
+  "outcomes_verified": false,
+  "scope": "Descriptive finite measured menus; benchmarks are teacher-only and not native certificates.",
+  "records": 162,
+  "cases": [
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 2,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "recipes": 81,
+      "passing_recipes": 33,
+      "bands": {
+        "passing": 11,
+        "middle": 13,
+        "very_good": 9
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 37,
+          "repeats": [
+            35,
+            37,
+            46
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            54,
+            40,
+            74
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            76,
+            61,
+            79
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 13,
+      "median_gain": 13,
+      "improved_by_at_least_ten": 41,
+      "median_calculation_ms": 448.327333,
+      "maximum_calculation_ms": 1121.8587499999999,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 29.703703703703702,
+            "passing": 13,
+            "best": 76
+          },
+          "2": {
+            "mean_median": 23.59259259259259,
+            "passing": 12,
+            "best": 73
+          },
+          "3": {
+            "mean_median": 18.74074074074074,
+            "passing": 8,
+            "best": 59
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 19.296296296296298,
+            "passing": 8,
+            "best": 73
+          },
+          "2": {
+            "mean_median": 25.814814814814813,
+            "passing": 12,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 26.925925925925927,
+            "passing": 13,
+            "best": 67
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 19.62962962962963,
+            "passing": 9,
+            "best": 69
+          },
+          "2": {
+            "mean_median": 43.666666666666664,
+            "passing": 21,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 8.74074074074074,
+            "passing": 3,
+            "best": 69
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 22.59259259259259,
+            "passing": 11,
+            "best": 73
+          },
+          "2": {
+            "mean_median": 32,
+            "passing": 14,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 17.444444444444443,
+            "passing": 8,
+            "best": 69
+          }
+        }
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 5,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "recipes": 81,
+      "passing_recipes": 62,
+      "bands": {
+        "passing": 8,
+        "middle": 29,
+        "very_good": 25
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 37,
+          "repeats": [
+            45,
+            31,
+            37
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 54,
+          "repeats": [
+            54,
+            0,
+            64
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            75,
+            80,
+            79
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 56,
+      "median_gain": 56,
+      "improved_by_at_least_ten": 64,
+      "median_calculation_ms": 448.17475,
+      "maximum_calculation_ms": 1188.627917,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 49.629629629629626,
+            "passing": 19,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 50.96296296296296,
+            "passing": 23,
+            "best": 73
+          },
+          "3": {
+            "mean_median": 38.25925925925926,
+            "passing": 20,
+            "best": 67
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 39,
+            "passing": 16,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 53.96296296296296,
+            "passing": 24,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 45.888888888888886,
+            "passing": 22,
+            "best": 79
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 27.51851851851852,
+            "passing": 14,
+            "best": 75
+          },
+          "2": {
+            "mean_median": 45.925925925925924,
+            "passing": 21,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 65.4074074074074,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 51.51851851851852,
+            "passing": 22,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 44.18518518518518,
+            "passing": 19,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 43.148148148148145,
+            "passing": 21,
+            "best": 78
+          }
+        }
+      }
+    }
+  ],
+  "matched_near_best_reversals": {
+    "balanced_castle:(314159, 271828, 161803):mutation": null,
+    "balanced_castle:(314159, 271828, 161803):selection": null,
+    "balanced_castle:(314159, 271828, 161803):echo": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 2,
+          "left": 71,
+          "right": 0,
+          "case_best": 76
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 5,
+          "left": 1,
+          "right": 79,
+          "case_best": 79
+        }
+      ]
+    },
+    "balanced_castle:(314159, 271828, 161803):pace": null
+  }
+}

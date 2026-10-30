@@ -1,0 +1,99 @@
+{
+  "records": 12,
+  "cases": [
+    {
+      "arm": "passage_runes",
+      "family": "branches",
+      "seed": 2,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 3,
+      "bands": {
+        "passing": 1,
+        "middle": 0,
+        "very_good": 2
+      },
+      "best": 73,
+      "median_request_ms": 388.5653340257704,
+      "maximum_request_ms": 731.0532499686815,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes",
+      "family": "branches",
+      "seed": 5,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 1
+      },
+      "best": 70,
+      "median_request_ms": 306.5440840437077,
+      "maximum_request_ms": 742.4473750288598,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 2,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 0
+      },
+      "best": 57,
+      "median_request_ms": 449.1709590074606,
+      "maximum_request_ms": 1089.70287500415,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 5,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 1,
+      "passing_recipes": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 0
+      },
+      "best": 60,
+      "median_request_ms": 425.17020902596414,
+      "maximum_request_ms": 997.5531669915654,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}

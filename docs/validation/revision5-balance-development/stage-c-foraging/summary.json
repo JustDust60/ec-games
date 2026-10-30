@@ -1,0 +1,76 @@
+{
+  "records": 9,
+  "cases": [
+    {
+      "arm": "far_echo_0.7",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 3
+      },
+      "best": 80,
+      "median_request_ms": 371.7770839575678,
+      "maximum_request_ms": 385.29674999881536,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "far_echo_0.7",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 3
+      },
+      "best": 78,
+      "median_request_ms": 492.6962500321679,
+      "maximum_request_ms": 505.5748340091668,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "far_echo_0.7",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 3,
+      "complete_menu": false,
+      "zero": 0,
+      "passing_recipes": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 2
+      },
+      "best": 77,
+      "median_request_ms": 487.48637503013015,
+      "maximum_request_ms": 580.1105419523083,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}

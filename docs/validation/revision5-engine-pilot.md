@@ -1,5 +1,6 @@
 # Revision 5 engine development pilot
 
+Status: the checked offered-profile promises below remain historical evidence. The frozen independent ranking gate failed, so release acceptance is not established. The active engineering follow-up is in [the balance plan](revision5-balance-development/plan.md); new pilots are development only.
 This is development evidence, not a frozen controller, initial certificate, held-out result or teacher acceptance. The live application is unchanged.
 
 ## Slice 1: independent flight and search budgets

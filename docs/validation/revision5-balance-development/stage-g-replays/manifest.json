@@ -1,0 +1,138 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T19:50:25.081183+00:00",
+  "plan": {
+    "phase": "development",
+    "purpose": "Actual same-map/search-budget replays of fixed failing and resource-recovery recipes; compare corresponding repeat0, never inject a route",
+    "candidate": {
+      "source_commit": "ea11a89134d6becec357736f618fa24bd0a8b5d0",
+      "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+      "binary_sha256": "16fdfe26d5e33a68fc2c2b6e8fc72aa87f1f58d27ff0af243070aa58ee3adbba"
+    },
+    "cases": [
+      {
+        "id": "g64-corridors-700001-1132",
+        "request": {
+          "controller": "recurrent",
+          "generator": "passage_runes",
+          "search": {
+            "generations": 64
+          },
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          0,
+          68,
+          1
+        ]
+      },
+      {
+        "id": "g128-corridors-700001-1132",
+        "request": {
+          "controller": "recurrent",
+          "generator": "passage_runes",
+          "search": {
+            "generations": 128
+          },
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          80,
+          73,
+          71
+        ]
+      },
+      {
+        "id": "g64-foraging-700001-1132",
+        "request": {
+          "controller": "recurrent",
+          "generator": "passage_runes",
+          "search": {
+            "generations": 64
+          },
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          1,
+          2,
+          73
+        ]
+      },
+      {
+        "id": "g128-foraging-700001-1132",
+        "request": {
+          "controller": "recurrent",
+          "generator": "passage_runes",
+          "search": {
+            "generations": 128
+          },
+          "family": "foraging",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          73,
+          76,
+          79
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "7e7b7b1350e817598be75641fa735c8c897b4df38bab1956554a753bf01155d6",
+  "binary_sha256": "16fdfe26d5e33a68fc2c2b6e8fc72aa87f1f58d27ff0af243070aa58ee3adbba",
+  "client_sha256": "3dc6df6c32e2f4ec219ed02f5ec00dd52df82ba94000ec130b3a3f29925c0be6",
+  "complete": true,
+  "completed_records": 4,
+  "outcomes_verified": false,
+  "owned_server_stopped": true
+}

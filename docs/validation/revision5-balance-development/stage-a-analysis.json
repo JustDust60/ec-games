@@ -1,0 +1,235 @@
+{
+  "scope": "Development; eight-state candidate not selected: worse hard-corridor robustness and unchanged easy-forage ceiling",
+  "results": [
+    {
+      "controller": "recurrent",
+      "passing": 10,
+      "max_request_ms": 672.8280410170555,
+      "cases": [
+        {
+          "id": "corridors-700001-1132",
+          "median": 70,
+          "repeats": [
+            75,
+            0,
+            70
+          ]
+        },
+        {
+          "id": "corridors-700001-1111",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "corridors-700001-3132",
+          "median": 8,
+          "repeats": [
+            8,
+            24,
+            1
+          ]
+        },
+        {
+          "id": "corridors-700001-1121",
+          "median": 70,
+          "repeats": [
+            70,
+            71,
+            10
+          ]
+        },
+        {
+          "id": "foraging-700003-1132",
+          "median": 79,
+          "repeats": [
+            79,
+            78,
+            79
+          ]
+        },
+        {
+          "id": "foraging-700003-1111",
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            78
+          ]
+        },
+        {
+          "id": "foraging-700003-3132",
+          "median": 74,
+          "repeats": [
+            73,
+            75,
+            74
+          ]
+        },
+        {
+          "id": "foraging-700003-1121",
+          "median": 79,
+          "repeats": [
+            80,
+            79,
+            79
+          ]
+        },
+        {
+          "id": "branches-2-1132",
+          "median": 79,
+          "repeats": [
+            79,
+            78,
+            80
+          ]
+        },
+        {
+          "id": "branches-2-1111",
+          "median": 77,
+          "repeats": [
+            65,
+            77,
+            78
+          ]
+        },
+        {
+          "id": "branches-2-3132",
+          "median": 61,
+          "repeats": [
+            61,
+            69,
+            59
+          ]
+        },
+        {
+          "id": "branches-2-1121",
+          "median": 78,
+          "repeats": [
+            80,
+            78,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "controller": "memory",
+      "passing": 9,
+      "max_request_ms": 1234.2018339550123,
+      "cases": [
+        {
+          "id": "corridors-700001-1132",
+          "median": 41,
+          "repeats": [
+            18,
+            41,
+            56
+          ]
+        },
+        {
+          "id": "corridors-700001-1111",
+          "median": 1,
+          "repeats": [
+            27,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "corridors-700001-3132",
+          "median": 4,
+          "repeats": [
+            2,
+            4,
+            13
+          ]
+        },
+        {
+          "id": "corridors-700001-1121",
+          "median": 5,
+          "repeats": [
+            0,
+            5,
+            59
+          ]
+        },
+        {
+          "id": "foraging-700003-1132",
+          "median": 79,
+          "repeats": [
+            79,
+            79,
+            77
+          ]
+        },
+        {
+          "id": "foraging-700003-1111",
+          "median": 79,
+          "repeats": [
+            79,
+            78,
+            80
+          ]
+        },
+        {
+          "id": "foraging-700003-3132",
+          "median": 67,
+          "repeats": [
+            67,
+            66,
+            75
+          ]
+        },
+        {
+          "id": "foraging-700003-1121",
+          "median": 80,
+          "repeats": [
+            78,
+            80,
+            80
+          ]
+        },
+        {
+          "id": "branches-2-1132",
+          "median": 67,
+          "repeats": [
+            67,
+            74,
+            66
+          ]
+        },
+        {
+          "id": "branches-2-1111",
+          "median": 66,
+          "repeats": [
+            66,
+            61,
+            71
+          ]
+        },
+        {
+          "id": "branches-2-3132",
+          "median": 62,
+          "repeats": [
+            66,
+            58,
+            62
+          ]
+        },
+        {
+          "id": "branches-2-1121",
+          "median": 74,
+          "repeats": [
+            72,
+            74,
+            78
+          ]
+        }
+      ]
+    }
+  ]
+}

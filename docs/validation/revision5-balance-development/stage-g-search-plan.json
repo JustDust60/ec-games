@@ -1,0 +1,124 @@
+{
+  "phase": "development",
+  "purpose": "Declared selected-model search-capacity comparison after unstable deep-castle probe; return to coherent passage-rune physics, no newstructure",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "g64",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 64
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    },
+    {
+      "id": "g96",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 96
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+        "budgets.generations": 96,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    },
+    {
+      "id": "g128",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000049,
+      100000073,
+      100000081
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "foraging",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700002
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        2,
+        1
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 36
+  },
+  "outcomes_verified": false
+}

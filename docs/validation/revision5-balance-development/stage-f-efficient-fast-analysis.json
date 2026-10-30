@@ -1,0 +1,210 @@
+{
+  "phase": "development",
+  "scope": "Failed/unselected diagnostic; no production or ranking acceptance",
+  "cases": [
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        56,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 1,
+      "repeats": [
+        0,
+        65,
+        1
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        55
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "median": 0,
+      "repeats": [
+        40,
+        0,
+        0
+      ]
+    }
+  ]
+}

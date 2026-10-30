@@ -1,0 +1,101 @@
+{
+  "phase": "development",
+  "purpose": "Preregistered bounded policy-capacity response to failed ranking; old cohort is now development only",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "recurrent",
+      "request": {
+        "controller": "recurrent"
+      },
+      "expect": {
+        "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    },
+    {
+      "id": "memory",
+      "request": {
+        "controller": "memory"
+      },
+      "expect": {
+        "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700003
+      },
+      {
+        "family": "branches",
+        "seed": 2
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 24
+  },
+  "outcomes_verified": false
+}

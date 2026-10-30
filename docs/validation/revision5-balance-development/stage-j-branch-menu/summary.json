@@ -1,0 +1,53 @@
+{
+  "records": 162,
+  "cases": [
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 2,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 21,
+      "passing_recipes": 33,
+      "bands": {
+        "passing": 11,
+        "middle": 13,
+        "very_good": 9
+      },
+      "best": 76,
+      "median_request_ms": 449.7391249751672,
+      "maximum_request_ms": 1123.2833749963902,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 5,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 6,
+      "passing_recipes": 62,
+      "bands": {
+        "passing": 8,
+        "middle": 29,
+        "very_good": 25
+      },
+      "best": 79,
+      "median_request_ms": 449.4009590125643,
+      "maximum_request_ms": 1189.82650001999,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}
