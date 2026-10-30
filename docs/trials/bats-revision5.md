@@ -1,6 +1,6 @@
 # Revision 5 bats teacher trial
 
-Status: fresh frozen native scores below are independently checked, including direct ordinary-execution reproductions. The integrated browser release is still being completed; use this after final staged-release verification. No teacher acceptance is recorded yet.
+Status: these are verified scores for the first frozen revision 5 candidate, including direct ordinary-execution reproductions. Its later independent study failed the preregistered robust cross-family ranking gate. An engineering response and integrated release are in progress; these examples are not final acceptance or a ready release. No teacher acceptance is recorded yet.
 
 This teacher-only document contains solutions. Keep it off the projected wall and out of the children's handouts. The game has unlimited transient runs; record scored attempts manually.
 

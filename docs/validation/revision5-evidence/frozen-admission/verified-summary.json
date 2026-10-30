@@ -1,0 +1,312 @@
+{
+  "phase": "admission",
+  "artifact_integrity_verified": true,
+  "outcomes_verified": false,
+  "audits": 9,
+  "actual_three_repeat_calculations": 210,
+  "actual_repeat_evolutions": 630,
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 8,
+      "passing_per_start": [
+        6,
+        5,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 5
+        },
+        {
+          "passing": 0,
+          "middle": 2,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "5155d007f007e85229a2d7b166aaef43c13333a9e45a3e1a4508dfbbf8d75532",
+      "preparation_request_ms": 8808.768292015884
+    },
+    {
+      "family": "corridors",
+      "seed": 700003,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 17,
+      "passing_per_start": [
+        3,
+        9,
+        8
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 2,
+          "very_good": 1
+        },
+        {
+          "passing": 0,
+          "middle": 5,
+          "very_good": 4
+        },
+        {
+          "passing": 0,
+          "middle": 4,
+          "very_good": 4
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "83d57d7c1751ccf55ecfe27bd4dfc84a3967a264c204b42e85c788732c7d7546",
+      "preparation_request_ms": 22831.32904098602
+    },
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 25,
+      "passing_per_start": [
+        7,
+        6,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 2,
+          "middle": 4,
+          "very_good": 1
+        },
+        {
+          "passing": 0,
+          "middle": 5,
+          "very_good": 1
+        },
+        {
+          "passing": 0,
+          "middle": 2,
+          "very_good": 1
+        }
+      ],
+      "default_bands_complete": true,
+      "required_predicates_pass": true,
+      "geometry_sha256": "40e343c1e19f630995f20c9659112b8b97d20feb0ba527a79a6ed4bc8d320869",
+      "preparation_request_ms": 38469.66100001009
+    },
+    {
+      "family": "branches",
+      "seed": 700003,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 2
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "a8b9a732d82d2eaf29719f3139a5a3590763c900ffd73fa84f534165fa5dae72",
+      "preparation_request_ms": 2018.8939580111764
+    },
+    {
+      "family": "branches",
+      "seed": 700001,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "e03a8fffdfc5e9d99380f3d44bc216fbcffe9c531a43913776c5237e7aca206e",
+      "preparation_request_ms": 2309.7071669762954
+    },
+    {
+      "family": "branches",
+      "seed": 700002,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 4,
+      "passing_per_start": [
+        4,
+        4,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 4
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 4
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "7db83c9949e6ebf6b965e9f59c52a586fae1dfe52214113b963dc8ab27d64d3e",
+      "preparation_request_ms": 3141.7030000011437
+    },
+    {
+      "family": "foraging",
+      "seed": 700003,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "7f60e5f6eb6284cfa3d41aeba9957a6f90103e1c8e623a9342cf9c50df61f9b8",
+      "preparation_request_ms": 1826.452125038486
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "fa8cad8f5b1e7c811aa690ff32fdaa8f5040a0b6af07487a9bc1bbfc3c1baf3d",
+      "preparation_request_ms": 1910.0521670188755
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 4,
+      "passing_per_start": [
+        3,
+        4,
+        4
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "7e4827f8b3aca10bc5c82340f4df9851a0578a7ab6b6eac64f091d08c62f3dd5",
+      "preparation_request_ms": 4178.132749977522
+    }
+  ],
+  "maximum_concurrent_audits": 3,
+  "median_preparation_request_ms": 3141.7030000011437,
+  "maximum_preparation_request_ms": 38469.66100001009,
+  "fixed_cohort_predicates_pass": null,
+  "native_rejections": 0
+}

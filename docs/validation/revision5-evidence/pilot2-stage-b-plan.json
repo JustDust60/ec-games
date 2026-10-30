@@ -1,0 +1,201 @@
+{
+  "phase": "development",
+  "purpose": "Sequential stageB18controls after stageA resource benefit: preserve known slow-corridor/foraging/controller-reversal cases; no seedsearch",
+  "candidate": {
+    "source_commit": "e8db1da463ecf5b753627f41eed5959cc557787c",
+    "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+    "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "rules64h192e120",
+      "request": {
+        "controller": "rules",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 120,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 120,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 120
+      }
+    },
+    {
+      "id": "rules64h192e180",
+      "request": {
+        "controller": "rules",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 180,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    },
+    {
+      "id": "recurrent64h192e120",
+      "request": {
+        "controller": "recurrent",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 120,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 120,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 120
+      }
+    },
+    {
+      "id": "recurrent64h192e180",
+      "request": {
+        "controller": "recurrent",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 180,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    },
+    {
+      "id": "memory64h192e120",
+      "request": {
+        "controller": "memory",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 120,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 120,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 120
+      }
+    },
+    {
+      "id": "memory64h192e180",
+      "request": {
+        "controller": "memory",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180,
+          "start_spread": 0
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 180,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "outcomes_verified": false,
+  "cases": [
+    {
+      "id": "slow_corridor",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "prior_foraging_failure",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        1,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "id": "prior_branch_policy_reversal",
+      "family": "branches",
+      "seed": 5,
+      "recipe": [
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ]
+}
