@@ -187,6 +187,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/display", post(update_display))
         .route("/api/settings/shuffle", post(shuffle))
         .route("/api/settings/maze", post(new_maze))
+        .route("/api/settings/bats", post(bats_settings))
         .route("/api/runs/{id}/control", post(control_run))
         .route("/api/preview", post(preview))
         .route("/api/drafts/assign", post(assign_draft))
@@ -197,7 +198,7 @@ pub fn routes() -> Router<AppState> {
         .route("/api/demos/life/{preset}", get(life_demo))
         .route(
             "/api/presets",
-            get(|| async { Json(json!({"presets":presets()})) }),
+            get(|| async { Json(json!({ "presets": presets() })) }),
         )
 }
 async fn current_state(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
@@ -247,7 +248,7 @@ async fn preview(
         warnings: vec![],
         source: "manual".into(),
     })?;
-    Ok(Json(json!({"draft":draft})))
+    Ok(Json(json!({ "draft": draft })))
 }
 fn parse_input(input: &str) -> Result<Submission, AppError> {
     if input.len() > 4096 {
@@ -492,7 +493,7 @@ async fn assign_draft(
         store.drafts.insert(request.draft_id, draft.clone());
         Ok(draft)
     })?;
-    Ok(Json(json!({"draft":draft})))
+    Ok(Json(json!({ "draft": draft })))
 }
 async fn life_demo(
     State(state): State<AppState>,
@@ -599,7 +600,7 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
             playback: Playback::new(6000),
             stream: None,
             seeds: crate::bats::DEMO_SEEDS,
-            course: store.settings.course.clone(),
+            course: crate::bats::CourseSpec::teaching(),
         };
         store.runs.insert(id, run.clone());
         Ok((run, true))
@@ -827,7 +828,7 @@ async fn update_display(
         store.display = display.clone();
         Ok(display)
     })?;
-    Ok(Json(json!({"display":display})))
+    Ok(Json(json!({ "display": display })))
 }
 #[derive(Deserialize)]
 struct ControlRequest {
@@ -908,7 +909,7 @@ async fn control_run(
         run.playback.updated_at_ms = now_ms();
         Ok(run_json(run))
     })?;
-    Ok(Json(json!({"run":run})))
+    Ok(Json(json!({ "run": run })))
 }
 
 #[derive(Clone)]
@@ -1030,6 +1031,8 @@ struct Settings {
     seeds: [u64; 3],
     course: crate::bats::CourseSpec,
     maze_seed: u64,
+    hunger: String,
+    target: u8,
 }
 impl Default for Settings {
     fn default() -> Self {
@@ -1037,6 +1040,8 @@ impl Default for Settings {
             seeds: crate::bats::SEEDS,
             course: crate::bats::CourseSpec::for_seed(0),
             maze_seed: 0,
+            hunger: "normal".into(),
+            target: 30,
         }
     }
 }
@@ -1047,14 +1052,51 @@ async fn shuffle(State(state): State<AppState>) -> Result<Json<Value>, AppError>
         }
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({"settings":settings})))
+    Ok(Json(json!({ "settings": settings })))
 }
 async fn new_maze(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
     let settings = state.change(|store| {
-        store.settings.maze_seed = (store.settings.maze_seed + 1) % 9;
+        store.settings.maze_seed = (store.settings.maze_seed + 1) % 6;
         store.settings.course = crate::bats::CourseSpec::for_seed(store.settings.maze_seed);
-        store.runs.retain(|_, run| !run.demo);
+        store.settings.course.hunger.enabled = store.settings.hunger == "normal";
+        store.settings.course.target_arrivals = store.settings.target;
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({"settings":settings})))
+    Ok(Json(json!({ "settings": settings })))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BatsSettingsPatch {
+    hunger: Option<String>,
+    target: Option<u8>,
+}
+async fn bats_settings(
+    State(state): State<AppState>,
+    request: Result<Json<BatsSettingsPatch>, JsonRejection>,
+) -> Result<Json<Value>, AppError> {
+    let Json(patch) =
+        request.map_err(|_| AppError::bad("invalid_settings", "Проверьте настройки мышей."))?;
+    if patch
+        .hunger
+        .as_deref()
+        .is_some_and(|x| !["off", "normal"].contains(&x))
+    {
+        return Err(AppError::bad("invalid_hunger", "Выберите режим голода."));
+    }
+    if patch.target.is_some_and(|x| !(1..=80).contains(&x)) {
+        return Err(AppError::bad("invalid_target", "Цель: от 1 до 80 мышей."));
+    }
+    let settings = state.change(|store| {
+        if let Some(hunger) = patch.hunger {
+            store.settings.hunger = hunger;
+        }
+        if let Some(target) = patch.target {
+            store.settings.target = target;
+        }
+        store.settings.course.hunger.enabled = store.settings.hunger == "normal";
+        store.settings.course.target_arrivals = store.settings.target;
+        Ok(store.settings.clone())
+    })?;
+    Ok(Json(json!({ "settings": settings })))
 }

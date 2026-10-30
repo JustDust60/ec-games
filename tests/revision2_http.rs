@@ -120,7 +120,7 @@ async fn endless_life_grows_beyond_forty_and_shared_pause_reset_stop_keep_bounde
         &app,
         "POST",
         "/api/preview",
-        json!({"submission":submission}),
+        json!({ "submission": submission }),
     )
     .await;
     assert_eq!(status, StatusCode::OK);
@@ -261,7 +261,7 @@ async fn advanced_patterns_are_explicit_and_keep_their_published_behavior() {
     assert_eq!(status, StatusCode::OK);
 }
 #[tokio::test]
-async fn every_generated_maze_has_a_genuine_successful_demo_and_keeps_shared_team_runs_separate() {
+async fn changing_team_mazes_keeps_a_genuine_simple_demo_and_team_runs_separate() {
     let app = router(AppState::memory());
     for seed in 0..9 {
         let (_, start) = call(&app, "POST", "/api/demos/bats", json!({})).await;
@@ -280,7 +280,9 @@ async fn every_generated_maze_has_a_genuine_successful_demo_and_keeps_shared_tea
             "generated maze {seed}: {result}"
         );
         let (_, state) = call(&app, "GET", "/api/state", Value::Null).await;
-        assert_eq!(result["course"], state["settings"]["course"]);
+        assert_eq!(result["course"]["walls"], json!([[44, 0, 8, 54]]));
+        assert_eq!(result["course"]["hunger"]["enabled"], false);
+        assert_ne!(result["course"], state["settings"]["course"]);
         assert!(state["teams"]
             .as_array()
             .unwrap()
