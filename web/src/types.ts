@@ -92,24 +92,34 @@ export interface LifeResult {
     frames: LifeFrame[];
     elapsed_ms: number;
 }
+export type Rect = [number, number, number, number];
+export interface HungerRules {
+    enabled: boolean;
+    initial: number;
+    limit: number;
+    move_cost: number;
+    rune_cost: number;
+    food_relief: number;
+}
 export interface Course {
     width: number;
     height: number;
     start: Cell;
     target: Cell;
     target_radius: number;
-    walls: [
-        number,
-        number,
-        number,
-        number
-    ][];
+    walls: Rect[];
+    runes?: Rect[];
+    food?: { position: Cell; radius: number }[];
+    hunger?: HungerRules;
+    target_arrivals?: number;
 }
 export interface Settings {
     seeds: number[];
     course: Course;
     maze_seed: number;
     procedural?: boolean;
+    hunger?: 'off' | 'normal';
+    target?: number;
 }
 export interface BatsResult {
     kind: 'bats';
@@ -118,6 +128,8 @@ export interface BatsResult {
         arrivals: number;
     }[];
     median_arrivals: number;
+    target_arrivals?: number;
+    reached_target?: boolean;
     median_repeat_index: number;
     progress: {
         repeat: number;
@@ -147,6 +159,10 @@ export interface Replay {
         arrived: boolean;
         crashed: boolean;
         rank?: number;
+        hunger?: number[];
+        pickups?: { tick: number; item: number }[];
+        exhausted?: boolean;
+        stop_reason?: 'arrived' | 'wall' | 'hunger' | 'plan_end';
     }[];
     best_genome: Cell[];
     parent_pool_size?: number;
