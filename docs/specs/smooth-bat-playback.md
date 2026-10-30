@@ -8,7 +8,7 @@ The bat calculations finish quickly, but the projected bats rush through their f
 
 ## Solution
 
-Keep calculation fast and display the actual recorded flights at a readable default pace with continuous movement between recorded positions. Preserve the fast-start option implicit in the feedback, existing speed controls and explicit jump to results. Prepare and review a separate package so the teacher can continue testing blanks in the current session.
+Keep calculation fast and display the actual recorded flights at a readable default pace with continuous movement between recorded positions. Keep preparation/calculation fast and preserve the existing speed controls and explicit jump to results. Prepare and review a separate package so the teacher can continue testing blanks in the current session.
 
 ## User Stories
 
@@ -26,7 +26,7 @@ Keep calculation fast and display the actual recorded flights at a readable defa
 - Diagnose the observed symptom with a deterministic public HTTP/real-Chrome feedback loop before selecting the fix. Engineering chooses the smallest measured playback timing/rendering correction; no new product options or paper changes are needed.
 - Preserve the selected engine, map generator, fixed starts, qualification pool, neural scanner, actual scores and calculation budgets. Changes to playback scheduling must not change evolution or recorded trajectories.
 - Interpolate along the recorded movement segments; preserve grid corners, stationary positions and terminal states. Do not draw a shortcut through walls or smooth away real collisions/stops.
-- Give normal 1× flight playback a readable pace. Existing faster/slower controls remain optional; result overlays follow actual playback completion or explicit jump to results.
+- Give normal 1× flight playback eight seconds per displayed generation, deriving total duration from the actual replay-generation count (currently five, forty seconds total). Existing faster/slower controls remain optional; result overlays follow actual playback completion or explicit jump to results.
 - Retain shared server playback clocks, independent runners, manual launch and the current annotated demo pace. Use a new release directory; preserve the existing reviewed package and current user session.
 
 ## Testing Decisions
