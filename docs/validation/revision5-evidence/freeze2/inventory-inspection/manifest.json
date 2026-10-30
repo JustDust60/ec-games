@@ -1,0 +1,192 @@
+{
+  "scope": "Unscored inspection of twelve existing inventory identities before preregistration.",
+  "freeze": {
+    "freeze_generation": 2,
+    "coordinator_freeze_reference": "root-freeze2-2026-10-30-d77410dc",
+    "source_commit": "c2f493d92655e41182f46f479d5d7d9c76b6b720",
+    "critical_source_commit": "5502c61bff290190e6c051696da5bb84a62d5aec",
+    "binary_sha256": "ac1b4149473f5985cb1def80d28b7e20ac4a58a85038dbd64189d19936418075",
+    "controller": "recurrent",
+    "selected_generator_profile": "balanced_castle",
+    "metadata": {
+      "engine_version": "db2-reactive-v5-2",
+      "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+      "budgets": {
+        "generations": 128,
+        "horizon": 192,
+        "hunger_limit": null,
+        "memory_limit": 20,
+        "mutation_floor": [
+          0.05000000074505806,
+          0.5,
+          1.0
+        ],
+        "population": 80,
+        "start_spread": 0
+      },
+      "levels": {
+        "echo": [
+          {
+            "cost": 0.1,
+            "description": "4 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +0,1 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+            "label": "\u0411\u043b\u0438\u0437\u043a\u043e",
+            "level": 1,
+            "range": 4
+          },
+          {
+            "cost": 0.4,
+            "description": "10 \u043a\u043b\u0435\u0442\u043e\u043a; \u0433\u043e\u043b\u043e\u0434 +0,4 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+            "label": "\u0421\u0440\u0435\u0434\u043d\u0435",
+            "level": 2,
+            "range": 10
+          },
+          {
+            "cost": 1.0,
+            "description": "20 \u043a\u043b\u0435\u0442\u043e\u043a; \u0433\u043e\u043b\u043e\u0434 +1 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+            "label": "\u0414\u0430\u043b\u0435\u043a\u043e",
+            "level": 3,
+            "range": 20
+          }
+        ],
+        "mutation": [
+          {
+            "description": "\u041c\u0430\u043b\u044b\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f",
+            "initial_immigrants": 0,
+            "initial_sigma": 0.22581413388252258,
+            "label": "\u041c\u044f\u0433\u043a\u0438\u0435",
+            "late_sigma": 0.05000000074505806,
+            "level": 1
+          },
+          {
+            "description": "\u0421\u0440\u0435\u0434\u043d\u0438\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f; \u0432\u043d\u0430\u0447\u0430\u043b\u0435 \u0435\u0441\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u043c\u044b\u0448\u0438",
+            "initial_immigrants": 4,
+            "initial_sigma": 1.0372097492218018,
+            "label": "\u0421\u0440\u0435\u0434\u043d\u0438\u0435",
+            "late_sigma": 0.5,
+            "level": 2
+          },
+          {
+            "description": "\u0421\u0438\u043b\u044c\u043d\u044b\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f; \u0432\u043d\u0430\u0447\u0430\u043b\u0435 \u0435\u0441\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u043c\u044b\u0448\u0438",
+            "initial_immigrants": 8,
+            "initial_sigma": 2.0744194984436035,
+            "label": "\u0421\u043c\u0435\u043b\u044b\u0435",
+            "late_sigma": 1.0,
+            "level": 3
+          }
+        ],
+        "pace": [
+          {
+            "cost": 0.5,
+            "description": "1 \u043a\u043b\u0435\u0442\u043a\u0430; \u0433\u043e\u043b\u043e\u0434 +0,5 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+            "distance": 1,
+            "label": "\u041c\u0435\u0434\u043b\u0435\u043d\u043d\u043e",
+            "level": 1
+          },
+          {
+            "cost": 0.75,
+            "description": "2 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +0,75 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+            "distance": 2,
+            "label": "\u041e\u0431\u044b\u0447\u043d\u043e",
+            "level": 2
+          },
+          {
+            "cost": 1.1,
+            "description": "3 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +1,1 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+            "distance": 3,
+            "label": "\u0411\u044b\u0441\u0442\u0440\u043e",
+            "level": 3
+          }
+        ],
+        "selection": [
+          {
+            "description": "\u0418\u0437 40 \u043b\u0443\u0447\u0448\u0438\u0445",
+            "label": "\u041c\u043d\u043e\u0433\u043e",
+            "level": 1
+          },
+          {
+            "description": "\u0418\u0437 20 \u043b\u0443\u0447\u0448\u0438\u0445",
+            "label": "\u0421\u0440\u0435\u0434\u043d\u0435",
+            "level": 2
+          },
+          {
+            "description": "\u0418\u0437 8 \u043b\u0443\u0447\u0448\u0438\u0445",
+            "label": "\u041c\u0430\u043b\u043e",
+            "level": 3
+          }
+        ]
+      },
+      "qualification_starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "search": null
+    },
+    "signature_hash": "5d5af30e79826306ff2eb7e1ae167a284fe92716ae10ca388bb60e5bd8a47481",
+    "outcomes_verified": false
+  },
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 100
+    },
+    {
+      "family": "branches",
+      "seed": 2
+    },
+    {
+      "family": "foraging",
+      "seed": 100
+    },
+    {
+      "family": "corridors",
+      "seed": 107
+    },
+    {
+      "family": "branches",
+      "seed": 5
+    },
+    {
+      "family": "foraging",
+      "seed": 103
+    },
+    {
+      "family": "corridors",
+      "seed": 111
+    },
+    {
+      "family": "corridors",
+      "seed": 113
+    },
+    {
+      "family": "branches",
+      "seed": 6
+    },
+    {
+      "family": "branches",
+      "seed": 17
+    },
+    {
+      "family": "foraging",
+      "seed": 104
+    },
+    {
+      "family": "foraging",
+      "seed": 105
+    }
+  ],
+  "owned_server_stopped": true,
+  "outcomes_verified": false
+}

@@ -1,6 +1,12 @@
 # Second-freeze independent calibration preparation
 
-R5-CALIB is active preparation. The new candidate's consumed development result is independently reproduced. No second freeze, new held-out cohort, new certificate or overall acceptance is established here. The first frozen study's failed assessment remains unchanged.
+R5-CALIB is active on fresh second-freeze qualification/evaluation. The coordinator acknowledged the exact new source and executable; the new native certificates and independent outcomes remain unverified until their evidence is checked. The first frozen study's failed assessment and all consumed development remain unchanged.
+
+## Acknowledged source and preregistration
+
+The new reference is `root-freeze2-2026-10-30-d77410dc`, checkpoint `c2f493d`, critical source `5502c61`, fingerprint `d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000`, executable SHA-256 `ac1b4149473f5985cb1def80d28b7e20ac4a58a85038dbd64189d19936418075`. [Independent public inspection](frozen-source.json) matches G128/H192/P80, finite normal hunger180, recurrent4, balanced_castle, original costs/floors and zero spread. Its owned process stopped.
+
+The post-ACK [exclusion inventory](exclusions.json) records 72 prior identities, 101 physical geometries and 158 prior start seeds. Unscored inspection of the twelve existing inventory identities binds their new physical descriptors before registration. The [committed protocol](evaluation-protocol.json) declares a new ascending held-out stream 900001–900064 per family and three new disjoint triplets. The ranking/coverage clauses are unchanged. A separate conditional supplemental-inventory stream 1000001–1000064 may fill only failed extra-resident slots, in the same families; it cannot replace an initial or evaluated map. Admission plans bind refreshed exclusions before any candidate request. No outcome follows from registration itself.
 
 ## Independent development crosscheck
 

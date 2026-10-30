@@ -145,12 +145,17 @@ def main():
         assert seen == {(item['family'], item['seed']) for item in plan['maps']}
     else:
         admission = plan['admission']
+        required = admission['required_per_family']
+        targets = ({family: required for family in admission['families']} if type(required) is int else required)
         selected = []
         forbidden = set(plan['forbidden_geometry_hashes'])
         decisions = {(item['family'], item['seed']): item for item in manifest['admission_decisions']}
         assert set(decisions) == seen
         for family in admission['families']:
             candidates = sorted((row for row in summaries if row['family'] == family), key=lambda row: row['seed'])
+            if targets[family] == 0:
+                assert not candidates
+                continue
             assert [row['seed'] for row in candidates] == list(range(admission['first_seed'], max(row['seed'] for row in candidates) + 1))
             accepted = []
             for row in candidates:
@@ -160,7 +165,7 @@ def main():
                 if admitted:
                     forbidden.add(row['geometry_sha256'])
                     accepted.append(row)
-            assert len(accepted) == 3
+            assert len(accepted) == targets[family]
             selected.extend({'family': family, 'seed': row['seed']} for row in accepted)
         assert manifest['selected_maps'] == selected
     active = peak = 0

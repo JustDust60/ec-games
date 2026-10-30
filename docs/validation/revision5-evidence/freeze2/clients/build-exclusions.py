@@ -47,17 +47,20 @@ def main():
         for path in sorted(root.rglob('*')):
             if not path.is_file() or path.resolve() == args.output.resolve():
                 continue
-            if path.suffix != '.json' and not path.name.endswith('.jsonl.gz'):
+            if path.suffix != '.json' and not path.name.endswith(('.jsonl.gz', '.json.gz')):
                 continue
             name = f'{label}/{path.relative_to(root)}'
             before = hashlib.sha256(path.read_bytes()).hexdigest()
             try:
                 if path.suffix == '.json':
                     visit(json.loads(path.read_text()))
-                else:
+                elif path.name.endswith('.jsonl.gz'):
                     with gzip.open(path, 'rt') as stream:
                         for line in stream:
                             visit(json.loads(line))
+                else:
+                    with gzip.open(path, 'rt') as stream:
+                        visit(json.load(stream))
             except (EOFError, json.JSONDecodeError, OSError) as error:
                 partial.append({'source': name, 'reason': type(error).__name__})
             after = hashlib.sha256(path.read_bytes()).hexdigest()
