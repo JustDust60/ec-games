@@ -52,6 +52,9 @@ pub struct Draft {
     pub pace: Option<u8>,
     #[serde(default)]
     pub warnings: Vec<Warning>,
+    /// Fields explicitly awaiting teacher review; Start must acknowledge each.
+    #[serde(default)]
+    pub unresolved_fields: Vec<String>,
     pub source: String,
 }
 

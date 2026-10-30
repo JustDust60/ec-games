@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check IMG_3794's manually read Life marks through the public scanner CLI.
 
-This dedicated reference case intentionally fails on the current reader. The
+This reference requires exact marks and no unresolved review on clear ink. The
 photo stays local; this script does not upload it or modify classroom state.
 """
 import argparse
@@ -34,7 +34,9 @@ def main():
     result = json.loads(process.stdout)
     draft = result['draft']
     actual = set(map(tuple, draft['cells']))
-    matches = draft['team'] == 1 and draft['game'] == 'life' and actual == EXPECTED
+    matches = (draft['team'] == 1 and draft['game'] == 'life'
+               and actual == EXPECTED and not draft['warnings']
+               and not draft.get('unresolved_fields', []))
     print(json.dumps({
         'matches_reference': matches,
         'team': draft['team'], 'expected_team': 1,

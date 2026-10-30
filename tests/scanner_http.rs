@@ -247,17 +247,44 @@ async fn a_photo_reaches_its_runner_as_a_preview_without_starting_a_run() {
 }
 
 #[tokio::test]
-async fn faint_marks_are_retained_for_editable_review() {
-    let response = router(AppState::memory())
-        .oneshot(upload(include_bytes!("fixtures/faint.png"), ""))
-        .await
-        .unwrap();
+async fn weak_local_marks_stay_empty_and_require_explicit_review_before_start() {
+    let app = router(AppState::memory());
+    let response = app.clone().oneshot(upload(include_bytes!("fixtures/local-uncertain.png"), "")).await.unwrap();
     assert_eq!(response.status(), StatusCode::OK);
-    let body = to_bytes(response.into_body(), 1024 * 1024).await.unwrap();
+    let body = to_bytes(response.into_body(), 1024*1024).await.unwrap();
     let response: Value = serde_json::from_slice(&body).unwrap();
-    assert_eq!(
-        response["draft"]["cells"],
-        serde_json::json!([[3, 2], [4, 3], [2, 4], [3, 4], [4, 4]])
-    );
-    assert!(!response["draft"]["warnings"].as_array().unwrap().is_empty());
+    let draft = &response["draft"];
+    assert_eq!(draft["team"], 3);
+    assert_eq!(draft["cells"], serde_json::json!([[3,2],[4,3],[2,4],[3,4],[4,4]]));
+    assert_eq!(draft["unresolved_fields"], serde_json::json!(["A1"]));
+    let request = serde_json::json!({"draft_id": draft["id"], "submission": {
+        "team":3,"game":"life","cells":[[3,2],[4,3],[2,4],[3,4],[4,4]]
+    }});
+    let response = app.clone().oneshot(Request::builder().method("POST").uri("/api/run")
+        .header("Content-Type","application/json").body(Body::from(request.to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::CONFLICT);
+    let body = to_bytes(response.into_body(),1024*1024).await.unwrap();
+    assert_eq!(serde_json::from_slice::<Value>(&body).unwrap()["error"]["code"], "unresolved_fields");
+    let mut reviewed = request;
+    reviewed["reviewed_fields"] = serde_json::json!(["A1"]);
+    let response = app.oneshot(Request::builder().method("POST").uri("/api/run")
+        .header("Content-Type","application/json").body(Body::from(reviewed.to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::ACCEPTED);
+}
+
+#[tokio::test]
+async fn the_printed_four_choice_bats_sheet_reads_its_exact_version_and_all_choices() {
+    let response = router(AppState::memory()).oneshot(upload(include_bytes!("fixtures/bats-four-choice.png"), "")).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body = to_bytes(response.into_body(),1024*1024).await.unwrap();
+    let response: Value = serde_json::from_slice(&body).unwrap();
+    let d = &response["draft"];
+    assert_eq!(d["team"],5);
+    assert_eq!(d["mutation"],3);
+    assert_eq!(d["selection"],2);
+    assert_eq!(d["echo"],1);
+    assert_eq!(d["pace"],3);
+    assert_eq!(d["unresolved_fields"],serde_json::json!([]));
+    assert_eq!(d["warnings"],serde_json::json!([]));
+    assert_eq!(response["scan"]["template"],"DB2-E4");
 }

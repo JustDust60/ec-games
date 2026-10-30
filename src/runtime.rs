@@ -334,6 +334,7 @@ async fn preview(
         echo: s.echo,
         pace: s.pace,
         warnings: vec![],
+        unresolved_fields: vec![],
         source: "manual".into(),
     })?;
     Ok(Json(json!({ "draft": draft })))
@@ -479,6 +480,8 @@ fn validate_choices(s: &Submission, complete: bool) -> Result<(), AppError> {
 struct RunRequest {
     draft_id: String,
     submission: Submission,
+    #[serde(default)]
+    reviewed_fields: Vec<String>,
 }
 async fn start_run(
     State(state): State<AppState>,
@@ -513,6 +516,11 @@ async fn start_run(
             return Err(AppError::bad(
                 "draft_mismatch",
                 "Проверьте игру перед стартом.",
+            ));
+        }
+        if draft.unresolved_fields.iter().any(|field| !request.reviewed_fields.contains(field)) {
+            return Err(AppError::new(
+                StatusCode::CONFLICT, "unresolved_fields", "Проверьте выделенные поля перед стартом.",
             ));
         }
         if request.submission.game == Game::Bats
@@ -609,6 +617,7 @@ async fn assign_draft(
         }
         store.unassigned.retain(|id| id != &request.draft_id);
         draft.team = Some(request.team);
+        draft.unresolved_fields.retain(|field| field != "team");
         draft
             .warnings
             .retain(|w| w.field.as_deref() != Some("team"));

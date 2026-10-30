@@ -58,7 +58,7 @@ export class Imports {
     private fallback() {
         const form = document.createElement('form');
         form.className = 'desktop-fallback';
-        form.innerHTML = '<label>Бланк <select aria-label="Тип загруженного бланка"><option value="">Выберите…</option><option value="DB2-L">Жизнь</option><option value="DB2-E">Летучие мыши</option></select></label><label>Повернуть <select aria-label="Поворот загруженного бланка"><option value="0">Не поворачивать</option><option value="90">90° вправо</option><option value="180">180°</option><option value="270">90° влево</option></select></label><button type="submit">Прочитать ещё раз</button>';
+        form.innerHTML = '<label>Бланк <select aria-label="Тип загруженного бланка"><option value="">Выберите…</option><option value="DB2-L">Жизнь</option><option value="DB2-E4">Мыши · 4 выбора</option><option value="DB2-E">Мыши · старый бланк</option></select></label><label>Повернуть <select aria-label="Поворот загруженного бланка"><option value="0">Не поворачивать</option><option value="90">90° вправо</option><option value="180">180°</option><option value="270">90° влево</option></select></label><button type="submit">Прочитать ещё раз</button>';
         form.addEventListener('submit', event => { event.preventDefault(); const selects = form.querySelectorAll('select'); if (selects[0].value)
             this.send(selects[0].value, selects[1].value); });
         this.notice.append(form);
