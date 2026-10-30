@@ -1,6 +1,12 @@
-# Revision 4 prototype ready: awaiting the teacher trial
+# Revision 5: default behavior and score-band decisions pending
 
-The user resumed the saved pause. Implementation, independent review/fixes, frozen evaluation and final offline release checks are complete. The user has now launched the app and is testing it; leave their running process and current teams untouched. Their first real Life-photo scan exposed three false cells and 43 warnings. [The measured diagnosis](research/real-photo-scanner-diagnosis.md) and public-CLI reproduction are saved. Game-control acceptance and new-template migration remain pending; do not infer either from task/issue status.
+Revision 4 implementation and its original internal checks are complete, but the user’s trial requests a stronger revised contract: reliable defaults and useful graded outcomes. Revision 5 design is now in progress; old passing checks do not verify the new requirements. The user has now launched the app and is testing it; leave their running process and current teams untouched. Their first real Life-photo scan exposed three false cells and 43 warnings. [The measured diagnosis](research/real-photo-scanner-diagnosis.md) and public-CLI reproduction are saved. Game-control acceptance and new-template migration remain pending; do not infer either from task/issue status.
+
+## Latest steering
+
+The user reports further bats failures and asks for default recipes with good/middle/passing results, fixed seeds if useful, a unique level for every team and increased generation/flight/controller capacity rather than a small allowed catalogue. [Round 6 questions](discovery/questions.md#round-6--reliable-defaults-graded-scores-and-stronger-bats) Q39–Q42 are awaiting answers. [Measured facts](research/revision-5-defaults-and-controller-limits.md) show the displayed 2222 defaults fail on team 2 and the menu is strongly 0/near 80. Current failed runs were inspected read-only. Existing maps are already distinct; slow-flight routes can exceed 96 decisions, so extra generations alone are insufficient. The scanner failure remains open independently.
+
+No revised app implementation starts before the required answers. Continue through to-spec, fresh pilot/freeze/calibration, implement-spec/TDD, separate merger and independent review once agreement is recorded. Preserve already printed fields and the user's running app. Native tracking must revise its outcome scope; earlier evidence stays historical and does not verify the new defaults/bands.
 
 ## Current handoff
 
@@ -41,24 +47,30 @@ This table is the maintained local projection of the current goal's GitHub workf
 | R4-SCAN-DIAG | Diagnose the first real Life-photo failure and record measured improvements | done | main | R4-CHECKS |
 | R4-SCANNER | After teacher trial, adapt synthetic generation/recognition and retrain weights only if justified | planned | main | R4-FORMS, R4-TRIAL |
 | R4-FINAL | Verify agreed form/scanner behavior and complete the documented clean handoff | planned | main | R4-SCANNER |
+| R5-RESEARCH | Diagnose defaults, grade distribution and physical/controller limits | done | /root/revision 5_fact_finding | R4-CHECKS |
+| R5-DESIGN | Agree revised defaults, grade guarantees, budget and flock variation in Round 6 | active | main | R5-RESEARCH |
+| R5-SPEC | Publish the revised specification and issue graph | planned | main | R5-DESIGN |
+| R5-IMPLEMENT | Pilot and implement the agreed stronger bats system | planned | main | R5-SPEC |
+| R5-CALIB | Freeze and freshly validate exact defaults, grade bands and held-out levels | planned | main | R5-IMPLEMENT |
+| R5-CHECKS | Review, fix and verify the revised offline teacher-trial handoff | planned | main | R5-CALIB |
 
 ## Outcome criteria
 
-The six editable criteria are recorded in local tracking, goal revision 2. Evidence is verified separately from this source table. The early-print authorization amended only ordering; it did not establish teacher/scanner acceptance.
+Local tracking is now goal revision 3, preserving the six outcome IDs and prior evidence history. All revised outcomes are **unverified**: earlier release measurements remain valid for their old scope but do not establish the new default/grade guarantees.
 
-- **design:** Agree/publish controller, four meaningful choices, per-team map/scoring rules and acceptance thresholds.
-- **prototype:** Deliver the manually launchable offline six-runner prototype with truthful Russian controls/replays and immutable run settings.
-- **tradeoffs:** Demonstrate attainable targets, useful failures and problem-dependent choices on disjoint maps/starts within measured compute allowance.
-- **checks:** Pass HTTP/browser/model regressions, independent review/fixes and offline six-run/upload checks; update guide and leave a clean stopped handoff.
-- **teacher-trial:** The user runs representative cases and records acceptance or corrections before scanner migration and final control acceptance. **Pending.**
-- **forms-scanner:** Deliver the authorized print design now; after accepted trial validate runtime contract/data/scanner changes, retraining only if justified. Keep synthetic and real-photo evidence distinct. **Pending.**
+- **design:** Agree/publish revised defaults, genuine score bands/scope, search/flight/controller budgets and six-team level rules.
+- **prototype:** Deliver the revised offline prototype with reliable displayed defaults, four meaningful choices, unique levels and truthful immutable replays.
+- **tradeoffs:** Demonstrate the agreed good/middle/passing benchmarks, usable defaults and problem-dependent choices with fresh frozen calibration/held-out cases and measured compute.
+- **checks:** Pass updated public HTTP/browser/model-data regressions, independent review/fixes, offline six-run/upload rehearsal and documented clean handoff.
+- **teacher-trial:** The user tests the revised cases and records actual acceptance/corrections before final control/scanner migration.
+- **forms-scanner:** Validate paper/data/recognition including the real Life-photo failure; retrain only when justified and separate development/synthetic/held-out real evidence.
 
 ## Next action
 
 Latest scanner evidence: local `IMG_3794.HEIC` is a supported Life sheet, team 1 with 9 filled cells. HEIC/QR/registration pass; the reader adds A2/G3/H4 and 43 warnings. The final selection uses a 2.5% ink cutoff; false cells score 3.8–6.2%, true fills 100%. The unchanged NN alone misclassifies 22/55 empty cells; isolated brightness normalization reduces that to 6, while naive masking is worse. This is analysis, not a deployed fix. The runtime model/server are unchanged. Use this photo as development data, preserve other real photos for validation, and fix photometric decisions/data-pipeline mismatch before assuming a larger NN is needed. See the research report for rejected experiments and the exact failing CLI case. The new bats template is a separate pending migration.
 
 
-The user should run [the three trial pairs](trials/bats-prototype.md#three-core-comparisons-six-runs) and write observations/acceptance in that Markdown file. No new grilling round is needed before this trial: Rounds 4–5 are already answered and implementation was authorized. If they request control changes, resolve those before scanner/template migration; the existing print design is already delivered, so flag any proposed change that would affect it.
+The old trial cases remain reproduction material for revision4, not acceptance of the revised defaults. After Round 6 is answered, implement and publish new trial cases. The user can still run [the three old trial pairs](trials/bats-prototype.md#three-core-comparisons-six-runs) and write observations/acceptance in that Markdown file. Rounds 4–5 remain answered for the old prototype. Round 6 is required for the newly requested defaults, bands and capacity tradeoffs. If they request control changes, resolve those before scanner/template migration; the existing print design is already delivered, so flag any proposed change that would affect it.
 
 After actual acceptance, adapt the new template/QR and synthetic generator, evaluate the existing mark classifier on the new crops, and retrain only if evaluation justifies it. Validate synthetic fixtures and available real photographs separately; retain editable preview and explicit team/Start confirmation. Do not lower any game acceptance threshold silently or reuse frozen calibration after controller/physics/generator changes.
 

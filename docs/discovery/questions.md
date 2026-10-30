@@ -591,3 +591,69 @@ The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) requires: 
 ### Subsequent printshop request, 2026-10-30
 
 The user explicitly requested a new bats blank immediately because their printshop closes in 30 minutes. This advances the paper design ahead of the previously agreed trial-first ordering. It does not reopen the answered four-choice decisions or authorize claims about scanner readiness. The delivered one-page A4 design uses the approved labels, parent pools 40/20/8, six teams, four three-level settings and no attempts/groups/history. Its versioned QR and exact geometry are retained for subsequent scanner work. Use manual entry until that work is validated. Original supplied forms and model weights are preserved.
+
+## Round 6 — reliable defaults, graded scores and stronger bats
+
+**Status: awaiting answers.** The user reports further failures and requests useful default configurations, ideally one very good result, one middle result and one barely passing result. They permit fixed seeds, require at least one unique level per team and prefer more evolution or smarter evolving controllers over restricting level variety. These directions supersede the old prototype's broad-menu-only acceptance. The current four printed choices and parent counts 40/20/8 are already on paper; preserve them unless explicitly agreed otherwise.
+
+### Facts established before asking
+
+- The four controls initialize to `2222`; there is no complete-recipe preset picker. On the initial six maps/default starts, that recipe scores 80/0/77/75/76/76. Passing recipes in a hidden 81-choice menu did not guarantee the displayed default would pass.
+- The user's latest team 2 run is `3332`, repeats 0/0/0; team 3 is `1222`, repeats 0/0/78, median 0. Their failure is real; those live results were inspected read-only.
+- Across the bundled 12 maps × 81 recipes × 3 audited triplets, 1,748/2,916 medians are 0 and 1,007 are 70–80. Only 9 are 30–39 and 26 are 40–59. Existing behavior is too bimodal for reliable three-band examples; picking different recipes alone is insufficient.
+- The four corridor routes require at least 106/146/117/104 unit moves. At pace 1, the 96-decision flight limit makes them physically impossible. Extra evolution generations alone cannot fix that. Flight time, hunger/resource feasibility and controller capacity need evaluation too.
+- All 12 current physical maps are distinct. The 48-map cap is a resident cache limit; it does not limit how many new procedural maps can be generated. The revision must preserve at least six genuinely distinct initial maps and continued generation, rather than shrink to a tiny allowed catalogue.
+- Fixed declared RNG starts remain compatible with genuine evolution: all initial controllers are random, reproduction is real, and no winning route/genome or fabricated arrival count is inserted. Extending generations changes the current annealing schedule and invalidates old qualification evidence; fresh calibration is required.
+
+### ❓ Q39 — What should the three “default configurations” mean?
+
+➡️ **Recommended: three verified complete recipes for each level, recorded for the teacher; load a known passing recipe in a fresh team editor. Children still choose the existing four independent settings on paper. Keep the projected wall clean.**
+
+Per-level recipes can differ so that a memorized combination does not win everywhere. They are combinations of the four actual choices, not extra abilities or prepared successful populations. A scanned sheet still overrides them and needs explicit review; never silently fill an uncertain scan from a default.
+
+- [ ] **A — Recommended:** per-level teacher benchmarks (good / middle / passing) and a known-passing initial editor; no extra preset buttons on the main display.
+- [ ] **B:** three explicit recipe buttons in the teacher's expanded level details, plus the four normal controls. Children still submit four paper choices.
+- [ ] **C:** specifically use the obvious `1111`, `2222`, `3333` combinations as the three benchmarks. Their rank may change between levels; changing the available recipes per level is not allowed.
+
+**Answer / what you meant by defaults:**
+
+### ❓ Q40 — What score bands and guarantee scope should we require?
+
+➡️ **Recommended: on fixed declared starts, each of the six initial team levels must have genuine benchmark medians of 30–44 (passing), 45–64 (middle), 65–80 (very good). Every additional generated classroom level must have at least one verified passing default; report any additional benchmark bands it actually has.**
+
+Keep 80 bats, median of 3 repeats, common target 30 and raw scores/manual awards. Other child-chosen settings may fail. No artificial score caps, forced bad individuals or selected easy repeat may manufacture a band. Qualification must test the defaults the teacher actually receives. Fixed starts make these checks reproducible; they do not prove arbitrary random starts will work.
+
+- [ ] **A — Recommended:** the three bands on all six initial levels; at least one passing default on every additional generated level, with its measured benchmark results disclosed.
+- [ ] **B:** require all three bands on every assigned/generated level, accepting potentially much slower preparation and genuine rejection of a candidate that cannot satisfy them after capacity improvements.
+- [ ] **C:** use different numerical bands; write the desired passing/middle/very-good ranges below and whether they apply to initial or all generated levels.
+
+**Answer / bands and scope:**
+
+### ❓ Q41 — How much calculation time may stronger evolution use?
+
+➡️ **Recommended: allow up to about 3 seconds per team while all six calculate together, with visible progress. Engineering can increase both training generations and per-flight decisions, improve controllers and measure the best capable configuration. Keep animation independent.**
+
+The old optimized batch took 56–100 ms per team, leaving room beyond the original 32 generations/96 decisions. More generations do not guarantee improvement when a flight is too short, too hungry or the policy cannot express the needed behavior. Compare genuine candidates and retain bounded work/memory rather than running forever until a preferred score appears.
+
+- [ ] **A — Recommended:** target at most 3 seconds per team during six simultaneous runs; a longer preparation job is separate.
+- [ ] **B:** retain the approximate 1 second target and accept a smaller search/controller budget if needed.
+- [ ] **C:** allow up to 10 seconds per team with progress if that is what the measured capability needs.
+
+**Answer / acceptable wait:**
+
+### ❓ Q42 — May bats in one flock have slightly different starting conditions?
+
+➡️ **Recommended: yes, add small, visible, seeded variation in starting position within the entrance area and/or initial heading. Evolve policies that work across that variation. Keep it reproducible and introduce no new paper setting.**
+
+Currently identical inherited policies starting from the same point follow identical deterministic flights. Combined with convergence, this encourages scores near 0 or 80. Increasing generations can make that convergence stronger. Genuine individual starting variation can make partial flocks measure robustness rather than an intentionally weak final population. It still needs calibration; it does not automatically guarantee the desired middle scores.
+
+- [ ] **A — Recommended:** seeded individual starting variation, shown honestly in replay/demo; keep 80 bats and genuine genetic evolution.
+- [ ] **B:** keep identical starting conditions for every bat and obtain graded outcomes from actual inherited population diversity and calibrated search/controller behavior alone.
+
+**Answer / any variation you want or want to exclude:**
+
+### What follows these answers
+
+No revised application implementation begins while these required choices are unanswered. After shared understanding, publish the revised specification/task graph, pilot controllers/search/flight budgets, freeze the actual engine and declared starts, then run fresh qualification on the exact default recipes and new held-out cases. Use the established public HTTP/Chrome/model-tool seams and separate implementer/merger/review workflow. Preserve printed fields, offline operation, six panes, demos, unlimited runs and manual records. Leave the user's currently running server and teams untouched until they choose to restart a validated build.
+
+Scanner work is still open: the existing Life reader has a separately reproduced real-photo failure; see `docs/research/real-photo-scanner-diagnosis.md`. It must not be lost while revising bats. The new bats paper layout remains a distinct pending scanner migration.
