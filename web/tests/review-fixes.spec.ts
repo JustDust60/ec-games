@@ -33,9 +33,13 @@ for (const fixture of ['bats-missing.png', 'bats-conflicting.png']) test(`uncert
     await expect(fourth.locator('.runner-warning')).toContainText('Выберите', { timeout: 20000 });
     await expect(fourth.locator('.choice-button[aria-pressed="true"]')).toHaveCount(0);
     await expect(fourth.getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
-    await fourth.getByRole('button', { name: 'Средние', exact: true }).click();
+    await fourth.getByRole('group', { name: 'Изменения', exact: true }).getByRole('button').nth(1).click();
     await expect(fourth.getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
-    await fourth.getByRole('button', { name: 'Из 20 лучших', exact: true }).click();
+    await fourth.getByRole('group', { name: 'Родители', exact: true }).getByRole('button').nth(1).click();
+    await expect(fourth.getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
+    await fourth.getByRole('group', { name: 'Эхо', exact: true }).getByRole('button').nth(1).click();
+    await expect(fourth.getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
+    await fourth.getByRole('group', { name: 'Темп', exact: true }).getByRole('button').nth(1).click();
     await expect(fourth.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
     await fourth.getByRole('button', { name: 'Старт', exact: true }).click();
     await expect(fourth.getByRole('button', { name: 'Результат', exact: true })).toBeVisible();

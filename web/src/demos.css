@@ -102,3 +102,16 @@
   .classic-demo .demo-navigation button { padding: 7px 8px; font-size: 12px; }
   .classic-demo .demo-explanation { padding: 10px 0; }
 }
+.classic-demo .demo-senses {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  max-width: calc(100% - 28px);
+  padding: 5px 8px;
+  border: 1px solid #73a695;
+  border-radius: 5px;
+  background: #102c27e8;
+  color: #cce8d7;
+  font-size: clamp(10px, 1vw, 13px);
+  pointer-events: none;
+}

@@ -1,4 +1,4 @@
-import type { Cell, Course, Replay } from './types';
+import type { Cell, Course, FlightScene } from './types';
 
 // The classroom never fetches art from a publisher: these tiny CC0 sheets ship
 // with the application. A revision invalidates cached backgrounds after decode.
@@ -168,7 +168,7 @@ function makeScene(canvas: HTMLCanvasElement, course: Course, key: string): Scen
     return scene;
 }
 
-export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, replay: Replay, tick: number, time: number, parents = false) {
+export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, replay: FlightScene & { eligible_parent_indices?: number[] }, tick: number, time: number, parents = false) {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const key = `${canvas.width}:${canvas.height}:${artRevision}:${JSON.stringify(replay.course)}`;
     let scene = scenes.get(canvas);
@@ -258,6 +258,18 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
             ctx.fill();
         }
         ctx.restore();
+        if (individual.bumps?.some(at => tick >= at && tick - at < 3)) {
+            const radius = size * .55;
+            ctx.strokeStyle = '#ffbd7d';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            for (let ray = 0; ray < 4; ray++) {
+                const angle = Math.PI * (.25 + ray / 2);
+                ctx.moveTo(x + Math.cos(angle) * radius * .65, y + Math.sin(angle) * radius * .65);
+                ctx.lineTo(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius);
+            }
+            ctx.stroke();
+        }
         if (eligible?.has(index)) {
             ctx.strokeStyle = '#ffd477';
             ctx.lineWidth = 1.5;

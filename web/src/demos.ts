@@ -1,7 +1,8 @@
 import './demos.css';
 import { api, escape, message, post } from './api';
 import { canvasContext, drawBats, drawLife, lifeBounds, type Bounds } from './drawing';
-import type { BatsResult, Cell, DemoState, LifeResult, Preset, Replay, Run } from './types';
+import type { Cell, DemoState, LifeResult, Preset, Replay, Run } from './types';
+import { batsNumber, flightHorizon, teachingGenerations } from './bats-metadata';
 export class Demos {
     readonly element = document.createElement('section');
     private presets: Preset[] = [];
@@ -23,11 +24,12 @@ export class Demos {
     private batsReplays = new Map<number, Replay>();
     private batsPending = new Set<string>();
     private genePanel: HTMLElement;
+    private geneKey = '';
     constructor(private readOnly = false, private onChange: (change: Partial<DemoState>) => Promise<void> = async () => {}) {
         this.element.className = `demo-view classic-demo${readOnly ? ' classic-projection' : ''}`;
         this.element.hidden = true;
         this.element.innerHTML = `<aside class="demo-side" ${readOnly ? 'hidden' : ''}><h2>Паттерны</h2><div class="pattern-list"></div><button class="bats-demo-link">Показ мышей <span aria-hidden="true">→</span></button></aside>
-        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><nav class="demo-navigation" aria-label="Шаги показа" ${readOnly ? 'hidden' : ''}><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-loop" aria-pressed="false"><span aria-hidden="true">▶</span> Повторять</button><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></nav></div>`;
+        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div><div class="demo-senses" aria-label="Что слышит мышь" hidden></div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><nav class="demo-navigation" aria-label="Шаги показа" ${readOnly ? 'hidden' : ''}><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-loop" aria-pressed="false"><span aria-hidden="true">▶</span> Повторять</button><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></nav></div>`;
         this.canvas = this.element.querySelector('canvas')!;
         this.genePanel = document.createElement('div');
         this.genePanel.className = 'gene-panel';
@@ -124,6 +126,8 @@ export class Demos {
         if (publish) this.emit({ kind: 'life', preset: id, stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'life';
+        this.canvas.setAttribute('aria-label', 'Паттерн в игре Жизнь');
+        this.element.querySelector<HTMLElement>('.demo-senses')!.hidden = true;
         this.canvas.hidden = false;
         this.genePanel.hidden = true;
         this.element.querySelector('.bats-demo-link')!.setAttribute('aria-pressed', 'false');
@@ -210,6 +214,8 @@ export class Demos {
         if (publish) this.emit({ kind: 'bats', stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'bats';
+        this.canvas.setAttribute('aria-label', 'Летучие мыши слышат и выбирают путь');
+        this.element.querySelector<HTMLElement>('.demo-senses')!.hidden = true;
         this.maxStage = 4;
         this.stage = publish ? 0 : Math.max(0, Math.min(this.maxStage, this.shared.stage));
         this.canvas.hidden = false;
@@ -241,7 +247,8 @@ export class Demos {
                 return;
             if (!this.batsRun?.result)
                 throw new Error('Не удалось открыть полёт. Попробуйте ещё раз.');
-            await this.loadBatsReplay(1);
+            if (this.batsRun.result.kind !== 'bats' || !this.batsRun.result.controller) throw new Error('Учебный пример ещё не обновлён. Перезапустите игру.');
+            await this.loadBatsReplay(teachingGenerations(this.batsRun.result)[0]);
             if (request !== this.request) return;
             this.renderBats();
         }
@@ -289,79 +296,127 @@ export class Demos {
             }
             return;
         }
-        if (this.kind !== 'bats' || this.stage === 2) return;
-        const generation = [1, 1, 1, 20, 60][this.stage];
+        if (this.kind !== 'bats' || this.stage === 2 || this.batsRun?.result?.kind !== 'bats') return;
+        const generation = teachingGenerations(this.batsRun.result)[this.stage];
         const replay = this.batsReplays.get(generation);
         if (!replay) this.loadBatsReplay(generation);
-        else drawBats(this.canvas, replay, this.shared.loop ? elapsed / 55 % 145 : Math.min(120, elapsed / 55), now, this.stage === 1);
+        else {
+            const phase = this.shared.loop ? elapsed % 8000 / 8000 : Math.min(1, elapsed / 8000);
+            const tick = Math.min(1, phase * 1.2) * flightHorizon(replay, this.batsRun.result);
+            this.drawFlight(replay, tick, now);
+        }
     }
     private renderBats() {
-        if (this.element.hidden || !this.batsRun?.result || this.batsRun.result.kind !== 'bats')
-            return;
-        const result: BatsResult = this.batsRun.result;
-        const generation = [1, 1, 1, 20, 60][this.stage];
+        if (this.element.hidden || !this.batsRun?.result || this.batsRun.result.kind !== 'bats') return;
+        const result = this.batsRun.result;
+        if (!result.controller) return;
+        const generation = teachingGenerations(result)[this.stage];
         const replay = this.batsReplays.get(generation);
         this.canvas.hidden = this.stage === 2 && !!replay?.breeding_example;
         this.genePanel.hidden = !this.canvas.hidden;
-        const pool = replay?.parent_pool_size || 8;
-        const captions = ['Первые полёты', 'Выбираем родителей', 'Собираем новый план', 'Новые поколения', 'Путь найден'];
+        this.element.querySelector<HTMLElement>('.demo-senses')!.hidden = true;
+        const pool = replay?.parent_pool_size;
+        const captions = ['Первые полёты', 'Выбираем родителей', 'Собираем новые правила', 'Новые поколения', 'Путь найден'];
         const descriptions = [
-            'У каждой мыши свой план движений. В полёте он не меняется.',
-            `Планы ${pool} лучших мышей станут родителями. Они отмечены жёлтым.`,
-            replay?.breeding_example?.mutated_indices.length ? 'Два плана смешались. Некоторые шаги случайно изменились — они обведены жёлтым.' : 'Два плана смешались. В этом примере случайных изменений не было.',
-            'Между поколениями появляются новые планы. Мыши всё лучше обходят стену.',
-            `В этом примере у выхода ${result.median_arrivals} мышей. Это один удачный путь, а не секретный код победы.`,
+            'Мышь слышит стены и еду. Помнит несколько мест. После удара может лететь дальше.',
+            pool === undefined ? 'Выбираем лучших мышей. Их правила помогут новому поколению.' : `Лучшие ${pool} мышей станут родителями. Они отмечены жёлтым.`,
+            replay?.breeding_example?.mutated_indices.length ? 'Часть правил от одного родителя, часть — от другого. Случайные изменения обведены жёлтым.' : 'Часть правил от одного родителя, часть — от другого. В этом примере случайных изменений не было.',
+            'Между поколениями правила меняются. Во время полёта мышь слышит и помнит, но не меняет свои правила.',
+            `В этом примере у выхода ${result.median_arrivals} мышей. Это настоящий удачный запуск на простой учебной карте.`,
         ];
-        this.element.querySelector('.demo-pattern-name')!.textContent = 'Летучие мыши · один настоящий пример';
+        this.element.querySelector('.demo-pattern-name')!.textContent = 'Летучие мыши · слышим, помним, выбираем';
         this.element.querySelector('[data-testid="demo-caption"]')!.textContent = captions[this.stage];
         this.element.querySelector('.demo-description')!.textContent = descriptions[this.stage];
-        this.element.querySelector('.demo-step')!.textContent = this.stage === 2 ? 'Как появился новый план' : `Поколение ${generation}`;
+        this.element.querySelector('.demo-step')!.textContent = this.stage === 2 ? 'Как появились новые правила' : `Поколение ${generation}`;
         this.element.querySelector('.demo-position')!.textContent = `${this.stage + 1} / 5`;
         this.element.querySelector<HTMLElement>('.demo-legend')!.hidden = true;
         this.element.querySelector<HTMLButtonElement>('.demo-back')!.disabled = this.stage === 0;
         this.element.querySelector<HTMLButtonElement>('.demo-next')!.disabled = this.stage === 4;
-        if (!replay) {
-            this.loadBatsReplay(generation);
-            return;
+        if (!replay) { this.loadBatsReplay(generation); return; }
+        const board = this.element.querySelector<HTMLElement>('.demo-board')!;
+        const compact = board.clientWidth < 760 || board.clientHeight < 430;
+        const key = `${this.batsRun.id}:${generation}:${compact}`;
+        if (this.stage === 2 && replay.breeding_example && this.geneKey !== key) {
+            this.genePanel.innerHTML = this.geneExample(replay.breeding_example, compact);
+            this.geneKey = key;
         }
-        if (this.stage === 2 && replay.breeding_example)
-            this.genePanel.innerHTML = this.geneExample(replay.breeding_example);
         this.renderControls();
         if (this.shared.playing && this.shared.motion) this.tick(performance.now());
-        else if (this.stage !== 2) drawBats(this.canvas, replay, this.stage === 0 ? 0 : 120, Date.now() + this.clockOffset, this.stage === 1);
+        else if (this.stage !== 2) this.drawFlight(replay, this.stage === 0 ? 0 : flightHorizon(replay, result), Date.now() + this.clockOffset);
     }
-    private geneExample(example: NonNullable<Replay['breeding_example']>): string {
-        const focus = example.crossover_at;
-        const start = Math.max(0, Math.min(example.child_genome.length - 10, focus - 4));
-        const rows = [example.parent_genomes[0], example.parent_genomes[1], example.child_genome];
-        const labels = ['План 1', 'План 2', 'Новый план'];
-        let svg = `<svg viewBox="0 0 650 340" role="img" aria-label="Два родительских плана и новый план"><text x="45" y="30" fill="#c5d6ba" font-size="14">Часть плана: шаги ${start + 1}–${Math.min(start + 10, example.child_genome.length)}</text>`;
-        for (let row = 0; row < 3; row++) {
+    private drawFlight(replay: Replay, tick: number, now: number) {
+        drawBats(this.canvas, replay, tick, now, this.stage === 1);
+        const badge = this.element.querySelector<HTMLElement>('.demo-senses')!;
+        const observations = replay.leader_trace?.observations;
+        const observation = observations?.find(candidate => candidate.tick === Math.floor(tick));
+        badge.hidden = this.stage > 1 || !observation;
+        if (badge.hidden || !observation) return;
+        badge.textContent = `Эхо ${batsNumber(observation.echo_range)} · Помнит ${observation.memory_cells} / ${observation.memory_limit}`;
+        badge.dataset.echoRange = String(observation.echo_range);
+        badge.dataset.memoryCells = String(observation.memory_cells);
+        const ctx = this.canvas.getContext('2d')!;
+        const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+        const scale = Math.min((w - 24) / replay.course.width, (h - 24) / replay.course.height);
+        const ox = (w - replay.course.width * scale) / 2, oy = (h - replay.course.height * scale) / 2;
+        const [px, py] = observation.position;
+        const x = ox + px * scale, y = oy + py * scale;
+        const directions = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+        ctx.save();
+        ctx.beginPath(); ctx.rect(ox, oy, replay.course.width * scale, replay.course.height * scale); ctx.clip();
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 4]);
+        for (const [index, distance] of observation.wall_distances.entries()) {
+            const direction = directions[index];
+            if (!direction) continue;
+            ctx.strokeStyle = observation.danger[index] > 0 ? '#ffc08b' : '#8ee4d5';
+            ctx.beginPath(); ctx.moveTo(x, y);
+            ctx.lineTo(x + direction[0] * distance * scale, y + direction[1] * distance * scale); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+        if (observation.food) {
+            ctx.strokeStyle = '#b4f788'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(ox + observation.food[0] * scale, oy + observation.food[1] * scale, 5, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+    }
+    private geneExample(example: NonNullable<Replay['breeding_example']>, compact: boolean): string {
+        const child = example.child_genome;
+        if (!child?.values?.length) return '<p>Ждём пример новых правил…</p>';
+        const count = Math.min(compact ? 4 : 8, child.values.length);
+        const focus = Math.min(example.crossover_at, example.mutated_indices[0] ?? example.crossover_at);
+        const start = Math.max(0, Math.min(child.values.length - count, focus - Math.floor(count / 2)));
+        const genomes = [example.parent_genomes[0], example.parent_genomes[1], child];
+        const rowLabels = ['Родитель 1', 'Родитель 2', 'Новая мышь'];
+        const maximum = Math.max(1, ...genomes.flatMap(genome => genome.values.map(value => Math.abs(value))));
+        const step = compact ? 60 : 400 / count;
+        const first = compact ? 154 : 190, labelX = compact ? 12 : 32;
+        const font = compact ? 18 : 14;
+        let svg = `<svg viewBox="0 0 ${compact ? 400 : 650} 340" role="img" aria-label="Настоящие правила родителей и новой мыши">`;
+        svg += compact ? '<text x="12" y="23" fill="#c5d6ba" font-size="18">Часть правил от родителей.</text><text x="12" y="45" fill="#c5d6ba" font-size="18">В полёте они не меняются.</text>' : '<text x="32" y="28" fill="#c5d6ba" font-size="14">Наследуем правила. Во время полёта они не меняются.</text>';
+        for (let row = 0; row < genomes.length; row++) {
             const y = 78 + row * 78;
-            svg += `<text x="45" y="${y + 4}" fill="#c5d6ba" font-size="14">${labels[row]}</text>`;
-            for (let n = 0; n < 10; n++) {
-                const index = start + n, gene = rows[row]?.[index];
-                if (!gene)
-                    continue;
-                const x = 180 + n * 42;
-                const angle = Math.atan2(gene[1], gene[0]) * 180 / Math.PI;
+            svg += `<text x="${labelX}" y="${y + 5}" fill="#c5d6ba" font-size="${font}">${rowLabels[row]}</text>`;
+            for (let n = 0; n < count; n++) {
+                const index = start + n, value = genomes[row].values[index];
+                const x = first + n * step;
+                const label = child.labels[index] || `Правило ${index + 1}`;
                 const color = row === 0 ? '#9bc49c' : row === 1 ? '#91b8b3' : index < example.crossover_at ? '#9bc49c' : '#91b8b3';
-                svg += `<rect x="${x - 16}" y="${y - 17}" width="33" height="33" rx="5" fill="#254238"/>`;
-                if (row === 2 && example.mutated_indices.includes(index))
-                    svg += `<circle cx="${x}" cy="${y}" r="18" fill="none" stroke="#f0d37c" stroke-width="2"/>`;
-                svg += `<path transform="translate(${x} ${y}) rotate(${angle})" d="M-8 0H8M3-5 8 0 3 5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`;
+                const height = value / maximum * 22;
+                svg += `<g data-row="${row}" data-gene-index="${index}" data-gene-value="${escape(value)}"><title>${escape(label)}: ${escape(batsNumber(value))}</title><rect x="${x - 17}" y="${y - 26}" width="34" height="52" rx="5" fill="#254238"/><path d="M${x - 12} ${y}H${x + 12}" stroke="#789389"/><rect x="${x - 10}" y="${Math.min(y, y - height)}" width="20" height="${Math.max(1, Math.abs(height))}" fill="${color}"/>`;
+                if (row === 2 && example.mutated_indices.includes(index)) svg += `<rect x="${x - 21}" y="${y - 30}" width="42" height="60" rx="8" fill="none" stroke="#f0d37c" stroke-width="2"/>`;
+                svg += '</g>';
             }
         }
-        svg += '<path d="M590 78h32v150h-32m6-5-6 5 6 5" fill="none" stroke="#9bc49c" stroke-width="2"/><path d="M590 156h20v84h-20m6-5-6 5 6 5" fill="none" stroke="#91b8b3" stroke-width="2"/>';
+        const connector = compact ? 366 : 598;
+        svg += `<path d="M${connector} 78h24v150h-24m6-5-6 5 6 5" fill="none" stroke="#9bc49c" stroke-width="2"/><path d="M${connector} 156h12v84h-12m6-5-6 5 6 5" fill="none" stroke="#91b8b3" stroke-width="2"/>`;
         const changed = example.mutated_indices[0];
         if (changed !== undefined) {
-            const before = example.parent_genomes[changed < example.crossover_at ? 0 : 1][changed];
-            const after = example.child_genome[changed];
-            const arrow = (gene: Cell, x: number, color: string) => `<path transform="translate(${x} 304) rotate(${Math.atan2(gene[1], gene[0]) * 180 / Math.PI})" d="M-8 0H8M3-5 8 0 3 5" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>`;
-            svg += `<text x="45" y="309" fill="#c5d6ba" font-size="13">Случайное изменение · шаг ${changed + 1}</text>${arrow(before, 365, '#a6c6a1')}<path d="M390 304h30m-6-5 6 5-6 5" fill="none" stroke="#8da586" stroke-width="1.5"/><circle cx="450" cy="304" r="18" fill="none" stroke="#f0d37c" stroke-width="2"/>${arrow(after, 450, '#f0d37c')}`;
-        }
-        svg += '</svg>';
-        return svg;
+            const before = example.parent_genomes[changed < example.crossover_at ? 0 : 1].values[changed];
+            const after = child.values[changed];
+            const label = escape(child.labels[changed] || `правило ${changed + 1}`);
+            svg += compact ? `<text x="12" y="296" fill="#f0d37c" font-size="18">Случайное изменение:</text><text x="12" y="322" fill="#d6e5c9" font-size="18">${label}</text><text x="210" y="322" fill="#d6e5c9" font-size="18">${escape(batsNumber(before))} → ${escape(batsNumber(after))}</text>` : `<text x="32" y="307" fill="#f0d37c" font-size="13">Случайное изменение: ${label}</text><text x="360" y="307" fill="#d6e5c9" font-size="14">${escape(batsNumber(before))} → ${escape(batsNumber(after))}</text>`;
+        } else svg += `<text x="${labelX}" y="307" fill="#c5d6ba" font-size="${compact ? 18 : 13}">Без случайных изменений в этом примере.</text>`;
+        return svg + '</svg>';
     }
     private geometry() {
         const w = this.canvas.clientWidth, h = this.canvas.clientHeight;

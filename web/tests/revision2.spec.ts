@@ -110,12 +110,13 @@ test('stable blocks never claim a longer period after switching from a later dem
     await expect(page.locator('.demo-description')).not.toContainText('через 2');
 });
 
-test('bats use the shared castle setup and the genuine demo explains inherited plans', async ({ page, context }) => {
+test('bats keep their team castle setup and the genuine demo explains inherited controllers', async ({ page, context }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Летучие мыши', exact: true }).click();
     const before = await (await page.request.get('/api/state')).json();
     await page.getByRole('button', { name: 'Новые старты', exact: true }).click();
-    await expect(page.getByRole('button', { name: 'Старты готовы ✓', exact: true })).toBeVisible();
+    await expect.poll(async () => (await (await page.request.get('/api/state')).json()).settings.seeds).not.toEqual(before.settings.seeds);
+    await expect(page.getByRole('button', { name: 'Новые старты', exact: true })).toBeEnabled();
     const after = await (await page.request.get('/api/state')).json();
     expect(after.settings.seeds).not.toEqual(before.settings.seeds);
     const sixth = page.getByTestId('runner').nth(5);
