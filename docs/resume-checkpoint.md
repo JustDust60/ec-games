@@ -46,7 +46,7 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 | R5-LAUNCH | Make main launcher select reviewed package; verify isolated startup and stopped app | done | main | R4-FINAL |
 | R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | active | /root/smooth_bat_playback | R5-LAUNCH |
-| R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | planned | Teacher | R4-FINAL |
+| R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | active | Teacher | R4-FINAL |
 
 ## Outcome criteria
 
