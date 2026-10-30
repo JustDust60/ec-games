@@ -1,0 +1,18 @@
+{
+  "phase": "development",
+  "scope": "Ranking-only crosscheck; old overall coverage/stability predicates are not substituted. No independent acceptance.",
+  "records": 2187,
+  "prior_analysis_sha256": "974e1c45854186e9973c25a2736a11a0587f5d75d4bff0243ecad8d0a6f2bc73",
+  "crosscheck_sha256": "bc2a313b2ba8dba40f25862954b7b0d064c560cdfdf407ac584e2d4ddf88daeb",
+  "ranking_logic_agrees": true,
+  "ranking_requirement_met": false,
+  "prior_first_witness_per_family": [],
+  "universal_near_best_recipes": [],
+  "legacy_learning_envelopes_disclosure_only": {
+    "mutation": [
+      1
+    ],
+    "selection": []
+  },
+  "outcomes_verified": false
+}

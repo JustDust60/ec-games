@@ -1,0 +1,648 @@
+{
+  "phase": "development",
+  "scope": "Fixed consumed maps; unchanged original clauses; never held-out acceptance or a certificate.",
+  "outcomes_verified": false,
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "records": 2187,
+  "cases": [
+    {
+      "family": "branches",
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 73,
+      "bands": {
+        "passing": 12,
+        "middle": 39,
+        "very_good": 22
+      },
+      "case_best": 78
+    },
+    {
+      "family": "branches",
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 69,
+      "bands": {
+        "passing": 13,
+        "middle": 34,
+        "very_good": 22
+      },
+      "case_best": 79
+    },
+    {
+      "family": "branches",
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 67,
+      "bands": {
+        "passing": 12,
+        "middle": 34,
+        "very_good": 21
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900002,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 1,
+        "middle": 21,
+        "very_good": 59
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900002,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 2,
+        "middle": 20,
+        "very_good": 59
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900002,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 62
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 19,
+        "very_good": 62
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 17,
+      "bands": {
+        "passing": 11,
+        "middle": 5,
+        "very_good": 1
+      },
+      "case_best": 68
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 15,
+      "bands": {
+        "passing": 6,
+        "middle": 8,
+        "very_good": 1
+      },
+      "case_best": 66
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 14,
+      "bands": {
+        "passing": 8,
+        "middle": 4,
+        "very_good": 2
+      },
+      "case_best": 73
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 37,
+      "bands": {
+        "passing": 17,
+        "middle": 18,
+        "very_good": 2
+      },
+      "case_best": 72
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 28,
+      "bands": {
+        "passing": 11,
+        "middle": 15,
+        "very_good": 2
+      },
+      "case_best": 76
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 27,
+      "bands": {
+        "passing": 12,
+        "middle": 10,
+        "very_good": 5
+      },
+      "case_best": 75
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 8,
+      "bands": {
+        "passing": 7,
+        "middle": 1,
+        "very_good": 0
+      },
+      "case_best": 57
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 12,
+      "bands": {
+        "passing": 8,
+        "middle": 4,
+        "very_good": 0
+      },
+      "case_best": 53
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 7,
+      "bands": {
+        "passing": 4,
+        "middle": 3,
+        "very_good": 0
+      },
+      "case_best": 60
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 6,
+      "bands": {
+        "passing": 5,
+        "middle": 1,
+        "very_good": 0
+      },
+      "case_best": 47
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 8,
+      "bands": {
+        "passing": 5,
+        "middle": 3,
+        "very_good": 0
+      },
+      "case_best": 50
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 7,
+      "bands": {
+        "passing": 4,
+        "middle": 3,
+        "very_good": 0
+      },
+      "case_best": 63
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 35,
+      "bands": {
+        "passing": 14,
+        "middle": 17,
+        "very_good": 4
+      },
+      "case_best": 71
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 29,
+      "bands": {
+        "passing": 15,
+        "middle": 11,
+        "very_good": 3
+      },
+      "case_best": 71
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 30,
+      "bands": {
+        "passing": 11,
+        "middle": 14,
+        "very_good": 5
+      },
+      "case_best": 77
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "passing_recipes": 38,
+      "bands": {
+        "passing": 6,
+        "middle": 20,
+        "very_good": 12
+      },
+      "case_best": 76
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "passing_recipes": 38,
+      "bands": {
+        "passing": 8,
+        "middle": 23,
+        "very_good": 7
+      },
+      "case_best": 76
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "passing_recipes": 34,
+      "bands": {
+        "passing": 8,
+        "middle": 17,
+        "very_good": 9
+      },
+      "case_best": 77
+    }
+  ],
+  "minimum_passing_requirement_met": true,
+  "ranking_requirement_met": false,
+  "development_predicates_pass": false,
+  "cross_family_reversals": [],
+  "strongest_support": [
+    {
+      "families": [
+        "branches",
+        "corridors"
+      ],
+      "best_support": [
+        {
+          "recipe_a": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "recipe_b": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "recipe_b": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            2,
+            2,
+            2
+          ],
+          "recipe_b": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "families": [
+        "branches",
+        "foraging"
+      ],
+      "best_support": [
+        {
+          "recipe_a": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "recipe_b": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            1,
+            1,
+            3
+          ],
+          "recipe_b": [
+            1,
+            2,
+            1,
+            1
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            1,
+            2,
+            3
+          ],
+          "recipe_b": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "families": [
+        "corridors",
+        "foraging"
+      ],
+      "best_support": [
+        {
+          "recipe_a": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "recipe_b": [
+            1,
+            1,
+            2,
+            1
+          ],
+          "support_counts": [
+            1,
+            3
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "recipe_b": [
+            1,
+            2,
+            2,
+            1
+          ],
+          "support_counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "recipe_a": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "recipe_b": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "support_counts": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "universal_near_best_complete_recipes": [],
+  "case_best_learning_envelopes": {
+    "mutation": [
+      1
+    ],
+    "selection": []
+  }
+}
