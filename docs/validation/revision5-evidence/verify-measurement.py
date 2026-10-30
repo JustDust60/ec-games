@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
 import statistics
 
@@ -31,6 +32,8 @@ def main():
     plan = json.loads(args.plan.read_text())
     assert manifest['plan'] == plan
     assert manifest['plan_sha256'] == hashlib.sha256(args.plan.read_bytes()).hexdigest()
+    if 'candidate' in plan:
+        assert manifest['binary_sha256'] == plan['candidate']['binary_sha256']
     if args.client:
         assert manifest['client_sha256'] == hashlib.sha256(args.client.read_bytes()).hexdigest()
     assert manifest['complete'] and manifest['owned_server_stopped']
@@ -78,6 +81,11 @@ def main():
         assert result['engine_fingerprint'] == metadata['engine_fingerprint']
         assert result['engine_version'] == metadata['engine_version']
         assert result['budgets'] == metadata['budgets'] and result['budgets']['population'] == 80
+        for path, expected in arm.get('expect', {}).items():
+            actual = {**metadata, **result}
+            for part in path.split('.'):
+                actual = actual[part]
+            assert actual == expected, f'Observed metadata differs for {path}'
         course = json.loads((directory / f"course-{row['arm']}-{row['family']}-{row['map_seed']}.json").read_text())
         assert course['family'] == row['family'] and course['seed'] == row['map_seed']
         assert digest({key: course[key] for key in PHYSICAL}) == digest({key: result['course'][key] for key in PHYSICAL})
@@ -88,6 +96,20 @@ def main():
         assert [progress[(repeat, generations)] for repeat in range(3)] == counts
         grouped[(row['arm'], row['family'], row['map_seed'], tuple(row['starts']))].append(row)
     assert observed == expected_cases, 'Journal does not contain the exact declared cases'
+    if 'execution' in manifest:
+        execution = manifest['execution']
+        assert execution['maximum_concurrency'] == plan.get('execution', {}).get('maximum_concurrency', 1)
+        events = []
+        for row in rows:
+            assert 0 <= row['started_ms'] < row['finished_ms']
+            assert math.isclose(row['finished_ms'] - row['started_ms'], row['request_ms'], abs_tol=1e-5)
+            events.extend([(row['started_ms'], 1), (row['finished_ms'], -1)])
+        active = peak = 0
+        for _at, change in sorted(events):
+            active += change
+            peak = max(peak, active)
+        assert active == 0 and peak == execution['maximum_inflight_observed']
+        assert 1 <= peak <= execution['maximum_concurrency'] <= 6
     summary = json.loads((directory / 'summary.json').read_text())
     assert summary['records'] == len(rows) and not summary['outcomes_verified']
     assert len(summary['cases']) == len(grouped)

@@ -5,6 +5,7 @@ No external/live-server option is provided. Every invocation owns an ephemeral
 loopback server and preserves completed records if a later request fails.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import gzip
 import hashlib
@@ -15,6 +16,7 @@ import signal
 import socket
 import statistics
 import subprocess
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -117,6 +119,9 @@ def main():
         parser.error(f'Plan requires {total} calculations, exceeding --max-cases {args.max_cases}')
     if not 0 < args.timeout <= 600:
         parser.error('Timeout must be in (0,600] seconds')
+    concurrency = plan.get('execution', {}).get('maximum_concurrency', 1)
+    if type(concurrency) is not int or not 1 <= concurrency <= 6:
+        parser.error('Maximum concurrency must be an integer in 1..6')
     binary = args.binary.resolve()
     binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest()
     if freeze and freeze['binary_sha256'] != binary_hash:
@@ -127,7 +132,9 @@ def main():
                 'binary_sha256': binary_hash, 'client_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'plan_sha256': hashlib.sha256(args.plan.read_bytes()).hexdigest(), 'plan': plan,
                 'freeze': freeze, 'expected_records': total, 'completed_records': 0,
-                'complete': False, 'outcomes_verified': False, 'server_log_local_only': True, 'signatures': {}}
+                'complete': False, 'outcomes_verified': False, 'server_log_local_only': True, 'signatures': {},
+                'execution': {'maximum_concurrency': concurrency, 'maximum_inflight_observed': 0,
+                              'timing_origin': 'Campaign-local monotonic milliseconds'}}
     save(output / 'manifest.json', manifest)
     with socket.socket() as probe:
         probe.bind(('127.0.0.1', 0))
@@ -162,6 +169,7 @@ def main():
                     time.sleep(.03)
             else:
                 raise RuntimeError('Owned measurement server did not become ready')
+            jobs = []
             for arm in arms:
                 signature = None
                 inspected_courses = {}
@@ -188,49 +196,88 @@ def main():
                             raise ValueError('Candidate metadata changed within arm')
                         inspected_courses[identity] = inspected['course']
                         save(output / f"course-{arm['id']}-{case['family']}-{case['seed']}.json", inspected['course'])
-                    course = inspected_courses[identity]
                     for seeds in starts:
-                        request = {**arm['request'], 'family': case['family'], 'seed': case['seed'],
-                                   'recipe': dict(zip(FIELDS, case['recipe'])), 'seeds': seeds, 'replay': False}
-                        begin = time.perf_counter()
-                        response = call(request)
-                        elapsed = (time.perf_counter() - begin) * 1000
-                        result = response['result']
-                        raw = {'arm': arm['id'], 'case_id': case['id'], 'family': case['family'],
-                               'map_seed': case['seed'], 'starts': seeds, 'recipe': request['recipe'],
-                               'request': request, 'request_ms': elapsed, 'result': result}
+                        jobs.append((arm, case, seeds, inspected_courses[identity], signature))
+            campaign_start = time.perf_counter()
+            inflight = {'active': 0, 'peak': 0}
+            inflight_lock = threading.Lock()
+            def calculate(job):
+                arm, case, seeds, _course, _signature = job
+                request = {**arm['request'], 'family': case['family'], 'seed': case['seed'],
+                           'recipe': dict(zip(FIELDS, case['recipe'])), 'seeds': seeds, 'replay': False}
+                raw = {'arm': arm['id'], 'case_id': case['id'], 'family': case['family'],
+                       'map_seed': case['seed'], 'starts': seeds, 'recipe': request['recipe'], 'request': request}
+                error = None
+                with inflight_lock:
+                    begin = time.perf_counter()
+                    inflight['active'] += 1
+                    inflight['peak'] = max(inflight['peak'], inflight['active'])
+                try:
+                    raw['result'] = call(request)['result']
+                except Exception as caught:
+                    error = caught
+                    raw['request_error'] = {'type': type(caught).__name__}
+                    if isinstance(caught, urllib.error.HTTPError):
+                        raw['request_error'].update(status=caught.code,
+                            body=caught.read().decode(errors='replace')[:2000])
+                finally:
+                    with inflight_lock:
+                        finished = time.perf_counter()
+                        inflight['active'] -= 1
+                    raw.update(request_ms=(finished - begin) * 1000,
+                               started_ms=(begin - campaign_start) * 1000,
+                               finished_ms=(finished - campaign_start) * 1000)
+                return raw, error
+            with ThreadPoolExecutor(max_workers=concurrency) as executor:
+                for offset in range(0, len(jobs), concurrency):
+                    batch = {executor.submit(calculate, job): job for job in jobs[offset:offset + concurrency]}
+                    failures = []
+                    for future in as_completed(batch):
+                        arm, case, seeds, course, signature = batch[future]
+                        raw, error = future.result()
                         journal.write(json.dumps(raw, ensure_ascii=False, separators=(',', ':')) + '\n')
                         journal.flush()
-                        if result['controller']['kind'] != arm['request']['controller'] or result['recipe'] != request['recipe'] or result['seeds'] != seeds:
-                            raise ValueError('Result changed controller/recipe/starts')
-                        repeats = result['repeats']
-                        if len(repeats) != 3 or [item['seed'] for item in repeats] != seeds:
-                            raise ValueError('Result changed the three requested repeats')
-                        counts = [item['arrivals'] for item in repeats]
-                        if any(type(count) is not int or not 0 <= count <= 80 for count in counts) or statistics.median(counts) != result['median_arrivals']:
-                            raise ValueError('Counts/median do not describe three real 80-bat repeats')
-                        if result['budgets']['population'] != 80 or result['budgets'] != signature['budgets'] or result['engine_fingerprint'] != signature['engine_fingerprint'] or result['engine_version'] != signature['engine_version']:
-                            raise ValueError('Result changed actual engine/budgets')
-                        progress = result['progress']
-                        observed = {(item['repeat'], item['generation']): item['arrivals'] for item in progress}
-                        required = {(repeat, generation) for repeat in range(3) for generation in range(1, result['budgets']['generations'] + 1)}
-                        if len(progress) != len(required) or set(observed) != required:
-                            raise ValueError('Progress does not contain every actual repeat/generation')
-                        if any(observed[(repeat, result['budgets']['generations'])] != counts[repeat] for repeat in range(3)):
-                            raise ValueError('Final progress and actual repeat counts disagree')
-                        if digest({key: result['course'][key] for key in PHYSICAL}) != digest({key: course[key] for key in PHYSICAL}):
-                            raise ValueError('Result changed physical course')
-                        if phase == 'development':
-                            if 'expected_median' in case and case['expected_median'] != result['median_arrivals']:
-                                raise ValueError('Historical reference median was not reproduced')
-                            if 'expected_repeats' in case and case['expected_repeats'] != counts:
-                                raise ValueError('Historical reference repeats were not reproduced')
-                        rows.append(raw)
-                        manifest['completed_records'] = len(rows)
-                        save(output / 'summary.json', summarize(rows, plan['bands'], plan['target']))
-                        save(output / 'manifest.json', manifest)
-                        print(json.dumps({'phase': phase, 'arm': arm['id'], 'case': case['id'],
-                                          'median': result['median_arrivals'], 'completed': len(rows), 'total': total}), flush=True)
+                        if error is not None:
+                            failures.append(error)
+                            continue
+                        result, request = raw['result'], raw['request']
+                        try:
+                            if result['controller']['kind'] != arm['request']['controller'] or result['recipe'] != request['recipe'] or result['seeds'] != seeds:
+                                raise ValueError('Result changed controller/recipe/starts')
+                            repeats = result['repeats']
+                            if len(repeats) != 3 or [item['seed'] for item in repeats] != seeds:
+                                raise ValueError('Result changed the three requested repeats')
+                            counts = [item['arrivals'] for item in repeats]
+                            if any(type(count) is not int or not 0 <= count <= 80 for count in counts) or statistics.median(counts) != result['median_arrivals']:
+                                raise ValueError('Counts/median do not describe three real 80-bat repeats')
+                            if result['budgets']['population'] != 80 or result['budgets'] != signature['budgets'] or result['engine_fingerprint'] != signature['engine_fingerprint'] or result['engine_version'] != signature['engine_version']:
+                                raise ValueError('Result changed actual engine/budgets')
+                            progress = result['progress']
+                            observed = {(item['repeat'], item['generation']): item['arrivals'] for item in progress}
+                            required = {(repeat, generation) for repeat in range(3) for generation in range(1, result['budgets']['generations'] + 1)}
+                            if len(progress) != len(required) or set(observed) != required:
+                                raise ValueError('Progress does not contain every actual repeat/generation')
+                            if any(observed[(repeat, result['budgets']['generations'])] != counts[repeat] for repeat in range(3)):
+                                raise ValueError('Final progress and actual repeat counts disagree')
+                            if digest({key: result['course'][key] for key in PHYSICAL}) != digest({key: course[key] for key in PHYSICAL}):
+                                raise ValueError('Result changed physical course')
+                            if phase == 'development':
+                                if 'expected_median' in case and case['expected_median'] != result['median_arrivals']:
+                                    raise ValueError('Historical reference median was not reproduced')
+                                if 'expected_repeats' in case and case['expected_repeats'] != counts:
+                                    raise ValueError('Historical reference repeats were not reproduced')
+                            rows.append(raw)
+                            manifest['completed_records'] = len(rows)
+                            save(output / 'summary.json', summarize(rows, plan['bands'], plan['target']))
+                            save(output / 'manifest.json', manifest)
+                            print(json.dumps({'phase': phase, 'arm': arm['id'], 'case': case['id'],
+                                              'median': result['median_arrivals'], 'completed': len(rows), 'total': total}), flush=True)
+                        except Exception as error:
+                            failures.append(error)
+                    manifest['execution']['maximum_inflight_observed'] = inflight['peak']
+                    save(output / 'manifest.json', manifest)
+                    if failures:
+                        raise failures[0]
             manifest['complete'] = len(rows) == total
         except BaseException as error:
             manifest['failure_type'] = type(error).__name__
