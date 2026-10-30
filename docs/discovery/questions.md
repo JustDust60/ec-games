@@ -1,6 +1,6 @@
 # Design questions
 
-**Current work: [Round 5](#round-5).** Round 4 is answered. The prototype will combine learning choices and bat abilities, with different generated problems per team and flexible measured budgets. The remaining decisions below precede implementation; the teacher trial still precedes paper/scanner changes.
+**Current work: implementation authorized.** Rounds 4 and 5 are answered. Follow the [agreed prototype specification](../specs/procedural-bats-prototype.md). The teacher trial still precedes paper/scanner changes.
 
 Edit this file in place. Check one option per question or write an answer in your own words. You can add constraints under any question. Leave unanswered questions blank; they will not be treated as approval.
 
@@ -509,7 +509,7 @@ The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “D
 
 ## Round 5
 
-**Status: awaiting answers.** This is the remaining prototype design frontier opened by your Round 4 answers. All A is the recommended package; write exceptions or an alternative below any question. Exact network size, numeric trait levels and global population/generation/horizon budgets can then be chosen from measurements without another product-choice round. Existing HTTP/browser/model-CLI test approvals carry forward.
+**Status: answered; all A selected and the user says to proceed.** The prototype frontier is settled. Exact network size, numeric trait levels and global population/generation/horizon budgets are delegated to measurement without another product-choice round. Existing HTTP/browser/model-CLI test approvals carry forward.
 
 ### Already settled by your answers
 
@@ -527,7 +527,7 @@ Research and current-engine diagnosis are complete. A small reactive policy can 
 
 The same sensor information and physical rules must apply to compared controllers. A bump stays in place, consumes time/hunger, and supplies feedback; it does not silently teleport or grant a free turn. Controller weights/rules stay fixed during one flight, while the bat's memory may change. Exact costs and bounded memory size will be documented after measurement. Map-aware selection guidance, if retained, must be disclosed separately from what a bat can sense.
 
-- [ ] **A — Recommended:** require this reactive, bounded-memory/recoverable-bump behavior; delegate the neural-versus-rule implementation to measured results.
+- [X] **A — Recommended:** require this reactive, bounded-memory/recoverable-bump behavior; delegate the neural-versus-rule implementation to measured results.
 - [ ] **B:** require a small evolving recurrent neural controller specifically, with the same sensing/memory/bump behavior; do not substitute a rule controller.
 - [ ] **C:** require an explainable evolving rule controller with bounded memory and the same flight behavior; do not add a neural flight model.
 
@@ -539,7 +539,7 @@ The same sensor information and physical rules must apply to compared controller
 
 “Изменения” controls a documented mutation schedule/strength; “Родители” controls selection pressure while preserving some diversity. Exact levels are calibration work. Every trait must be reflected in real sensing/movement/resource rules and replay evidence. Faster movement requires checking the complete swept path, including walls/runes/food; it must not jump through walls. Controller computation must remain within the common allowance.
 
-- [ ] **A — Recommended:** learning: Изменения + Родители; abilities: Эхо + Темп, with the costs above.
+- [X] **A — Recommended:** learning: Изменения + Родители; abilities: Эхо + Темп, with the costs above.
 - [ ] **B:** three learning choices (mutation frequency, mutation strength, parent selection) plus one ability (Эхо with hunger cost); no selectable movement pace.
 
 **Answer / preferred child-facing terms or another concrete four-choice set:**
@@ -550,7 +550,7 @@ The same sensor information and physical rules must apply to compared controller
 
 Equal difficulty bands help comparison but do not prove two distinct problems equally difficult. A relative score would require a reference policy or baseline distribution, its failure handling and an explanation for the children. It is additional product behavior, not a change that follows automatically from choosing individual maps.
 
-- [ ] **A — Recommended:** raw count + common visible target; calibrated difficulty band and manual teacher decisions, without automatic cross-map ranking.
+- [X] **A — Recommended:** raw count + common visible target; calibrated difficulty band and manual teacher decisions, without automatic cross-map ranking.
 - [ ] **B:** also calculate normalized points against a disclosed per-map reference distribution; settle that formula before implementation.
 
 **Answer / what you want to compare or award between teams:**
@@ -561,7 +561,7 @@ Equal difficulty bands help comparison but do not prove two distinct problems eq
 
 This is not a cycle through six hand-coded arrangements. Keep varied families and multiple useful recipes: do not accept maps only because one favorite preset wins. Freeze the generator/parameter choices before held-out evaluation and report failures/rejection rates. Measured reliability across unseen search starts is still not a mathematical guarantee for every random population. Exact acceptance thresholds will be published with the prototype spec and cannot be relaxed silently after failures.
 
-- [ ] **A — Recommended:** real seeded generation plus explicit qualification/preparation, with an initial varied qualified pool and further generated problems when requested. Accept preparation time separate from ordinary run time.
+- [X] **A — Recommended:** real seeded generation plus explicit qualification/preparation, with an initial varied qualified pool and further generated problems when requested. Accept preparation time separate from ordinary run time.
 - [ ] **B:** only sample from a larger procedurally generated pool qualified before the lesson; keep the classroom app's map changes immediate and defer runtime qualification/new seeds.
 - [ ] **C:** generate arbitrary fresh seeds immediately, checking physical feasibility only; accept that an occasional problem may have no attainable flock target within the runtime budget.
 
@@ -573,7 +573,7 @@ This is not a cycle through six hand-coded arrangements. Keep varied families an
 
 An arrow-per-time-step genome is the current plan model. Showing that diagram as if it were the new reactive controller's genome would be misleading. The exact visual can use colored rule/weight groups and real reproduction metadata without requiring children to read neural-network equations.
 
-- [ ] **A — Recommended:** adapt the existing five-stage bats lesson to the actual new controller, keeping its classic presentation and one loop control.
+- [X] **A — Recommended:** adapt the existing five-stage bats lesson to the actual new controller, keeping its classic presentation and one loop control.
 - [ ] **B:** retain the current fixed-plan lesson explicitly labeled as a different/simple model, with the new controller taught separately; accept the additional distinction for children.
 
 **Answer / a teaching point you especially want to keep:**

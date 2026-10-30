@@ -1,4 +1,4 @@
-# Revision 4 checkpoint — discovery in progress
+# Revision 4 checkpoint — prototype implementation authorized
 
 Latest user request: the new castles are liked, but no available parameter choice passes in their trial. They request a more capable model/controller, additional meaningful hyperparameters and genuinely procedural problems with different useful choices. Build/test a game prototype first, then let the user run it; redesign paper and adapt recognition only after that trial. Round 4 is answered and the user says to proceed. Optional Zoetrope tracking is authorized for this exact revision; source status never verifies outcomes.
 
@@ -6,7 +6,8 @@ Latest user request: the new castles are liked, but no available parameter choic
 
 - Current branch: `discovery/bats-revision-4`, based on completed revision 3 (`6bd0e9f`). Only discovery/instructions/research and a diagnostic reproduction/evidence changed. No application implementation, paper edit or model-weight change.
 - [Round 4 answers](discovery/questions.md#round-4): Q29 A (flock target/median), Q30 B (learning settings plus abilities with costs), Q31 A (four three-level choices), Q32 B (different generated problems per team), Q33 A (measured budget flexibility/comparable compute, roughly one-second target). Blank follow-up answers are not approval.
-- [Round 5](discovery/questions.md#round-5), Q34–Q38, is the current unanswered frontier: controller/flight behavior, the four concrete controls, grading across different maps, map admission/reliability, and truthful inheritance-demo changes. Do not silently choose a recurrent NN, normalization formula or new printed fields.
+- [Round 5](discovery/questions.md#round-5), Q34–Q38, is answered all A; the user explicitly says to proceed. Controller choice/numeric tuning is delegated to measured engineering. No required prototype design decision remains open. Paper/scanner changes still wait for the actual teacher trial.
+- Follow [the approved specification](specs/procedural-bats-prototype.md) and [coordinated HTTP contract](specs/revision4-http-interface.md). Publishing and isolated implementation follow next; no user-facing process is started.
 - [Controller/procedural research](research/revision-4-controller-and-procedural-challenges.md) records primary sources, alternatives and proposed validation, not measured new-model performance.
 - [Current-engine diagnosis](research/revision-4-current-engine-diagnosis.md) and [retained evidence](research/revision4-evidence/) establish the current failure. Existing approved public HTTP/browser/model-CLI boundaries carry forward.
 
@@ -31,10 +32,13 @@ This table is the current revision's local working projection of the GitHub work
 | ID | Task | Status | Owner | Depends on |
 | --- | --- | --- | --- | --- |
 | R4-RESEARCH | Diagnose current failures and research controllers/procedural maps | done | main | None |
-| R4-DESIGN | Agree Round 5 controller, traits, per-team grading, map qualification and demo decisions | active | main | R4-RESEARCH |
-| R4-SPEC | Publish the agreed prototype specification and GitHub task graph | planned | main | R4-DESIGN |
-| R4-PROTOTYPE | Implement the offline four-choice prototype with per-team generated problems through TDD | planned | main | R4-SPEC |
-| R4-CHECKS | Calibrate held-out problems/starts, review and verify the launchable trial build | planned | main | R4-PROTOTYPE |
+| R4-DESIGN | Agree controller, traits, per-team grading, map qualification and demo decisions | done | main | R4-RESEARCH |
+| R4-SPEC | Publish the agreed prototype specification and GitHub task graph | active | main | R4-DESIGN |
+| R4-ENGINE | Implement and pilot reactive controllers, generated maps and qualification/runtime behavior | planned | main | R4-SPEC |
+| R4-UI | Implement four-choice input, per-team preparation and truthful classic demos | planned | main | R4-SPEC |
+| R4-CALIB | Freeze settings and evaluate disjoint maps/starts with a public HTTP calibration harness | planned | main | R4-ENGINE |
+| R4-PROTOTYPE | Integrate the offline four-choice prototype through a separate merger | planned | main | R4-ENGINE, R4-UI |
+| R4-CHECKS | Independently review/fix and verify the launchable trial build | planned | main | R4-PROTOTYPE, R4-CALIB |
 | R4-TRIAL | Run teacher trial cases and record acceptance or requested corrections | planned | Teacher | R4-CHECKS |
 | R4-FORMS | After trial acceptance, agree and redesign the bats form/contract | planned | main | R4-TRIAL |
 | R4-SCANNER | Adapt synthetic generation/recognition and retrain weights only if justified | planned | main | R4-FORMS |
@@ -53,6 +57,6 @@ These concise criteria are editable as the remaining design is agreed. Every cri
 
 ## Next steps and process ownership
 
-Finish grilling in Markdown before publishing an implementation spec/task graph. Once shared understanding is confirmed, follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
+Grilling is complete for the prototype. Follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
 
 All investigation servers are stopped. The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. One root worktree remains; revision-3 implementation branches/commits are preserved. No new implementation GitHub issue was published before agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
