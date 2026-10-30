@@ -39,3 +39,11 @@ The coordinator independently checked and acknowledged source freeze at engine f
 A separate real HTTP overload check occupied all six worker permits with genuine full audits, then queued a demo. Its completed count stayed0, no result was fabricated, and it failed explicitly with `calculation_timeout` at the10second deadline.50ms polling observed the state transition between9985.5 and10038.2ms. The load audits were deliberately aborted and the owned temporary server stopped; those incomplete load requests are not qualification evidence. Runtime paths and raw run identities remain local.
 
 Fresh initial audits, additional-map certification, held-out evaluation and integrated classroom checks remain pending. Source status is not outcome verification.
+
+## Packaged runtime handoff checks
+
+Fresh native evidence now supplies all12 resident maps:1,458 initial full-menu calculations and123 additional-resident calculations. The [package report](revision5-initial-pool.md) records the asset identity and checked scope. The class-default regression went red on stale evidence, then green with all18 ordinary runs reproducing their hidden raw vectors across the three allowed triplets.
+
+The optimized full Rust HTTP/native startup suite passes65 tests with two deliberate opt-in checks excluded from that normal command. Both opt-in checks were explicitly run separately and passed: the expensive full native certificate audit and the stale-package Start rejection. One historical pass/fail fixture was updated because its formerly weak recipes now both pass under the expanded budgets; the selected recurrent controller's frozen branches-2 cases1111/1131 retain actual76/0 behavior without weakening the pass/fail assertion. No critical engine/maps source changed after the freeze.
+
+The scanner tests in this isolated branch cover the prior scanner baseline, not acceptance of the separately developing repair. Integrated browser/UI checks, final ordinary-run timing under upload contention, independent held-out reporting and teacher trial remain coordinator work.
