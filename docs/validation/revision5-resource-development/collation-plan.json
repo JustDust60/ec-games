@@ -1,0 +1,135 @@
+{
+  "phase": "development",
+  "scope": "Source-aware read-only counterfactual collation after all candidate menus; no recertification or held-out acceptance. Old native result objects and source fingerprints stay unchanged.",
+  "candidate_plan": "full-menu-plan.json",
+  "candidate_plan_sha256": "01cd8332340c2f191c2064fb53935c3734ae37aa330710e6a477c72e1297b442",
+  "literal_control_journal": "docs/validation/revision5-evidence/freeze2/evaluation/records.jsonl.gz",
+  "literal_control_journal_sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+  "literal_control_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "candidate_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+  "required_invariance_proof": "control-invariance.json",
+  "required_invariance_proof_sha256": "d4680a5753eeccce49e8b26a880af56a4ab7ad45dd1012f80b91dbfb023f249f",
+  "main_roster": [
+    {
+      "family": "corridors",
+      "seed": 900001
+    },
+    {
+      "family": "corridors",
+      "seed": 900003
+    },
+    {
+      "family": "corridors",
+      "seed": 900004
+    },
+    {
+      "family": "branches",
+      "seed": 900001
+    },
+    {
+      "family": "branches",
+      "seed": 900002
+    },
+    {
+      "family": "branches",
+      "seed": 900003
+    },
+    {
+      "family": "foraging",
+      "seed": 900001
+    },
+    {
+      "family": "foraging",
+      "seed": 900002
+    },
+    {
+      "family": "foraging",
+      "seed": 900004
+    }
+  ],
+  "main_expected_records": 2187,
+  "main_is_selection_gate": true,
+  "expanded_roster": [
+    {
+      "family": "corridors",
+      "seed": 900001
+    },
+    {
+      "family": "corridors",
+      "seed": 900003
+    },
+    {
+      "family": "corridors",
+      "seed": 900004
+    },
+    {
+      "family": "branches",
+      "seed": 900001
+    },
+    {
+      "family": "branches",
+      "seed": 900002
+    },
+    {
+      "family": "branches",
+      "seed": 900003
+    },
+    {
+      "family": "foraging",
+      "seed": 900001
+    },
+    {
+      "family": "foraging",
+      "seed": 900002
+    },
+    {
+      "family": "foraging",
+      "seed": 900004
+    },
+    {
+      "family": "foraging",
+      "seed": 700001
+    },
+    {
+      "family": "foraging",
+      "seed": 700002
+    },
+    {
+      "family": "foraging",
+      "seed": 700003
+    }
+  ],
+  "expanded_expected_records": 2916,
+  "expanded_is_sensitivity_only": true,
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "target": 30,
+  "minimum_passing_per_case": 3,
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+  "first_freeze_G64_data_not_reused": true,
+  "outcomes_verified": false
+}

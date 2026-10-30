@@ -1,0 +1,129 @@
+{
+  "phase": "development",
+  "purpose": "Observational actual-parent/cross-before-mutation/actual-child diagnosis only; no operator, mutation schedule, score or default change.",
+  "candidate": {
+    "source_commit": "2aca39136b1acf53529945c3e0109582c3a05c11",
+    "engine_fingerprint": "c896fad8afae5548d18ff2bff9a998fd3ea9f009bb26c7dd6fac6e415c906724",
+    "binary_sha256": "3116a404fb52f55343de54573df0272864f822d340f8cd3709a9efdf6b68573b",
+    "version": "db2-reactive-v5-offspring-diagnostic1"
+  },
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 900001
+    },
+    {
+      "family": "corridors",
+      "seed": 900004
+    },
+    {
+      "family": "foraging",
+      "seed": 900004
+    }
+  ],
+  "recipes": [
+    [
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2
+    ]
+  ],
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "common_request": {
+    "controller": "recurrent",
+    "generator": "regular_foraging",
+    "search": {
+      "generations": 128,
+      "horizon": 192
+    },
+    "replay": false
+  },
+  "arms": [
+    {
+      "id": "plain",
+      "breeding_diagnostics": false
+    },
+    {
+      "id": "diagnostic",
+      "breeding_diagnostics": true
+    }
+  ],
+  "fixed_capture": {
+    "breeding_generations": [
+      32,
+      64,
+      96
+    ],
+    "child_indices": [
+      1,
+      20,
+      40,
+      79
+    ],
+    "repeats": [
+      0,
+      1,
+      2
+    ],
+    "child_generation": "breeding_generation+1"
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_three_repeat_calculations": 36,
+    "diagnostic_calculations": 18,
+    "actual_child_events": 648,
+    "extra_flight_evaluations_per_diagnostic_calculation": 1476,
+    "total_extra_flight_evaluations": 26568
+  },
+  "normal_budget": {
+    "population": 80,
+    "generations": 128,
+    "horizon": 192,
+    "repeats": 3,
+    "hunger_limit": 180,
+    "target": 30
+  },
+  "required_checks": [
+    "plain/diagnostic literal raw repeats/full progress/budgets/traits/course unchanged",
+    "all80 reconstructed current and next offspring arrivals/best-distance equal saved g/g+1 progress",
+    "actual pre-mutation values equal parentA prefix +parentB suffix at actual cut",
+    "actual changed indices equal intermediate/actual-child coefficient differences",
+    "local checkpoint RNG clone only; no extra draw or injected genotype accepted",
+    "all648 events retained including self/same-genome mating and all failures"
+  ],
+  "primary_denominators": [
+    "all648 events",
+    "crossover arrival loss in BOTH-parents-arrive subset",
+    "mutation arrival loss when crossed-before-mutation arrives",
+    "gains from neither-parent-arrives crossover and failed-cross mutation"
+  ],
+  "secondary_denominators": [
+    "better-of-two arrival loss explicitly tagged selection-biased when onlyone parentarrives",
+    "fitness-lexicographic comparison excludes arbitrary population-index tiebreak",
+    "self/same-genome pair subsets, exact changed-gene counts, every stop reason"
+  ],
+  "outcomes_verified": false
+}

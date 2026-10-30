@@ -1,0 +1,94 @@
+{
+  "phase": "development",
+  "analysis_collation_only": true,
+  "scope": "No requests made; native old/new rows retain their original source identity. Main is the balanced gate; expanded is sensitivity only.",
+  "plan": {
+    "phase": "development",
+    "scope": "Source-preserved counterfactual analysis only; never held-out acceptance or qualification.",
+    "matrix": {
+      "maps": [
+        {
+          "family": "corridors",
+          "seed": 900001
+        },
+        {
+          "family": "corridors",
+          "seed": 900003
+        },
+        {
+          "family": "corridors",
+          "seed": 900004
+        },
+        {
+          "family": "branches",
+          "seed": 900001
+        },
+        {
+          "family": "branches",
+          "seed": 900002
+        },
+        {
+          "family": "branches",
+          "seed": 900003
+        },
+        {
+          "family": "foraging",
+          "seed": 900001
+        },
+        {
+          "family": "foraging",
+          "seed": 900002
+        },
+        {
+          "family": "foraging",
+          "seed": 900004
+        }
+      ],
+      "recipes": "all"
+    },
+    "starts": [
+      [
+        200000033,
+        200000039,
+        200000051
+      ],
+      [
+        200000069,
+        200000083,
+        200000089
+      ],
+      [
+        200000117,
+        200000123,
+        200000131
+      ]
+    ],
+    "minimum_passing_per_case": 3,
+    "ranking_rules": {
+      "minimum_advantage": 5,
+      "maximum_gap_from_case_best": 5,
+      "support_maps_per_family": 2,
+      "support_triplets_per_map": 2,
+      "exclude_third_recipe_pair_dominators": true,
+      "require_some_cross_family_reversal": true,
+      "exclude_universal_near_best_complete_recipe": true
+    },
+    "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d"
+  },
+  "registration_sha256": "87cc2878a8078652c95c7d1dc6e4f8c09c1d4151463eea58a2f0a2c57438fddc",
+  "client_sha256": "cfc7a4c0622b1a2560d2155d36a4c61fc2bf9474c6ce88759657a236ae3f8666",
+  "source_journals": {
+    "literal_frozen_other_family_sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+    "new_regular_food_sha256": "6fca85fc2fc92f181204acd20e1af3761a82cfe0dccb7415819f4a50761799ad"
+  },
+  "source_counts": {
+    "literal_frozen_other_family": 1458,
+    "new_regular_food_calculation": 729
+  },
+  "native_row_strings_preserved": true,
+  "records_sha256": "46c20cdbd14e634da1983da603d5c2aeb4b664f9f088254c2a54f80bb8c939a6",
+  "complete": true,
+  "owned_server_stopped": true,
+  "completed_records": 2187,
+  "outcomes_verified": false
+}

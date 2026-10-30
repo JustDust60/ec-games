@@ -1,0 +1,1782 @@
+{
+  "phase": "development",
+  "records": [
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 2,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 97,
+        "decision_slack": 95,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 68.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 5,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 62,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 62,
+        "decision_slack": 130,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 47.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 6,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 147,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 147,
+        "decision_slack": 45,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 98.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 17,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 76,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 76,
+        "decision_slack": 116,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 55.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 46,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 46,
+        "decision_slack": 146,
+        "rune_cells": 2,
+        "food_pickups": 0,
+        "paid_peak_hunger": 41.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 110,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 110,
+        "decision_slack": 82,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 76.0,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 48,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 48,
+        "decision_slack": 144,
+        "rune_cells": 2,
+        "food_pickups": 0,
+        "paid_peak_hunger": 42.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 84,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 84,
+        "decision_slack": 108,
+        "rune_cells": 11,
+        "food_pickups": 0,
+        "paid_peak_hunger": 82.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 900002,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 53,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 53,
+        "decision_slack": 139,
+        "rune_cells": 11,
+        "food_pickups": 0,
+        "paid_peak_hunger": 63.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 900003,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 36,
+        "dead_ends": 8,
+        "room_edges": 19,
+        "room_route": 3,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 36,
+        "decision_slack": 156,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 31.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 1000001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 67,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 67,
+        "decision_slack": 125,
+        "rune_cells": 1,
+        "food_pickups": 0,
+        "paid_peak_hunger": 52.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 118,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 118,
+        "decision_slack": 74,
+        "rune_cells": 22,
+        "food_pickups": 0,
+        "paid_peak_hunger": 124.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "branches",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 73,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 73,
+        "decision_slack": 119,
+        "rune_cells": 22,
+        "food_pickups": 0,
+        "paid_peak_hunger": 97.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 100,
+      "previously_consumed": true,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 106,
+        "decision_slack": 86,
+        "rune_cells": 0,
+        "food_pickups": 2,
+        "paid_peak_hunger": 29.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 107,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 146,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 146,
+        "decision_slack": 46,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 73.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 111,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 117,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 117,
+        "decision_slack": 75,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 56.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 113,
+      "previously_consumed": true,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 104,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 104,
+        "decision_slack": 88,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 52.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 138,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 138,
+        "decision_slack": 54,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 92.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 107,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 107,
+        "decision_slack": 85,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 50.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 125,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 125,
+        "decision_slack": 67,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 64.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 133,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 133,
+        "decision_slack": 59,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 89.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 900003,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 156,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 12,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 156,
+        "decision_slack": 36,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 103.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 900004,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 156,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 156,
+        "decision_slack": 36,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 103.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 122,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 122,
+        "decision_slack": 70,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 83.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "corridors",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 126,
+        "dead_ends": 2,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 126,
+        "decision_slack": 66,
+        "rune_cells": 0,
+        "food_pickups": 2,
+        "paid_peak_hunger": 41.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": false
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 93,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 93,
+        "decision_slack": 99,
+        "rune_cells": 29,
+        "food_pickups": 0,
+        "paid_peak_hunger": 123.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "previously_consumed": true,
+      "foods": 7,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 131,
+        "decision_slack": 61,
+        "rune_cells": 34,
+        "food_pickups": 3,
+        "paid_peak_hunger": 84.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "previously_consumed": true,
+      "foods": 7,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 113,
+        "decision_slack": 79,
+        "rune_cells": 28,
+        "food_pickups": 1,
+        "paid_peak_hunger": 116.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 89,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 89,
+        "decision_slack": 103,
+        "rune_cells": 27,
+        "food_pickups": 0,
+        "paid_peak_hunger": 117.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 106,
+        "decision_slack": 86,
+        "rune_cells": 27,
+        "food_pickups": 1,
+        "paid_peak_hunger": 106.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 137,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 137,
+        "decision_slack": 55,
+        "rune_cells": 40,
+        "food_pickups": 1,
+        "paid_peak_hunger": 148.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 118,
+        "dead_ends": 3,
+        "room_edges": 20,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 118,
+        "decision_slack": 74,
+        "rune_cells": 33,
+        "food_pickups": 1,
+        "paid_peak_hunger": 122.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 5,
+        "room_edges": 21,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 131,
+        "decision_slack": 61,
+        "rune_cells": 40,
+        "food_pickups": 0,
+        "paid_peak_hunger": 168.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900002,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 114,
+        "dead_ends": 4,
+        "room_edges": 20,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 114,
+        "decision_slack": 78,
+        "rune_cells": 27,
+        "food_pickups": 1,
+        "paid_peak_hunger": 108.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900004,
+      "previously_consumed": true,
+      "foods": 9,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 115,
+        "dead_ends": 3,
+        "room_edges": 22,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 115,
+        "decision_slack": 77,
+        "rune_cells": 20,
+        "food_pickups": 1,
+        "paid_peak_hunger": 95.0,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 2,
+        "room_edges": 20,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 113,
+        "decision_slack": 79,
+        "rune_cells": 39,
+        "food_pickups": 0,
+        "paid_peak_hunger": 155.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": false
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 8,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 4,
+        "room_edges": 20,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 97,
+        "decision_slack": 95,
+        "rune_cells": 29,
+        "food_pickups": 0,
+        "paid_peak_hunger": 126.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 2,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 97,
+        "decision_slack": 95,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 68.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 5,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 62,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 62,
+        "decision_slack": 130,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 47.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 6,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 147,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 147,
+        "decision_slack": 45,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 98.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 17,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 76,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 76,
+        "decision_slack": 116,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 55.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 46,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 46,
+        "decision_slack": 146,
+        "rune_cells": 2,
+        "food_pickups": 0,
+        "paid_peak_hunger": 41.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 110,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 110,
+        "decision_slack": 82,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 76.0,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 48,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 48,
+        "decision_slack": 144,
+        "rune_cells": 2,
+        "food_pickups": 0,
+        "paid_peak_hunger": 42.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 84,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 84,
+        "decision_slack": 108,
+        "rune_cells": 11,
+        "food_pickups": 0,
+        "paid_peak_hunger": 82.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 900002,
+      "previously_consumed": true,
+      "foods": 1,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 53,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 4,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 53,
+        "decision_slack": 139,
+        "rune_cells": 11,
+        "food_pickups": 0,
+        "paid_peak_hunger": 63.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 900003,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 36,
+        "dead_ends": 8,
+        "room_edges": 19,
+        "room_route": 3,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 36,
+        "decision_slack": 156,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 31.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 1000001,
+      "previously_consumed": true,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 67,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 67,
+        "decision_slack": 125,
+        "rune_cells": 1,
+        "food_pickups": 0,
+        "paid_peak_hunger": 52.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 118,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 118,
+        "decision_slack": 74,
+        "rune_cells": 22,
+        "food_pickups": 0,
+        "paid_peak_hunger": 124.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "branches",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 73,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 73,
+        "decision_slack": 119,
+        "rune_cells": 22,
+        "food_pickups": 0,
+        "paid_peak_hunger": 97.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 100,
+      "previously_consumed": true,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 106,
+        "decision_slack": 86,
+        "rune_cells": 0,
+        "food_pickups": 2,
+        "paid_peak_hunger": 29.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 107,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 146,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 146,
+        "decision_slack": 46,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 73.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 111,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 117,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 117,
+        "decision_slack": 75,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 56.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 113,
+      "previously_consumed": true,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 104,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 104,
+        "decision_slack": 88,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 52.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 138,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 138,
+        "decision_slack": 54,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 92.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 107,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 107,
+        "decision_slack": 85,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 50.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 4,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 125,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 125,
+        "decision_slack": 67,
+        "rune_cells": 0,
+        "food_pickups": 1,
+        "paid_peak_hunger": 64.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 133,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 133,
+        "decision_slack": 59,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 89.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 900003,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 156,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 12,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 156,
+        "decision_slack": 36,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 103.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 900004,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 156,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 156,
+        "decision_slack": 36,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 103.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 122,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 122,
+        "decision_slack": 70,
+        "rune_cells": 0,
+        "food_pickups": 0,
+        "paid_peak_hunger": 83.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "corridors",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 3,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 126,
+        "dead_ends": 2,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 126,
+        "decision_slack": 66,
+        "rune_cells": 0,
+        "food_pickups": 2,
+        "paid_peak_hunger": 41.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": false
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 93,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 93,
+        "decision_slack": 99,
+        "rune_cells": 29,
+        "food_pickups": 0,
+        "paid_peak_hunger": 123.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 131,
+        "decision_slack": 61,
+        "rune_cells": 34,
+        "food_pickups": 1,
+        "paid_peak_hunger": 132.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 113,
+        "decision_slack": 79,
+        "rune_cells": 28,
+        "food_pickups": 1,
+        "paid_peak_hunger": 116.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 89,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 89,
+        "decision_slack": 103,
+        "rune_cells": 27,
+        "food_pickups": 0,
+        "paid_peak_hunger": 117.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 106,
+        "decision_slack": 86,
+        "rune_cells": 27,
+        "food_pickups": 1,
+        "paid_peak_hunger": 106.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 137,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 137,
+        "decision_slack": 55,
+        "rune_cells": 40,
+        "food_pickups": 1,
+        "paid_peak_hunger": 148.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "previously_consumed": true,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 118,
+        "dead_ends": 3,
+        "room_edges": 20,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 118,
+        "decision_slack": 74,
+        "rune_cells": 33,
+        "food_pickups": 1,
+        "paid_peak_hunger": 122.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 5,
+        "room_edges": 21,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 131,
+        "decision_slack": 61,
+        "rune_cells": 40,
+        "food_pickups": 0,
+        "paid_peak_hunger": 168.6,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900002,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 114,
+        "dead_ends": 4,
+        "room_edges": 20,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 114,
+        "decision_slack": 78,
+        "rune_cells": 27,
+        "food_pickups": 1,
+        "paid_peak_hunger": 108.4,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900004,
+      "previously_consumed": true,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 115,
+        "dead_ends": 3,
+        "room_edges": 22,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 115,
+        "decision_slack": 77,
+        "rune_cells": 20,
+        "food_pickups": 0,
+        "paid_peak_hunger": 119.0,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "previously_consumed": false,
+      "foods": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 2,
+        "room_edges": 20,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 113,
+        "decision_slack": 79,
+        "rune_cells": 39,
+        "food_pickups": 0,
+        "paid_peak_hunger": 155.8,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": false
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "previously_consumed": false,
+      "foods": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 4,
+        "room_edges": 20,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "cheap_slow_shortest_witness": {
+        "unit_steps": 97,
+        "decision_slack": 95,
+        "rune_cells": 29,
+        "food_pickups": 0,
+        "paid_peak_hunger": 126.2,
+        "necessary_budget_witness": true
+      },
+      "necessary_geometry_pass": true
+    }
+  ],
+  "outcomes_verified": false
+}

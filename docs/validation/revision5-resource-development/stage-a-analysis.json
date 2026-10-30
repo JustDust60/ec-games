@@ -1,0 +1,494 @@
+{
+  "phase": "development",
+  "scope": "First36 causal resource calculations only; no complete-menu, grade, ranking, certification or new-heldout acceptance.",
+  "actual_three_repeat_calculations": 36,
+  "all_control_rows_match_frozen_repeats_and_progress": true,
+  "geometry_failed_identities_retained": [
+    "corridors-1100002",
+    "foraging-1100001"
+  ],
+  "all_74_cheap_slow_shortest_witnesses_fit": true,
+  "observations": [
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": "1211",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            2,
+            47,
+            32
+          ],
+          "raw_repeats": [
+            [
+              63,
+              0,
+              2
+            ],
+            [
+              0,
+              65,
+              47
+            ],
+            [
+              59,
+              32,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 113,
+          "repeat0_arrivals": 122,
+          "repeat0_median_paid_peaks": [
+            145.2,
+            179.4,
+            116.8
+          ],
+          "repeat0_median_food_pickups": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            53,
+            60,
+            0
+          ],
+          "raw_repeats": [
+            [
+              73,
+              0,
+              53
+            ],
+            [
+              0,
+              60,
+              73
+            ],
+            [
+              57,
+              0,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 68,
+          "repeat0_arrivals": 130,
+          "repeat0_median_paid_peaks": [
+            98.0,
+            178.0,
+            159.9
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": "1221",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            65,
+            35,
+            54
+          ],
+          "raw_repeats": [
+            [
+              68,
+              0,
+              65
+            ],
+            [
+              0,
+              35,
+              46
+            ],
+            [
+              78,
+              54,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 92,
+          "repeat0_arrivals": 146,
+          "repeat0_median_paid_peaks": [
+            175.1,
+            177.6,
+            137.9
+          ],
+          "repeat0_median_food_pickups": [
+            1.0,
+            1.0,
+            3.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            64,
+            71,
+            76
+          ],
+          "raw_repeats": [
+            [
+              79,
+              63,
+              64
+            ],
+            [
+              60,
+              71,
+              71
+            ],
+            [
+              78,
+              0,
+              76
+            ]
+          ],
+          "repeat0_hunger_stops": 23,
+          "repeat0_arrivals": 217,
+          "repeat0_median_paid_peaks": [
+            122.5,
+            166.3,
+            161.0
+          ],
+          "repeat0_median_food_pickups": [
+            4.0,
+            2.0,
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": "1232",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            71,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              71,
+              71,
+              62
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 169,
+          "repeat0_arrivals": 71,
+          "repeat0_median_paid_peaks": [
+            172.5,
+            176.0,
+            179.5
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            1.0,
+            1.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            48,
+            0,
+            62
+          ],
+          "raw_repeats": [
+            [
+              47,
+              77,
+              48
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              62,
+              64,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 131,
+          "repeat0_arrivals": 109,
+          "repeat0_median_paid_peaks": [
+            180.0,
+            174.5,
+            156.0
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            2.0,
+            3.0
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1211",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            71,
+            57,
+            70
+          ],
+          "raw_repeats": [
+            [
+              69,
+              71,
+              79
+            ],
+            [
+              66,
+              0,
+              57
+            ],
+            [
+              78,
+              63,
+              70
+            ]
+          ],
+          "repeat0_hunger_stops": 14,
+          "repeat0_arrivals": 213,
+          "repeat0_median_paid_peaks": [
+            97.6,
+            96.8,
+            101.8
+          ],
+          "repeat0_median_food_pickups": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            59,
+            76,
+            77
+          ],
+          "raw_repeats": [
+            [
+              69,
+              59,
+              58
+            ],
+            [
+              57,
+              76,
+              80
+            ],
+            [
+              80,
+              74,
+              77
+            ]
+          ],
+          "repeat0_hunger_stops": 32,
+          "repeat0_arrivals": 206,
+          "repeat0_median_paid_peaks": [
+            122.8,
+            120.2,
+            123.4
+          ],
+          "repeat0_median_food_pickups": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1221",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            77,
+            71,
+            75
+          ],
+          "raw_repeats": [
+            [
+              73,
+              77,
+              78
+            ],
+            [
+              71,
+              74,
+              62
+            ],
+            [
+              73,
+              80,
+              75
+            ]
+          ],
+          "repeat0_hunger_stops": 20,
+          "repeat0_arrivals": 217,
+          "repeat0_median_paid_peaks": [
+            110.4,
+            132.4,
+            117.6
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            72,
+            73,
+            71
+          ],
+          "raw_repeats": [
+            [
+              75,
+              72,
+              69
+            ],
+            [
+              79,
+              73,
+              52
+            ],
+            [
+              73,
+              71,
+              71
+            ]
+          ],
+          "repeat0_hunger_stops": 13,
+          "repeat0_arrivals": 227,
+          "repeat0_median_paid_peaks": [
+            161.3,
+            166.7,
+            160.4
+          ],
+          "repeat0_median_food_pickups": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1232",
+      "arms": {
+        "balanced_castle": {
+          "medians": [
+            80,
+            75,
+            74
+          ],
+          "raw_repeats": [
+            [
+              80,
+              80,
+              80
+            ],
+            [
+              75,
+              0,
+              80
+            ],
+            [
+              74,
+              77,
+              72
+            ]
+          ],
+          "repeat0_hunger_stops": 11,
+          "repeat0_arrivals": 229,
+          "repeat0_median_paid_peaks": [
+            159.5,
+            156.75,
+            155.0
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            2.0,
+            2.0
+          ]
+        },
+        "regular_foraging": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              76,
+              0
+            ]
+          ],
+          "repeat0_hunger_stops": 235,
+          "repeat0_arrivals": 5,
+          "repeat0_median_paid_peaks": [
+            179.5,
+            180.0,
+            178.0
+          ],
+          "repeat0_median_food_pickups": [
+            2.0,
+            0.0,
+            2.0
+          ]
+        }
+      }
+    }
+  ],
+  "candidate_positive_pace1_raw_witness_per_stage_a_map": {
+    "900002": true,
+    "900004": true
+  },
+  "resource_mechanism_supported_on_stage_a": true,
+  "remaining_start_sensitivity": true,
+  "outcomes_verified": false
+}

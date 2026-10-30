@@ -1,0 +1,89 @@
+{
+  "phase": "development",
+  "scope": "Consumed failed cohorts and permanently declared new development maps; not held-out acceptance or native certification.",
+  "target": 30,
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "recipes": [
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2
+    ]
+  ],
+  "arms": [
+    {
+      "id": "balanced_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "balanced_castle",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    },
+    {
+      "id": "regular_foraging",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    }
+  ],
+  "execution": {
+    "maximum_concurrency": 2,
+    "maximum_calculations": 36
+  },
+  "candidate": {
+    "source_commit": "305690571bcfdc3b55d8b140d955e6fd30343c0c",
+    "engine_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+    "binary_sha256": "630ea21cae2e892669b689cd70333d2bcfcd7ac5722dcd8ad8c4361c89176df2",
+    "version": "db2-reactive-v5-food-pilot1"
+  },
+  "outcomes_verified": false,
+  "purpose": "Stage A first36 actual calculations on hard/food-rich consumed foraging contrasts; actual full repeat0 replay retained for every calculation.",
+  "maps": [
+    {
+      "family": "foraging",
+      "seed": 900002
+    },
+    {
+      "family": "foraging",
+      "seed": 900004
+    }
+  ],
+  "capture_replay": true
+}

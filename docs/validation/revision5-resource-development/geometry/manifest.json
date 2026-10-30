@@ -1,0 +1,275 @@
+{
+  "phase": "development",
+  "plan": {
+    "phase": "development",
+    "scope": "Consumed failed cohorts and permanently declared new development maps; not held-out acceptance or native certification.",
+    "target": 30,
+    "starts": [
+      [
+        200000033,
+        200000039,
+        200000051
+      ],
+      [
+        200000069,
+        200000083,
+        200000089
+      ],
+      [
+        200000117,
+        200000123,
+        200000131
+      ]
+    ],
+    "recipes": [
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        3,
+        2
+      ]
+    ],
+    "arms": [
+      {
+        "id": "balanced_castle",
+        "request": {
+          "controller": "recurrent",
+          "generator": "balanced_castle",
+          "search": {
+            "generations": 128,
+            "horizon": 192
+          }
+        }
+      },
+      {
+        "id": "regular_foraging",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "search": {
+            "generations": 128,
+            "horizon": 192
+          }
+        }
+      }
+    ],
+    "execution": {
+      "maximum_concurrency": 2
+    },
+    "candidate": {
+      "source_commit": "305690571bcfdc3b55d8b140d955e6fd30343c0c",
+      "engine_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+      "binary_sha256": "630ea21cae2e892669b689cd70333d2bcfcd7ac5722dcd8ad8c4361c89176df2",
+      "version": "db2-reactive-v5-food-pilot1"
+    },
+    "outcomes_verified": false,
+    "purpose": "Necessary-geometry and diagnostic cheap-slow resource witness for all31 canonical consumed IDs plus6 new development IDs; retain all failures.",
+    "maps": [
+      {
+        "family": "branches",
+        "seed": 2,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 5,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 6,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 17,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 700001,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 700002,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 700003,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 900001,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 900002,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 900003,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 1000001,
+        "previously_consumed": true
+      },
+      {
+        "family": "branches",
+        "seed": 1100001,
+        "previously_consumed": false
+      },
+      {
+        "family": "branches",
+        "seed": 1100002,
+        "previously_consumed": false
+      },
+      {
+        "family": "corridors",
+        "seed": 100,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 107,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 111,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 113,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 700001,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 700002,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 700003,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 900001,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 900003,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 900004,
+        "previously_consumed": true
+      },
+      {
+        "family": "corridors",
+        "seed": 1100001,
+        "previously_consumed": false
+      },
+      {
+        "family": "corridors",
+        "seed": 1100002,
+        "previously_consumed": false
+      },
+      {
+        "family": "foraging",
+        "seed": 100,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 103,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 104,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 105,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 700001,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 700002,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 700003,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 900001,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 900002,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 900004,
+        "previously_consumed": true
+      },
+      {
+        "family": "foraging",
+        "seed": 1100001,
+        "previously_consumed": false
+      },
+      {
+        "family": "foraging",
+        "seed": 1100002,
+        "previously_consumed": false
+      }
+    ]
+  },
+  "plan_sha256": "f9399462d9c80f03d5651220d57aa622e06d5f7a48b0c5c41f5662c514b73e48",
+  "client_sha256": "9d542e49c456943f6c508b848e06c5c0cf074d9442f02e175e10226614db7884",
+  "binary_sha256": "630ea21cae2e892669b689cd70333d2bcfcd7ac5722dcd8ad8c4361c89176df2",
+  "complete": true,
+  "completed_records": 74,
+  "outcomes_verified": false,
+  "server_log_local_only": true,
+  "owned_server_stopped": true
+}

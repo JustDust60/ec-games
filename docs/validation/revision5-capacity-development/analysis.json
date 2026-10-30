@@ -1,0 +1,3130 @@
+{
+  "phase": "development",
+  "scope": "72 fixed calculations plus4 fixed actual repeat0 replays; four recipes cannot establish full-menu near-best ranking or release latency.",
+  "paired_initial_generation_equality_cases": 36,
+  "arms": {
+    "128": {
+      "passing_cases": 23,
+      "cases": 36,
+      "raw_repeat_disagreement": 22,
+      "mean_best_minus_final_median": 5.777777777777778,
+      "maximum_request_ms_diagnostic": 1455.8431659825146
+    },
+    "256": {
+      "passing_cases": 28,
+      "cases": 36,
+      "raw_repeat_disagreement": 21,
+      "mean_best_minus_final_median": 8.027777777777779,
+      "maximum_request_ms_diagnostic": 2903.2235829508863
+    }
+  },
+  "case_results": [
+    {
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            48
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 6
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 91
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 34,
+              "first_passing_generation": 103,
+              "best_population_arrivals": 51,
+              "final_arrivals": 48,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 0,
+          "repeats": [
+            0,
+            72,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 22
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 109,
+              "first_passing_generation": 124,
+              "best_population_arrivals": 78,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 10
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 54,
+          "repeats": [
+            54,
+            70,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 16,
+              "first_passing_generation": 116,
+              "best_population_arrivals": 63,
+              "final_arrivals": 54,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 16,
+              "first_passing_generation": 27,
+              "best_population_arrivals": 74,
+              "final_arrivals": 70,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 42
+            }
+          ]
+        },
+        "256": {
+          "median": 68,
+          "repeats": [
+            74,
+            68,
+            20
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 28,
+              "first_passing_generation": 63,
+              "best_population_arrivals": 80,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 34,
+              "first_passing_generation": 95,
+              "best_population_arrivals": 78,
+              "final_arrivals": 68,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 109,
+              "first_passing_generation": null,
+              "best_population_arrivals": 20,
+              "final_arrivals": 20,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 57,
+          "repeats": [
+            57,
+            57,
+            67
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 15,
+              "best_population_arrivals": 79,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 25,
+              "first_passing_generation": 33,
+              "best_population_arrivals": 67,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 36,
+              "best_population_arrivals": 79,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 54,
+          "repeats": [
+            54,
+            80,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 61,
+              "best_population_arrivals": 70,
+              "final_arrivals": 54,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 16,
+              "first_passing_generation": 32,
+              "best_population_arrivals": 80,
+              "final_arrivals": 80,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 1,
+          "repeats": [
+            67,
+            0,
+            1
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 6,
+              "first_passing_generation": 32,
+              "best_population_arrivals": 72,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 44
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 126,
+              "first_passing_generation": null,
+              "best_population_arrivals": 2,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 2,
+          "repeats": [
+            56,
+            2,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 15,
+              "best_population_arrivals": 72,
+              "final_arrivals": 56,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 193,
+              "first_passing_generation": null,
+              "best_population_arrivals": 8,
+              "final_arrivals": 2,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 70
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 91
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 11
+            }
+          ]
+        },
+        "256": {
+          "median": 0,
+          "repeats": [
+            0,
+            71,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 3
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 29,
+              "first_passing_generation": 108,
+              "best_population_arrivals": 77,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 12
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 56
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 62
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 20
+            }
+          ]
+        },
+        "256": {
+          "median": 69,
+          "repeats": [
+            69,
+            74,
+            7
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 20,
+              "first_passing_generation": 77,
+              "best_population_arrivals": 79,
+              "final_arrivals": 69,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 20,
+              "first_passing_generation": 56,
+              "best_population_arrivals": 77,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 37,
+              "first_passing_generation": null,
+              "best_population_arrivals": 7,
+              "final_arrivals": 7,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 45,
+          "repeats": [
+            45,
+            52,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 64,
+              "first_passing_generation": 77,
+              "best_population_arrivals": 57,
+              "final_arrivals": 45,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 18,
+              "first_passing_generation": 35,
+              "best_population_arrivals": 69,
+              "final_arrivals": 52,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 86
+            }
+          ]
+        },
+        "256": {
+          "median": 69,
+          "repeats": [
+            0,
+            69,
+            70
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 10
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 22,
+              "best_population_arrivals": 77,
+              "final_arrivals": 69,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 17,
+              "first_passing_generation": 42,
+              "best_population_arrivals": 76,
+              "final_arrivals": 70,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 64,
+          "repeats": [
+            27,
+            64,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 25,
+              "first_passing_generation": 78,
+              "best_population_arrivals": 49,
+              "final_arrivals": 27,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 5,
+              "first_passing_generation": 12,
+              "best_population_arrivals": 77,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 29,
+              "best_population_arrivals": 72,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 60,
+          "repeats": [
+            48,
+            72,
+            60
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 26,
+              "first_passing_generation": 54,
+              "best_population_arrivals": 62,
+              "final_arrivals": 48,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 4,
+              "first_passing_generation": 6,
+              "best_population_arrivals": 80,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 5,
+              "first_passing_generation": 11,
+              "best_population_arrivals": 75,
+              "final_arrivals": 60,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            77,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 26,
+              "first_passing_generation": 43,
+              "best_population_arrivals": 77,
+              "final_arrivals": 77,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 92
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 46
+            }
+          ]
+        },
+        "256": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 38
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 51
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 43
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 67,
+          "repeats": [
+            64,
+            71,
+            67
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 31,
+              "first_passing_generation": 55,
+              "best_population_arrivals": 75,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 34,
+              "first_passing_generation": 62,
+              "best_population_arrivals": 74,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 58,
+              "best_population_arrivals": 78,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 71,
+          "repeats": [
+            66,
+            77,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 18,
+              "first_passing_generation": 30,
+              "best_population_arrivals": 80,
+              "final_arrivals": 66,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 24,
+              "first_passing_generation": 35,
+              "best_population_arrivals": 77,
+              "final_arrivals": 77,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 38,
+              "best_population_arrivals": 75,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 73,
+          "repeats": [
+            73,
+            74,
+            52
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 5,
+              "first_passing_generation": 16,
+              "best_population_arrivals": 77,
+              "final_arrivals": 73,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 25,
+              "first_passing_generation": 43,
+              "best_population_arrivals": 76,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 19,
+              "first_passing_generation": 55,
+              "best_population_arrivals": 52,
+              "final_arrivals": 52,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 67,
+          "repeats": [
+            67,
+            72,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 16,
+              "first_passing_generation": 29,
+              "best_population_arrivals": 76,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 28,
+              "first_passing_generation": 47,
+              "best_population_arrivals": 79,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 72
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900001,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 55,
+          "repeats": [
+            0,
+            55,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 56
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 59,
+              "best_population_arrivals": 61,
+              "final_arrivals": 55,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 7,
+              "first_passing_generation": 11,
+              "best_population_arrivals": 76,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 63,
+          "repeats": [
+            0,
+            72,
+            63
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 56
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 21,
+              "best_population_arrivals": 79,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 7,
+              "first_passing_generation": 13,
+              "best_population_arrivals": 77,
+              "final_arrivals": 63,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            56
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 1
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 85
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 71,
+              "best_population_arrivals": 72,
+              "final_arrivals": 56,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 74,
+          "repeats": [
+            75,
+            61,
+            74
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 44,
+              "first_passing_generation": 84,
+              "best_population_arrivals": 77,
+              "final_arrivals": 75,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 194,
+              "first_passing_generation": 208,
+              "best_population_arrivals": 70,
+              "final_arrivals": 61,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 51,
+              "first_passing_generation": 97,
+              "best_population_arrivals": 79,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 59,
+          "repeats": [
+            75,
+            0,
+            59
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 9,
+              "first_passing_generation": 35,
+              "best_population_arrivals": 80,
+              "final_arrivals": 75,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 70
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 61,
+              "first_passing_generation": 86,
+              "best_population_arrivals": 71,
+              "final_arrivals": 59,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 77,
+          "repeats": [
+            65,
+            77,
+            78
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 26,
+              "best_population_arrivals": 80,
+              "final_arrivals": 65,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 39,
+              "best_population_arrivals": 79,
+              "final_arrivals": 77,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 33,
+              "first_passing_generation": 53,
+              "best_population_arrivals": 80,
+              "final_arrivals": 78,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 72,
+          "repeats": [
+            72,
+            0,
+            73
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 25,
+              "first_passing_generation": 35,
+              "best_population_arrivals": 80,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 86
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 22,
+              "best_population_arrivals": 79,
+              "final_arrivals": 73,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 74,
+          "repeats": [
+            74,
+            61,
+            76
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 25,
+              "best_population_arrivals": 80,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 42,
+              "first_passing_generation": 64,
+              "best_population_arrivals": 71,
+              "final_arrivals": 61,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 12,
+              "best_population_arrivals": 80,
+              "final_arrivals": 76,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 64,
+          "repeats": [
+            64,
+            66,
+            42
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 18,
+              "best_population_arrivals": 75,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 9,
+              "first_passing_generation": 20,
+              "best_population_arrivals": 79,
+              "final_arrivals": 66,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 19,
+              "best_population_arrivals": 65,
+              "final_arrivals": 42,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 67,
+          "repeats": [
+            67,
+            50,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 6,
+              "first_passing_generation": 12,
+              "best_population_arrivals": 78,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 28,
+              "best_population_arrivals": 62,
+              "final_arrivals": 50,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 26,
+              "first_passing_generation": 41,
+              "best_population_arrivals": 78,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 52,
+          "repeats": [
+            63,
+            52,
+            1
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 46,
+              "first_passing_generation": 85,
+              "best_population_arrivals": 72,
+              "final_arrivals": 63,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 57,
+              "first_passing_generation": 81,
+              "best_population_arrivals": 55,
+              "final_arrivals": 52,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 52,
+              "first_passing_generation": null,
+              "best_population_arrivals": 4,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 59,
+          "repeats": [
+            57,
+            59,
+            60
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 76,
+              "first_passing_generation": 132,
+              "best_population_arrivals": 75,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 35,
+              "first_passing_generation": 74,
+              "best_population_arrivals": 79,
+              "final_arrivals": 59,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 68,
+              "first_passing_generation": 113,
+              "best_population_arrivals": 72,
+              "final_arrivals": 60,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 59,
+          "repeats": [
+            59,
+            72,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 62,
+              "best_population_arrivals": 67,
+              "final_arrivals": 59,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 31,
+              "best_population_arrivals": 77,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 68
+            }
+          ]
+        },
+        "256": {
+          "median": 74,
+          "repeats": [
+            74,
+            0,
+            74
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 26,
+              "first_passing_generation": 58,
+              "best_population_arrivals": 79,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 107
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 35,
+              "first_passing_generation": 46,
+              "best_population_arrivals": 79,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 76,
+          "repeats": [
+            74,
+            76,
+            79
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 18,
+              "best_population_arrivals": 79,
+              "final_arrivals": 74,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 21,
+              "best_population_arrivals": 76,
+              "final_arrivals": 76,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 15,
+              "best_population_arrivals": 80,
+              "final_arrivals": 79,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 72,
+          "repeats": [
+            72,
+            54,
+            78
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 38,
+              "best_population_arrivals": 80,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 20,
+              "best_population_arrivals": 77,
+              "final_arrivals": 54,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 22,
+              "best_population_arrivals": 80,
+              "final_arrivals": 78,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 63,
+          "repeats": [
+            63,
+            37,
+            65
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 13,
+              "first_passing_generation": 20,
+              "best_population_arrivals": 71,
+              "final_arrivals": 63,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 68,
+              "best_population_arrivals": 49,
+              "final_arrivals": 37,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 35,
+              "first_passing_generation": 39,
+              "best_population_arrivals": 77,
+              "final_arrivals": 65,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 68,
+          "repeats": [
+            68,
+            29,
+            77
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 31,
+              "best_population_arrivals": 74,
+              "final_arrivals": 68,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 31,
+              "first_passing_generation": 97,
+              "best_population_arrivals": 44,
+              "final_arrivals": 29,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 8,
+              "first_passing_generation": 17,
+              "best_population_arrivals": 77,
+              "final_arrivals": 77,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            48,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 36,
+              "first_passing_generation": 103,
+              "best_population_arrivals": 51,
+              "final_arrivals": 48,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 94
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 8
+            }
+          ]
+        },
+        "256": {
+          "median": 2,
+          "repeats": [
+            2,
+            77,
+            1
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 161,
+              "first_passing_generation": null,
+              "best_population_arrivals": 9,
+              "final_arrivals": 2,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 71,
+              "first_passing_generation": 90,
+              "best_population_arrivals": 77,
+              "final_arrivals": 77,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 49,
+              "first_passing_generation": null,
+              "best_population_arrivals": 4,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 75,
+          "repeats": [
+            75,
+            79,
+            54
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 26,
+              "best_population_arrivals": 80,
+              "final_arrivals": 75,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 55,
+              "best_population_arrivals": 79,
+              "final_arrivals": 79,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 12,
+              "first_passing_generation": 46,
+              "best_population_arrivals": 72,
+              "final_arrivals": 54,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 61,
+          "repeats": [
+            79,
+            61,
+            59
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 9,
+              "first_passing_generation": 36,
+              "best_population_arrivals": 80,
+              "final_arrivals": 79,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 22,
+              "first_passing_generation": 128,
+              "best_population_arrivals": 78,
+              "final_arrivals": 61,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 43,
+              "first_passing_generation": 61,
+              "best_population_arrivals": 78,
+              "final_arrivals": 59,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 67,
+          "repeats": [
+            75,
+            67,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 14,
+              "first_passing_generation": 33,
+              "best_population_arrivals": 78,
+              "final_arrivals": 75,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 13,
+              "first_passing_generation": 23,
+              "best_population_arrivals": 75,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 88
+            }
+          ]
+        },
+        "256": {
+          "median": 71,
+          "repeats": [
+            45,
+            72,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 49,
+              "first_passing_generation": 67,
+              "best_population_arrivals": 70,
+              "final_arrivals": 45,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 26,
+              "best_population_arrivals": 80,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 11,
+              "first_passing_generation": 25,
+              "best_population_arrivals": 75,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900003,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 70,
+          "repeats": [
+            70,
+            71,
+            34
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 19,
+              "first_passing_generation": 25,
+              "best_population_arrivals": 76,
+              "final_arrivals": 70,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 4,
+              "first_passing_generation": 8,
+              "best_population_arrivals": 80,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 22,
+              "first_passing_generation": 82,
+              "best_population_arrivals": 53,
+              "final_arrivals": 34,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 62,
+          "repeats": [
+            62,
+            80,
+            26
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 22,
+              "first_passing_generation": 34,
+              "best_population_arrivals": 70,
+              "final_arrivals": 62,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 3,
+              "first_passing_generation": 10,
+              "best_population_arrivals": 80,
+              "final_arrivals": 80,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 36,
+              "best_population_arrivals": 51,
+              "final_arrivals": 26,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            64,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 30
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 66,
+              "first_passing_generation": 88,
+              "best_population_arrivals": 73,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 60
+            }
+          ]
+        },
+        "256": {
+          "median": 0,
+          "repeats": [
+            0,
+            71,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 7
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 47,
+              "first_passing_generation": 85,
+              "best_population_arrivals": 76,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 88
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 57,
+          "repeats": [
+            66,
+            57,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 61,
+              "first_passing_generation": 83,
+              "best_population_arrivals": 69,
+              "final_arrivals": 66,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 51,
+              "best_population_arrivals": 71,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 2
+            }
+          ]
+        },
+        "256": {
+          "median": 1,
+          "repeats": [
+            0,
+            1,
+            71
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 74
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 73,
+              "first_passing_generation": null,
+              "best_population_arrivals": 3,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 34,
+              "first_passing_generation": 144,
+              "best_population_arrivals": 72,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 38,
+          "repeats": [
+            35,
+            65,
+            38
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 10,
+              "first_passing_generation": 20,
+              "best_population_arrivals": 63,
+              "final_arrivals": 35,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 34,
+              "first_passing_generation": 51,
+              "best_population_arrivals": 73,
+              "final_arrivals": 65,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 32,
+              "first_passing_generation": 81,
+              "best_population_arrivals": 52,
+              "final_arrivals": 38,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 59,
+          "repeats": [
+            57,
+            68,
+            59
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 80,
+              "best_population_arrivals": 65,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 35,
+              "first_passing_generation": 68,
+              "best_population_arrivals": 75,
+              "final_arrivals": 68,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 136,
+              "first_passing_generation": 158,
+              "best_population_arrivals": 68,
+              "final_arrivals": 59,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            27,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 62
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 90,
+              "first_passing_generation": 107,
+              "best_population_arrivals": 33,
+              "final_arrivals": 27,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 95
+            }
+          ]
+        },
+        "256": {
+          "median": 50,
+          "repeats": [
+            73,
+            50,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 22,
+              "first_passing_generation": 34,
+              "best_population_arrivals": 77,
+              "final_arrivals": 73,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 92,
+              "first_passing_generation": 112,
+              "best_population_arrivals": 57,
+              "final_arrivals": 50,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 90
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            67,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 47,
+              "first_passing_generation": 59,
+              "best_population_arrivals": 73,
+              "final_arrivals": 67,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 12
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 65
+            }
+          ]
+        },
+        "256": {
+          "median": 1,
+          "repeats": [
+            72,
+            0,
+            1
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 63,
+              "best_population_arrivals": 78,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 2
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 190,
+              "first_passing_generation": null,
+              "best_population_arrivals": 2,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 35,
+          "repeats": [
+            35,
+            0,
+            64
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 39,
+              "first_passing_generation": 123,
+              "best_population_arrivals": 39,
+              "final_arrivals": 35,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 2
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 70,
+              "first_passing_generation": 83,
+              "best_population_arrivals": 75,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 70,
+          "repeats": [
+            0,
+            71,
+            70
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 2
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 46,
+              "first_passing_generation": 65,
+              "best_population_arrivals": 78,
+              "final_arrivals": 71,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 52,
+              "first_passing_generation": 80,
+              "best_population_arrivals": 72,
+              "final_arrivals": 70,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 53,
+          "repeats": [
+            57,
+            53,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 13,
+              "first_passing_generation": 54,
+              "best_population_arrivals": 63,
+              "final_arrivals": 57,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 15,
+              "first_passing_generation": 60,
+              "best_population_arrivals": 68,
+              "final_arrivals": 53,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 66
+            }
+          ]
+        },
+        "256": {
+          "median": 62,
+          "repeats": [
+            64,
+            62,
+            56
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 38,
+              "first_passing_generation": 74,
+              "best_population_arrivals": 71,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 39,
+              "best_population_arrivals": 71,
+              "final_arrivals": 62,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 44,
+              "first_passing_generation": 87,
+              "best_population_arrivals": 65,
+              "final_arrivals": 56,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 49,
+          "repeats": [
+            43,
+            49,
+            52
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 21,
+              "first_passing_generation": 33,
+              "best_population_arrivals": 59,
+              "final_arrivals": 43,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 13,
+              "first_passing_generation": 50,
+              "best_population_arrivals": 67,
+              "final_arrivals": 49,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 27,
+              "first_passing_generation": 50,
+              "best_population_arrivals": 57,
+              "final_arrivals": 52,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 56,
+          "repeats": [
+            56,
+            56,
+            43
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 13,
+              "first_passing_generation": 36,
+              "best_population_arrivals": 70,
+              "final_arrivals": 56,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 17,
+              "first_passing_generation": 58,
+              "best_population_arrivals": 73,
+              "final_arrivals": 56,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 55,
+              "first_passing_generation": 105,
+              "best_population_arrivals": 46,
+              "final_arrivals": 43,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 13
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 113
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 113
+            }
+          ]
+        },
+        "256": {
+          "median": 64,
+          "repeats": [
+            64,
+            0,
+            65
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 69,
+              "first_passing_generation": 78,
+              "best_population_arrivals": 77,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 55
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 29,
+              "first_passing_generation": 134,
+              "best_population_arrivals": 75,
+              "final_arrivals": 65,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 1,
+          "repeats": [
+            1,
+            0,
+            60
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 47,
+              "first_passing_generation": null,
+              "best_population_arrivals": 3,
+              "final_arrivals": 1,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 1
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 42,
+              "first_passing_generation": 98,
+              "best_population_arrivals": 67,
+              "final_arrivals": 60,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 66,
+          "repeats": [
+            0,
+            66,
+            72
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 76
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 32,
+              "first_passing_generation": 58,
+              "best_population_arrivals": 77,
+              "final_arrivals": 66,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 28,
+              "first_passing_generation": 70,
+              "best_population_arrivals": 79,
+              "final_arrivals": 72,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 46,
+          "repeats": [
+            60,
+            0,
+            46
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 30,
+              "first_passing_generation": 38,
+              "best_population_arrivals": 62,
+              "final_arrivals": 60,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 56
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 22,
+              "first_passing_generation": 68,
+              "best_population_arrivals": 52,
+              "final_arrivals": 46,
+              "final_best_distance": 0
+            }
+          ]
+        },
+        "256": {
+          "median": 64,
+          "repeats": [
+            73,
+            64,
+            38
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": 20,
+              "first_passing_generation": 32,
+              "best_population_arrivals": 78,
+              "final_arrivals": 73,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 49,
+              "first_passing_generation": 82,
+              "best_population_arrivals": 78,
+              "final_arrivals": 64,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 236,
+              "first_passing_generation": 247,
+              "best_population_arrivals": 44,
+              "final_arrivals": 38,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "seed": 900004,
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "recipe": [
+        1,
+        3,
+        3,
+        2
+      ],
+      "arms": {
+        "128": {
+          "median": 0,
+          "repeats": [
+            0,
+            42,
+            0
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 96
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 35,
+              "first_passing_generation": 47,
+              "best_population_arrivals": 50,
+              "final_arrivals": 42,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 58
+            }
+          ]
+        },
+        "256": {
+          "median": 46,
+          "repeats": [
+            0,
+            46,
+            65
+          ],
+          "learning": [
+            {
+              "repeat": 0,
+              "first_arrival_generation": null,
+              "first_passing_generation": null,
+              "best_population_arrivals": 0,
+              "final_arrivals": 0,
+              "final_best_distance": 91
+            },
+            {
+              "repeat": 1,
+              "first_arrival_generation": 17,
+              "first_passing_generation": 49,
+              "best_population_arrivals": 70,
+              "final_arrivals": 46,
+              "final_best_distance": 0
+            },
+            {
+              "repeat": 2,
+              "first_arrival_generation": 66,
+              "first_passing_generation": 77,
+              "best_population_arrivals": 75,
+              "final_arrivals": 65,
+              "final_best_distance": 0
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "actual_fixed_replays": [
+    {
+      "case": "corridors-900001-1232-g128",
+      "generation_budget": 128,
+      "literal_repeats": [
+        57,
+        57,
+        67
+      ],
+      "replayed_repeat": 0,
+      "stop_reasons": {
+        "arrived": 57,
+        "hunger": 23
+      },
+      "median_decisions": 70.0,
+      "median_pickups": 2.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 136.25,
+      "median_paid_peak_hunger": 136.25,
+      "max_paid_peak_hunger": 180.0
+    },
+    {
+      "case": "corridors-900001-1232-g256",
+      "generation_budget": 256,
+      "literal_repeats": [
+        54,
+        80,
+        0
+      ],
+      "replayed_repeat": 0,
+      "stop_reasons": {
+        "arrived": 54,
+        "hunger": 26
+      },
+      "median_decisions": 85.0,
+      "median_pickups": 5.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 102.5,
+      "median_paid_peak_hunger": 102.5,
+      "max_paid_peak_hunger": 180.0
+    },
+    {
+      "case": "corridors-900004-1232-g128",
+      "generation_budget": 128,
+      "literal_repeats": [
+        35,
+        65,
+        38
+      ],
+      "replayed_repeat": 0,
+      "stop_reasons": {
+        "arrived": 35,
+        "hunger": 45
+      },
+      "median_decisions": 92.0,
+      "median_pickups": 3.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 178.0,
+      "median_paid_peak_hunger": 178.0,
+      "max_paid_peak_hunger": 180.0
+    },
+    {
+      "case": "corridors-900004-1232-g256",
+      "generation_budget": 256,
+      "literal_repeats": [
+        57,
+        68,
+        59
+      ],
+      "replayed_repeat": 0,
+      "stop_reasons": {
+        "arrived": 57,
+        "hunger": 23
+      },
+      "median_decisions": 99.0,
+      "median_pickups": 4.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 163.25,
+      "median_paid_peak_hunger": 163.25,
+      "max_paid_peak_hunger": 180.0
+    }
+  ],
+  "outcomes_verified": false
+}

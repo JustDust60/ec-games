@@ -1,0 +1,9 @@
+# Experimental observational breeding contract
+
+Add optional `breeding_diagnostics:boolean` (default false) to the existing approved `POST /api/bats/experiment` boundary. This adds output only; ordinary classroom calculation and experiment defaults do not change. The diagnostic currently requires mutation choice 1, zero start spread and a calculation request (not `inspect_only`/`qualify`). It accepts no genomes or routes.
+
+When enabled, return additive `breeding_diagnostics` with schema `db2-breeding-diagnostic-v1`, declared checkpoint generations/child slots, actual samples, normal-current/next aggregate crosschecks, actual extra-flight count and separate diagnostic elapsed time. Each sample contains actual repeat/breeding/child generation, actual parent indices/ranks/genomes/outcomes, the actual crossover cut and pre-mutation genome/outcome, actual changed indices and mutated child genome/outcome. Keep both parents and identify self/same-genome matings.
+
+For G128, generations 32/64/96 × all three repeats × slots 1/20/40/79 give 36 events per diagnostic call. Parent and next-80 evaluations are checked against stored normal progress; four pre-mutation evaluations bring extra work to 1,476 flights. This work is never counted as another normal generation, added to the escaped-flock score or hidden in its 80-individual budget. `result.elapsed_ms` is already finalized before the diagnostic starts; report diagnostic timing separately.
+
+Plain mode omits this field and performs no additional diagnostic evaluations. The paired native results must preserve raw repeats/progress/budgets/traits/course exactly. Fixed checkpoint capture reads local clones only and never changes normal RNG draws or feeds intermediate genotypes back into evolution. This profile remains experimental and supplies no certificate or acceptance claim.

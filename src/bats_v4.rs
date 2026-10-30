@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-2";
+pub(crate) const VERSION: &str = "db2-reactive-v5-offspring-diagnostic1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -24,6 +24,7 @@ pub(crate) enum GeneratorProfile {
     PassageRunes,
     DeepCastle,
     BalancedCastle,
+    RegularForaging,
 }
 pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::BalancedCastle;
 impl Default for GeneratorProfile {
@@ -54,7 +55,7 @@ impl Default for SearchConfig {
 impl SearchConfig {
     pub fn valid(self) -> bool {
         self.start_spread <= 4
-            && (16..=192).contains(&self.generations)
+            && (16..=256).contains(&self.generations)
             && (96..=384).contains(&self.horizon)
             && self
                 .mutation_floor
@@ -295,7 +296,10 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             .next_back()
             .unwrap_or(&exits[0])
     } else if family == "branches" {
-        if profile == GeneratorProfile::BalancedCastle {
+        if matches!(
+            profile,
+            GeneratorProfile::BalancedCastle | GeneratorProfile::RegularForaging
+        ) {
             exits
                 .iter()
                 .copied()
@@ -449,12 +453,35 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             }
         }
     }
+    if family == "foraging" && profile == GeneratorProfile::RegularForaging {
+        food.clear();
+        for (index, &room) in path.iter().enumerate() {
+            if index > 0 && index + 1 < path.len() && index % 2 == 0 {
+                food.push(Food {
+                    position: center(room),
+                    radius: 3,
+                });
+            }
+        }
+        let mut rewards = (0..rooms)
+            .filter(|room| graph[*room].len() == 1 && !path.contains(room))
+            .collect::<Vec<_>>();
+        for _ in 0..2.min(rewards.len()) {
+            let pick = random.index(rewards.len());
+            let room = rewards.swap_remove(pick);
+            food.push(Food {
+                position: center(room),
+                radius: 3,
+            });
+        }
+    }
     if family == "foraging"
         && matches!(
             profile,
             GeneratorProfile::PassageRunes
                 | GeneratorProfile::DeepCastle
                 | GeneratorProfile::BalancedCastle
+                | GeneratorProfile::RegularForaging
         )
     {
         runes = passage_runes;
@@ -1030,6 +1057,21 @@ fn rank(flights: &[Flight]) -> Vec<usize> {
     });
     order
 }
+const DIAGNOSTIC_CHILDREN: [usize; 4] = [1, 20, 40, 79];
+struct CapturedChild {
+    child_index: usize,
+    parents: [usize; 2],
+    crossover_at: usize,
+    crossed: Genotype,
+    changed: Vec<usize>,
+    chance: f32,
+    sigma: f32,
+}
+enum ReproductionCapture<'a> {
+    None,
+    Example,
+    Children(&'a mut Vec<CapturedChild>),
+}
 fn reproduce(
     pop: &[Genotype],
     order: &[usize],
@@ -1037,7 +1079,7 @@ fn reproduce(
     random: &mut Random,
     generation: usize,
     config: SearchConfig,
-    capture: bool,
+    mut capture: ReproductionCapture<'_>,
 ) -> (Vec<Genotype>, Value) {
     let pool = [40, 20, 8][recipe.selection as usize - 1];
     let profile = recipe.mutation as usize - 1;
@@ -1063,6 +1105,13 @@ fn reproduce(
         let mut child = pop[a].clone();
         child.origin = Origin::Crossover;
         child.values[split..].copy_from_slice(&pop[b].values[split..]);
+        let crossed = if matches!(&capture, ReproductionCapture::Children(_))
+            && DIAGNOSTIC_CHILDREN.contains(&child_index)
+        {
+            Some(child.clone())
+        } else {
+            None
+        };
         let mut mutated = vec![];
         for (i, w) in child.values.iter_mut().enumerate() {
             if random.unit() < chance {
@@ -1073,7 +1122,7 @@ fn reproduce(
                 }
             }
         }
-        if capture
+        if matches!(&capture, ReproductionCapture::Example)
             && (example.is_null()
                 || (!mutated.is_empty()
                     && example["mutated_indices"]
@@ -1081,6 +1130,17 @@ fn reproduce(
                         .is_some_and(Vec::is_empty)))
         {
             example = json!({"child_index":child_index,"parent_indices":[a,b],"crossover_at":split,"parent_genomes":[pop[a],pop[b]],"child_genome":child,"mutated_indices":mutated});
+        }
+        if let (Some(crossed), ReproductionCapture::Children(out)) = (crossed, &mut capture) {
+            out.push(CapturedChild {
+                child_index,
+                parents: [a, b],
+                crossover_at: split,
+                crossed,
+                changed: mutated,
+                chance,
+                sigma,
+            });
         }
         next.push(child);
     }
@@ -1243,7 +1303,7 @@ pub(crate) fn calculate_controlled(
                     &mut random,
                     generation,
                     config,
-                    false,
+                    ReproductionCapture::None,
                 )
                 .0;
             }
@@ -1272,6 +1332,108 @@ pub(crate) fn calculate_controlled(
     })
 }
 impl Calculation {
+    /// Observe the original operator on local checkpoint copies after the run.
+    pub fn breeding_diagnostics(&self) -> Value {
+        let started = Instant::now();
+        let generations = [
+            self.config.generations / 4,
+            self.config.generations / 2,
+            self.config.generations * 3 / 4,
+        ];
+        let mut samples = vec![];
+        let mut checks = vec![];
+        let mut extra_flights = 0;
+        let mut all_match = true;
+        for cp in self
+            .checkpoints
+            .iter()
+            .filter(|cp| generations.contains(&cp.generation))
+        {
+            let current = cp
+                .population
+                .iter()
+                .zip(&self.starts[cp.repeat])
+                .map(|(genome, &start)| {
+                    fly(
+                        genome,
+                        &self.world,
+                        self.recipe,
+                        self.config,
+                        start,
+                        false,
+                        false,
+                    )
+                })
+                .collect::<Vec<_>>();
+            extra_flights += current.len();
+            let order = rank(&current);
+            let mut ranks = vec![0; POPULATION];
+            for (rank, &index) in order.iter().enumerate() {
+                ranks[index] = rank;
+            }
+            let mut local_random = cp.random.clone();
+            let mut captured = vec![];
+            let next = reproduce(
+                &cp.population,
+                &order,
+                self.recipe,
+                &mut local_random,
+                cp.generation,
+                self.config,
+                ReproductionCapture::Children(&mut captured),
+            )
+            .0;
+            let next_flights = next
+                .iter()
+                .zip(&self.starts[cp.repeat])
+                .map(|(genome, &start)| {
+                    fly(
+                        genome,
+                        &self.world,
+                        self.recipe,
+                        self.config,
+                        start,
+                        false,
+                        false,
+                    )
+                })
+                .collect::<Vec<_>>();
+            extra_flights += next_flights.len();
+            let next_order = rank(&next_flights);
+            let actual_current = json!({"arrivals":current.iter().filter(|f|f.arrived).count(),"best_distance":current[order[0]].best});
+            let actual_next = json!({"arrivals":next_flights.iter().filter(|f|f.arrived).count(),"best_distance":next_flights[next_order[0]].best});
+            let expected = |generation| {
+                let saved = self.result["progress"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .find(|p| p["repeat"] == cp.repeat && p["generation"] == generation)
+                    .unwrap();
+                json!({"arrivals":saved["arrivals"],"best_distance":saved["best_distance"]})
+            };
+            let expected_current = expected(cp.generation);
+            let expected_next = expected(cp.generation + 1);
+            let matches = actual_current == expected_current && actual_next == expected_next;
+            all_match &= matches && captured.len() == DIAGNOSTIC_CHILDREN.len();
+            checks.push(json!({"repeat":cp.repeat,"generation":cp.generation,"next_generation":cp.generation+1,"actual_current":actual_current,"saved_current":expected_current,"actual_next":actual_next,"saved_next":expected_next,"matches":matches}));
+            for child in captured {
+                let [a, b] = child.parents;
+                let crossed = fly(
+                    &child.crossed,
+                    &self.world,
+                    self.recipe,
+                    self.config,
+                    self.starts[cp.repeat][child.child_index],
+                    false,
+                    false,
+                );
+                extra_flights += 1;
+                samples.push(json!({"repeat":cp.repeat,"generation":cp.generation,"child_generation":cp.generation+1,"child_index":child.child_index,"parent_indices":[a,b],"parent_ranks":[ranks[a],ranks[b]],"self_mating":a==b,"same_genome_parents":cp.population[a].values==cp.population[b].values,"parents":[{"genome":cp.population[a],"flight":diagnostic_flight(&current[a])},{"genome":cp.population[b],"flight":diagnostic_flight(&current[b])}],"crossover_at":child.crossover_at,"crossed":{"genome":child.crossed,"flight":diagnostic_flight(&crossed)},"child":{"genome":next[child.child_index],"flight":diagnostic_flight(&next_flights[child.child_index])},"changed_indices":child.changed,"mutation_chance":child.chance,"mutation_sigma":child.sigma}));
+            }
+        }
+        json!({"schema":"db2-breeding-diagnostic-v1","checkpoint_generations":generations,"child_indices":DIAGNOSTIC_CHILDREN,"normal_flight_evaluations":POPULATION*self.config.generations*self.starts.len(),"extra_flight_evaluations":extra_flights,"normal_progress_matches":all_match,"checkpoint_checks":checks,"samples":samples,"rng_source":"local_checkpoint_clone","elapsed_ms":started.elapsed().as_secs_f64()*1000.})
+    }
+
     pub fn replay(&self, repeat: usize, generation: usize) -> Value {
         if let Ok(cache) = self.cache.lock() {
             if let Some((_, v)) = cache.iter().find(|(key, _)| *key == (repeat, generation)) {
@@ -1309,7 +1471,7 @@ impl Calculation {
                 &mut random,
                 g,
                 self.config,
-                false,
+                ReproductionCapture::None,
             )
             .0;
         }
@@ -1340,7 +1502,7 @@ impl Calculation {
                 &mut random,
                 generation,
                 self.config,
-                true,
+                ReproductionCapture::Example,
             )
             .1
         } else {
@@ -1355,6 +1517,10 @@ impl Calculation {
         }
         value
     }
+}
+
+fn diagnostic_flight(flight: &Flight) -> Value {
+    json!({"arrived":flight.arrived,"best_distance":flight.best,"final_distance":flight.final_distance,"steps":flight.steps,"hunger_end":flight.hunger_end,"bumps":flight.bumps_count,"stop_reason":flight.stop_reason,"exhausted":flight.exhausted})
 }
 
 /// Necessary physical checks precede actual menu qualification; successful flights

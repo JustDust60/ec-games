@@ -1,0 +1,23 @@
+# Isolated corridor search-capacity pilot
+
+Recorded before source/bound changes. Coordinator approves exactly 72 calculations plus four fixed repeat 0 replay reproductions. The regular-food source rule stays fixed. All frozen/staged d774 source artifacts, certificates and failed studies remain intact; no selection or new freeze is authorized by this diagnostic.
+
+The complete resource development matrix failed the unchanged main ranking gate. Its strongest corridor/forage pair supports 1/3 current maps (1/6 expanded). More strongly, zero of 81 recipes is unconditionally within five of case best on at least two triplets in two corridor maps; branches have 23 such recipes and regular forage has two (1121 across three maps, 1221 across two). This localizes a necessary bottleneck without proving that more generations or crossover is its cause.
+
+[Stage A](stage-a-plan.json) fixes all three consumed corridor IDs 900001/900003/900004, all four recipes 1121/1132/1232/1332 and all three consumed 200xx start triplets, paired G128/G256: 72 actual calculations, maximum four simultaneous HTTP calls. Preserve H192, normal finite hunger 180, current costs/floors/operator, recurrent 4/57 values, 80 bats and all three raw repeats. Add only an experimental generation-bound extension to 256; ordinary default 128 stays unchanged and the food profile remains nonselected.
+
+G256 rescales progress=generation/G, including the cubic mutation schedule and immigrant window. Record actual schedules and every completed generation/repeat, rather than assume a monotonic benefit. Verify G128 raw counts/progress against the literal original-source records while keeping their original identity. Both arms have the same initial random-parent protocol.
+
+[Four fixed replays](replays-plan.json) reproduce recipe 1232 on 900001/900004, first declared triplet and both G. Always retain actual repeat 0, never select a favorable repeat or assume it is the median. Check literal raw vectors against the predeclared Stage A cases and report actual food intake, paid hunger peaks, bumps, hunger/horizon stops and learning changes. All failures remain explicit. These are diagnostic timings, not quiet production latency acceptance.
+
+If capacity materially improves the remaining bottleneck, full NEW G256 nine-map 81-recipe×three-triplet development menus are mandatory before interpreting ranking. G128 other-family rows cannot be relabeled as G256. Initial-six grade development checks, coherent source defaults/schema, new coordinator ACK, fresh native certification and a disjoint independent cohort still follow any selected candidate. Mutation/crossover/other food changes are excluded from this pilot.
+
+The public HTTP tracer went RED on the old maximum (G256 returned 400), then GREEN after only the bound/version change: all 768 actual progress records are returned, G257 is rejected and the ordinary default remains 128. Strict all-target Clippy passes. Food generation, inheritance/operator, hunger/costs and H192 are unchanged. No probe scoring has run yet.
+
+## Retained capacity result
+
+All 72 calculations and four fixed repeat 0 reproductions complete with 36 literal old G128 count/progress/configuration matches. Every paired first generation is identical, validating the same initial random-parent protocol. G256 passes 28/36 versus 23/36; raw-repeat pass/fail disagreement is 21 versus 22, and mean best-population minus final-median loss rises 5.78 to 8.03. Extra search helps some population outcomes but does not establish near-best stability.
+
+For 900004/1232, medians 38/53/46 become 59/62/64; 1132 on 900001 improves 54/0/67 to 68/69/71. Conversely 1121 remains 0/0/0 on 900001, and the fixed 900001/1232 raw vector 57/57/67 becomes 54/80/0. The fixed 900004 repeat 0 has 35→57 arrivals, 45→23 hunger stops and 3→4 median food pickups, with 92→99 decisions; the other fixed map loses 57→54 repeat 0 arrivals despite more food and lower final hunger. Native/configured schedules and all negative outcomes are retained. Both owned servers are stopped. Full NEW G256 menus on all nine consumed study maps would be required before any ranking/selection claim; no G128 other-family reuse is permitted for that budget.
+
+Interpretation limit: the best-generation-to-final gap compares maxima over different 128/256 observation windows. Its increase may reflect window-selection bias and is not proof of breeding damage. Raw repeat disagreement remains high; only a controlled actual-parent/cross-before-mutation/actual-child diagnostic can distinguish crossover damage from mutation damage. M1 per-gene probability also rises from about .22 toward .25 while its sigma declines; those effects must not be conflated.
