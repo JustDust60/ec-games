@@ -1,0 +1,20 @@
+{
+  "engine_fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+  "classroom_checkout_unchanged": true,
+  "checks": [
+    {
+      "variant": "stale",
+      "http_check_passed": true,
+      "start_status": 409,
+      "error": "maps_not_ready",
+      "draft_preserved": true
+    },
+    {
+      "variant": "empty",
+      "http_check_passed": true,
+      "start_status": 409,
+      "error": "maps_not_ready",
+      "draft_preserved": true
+    }
+  ]
+}

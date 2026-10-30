@@ -222,6 +222,29 @@ async fn teams_receive_distinct_course_snapshots_and_replay_the_actual_four_choi
         original["result"]["traits"]["echo_range"]
     );
     assert_eq!(replay["horizon"], original["result"]["budgets"]["horizon"]);
+    let (status, replaced) = call(&app, "POST", "/api/settings/maze", json!({"team":3})).await;
+    assert_eq!(status, StatusCode::OK, "{replaced}");
+    for (i, course) in courses.iter().enumerate() {
+        if i == 2 {
+            assert_ne!(replaced["settings"]["courses"][i]["id"], course["id"]);
+        } else {
+            assert_eq!(
+                replaced["settings"]["courses"][i], *course,
+                "replacement is future-only for the selected team"
+            );
+        }
+    }
+    let (status, shuffled) = call(&app, "POST", "/api/settings/shuffle", json!({})).await;
+    assert_eq!(status, StatusCode::OK, "{shuffled}");
+    assert_ne!(shuffled["settings"]["seeds"], state["settings"]["seeds"]);
+    assert_eq!(
+        shuffled["settings"]["courses"],
+        replaced["settings"]["courses"]
+    );
+    assert!(state["settings"]["qualified_start_sets"]
+        .as_array()
+        .unwrap()
+        .contains(&shuffled["settings"]["seeds"]));
     call(
         &app,
         "POST",
@@ -523,4 +546,27 @@ async fn recurrent_state_is_actual_bounded_and_resets_for_new_flights() {
             assert!(observation["memory"].as_array().unwrap().len() <= 20);
         }
     }
+}
+
+#[tokio::test]
+async fn fixed_problem_and_rng_starts_reproduce_actual_learning_and_leader_replay() {
+    let app = router(AppState::memory());
+    let input = json!({"controller":"rules","family":"branches","seed":17,"generation":16,
+        "seeds":[314159,271828,161803],"recipe":{"mutation":2,"selection":1,"echo":2,"pace":2}});
+    let mut copies = vec![];
+    for _ in 0..2 {
+        let (status, mut body) = call(&app, "POST", "/api/bats/experiment", input.clone()).await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        body["result"].as_object_mut().unwrap().remove("elapsed_ms");
+        copies.push(body);
+    }
+    assert_eq!(copies[0],copies[1],"separate real calculations reproduce counts, evolution, genotype, inheritance and actual traces");
+    let mut changed = input;
+    changed["seeds"] = json!([4248371487u64, 2506840368u64, 4051070756u64]);
+    let (status, other) = call(&app, "POST", "/api/bats/experiment", changed).await;
+    assert_eq!(status, StatusCode::OK, "{other}");
+    assert_ne!(
+        copies[0]["replay"]["best_genome"], other["replay"]["best_genome"],
+        "new RNG starts genuinely change evolved policies"
+    );
 }
