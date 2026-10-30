@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 64;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot2";
+pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot3";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -22,6 +22,7 @@ pub(crate) enum GeneratorProfile {
     Classic,
     LongForaging,
     PassageRunes,
+    DeepCastle,
 }
 pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::Classic;
 impl Default for GeneratorProfile {
@@ -198,7 +199,9 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
     let mut frontier = vec![random.index(rooms)];
     visited[frontier[0]] = true;
     while !frontier.is_empty() {
-        let pick = if family == "corridors" && random.index(10) < 8 {
+        let pick = if family == "corridors"
+            && (random.index(10) < 8 || profile == GeneratorProfile::DeepCastle)
+        {
             frontier.len() - 1
         } else {
             random.index(frontier.len())
@@ -284,7 +287,7 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
         .map(|row| row * cols + exit_col)
         .collect::<Vec<_>>();
     exits.sort_by_key(|&n| distance[n]);
-    let exit = if family == "corridors" {
+    let mut exit = if family == "corridors" {
         *exits
             .iter()
             .filter(|&&n| distance[n] <= 12)
@@ -357,6 +360,36 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             }
         }
     }
+    let mut physical_shortest = None;
+    if family == "corridors" && profile == GeneratorProfile::DeepCastle {
+        // Authoring only: these distances never enter the controller observations.
+        let physical = generator_distances(100, 80, center(start_room), &walls);
+        let goal_distance = |room| {
+            let p = center(room);
+            (p[1] - 4..=p[1] + 4)
+                .flat_map(|y| (p[0] - 4..=p[0] + 4).map(move |x| (x, y)))
+                .filter(|&(x, y)| (x - p[0]).pow(2) + (y - p[1]).pow(2) <= 16)
+                .map(|(x, y)| physical[(y * 101 + x) as usize])
+                .min()
+                .unwrap()
+        };
+        let choose = |right_only: bool| {
+            (0..rooms)
+                .filter(|&room| room != start_room && (!right_only || room % cols >= 2))
+                .map(|room| (room, goal_distance(room)))
+                .filter(|&(_, steps)| steps <= 160)
+                .max_by_key(|&(room, steps)| (steps, room))
+        };
+        if let Some((room, steps)) = choose(true).or_else(|| choose(false)) {
+            exit = room;
+            physical_shortest = Some(steps);
+            path = vec![exit];
+            while *path.last().unwrap() != start_room {
+                path.push(parent[*path.last().unwrap()]);
+            }
+            path.reverse();
+        }
+    }
     let mut food = vec![];
     let mut runes = vec![];
     if family == "corridors" {
@@ -407,7 +440,12 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             }
         }
     }
-    if family == "foraging" && profile == GeneratorProfile::PassageRunes {
+    if family == "foraging"
+        && matches!(
+            profile,
+            GeneratorProfile::PassageRunes | GeneratorProfile::DeepCastle
+        )
+    {
         runes = passage_runes;
     }
     food.sort_by_key(|f| f.position);
@@ -422,7 +460,7 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
         id: format!("{family}-{seed}"),
         family: family.into(),
         seed,
-        qualification: json!({"generator_profile":profile,"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
+        qualification: json!({"generator_profile":profile,"physical_shortest":physical_shortest,"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
         width: 100,
         height: 80,
         start: center(start_room),
@@ -434,6 +472,33 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
         hunger: normal_hunger(),
         target_arrivals: 30,
     }
+}
+
+fn generator_distances(width: i32, height: i32, start: [i32; 2], walls: &[[i32; 4]]) -> Vec<u16> {
+    let index = |p: [i32; 2]| (p[1] * (width + 1) + p[0]) as usize;
+    let mut blocked = vec![false; ((width + 1) * (height + 1)) as usize];
+    for y in 0..=height {
+        for x in 0..=width {
+            blocked[index([x, y])] = walls.iter().any(|r| in_rect([x, y], r));
+        }
+    }
+    let mut distances = vec![u16::MAX; blocked.len()];
+    distances[index(start)] = 0;
+    let mut queue = VecDeque::from([start]);
+    while let Some(p) = queue.pop_front() {
+        for direction in DIRS {
+            let q = [p[0] + direction[0], p[1] + direction[1]];
+            if q[0] < 0 || q[1] < 0 || q[0] > width || q[1] > height {
+                continue;
+            }
+            let i = index(q);
+            if !blocked[i] && distances[i] == u16::MAX {
+                distances[i] = distances[index(p)] + 1;
+                queue.push_back(q);
+            }
+        }
+    }
+    distances
 }
 
 pub(crate) fn normal_hunger() -> HungerRules {
@@ -459,7 +524,7 @@ pub(crate) struct Traits {
 pub(crate) fn traits(recipe: Recipe) -> Traits {
     Traits {
         echo_range: [4, 10, 20][recipe.echo as usize - 1],
-        echo_cost: [0.1, 0.4, 0.7][recipe.echo as usize - 1],
+        echo_cost: [0.1, 0.4, 1.0][recipe.echo as usize - 1],
         pace: [1, 2, 3][recipe.pace as usize - 1],
         move_cost_per_unit: [0.5, 0.75, 1.1][recipe.pace as usize - 1],
         bump_cost: 1.5,
@@ -473,7 +538,7 @@ pub(crate) fn levels_for(config: SearchConfig) -> Value {
     let mut levels = json!({
      "mutation":[{"level":1,"label":"Мягкие","description":"Малые изменения","initial_sigma":0.18,"late_sigma":0.025,"initial_immigrants":0},{"level":2,"label":"Средние","description":"Средние изменения; вначале есть новые мыши","initial_sigma":0.55,"late_sigma":0.025,"initial_immigrants":4},{"level":3,"label":"Смелые","description":"Сильные изменения; вначале есть новые мыши","initial_sigma":1.1,"late_sigma":0.025,"initial_immigrants":8}],
      "selection":[{"level":1,"label":"Много","description":"Из 40 лучших"},{"level":2,"label":"Средне","description":"Из 20 лучших"},{"level":3,"label":"Мало","description":"Из 8 лучших"}],
-     "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +0,7 за решение","range":20,"cost":0.7}],
+     "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +1 за решение","range":20,"cost":1.}],
      "pace":[{"level":1,"label":"Медленно","description":"1 клетка; голод +0,5 за клетку","distance":1,"cost":0.5},{"level":2,"label":"Обычно","description":"2 клетки; голод +0,75 за клетку","distance":2,"cost":0.75},{"level":3,"label":"Быстро","description":"3 клетки; голод +1,1 за клетку","distance":3,"cost":1.1}]
     });
     for i in 0..3 {

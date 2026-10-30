@@ -657,7 +657,7 @@ async fn far_echo_energy_is_paid_and_reported_by_actual_two_cell_flights() {
             .unwrap(),
     )
     .unwrap();
-    assert!((body["result"]["traits"]["echo_cost"].as_f64().unwrap() - 0.7).abs() < 1e-9);
+    assert!((body["result"]["traits"]["echo_cost"].as_f64().unwrap() - 1.0).abs() < 1e-9);
     assert!(
         body["replay"]["individuals"]
             .as_array()
@@ -677,9 +677,41 @@ async fn far_echo_energy_is_paid_and_reported_by_actual_two_cell_flights() {
                     .unwrap();
                 let hunger = bat["hunger"].as_array().unwrap();
                 stride == 2
-                    && (hunger[1].as_f64().unwrap() - hunger[0].as_f64().unwrap() - 2.2).abs()
+                    && (hunger[1].as_f64().unwrap() - hunger[0].as_f64().unwrap() - 2.5).abs()
                         < 1e-6
             }),
-        "a plain two-cell flight must pay0.7 echo +1.5 movement"
+        "a plain two-cell flight must pay1.0 echo +1.5 movement"
+    );
+}
+
+#[tokio::test]
+async fn a_deeper_seeded_castle_keeps_a_slow_recovery_budget() {
+    let app = router(AppState::memory());
+    let mut courses = vec![];
+    for _ in 0..2 {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"corridors","seed":700002,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":"deep_castle","inspect_only":true}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        let distance = body["course"]["qualification"]["physical_shortest"]
+            .as_u64()
+            .unwrap();
+        assert!(
+            distance > 107,
+            "the old107-step corridor is the retained reference"
+        );
+        assert!(
+            body["budgets"]["horizon"].as_u64().unwrap() - distance >= 32,
+            "slow flight needs genuine recovery slack"
+        );
+        courses.push(body["course"].clone());
+    }
+    assert_eq!(
+        courses[0], courses[1],
+        "seeded topology and exits must reproduce"
     );
 }

@@ -1,0 +1,969 @@
+{
+  "phase": "development",
+  "decision": "Reject0.7: erases observed foraging economy without robust corridor improvement; preserve1.0 positive sensing cost",
+  "results": [
+    {
+      "arm": "stage-c-control",
+      "records": 18,
+      "scores": [
+        {
+          "seed": 700001,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 6,
+          "repeats": [
+            63,
+            0,
+            6
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            70,
+            71,
+            10
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 70,
+          "repeats": [
+            75,
+            0,
+            70
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 1,
+          "repeats": [
+            4,
+            0,
+            1
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 1,
+          "repeats": [
+            0,
+            68,
+            1
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 57,
+          "repeats": [
+            54,
+            69,
+            57
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            73,
+            73,
+            68
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 52,
+          "repeats": [
+            0,
+            60,
+            52
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            76,
+            78,
+            70
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 71,
+          "repeats": [
+            0,
+            71,
+            73
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            79,
+            79,
+            15
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            79,
+            80,
+            71
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 60,
+          "repeats": [
+            1,
+            61,
+            60
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 3,
+          "repeats": [
+            2,
+            68,
+            3
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 62,
+          "repeats": [
+            62,
+            2,
+            76
+          ],
+          "actual_echo_cost": 1.0
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 70,
+          "repeats": [
+            70,
+            2,
+            80
+          ],
+          "actual_echo_cost": 1.0
+        }
+      ]
+    },
+    {
+      "arm": "stage-c-candidate",
+      "records": 18,
+      "scores": [
+        {
+          "seed": 700001,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 6,
+          "repeats": [
+            63,
+            0,
+            6
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            70,
+            71,
+            10
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 68,
+          "repeats": [
+            79,
+            68,
+            61
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 1,
+          "repeats": [
+            4,
+            0,
+            1
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 10,
+          "repeats": [
+            10,
+            76,
+            0
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 49,
+          "repeats": [
+            68,
+            1,
+            49
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            73,
+            73,
+            68
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 52,
+          "repeats": [
+            0,
+            60,
+            52
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 76,
+          "repeats": [
+            79,
+            72,
+            76
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 71,
+          "repeats": [
+            0,
+            71,
+            73
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 73,
+          "repeats": [
+            80,
+            73,
+            1
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 74,
+          "repeats": [
+            75,
+            74,
+            1
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 60,
+          "repeats": [
+            1,
+            61,
+            60
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 69,
+          "repeats": [
+            66,
+            69,
+            75
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000123,
+            100000127,
+            100000193
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 67,
+          "repeats": [
+            69,
+            67,
+            64
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000049,
+            100000073,
+            100000081
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 69,
+          "repeats": [
+            57,
+            69,
+            77
+          ],
+          "actual_echo_cost": 0.7
+        }
+      ]
+    },
+    {
+      "arm": "stage-c-foraging",
+      "records": 9,
+      "scores": [
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            76,
+            80
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            80,
+            70,
+            59
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700001,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 78,
+          "repeats": [
+            75,
+            80,
+            78
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            60,
+            74,
+            73
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 78,
+          "repeats": [
+            0,
+            78,
+            80
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            70,
+            0,
+            70
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 77,
+          "repeats": [
+            77,
+            79,
+            66
+          ],
+          "actual_echo_cost": 0.7
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 73,
+          "repeats": [
+            73,
+            70,
+            80
+          ],
+          "actual_echo_cost": 0.4
+        },
+        {
+          "seed": 700003,
+          "starts": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 58,
+          "repeats": [
+            58,
+            61,
+            0
+          ],
+          "actual_echo_cost": 0.4
+        }
+      ]
+    }
+  ]
+}

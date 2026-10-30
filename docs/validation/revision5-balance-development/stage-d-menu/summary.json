@@ -1,0 +1,283 @@
+{
+  "records": 972,
+  "cases": [
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 27,
+      "passing_recipes": 17,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "best": 62,
+      "median_request_ms": 420.46724999090657,
+      "maximum_request_ms": 1187.8431250224821,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 30,
+      "passing_recipes": 23,
+      "bands": {
+        "passing": 14,
+        "middle": 6,
+        "very_good": 3
+      },
+      "best": 70,
+      "median_request_ms": 435.54341699928045,
+      "maximum_request_ms": 1462.7049580449238,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 28,
+      "passing_recipes": 13,
+      "bands": {
+        "passing": 8,
+        "middle": 5,
+        "very_good": 0
+      },
+      "best": 57,
+      "median_request_ms": 418.60470903338864,
+      "maximum_request_ms": 1369.0153749776073,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 3,
+      "passing_recipes": 67,
+      "bands": {
+        "passing": 20,
+        "middle": 26,
+        "very_good": 21
+      },
+      "best": 78,
+      "median_request_ms": 335.58316697599366,
+      "maximum_request_ms": 596.4132499648258,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 2,
+      "passing_recipes": 66,
+      "bands": {
+        "passing": 15,
+        "middle": 31,
+        "very_good": 20
+      },
+      "best": 80,
+      "median_request_ms": 335.6847499962896,
+      "maximum_request_ms": 589.5748330513015,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 3,
+      "passing_recipes": 61,
+      "bands": {
+        "passing": 12,
+        "middle": 35,
+        "very_good": 14
+      },
+      "best": 79,
+      "median_request_ms": 344.1362920566462,
+      "maximum_request_ms": 580.6027079815976,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 7,
+      "passing_recipes": 62,
+      "bands": {
+        "passing": 9,
+        "middle": 26,
+        "very_good": 27
+      },
+      "best": 79,
+      "median_request_ms": 241.72791599994525,
+      "maximum_request_ms": 444.62875003227964,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 7,
+      "passing_recipes": 60,
+      "bands": {
+        "passing": 8,
+        "middle": 30,
+        "very_good": 22
+      },
+      "best": 80,
+      "median_request_ms": 242.30233300477266,
+      "maximum_request_ms": 442.5510410219431,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 3,
+      "passing_recipes": 68,
+      "bands": {
+        "passing": 9,
+        "middle": 29,
+        "very_good": 30
+      },
+      "best": 80,
+      "median_request_ms": 240.75649998849258,
+      "maximum_request_ms": 441.9591670157388,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 54,
+      "passing_recipes": 16,
+      "bands": {
+        "passing": 5,
+        "middle": 7,
+        "very_good": 4
+      },
+      "best": 73,
+      "median_request_ms": 289.57487497245893,
+      "maximum_request_ms": 645.8774170023389,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 57,
+      "passing_recipes": 10,
+      "bands": {
+        "passing": 1,
+        "middle": 7,
+        "very_good": 2
+      },
+      "best": 68,
+      "median_request_ms": 278.52491597877815,
+      "maximum_request_ms": 627.1019999985583,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "passage_runes_cost1",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 53,
+      "passing_recipes": 14,
+      "bands": {
+        "passing": 4,
+        "middle": 9,
+        "very_good": 1
+      },
+      "best": 68,
+      "median_request_ms": 285.9548340202309,
+      "maximum_request_ms": 614.6756249945611,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}

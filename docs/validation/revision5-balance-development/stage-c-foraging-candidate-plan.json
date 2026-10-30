@@ -27,7 +27,8 @@
         "budgets.generations": 64,
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
-        "course.hunger.limit": 180
+        "course.hunger.limit": 180,
+        "engine_fingerprint": "03148db0b7a9844a64fda0dd7eb0d84f407c031e81d1221c11167393975388d0"
       }
     }
   ],
@@ -78,5 +79,11 @@
     "maximum_concurrency": 2,
     "actual_calculations": 9
   },
-  "outcomes_verified": false
+  "outcomes_verified": false,
+  "candidate": {
+    "source_commit": "9a3f3f23bca03826a48e8e0c0fad85f576eae2a4",
+    "engine_fingerprint": "03148db0b7a9844a64fda0dd7eb0d84f407c031e81d1221c11167393975388d0",
+    "binary_sha256": "1dc2847e6c85ea94a0129142308fc1fadc72c75a82bfc5ca95008c94f6f77c2a",
+    "version": "db2-reactive-v5-balance-pilot2"
+  }
 }
