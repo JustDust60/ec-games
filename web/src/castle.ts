@@ -14,6 +14,16 @@ const bats = sprite('bat');
 const flames = sprite('torch');
 const ready = (image: HTMLImageElement) => image.complete && image.naturalWidth > 0;
 
+// Adjacent recorded positions describe one straight movement segment. Keeping
+// its corners intact avoids inventing a shortcut through a maze wall.
+function flightPosition(points: Cell[], tick: number): Cell {
+    const position = Math.max(0, Math.min(tick, points.length - 1));
+    const step = Math.floor(position);
+    const start = points[step], end = points[Math.min(step + 1, points.length - 1)];
+    const fraction = position - step;
+    return [start[0] + (end[0] - start[0]) * fraction, start[1] + (end[1] - start[1]) * fraction];
+}
+
 interface Scene {
     key: string;
     background: HTMLCanvasElement;
@@ -207,6 +217,10 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
             const [x, y] = point(leader.points[n]);
             if (n) ctx.lineTo(x, y); else ctx.moveTo(x, y);
         }
+        if (tick > 0) {
+            const [x, y] = point(flightPosition(leader.points, tick));
+            ctx.lineTo(x, y);
+        }
         ctx.stroke();
     }
 
@@ -214,7 +228,7 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
     for (const [index, individual] of replay.individuals.entries()) {
         if (!individual.points.length) continue;
         const step = Math.max(0, Math.min(Math.floor(tick), individual.points.length - 1));
-        const [x, y] = point(individual.points[step]);
+        const [x, y] = point(flightPosition(individual.points, tick));
         const finished = tick >= individual.points.length - 1;
         if (finished && !individual.arrived && (individual.exhausted || individual.stop_reason === 'hunger')) {
             const radius = Math.max(3, Math.min(6, scale * 1.2));
@@ -239,7 +253,9 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
         }
         const size = Math.max(13, Math.min(27, scale * 5));
         const previous = individual.points[Math.max(0, step - 1)];
-        const facingLeft = individual.points[step][0] < previous[0];
+        const next = individual.points[Math.min(step + 1, individual.points.length - 1)];
+        const facingLeft = next[0] === individual.points[step][0]
+            ? individual.points[step][0] < previous[0] : next[0] < individual.points[step][0];
         ctx.save();
         ctx.translate(x, y);
         if (facingLeft) ctx.scale(-1, 1);

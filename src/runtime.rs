@@ -186,7 +186,17 @@ impl AppState {
                     match result {
                         Ok(Some((result, calculation))) => {
                             record.status = "complete".into();
-                            record.playback = Playback::new(if record.submission.game == Game::Life {7200} else {6000});
+                            let duration_ms = if record.submission.game == Game::Life {
+                                7200
+                            } else if record.demo {
+                                6000
+                            } else {
+                                // Calculation stays fast; each actual displayed flight gets
+                                // enough time to follow it through the maze at normal speed.
+                                result.get("replay_generations").and_then(Value::as_array)
+                                    .map_or(1, |generations| generations.len().max(1)) as u64 * 8000
+                            };
+                            record.playback = Playback::new(duration_ms);
                             record.playback.paused = false;
                             record.result = Some(result);
                             record.calculation = calculation;
