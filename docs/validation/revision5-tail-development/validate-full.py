@@ -106,7 +106,7 @@ def main():
             source_counts[reference['engine_fingerprint']] += 1
     assert numeric_controls == 1458 and prefix_checks == 2187 and len(courses) == 9
     summary = {'phase':'development', 'scope':'All2187 results newly measured. Historical rows are numeric/source invariance checks only, never reused measurements or recertification.',
-               'records':len(rows), 'actual_flights_reported_by_calculation_budget': len(rows)*3*128*80,
+               'records':len(rows), 'population_evaluation_slots_in_declared_budget': len(rows)*3*128*80,
                'reused_measurement_records':0, 'prefix96_full_progress_checks':prefix_checks,
                'unchanged_M2_M3_literal_repeat_progress_budget_trait_checks':numeric_controls,
                'historical_control_sources':dict(source_counts), 'physical_course_and_trait_checks':len(rows),
