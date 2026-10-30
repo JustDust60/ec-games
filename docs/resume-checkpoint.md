@@ -45,6 +45,7 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-REVIEW-FIXES | Initial fixes/61 browser cases retained; D1 historical trial/source references corrected with manual docs checks — #29/#27 | done | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 | R5-LAUNCH | Make main launcher select reviewed package; verify isolated startup and stopped app | done | main | R4-FINAL |
+| R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | active | /root/smooth_bat_playback | R5-LAUNCH |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | planned | Teacher | R4-FINAL |
 
 ## Outcome criteria
@@ -69,3 +70,7 @@ Then the user launches and follows the [three bats examples](trials/bats-revisio
 ## Launcher follow-up — 2026-10-31
 
 The user explicitly authorized replacing the main launcher and stopping the current server. `scripts/run.sh` now delegates to the unchanged reviewed package, forwarding arguments and retaining package-local model/runtime/asset selection. It fails clearly if the package is absent. Source builds remain available through `./target/release/ec-games`; setup/help and current guides explain that distinction. No server was listening on port 3000 at the initial check. The app is left stopped after an owned ephemeral launcher smoke check passed: launch from an unrelated directory, forwarded bind argument, exact engine fingerprint/six certified defaults and HTTP 200 teacher/wall/capture routes. All 22 package hashes remain unchanged; Bash syntax checks pass. Historical review reports describe the old launcher at their recorded commits; current operating instructions supersede that launcher distinction.
+
+## Playback feedback — 2026-10-31
+
+The user reports bats rushing during actual flights while fast starts are acceptable; the rest looks good and blank tests follow. The [playback correction](specs/smooth-bat-playback.md) is authorized at existing public HTTP/real-Chrome seams. Diagnose and correct readable pacing/continuous motion separately from calculation. Preserve the old package and current scanner session; stage a separately reviewed replacement and update the normal launcher for the next manual start. Fresh blank results remain unverified.
