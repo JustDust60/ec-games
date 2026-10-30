@@ -57,7 +57,12 @@
     "maximum_concurrency": 2,
     "maximum_calculations": 12
   },
-  "candidate": null,
+  "candidate": {
+    "source_commit": "305690571bcfdc3b55d8b140d955e6fd30343c0c",
+    "engine_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+    "binary_sha256": "630ea21cae2e892669b689cd70333d2bcfcd7ac5722dcd8ad8c4361c89176df2",
+    "version": "db2-reactive-v5-food-pilot1"
+  },
   "outcomes_verified": false,
   "purpose": "Twelve actual ordinary experimental controls: both nonforage families remain literal unchanged physics/progress/repeats under both profiles.",
   "maps": [

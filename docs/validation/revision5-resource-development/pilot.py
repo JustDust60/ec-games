@@ -139,7 +139,9 @@ def main():
                     response = server.call(request)
                     journal.write(json.dumps({'request': request, 'response': response}, separators=(',', ':'))+'\n');journal.flush()
                     assert response['engine_fingerprint'] == plan['candidate']['engine_fingerprint']
+                    assert response['engine_version'] == plan['candidate']['version']
                     course = response['course'];geometry = inspect_geometry(course)
+                    assert course['qualification']['generator_profile'] == request['generator']
                     assert geometry['dead_ends'] == course['qualification']['dead_ends']
                     assert geometry['room_route'] == course['qualification']['room_route']
                     witness = shortest_witness(course)
@@ -196,6 +198,9 @@ def main():
 def validate_calculation(row, arm, plan, gold):
     result = row['response']['result'];request = row['request']
     assert result['engine_fingerprint'] == plan['candidate']['engine_fingerprint']
+    assert result['engine_version'] == plan['candidate']['version']
+    assert result['course']['qualification']['generator_profile'] == request['generator']
+    assert result['course']['hunger']['limit'] == 180 and result['target_arrivals'] == 30
     assert result['budgets']['generations'] == 128 and result['budgets']['horizon'] == 192 and result['budgets']['population'] == 80
     assert result['seeds'] == request['seeds'] and result['recipe'] == request['recipe']
     assert len(result['progress']) == 384
