@@ -1,0 +1,132 @@
+{
+  "phase": "development",
+  "purpose": "FULL NEW2187 B-only calculations on the exact consumed nine-map cohort; no reused records, new criteria, source edits, early stopping, default choice or acceptance.",
+  "candidate": {
+    "source_commit": "fa6153a3990a611606b88e18d07e75273e2c5132",
+    "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+    "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+    "version": "db2-reactive-v5-tail-pilot1"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "late_m1_gentle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192,
+          "breeding": "late_m1_gentle",
+          "breeding_proof": false
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+        "engine_version": "db2-reactive-v5-tail-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging",
+        "breeding.profile": "late_m1_gentle",
+        "breeding.late_start_generation": 96,
+        "breeding.final_breeding_generation": 127,
+        "breeding.late_parent_a_enabled": false,
+        "breeding.late_gentle_m1_enabled": true
+      }
+    }
+  ],
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 900001
+      },
+      {
+        "family": "corridors",
+        "seed": 900003
+      },
+      {
+        "family": "corridors",
+        "seed": 900004
+      },
+      {
+        "family": "branches",
+        "seed": 900001
+      },
+      {
+        "family": "branches",
+        "seed": 900002
+      },
+      {
+        "family": "branches",
+        "seed": 900003
+      },
+      {
+        "family": "foraging",
+        "seed": 900001
+      },
+      {
+        "family": "foraging",
+        "seed": 900002
+      },
+      {
+        "family": "foraging",
+        "seed": 900004
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_calculations": 2187
+  },
+  "minimum_passing_per_case": 3,
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+  "required_next_step_if_main_passes": "Preregister and run ALL6 original initial identities x81 recipes xDEFAULT314159/271828/161803 triplet =486 actual calculations; require all3 score bands and minimum3 passing before any selection/freeze.",
+  "stop_rule": "If main OR initial-band development fails, stop mechanical tuning and report the clear failure/concrete design options for the promised Markdown design choice; do not run another unapproved round.",
+  "deployment_scope": "Measured Mac remains deployment; no migration or hypothetical PC work authorized. Existing released scanner stage/user3000/defaultStandard remain untouched; any future stage must use a new unique directory.",
+  "outcomes_verified": false
+}
