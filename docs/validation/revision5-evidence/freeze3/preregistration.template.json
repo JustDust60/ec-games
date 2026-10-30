@@ -1,0 +1,45 @@
+{
+  "freeze_generation": 3,
+  "phase": "preregistration_template",
+  "template_only": true,
+  "cohort_selected": false,
+  "new_root_freeze_ack_required": true,
+  "coordinator_freeze_reference": null,
+  "source_fingerprint": null,
+  "source_commit": null,
+  "binary_sha256": null,
+  "exclusions_inventory_sha256": null,
+  "admission": {
+    "first_seed": null,
+    "last_seed": null,
+    "families": ["corridors", "branches", "foraging"],
+    "required_per_family": 3,
+    "rule": "After a new root freeze ACK and completed exclusion refresh, preregister a bounded ascending stream; retain every attempt and rejection, select the first three distinct native-qualified maps per family."
+  },
+  "evaluation_starts": null,
+  "recipes": "All 81 on each of three new disjoint triplets for all nine selected maps.",
+  "minimum_passing_per_case": 3,
+  "initial_default_bands": [[30, 44], [45, 64], [65, 80]],
+  "initial_bands_scope": "Initial six, default offered triplet only; every offered triplet still needs at least three actual passing recipes.",
+  "additional_bands_scope": "Report measured bands; do not require all three.",
+  "qualification_safeguards": {
+    "unit_shortest_at_most_actual_horizon": true,
+    "minimum_dead_ends_excluding_start_exit": 3,
+    "required_retained_pace1_arrival": true,
+    "generator_profile_must_match_frozen_selection": true
+  },
+  "ranking": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "default_rule": "Freeze the native admission-profile passing default before evaluation; no choice from held-out scores.",
+  "failure_policy": "Retain all failures, missing bands, defaults and ranking failures; no tuning or map substitutions on held-out observations.",
+  "maximum_concurrency": 6,
+  "timing_scope": "Loaded study durations are diagnostic; root owns the separate quiet six-run 3-second target and 10-second hard-limit rehearsal.",
+  "outcomes_verified": false
+}
