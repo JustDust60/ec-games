@@ -1,0 +1,100 @@
+{
+  "phase": "development",
+  "purpose": "One declared DEVELOPMENT fullmenu audit after bounded capacity/resource/schedule pilots; all81 recipes on each original6map once; retain failures; no qualification or holdout claim",
+  "candidate": {
+    "source_commit": "e8db1da463ecf5b753627f41eed5959cc557787c",
+    "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+    "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "recurrent64h192e180-floor051",
+      "request": {
+        "controller": "recurrent",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180,
+          "start_spread": 0,
+          "mutation_floor": [
+            0.05,
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 180,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "budgets.mutation_floor": [
+          0.05000000074505806,
+          0.5,
+          1.0
+        ]
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 100
+      },
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "foraging",
+        "seed": 100
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      },
+      {
+        "family": "foraging",
+        "seed": 103
+      }
+    ],
+    "recipes": "all"
+  },
+  "outcomes_verified": false,
+  "execution": {
+    "maximum_concurrency": 1,
+    "actual_calculations": 486,
+    "scope": "Sequential audit, not six-concurrent latency acceptance"
+  }
+}

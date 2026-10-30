@@ -1,0 +1,15 @@
+{
+  "prior_analysis_source_sha256": "974e1c45854186e9973c25a2736a11a0587f5d75d4bff0243ecad8d0a6f2bc73",
+  "records": 2187,
+  "ranking_logic_agrees": true,
+  "top_region_reversals": [],
+  "universal_near_best_recipes": [],
+  "universally_best_learning_levels": {
+    "mutation": [
+      1
+    ],
+    "selection": []
+  },
+  "scope": "Independent reuse of the prior published ranking analysis only; its old coverage thresholds do not replace revision5 minimum3.",
+  "outcomes_verified": false
+}

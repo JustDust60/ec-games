@@ -1,0 +1,4380 @@
+{
+  "phase": "evaluation",
+  "binary_sha256": "0c22abd3d2ad47709e6d397e64f9863dcb6a049e105dedef35bba52a315dd245",
+  "outcomes_verified": false,
+  "scope": "Descriptive finite measured menus; benchmarks are teacher-only and not native certificates.",
+  "records": 2187,
+  "cases": [
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 17,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 36,
+          "repeats": [
+            36,
+            39,
+            0
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 53,
+          "repeats": [
+            62,
+            53,
+            19
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": null
+      },
+      "median_initial_score": 0,
+      "median_final_score": 2,
+      "median_gain": 2,
+      "improved_by_at_least_ten": 34,
+      "median_calculation_ms": 873.300875,
+      "maximum_calculation_ms": 2023.6248329999999,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 6.555555555555555,
+            "passing": 3,
+            "best": 62
+          },
+          "2": {
+            "mean_median": 20.666666666666668,
+            "passing": 9,
+            "best": 52
+          },
+          "3": {
+            "mean_median": 14.37037037037037,
+            "passing": 5,
+            "best": 45
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 7.111111111111111,
+            "passing": 3,
+            "best": 45
+          },
+          "2": {
+            "mean_median": 20.62962962962963,
+            "passing": 11,
+            "best": 62
+          },
+          "3": {
+            "mean_median": 13.851851851851851,
+            "passing": 3,
+            "best": 38
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 2.7037037037037037,
+            "passing": 1,
+            "best": 34
+          },
+          "2": {
+            "mean_median": 16.88888888888889,
+            "passing": 6,
+            "best": 49
+          },
+          "3": {
+            "mean_median": 22,
+            "passing": 10,
+            "best": 62
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 13,
+            "passing": 4,
+            "best": 53
+          },
+          "2": {
+            "mean_median": 18,
+            "passing": 9,
+            "best": 62
+          },
+          "3": {
+            "mean_median": 10.592592592592593,
+            "passing": 4,
+            "best": 52
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 13,
+      "bands": {
+        "passing": 8,
+        "middle": 5,
+        "very_good": 0
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 36,
+          "repeats": [
+            36,
+            33,
+            44
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            67,
+            54,
+            15
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": null
+      },
+      "median_initial_score": 0,
+      "median_final_score": 3,
+      "median_gain": 3,
+      "improved_by_at_least_ten": 34,
+      "median_calculation_ms": 911.47525,
+      "maximum_calculation_ms": 2122.4634579999997,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 10.25925925925926,
+            "passing": 5,
+            "best": 57
+          },
+          "2": {
+            "mean_median": 16.14814814814815,
+            "passing": 5,
+            "best": 49
+          },
+          "3": {
+            "mean_median": 11.555555555555555,
+            "passing": 3,
+            "best": 42
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 5.407407407407407,
+            "passing": 1,
+            "best": 57
+          },
+          "2": {
+            "mean_median": 20.11111111111111,
+            "passing": 10,
+            "best": 54
+          },
+          "3": {
+            "mean_median": 12.444444444444445,
+            "passing": 2,
+            "best": 34
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 3.259259259259259,
+            "passing": 0,
+            "best": 24
+          },
+          "2": {
+            "mean_median": 13.925925925925926,
+            "passing": 3,
+            "best": 54
+          },
+          "3": {
+            "mean_median": 20.77777777777778,
+            "passing": 10,
+            "best": 57
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 12.185185185185185,
+            "passing": 3,
+            "best": 54
+          },
+          "2": {
+            "mean_median": 15.88888888888889,
+            "passing": 5,
+            "best": 57
+          },
+          "3": {
+            "mean_median": 9.88888888888889,
+            "passing": 5,
+            "best": 49
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 23,
+      "bands": {
+        "passing": 14,
+        "middle": 6,
+        "very_good": 3
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 2,
+            "pace": 2
+          },
+          "median": 38,
+          "repeats": [
+            31,
+            38,
+            50
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 58,
+          "repeats": [
+            58,
+            1,
+            65
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 70,
+          "repeats": [
+            70,
+            71,
+            10
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 7,
+      "median_gain": 7,
+      "improved_by_at_least_ten": 37,
+      "median_calculation_ms": 868.611166,
+      "maximum_calculation_ms": 2060.7597499999997,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 13.777777777777779,
+            "passing": 6,
+            "best": 70
+          },
+          "2": {
+            "mean_median": 22.333333333333332,
+            "passing": 12,
+            "best": 49
+          },
+          "3": {
+            "mean_median": 13.11111111111111,
+            "passing": 5,
+            "best": 39
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 10.777777777777779,
+            "passing": 4,
+            "best": 70
+          },
+          "2": {
+            "mean_median": 21.666666666666668,
+            "passing": 13,
+            "best": 68
+          },
+          "3": {
+            "mean_median": 16.77777777777778,
+            "passing": 6,
+            "best": 63
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 4.185185185185185,
+            "passing": 1,
+            "best": 34
+          },
+          "2": {
+            "mean_median": 21.444444444444443,
+            "passing": 10,
+            "best": 70
+          },
+          "3": {
+            "mean_median": 23.59259259259259,
+            "passing": 12,
+            "best": 70
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 16.703703703703702,
+            "passing": 8,
+            "best": 70
+          },
+          "2": {
+            "mean_median": 22.25925925925926,
+            "passing": 10,
+            "best": 70
+          },
+          "3": {
+            "mean_median": 10.25925925925926,
+            "passing": 5,
+            "best": 49
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 67,
+      "bands": {
+        "passing": 20,
+        "middle": 26,
+        "very_good": 21
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 37,
+          "repeats": [
+            42,
+            37,
+            21
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 54,
+          "repeats": [
+            61,
+            54,
+            53
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 78,
+          "repeats": [
+            66,
+            80,
+            78
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 52,
+      "median_gain": 52,
+      "improved_by_at_least_ten": 72,
+      "median_calculation_ms": 351.120416,
+      "maximum_calculation_ms": 617.738292,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 50.074074074074076,
+            "passing": 19,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 51.44444444444444,
+            "passing": 26,
+            "best": 72
+          },
+          "3": {
+            "mean_median": 40,
+            "passing": 22,
+            "best": 63
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 44,
+            "passing": 19,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 57.03703703703704,
+            "passing": 27,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 40.48148148148148,
+            "passing": 21,
+            "best": 73
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 32.851851851851855,
+            "passing": 17,
+            "best": 72
+          },
+          "2": {
+            "mean_median": 45.333333333333336,
+            "passing": 23,
+            "best": 73
+          },
+          "3": {
+            "mean_median": 63.333333333333336,
+            "passing": 27,
+            "best": 78
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 48.333333333333336,
+            "passing": 21,
+            "best": 76
+          },
+          "2": {
+            "mean_median": 45.111111111111114,
+            "passing": 23,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 48.074074074074076,
+            "passing": 23,
+            "best": 78
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 66,
+      "bands": {
+        "passing": 15,
+        "middle": 31,
+        "very_good": 20
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 38,
+          "repeats": [
+            44,
+            38,
+            29
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 54,
+          "repeats": [
+            63,
+            32,
+            54
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            78
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 52,
+      "median_gain": 52,
+      "improved_by_at_least_ten": 74,
+      "median_calculation_ms": 354.955917,
+      "maximum_calculation_ms": 601.68325,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 56.7037037037037,
+            "passing": 23,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 49.629629629629626,
+            "passing": 25,
+            "best": 71
+          },
+          "3": {
+            "mean_median": 38.48148148148148,
+            "passing": 18,
+            "best": 63
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 45.888888888888886,
+            "passing": 19,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 53.77777777777778,
+            "passing": 24,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 45.148148148148145,
+            "passing": 23,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 32.55555555555556,
+            "passing": 15,
+            "best": 75
+          },
+          "2": {
+            "mean_median": 46.370370370370374,
+            "passing": 24,
+            "best": 69
+          },
+          "3": {
+            "mean_median": 65.88888888888889,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 46.111111111111114,
+            "passing": 20,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 45.22222222222222,
+            "passing": 21,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 53.48148148148148,
+            "passing": 25,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 61,
+      "bands": {
+        "passing": 12,
+        "middle": 35,
+        "very_good": 14
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 37,
+          "repeats": [
+            40,
+            36,
+            37
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            47,
+            72,
+            54
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 79,
+          "repeats": [
+            79,
+            79,
+            15
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 53,
+      "median_gain": 53,
+      "improved_by_at_least_ten": 68,
+      "median_calculation_ms": 358.583167,
+      "maximum_calculation_ms": 627.877166,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 44.48148148148148,
+            "passing": 18,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 49.888888888888886,
+            "passing": 23,
+            "best": 70
+          },
+          "3": {
+            "mean_median": 39.44444444444444,
+            "passing": 20,
+            "best": 63
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 37.18518518518518,
+            "passing": 15,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 51.48148148148148,
+            "passing": 24,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 45.148148148148145,
+            "passing": 22,
+            "best": 78
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 24.814814814814813,
+            "passing": 12,
+            "best": 61
+          },
+          "2": {
+            "mean_median": 44.148148148148145,
+            "passing": 22,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 64.85185185185185,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 49.03703703703704,
+            "passing": 22,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 37.888888888888886,
+            "passing": 17,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 46.888888888888886,
+            "passing": 22,
+            "best": 78
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 33,
+      "bands": {
+        "passing": 17,
+        "middle": 14,
+        "very_good": 2
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 37,
+          "repeats": [
+            39,
+            30,
+            37
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 56,
+          "repeats": [
+            58,
+            53,
+            56
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 71,
+          "repeats": [
+            69,
+            71,
+            73
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 23,
+      "median_gain": 23,
+      "improved_by_at_least_ten": 49,
+      "median_calculation_ms": 390.597958,
+      "maximum_calculation_ms": 654.434791,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 27.37037037037037,
+            "passing": 13,
+            "best": 71
+          },
+          "2": {
+            "mean_median": 24.333333333333332,
+            "passing": 9,
+            "best": 58
+          },
+          "3": {
+            "mean_median": 19.51851851851852,
+            "passing": 11,
+            "best": 47
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 21.14814814814815,
+            "passing": 10,
+            "best": 71
+          },
+          "2": {
+            "mean_median": 25.74074074074074,
+            "passing": 15,
+            "best": 63
+          },
+          "3": {
+            "mean_median": 24.333333333333332,
+            "passing": 8,
+            "best": 63
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 5.592592592592593,
+            "passing": 2,
+            "best": 37
+          },
+          "2": {
+            "mean_median": 23.40740740740741,
+            "passing": 11,
+            "best": 63
+          },
+          "3": {
+            "mean_median": 42.22222222222222,
+            "passing": 20,
+            "best": 71
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 27.14814814814815,
+            "passing": 14,
+            "best": 71
+          },
+          "2": {
+            "mean_median": 27.666666666666668,
+            "passing": 14,
+            "best": 63
+          },
+          "3": {
+            "mean_median": 16.40740740740741,
+            "passing": 5,
+            "best": 69
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 37,
+      "bands": {
+        "passing": 19,
+        "middle": 13,
+        "very_good": 5
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 38,
+          "repeats": [
+            38,
+            38,
+            0
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 54,
+          "repeats": [
+            54,
+            0,
+            56
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 74,
+          "repeats": [
+            74,
+            73,
+            78
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 25,
+      "median_gain": 25,
+      "improved_by_at_least_ten": 51,
+      "median_calculation_ms": 384.404291,
+      "maximum_calculation_ms": 657.360708,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 29.85185185185185,
+            "passing": 14,
+            "best": 74
+          },
+          "2": {
+            "mean_median": 25.25925925925926,
+            "passing": 11,
+            "best": 61
+          },
+          "3": {
+            "mean_median": 19.814814814814813,
+            "passing": 12,
+            "best": 47
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 19.48148148148148,
+            "passing": 9,
+            "best": 70
+          },
+          "2": {
+            "mean_median": 29.59259259259259,
+            "passing": 16,
+            "best": 74
+          },
+          "3": {
+            "mean_median": 25.85185185185185,
+            "passing": 12,
+            "best": 70
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 7,
+            "passing": 1,
+            "best": 42
+          },
+          "2": {
+            "mean_median": 24.074074074074073,
+            "passing": 13,
+            "best": 60
+          },
+          "3": {
+            "mean_median": 43.851851851851855,
+            "passing": 23,
+            "best": 74
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 28.555555555555557,
+            "passing": 13,
+            "best": 70
+          },
+          "2": {
+            "mean_median": 26.037037037037038,
+            "passing": 14,
+            "best": 74
+          },
+          "3": {
+            "mean_median": 20.333333333333332,
+            "passing": 10,
+            "best": 63
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 23,
+      "bands": {
+        "passing": 10,
+        "middle": 9,
+        "very_good": 4
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 38,
+          "repeats": [
+            46,
+            37,
+            38
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 53,
+          "repeats": [
+            67,
+            39,
+            53
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 74,
+          "repeats": [
+            53,
+            78,
+            74
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 12,
+      "median_gain": 12,
+      "improved_by_at_least_ten": 41,
+      "median_calculation_ms": 387.485417,
+      "maximum_calculation_ms": 718.381792,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 23.22222222222222,
+            "passing": 10,
+            "best": 74
+          },
+          "2": {
+            "mean_median": 18.37037037037037,
+            "passing": 7,
+            "best": 53
+          },
+          "3": {
+            "mean_median": 17.11111111111111,
+            "passing": 6,
+            "best": 52
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 8.814814814814815,
+            "passing": 3,
+            "best": 68
+          },
+          "2": {
+            "mean_median": 26.074074074074073,
+            "passing": 13,
+            "best": 74
+          },
+          "3": {
+            "mean_median": 23.814814814814813,
+            "passing": 7,
+            "best": 71
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 4.37037037037037,
+            "passing": 1,
+            "best": 47
+          },
+          "2": {
+            "mean_median": 18.444444444444443,
+            "passing": 7,
+            "best": 53
+          },
+          "3": {
+            "mean_median": 35.888888888888886,
+            "passing": 15,
+            "best": 74
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 23.22222222222222,
+            "passing": 9,
+            "best": 68
+          },
+          "2": {
+            "mean_median": 22.62962962962963,
+            "passing": 9,
+            "best": 73
+          },
+          "3": {
+            "mean_median": 12.851851851851851,
+            "passing": 5,
+            "best": 74
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 2,
+        "middle": 24,
+        "very_good": 53
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 40,
+          "repeats": [
+            40,
+            64,
+            32
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            55,
+            34,
+            65
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            79,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 69,
+      "median_gain": 68,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 191.008125,
+      "maximum_calculation_ms": 467.33633299999997,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 76.18518518518519,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 64.5925925925926,
+            "passing": 27,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 57.148148148148145,
+            "passing": 25,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 68.18518518518519,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 69.07407407407408,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 60.666666666666664,
+            "passing": 26,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 62.25925925925926,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 66.96296296296296,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 68.70370370370371,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 66,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 63.25925925925926,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 68.66666666666667,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 3,
+        "middle": 24,
+        "very_good": 52
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 36,
+          "repeats": [
+            36,
+            36,
+            41
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 54,
+          "repeats": [
+            54,
+            55,
+            22
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            79,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 69,
+      "median_gain": 69,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 195.161875,
+      "maximum_calculation_ms": 480.04249999999996,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 73.81481481481481,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 65.51851851851852,
+            "passing": 26,
+            "best": 77
+          },
+          "3": {
+            "mean_median": 58.629629629629626,
+            "passing": 26,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 65.74074074074075,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 70.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 62.18518518518518,
+            "passing": 26,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 60.407407407407405,
+            "passing": 25,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 67.22222222222223,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 70.33333333333333,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 65.48148148148148,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 62.44444444444444,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 70.03703703703704,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 5,
+        "middle": 24,
+        "very_good": 51
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 37,
+          "repeats": [
+            37,
+            68,
+            35
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 55,
+          "repeats": [
+            55,
+            51,
+            59
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            71
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 68,
+      "median_gain": 67,
+      "improved_by_at_least_ten": 80,
+      "median_calculation_ms": 192.314792,
+      "maximum_calculation_ms": 494.674,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 71.96296296296296,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 63.7037037037037,
+            "passing": 27,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 60.111111111111114,
+            "passing": 27,
+            "best": 74
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 65.92592592592592,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.96296296296296,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 60.888888888888886,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 59.148148148148145,
+            "passing": 26,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 68.77777777777777,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 67.85185185185185,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 64.44444444444444,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 62,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 69.33333333333333,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 5,
+        "middle": 38,
+        "very_good": 37
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 35,
+          "repeats": [
+            26,
+            38,
+            35
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            55,
+            54,
+            46
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            77,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 62,
+      "median_gain": 62,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 266.17504199999996,
+      "maximum_calculation_ms": 611.293875,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 74.14814814814815,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 58.629629629629626,
+            "passing": 27,
+            "best": 75
+          },
+          "3": {
+            "mean_median": 53.55555555555556,
+            "passing": 26,
+            "best": 71
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 65.33333333333333,
+            "passing": 26,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 63.407407407407405,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 57.592592592592595,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 56.03703703703704,
+            "passing": 26,
+            "best": 75
+          },
+          "2": {
+            "mean_median": 62.51851851851852,
+            "passing": 27,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 67.77777777777777,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 62.44444444444444,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 61.48148148148148,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 62.407407407407405,
+            "passing": 27,
+            "best": 79
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 8,
+        "middle": 38,
+        "very_good": 34
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 38,
+          "repeats": [
+            38,
+            38,
+            63
+          ],
+          "initial_repeats": [
+            0,
+            2,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            45,
+            55,
+            63
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            74,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 62,
+      "median_gain": 61,
+      "improved_by_at_least_ten": 80,
+      "median_calculation_ms": 249.82275,
+      "maximum_calculation_ms": 584.8045830000001,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 71.77777777777777,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 57.03703703703704,
+            "passing": 27,
+            "best": 71
+          },
+          "3": {
+            "mean_median": 54.44444444444444,
+            "passing": 27,
+            "best": 70
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 61.74074074074074,
+            "passing": 26,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 63.111111111111114,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 58.407407407407405,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 58.925925925925924,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 57.2962962962963,
+            "passing": 26,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 67.03703703703704,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 60.48148148148148,
+            "passing": 26,
+            "best": 76
+          },
+          "2": {
+            "mean_median": 60.48148148148148,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 62.2962962962963,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 10,
+        "middle": 34,
+        "very_good": 36
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 38,
+          "repeats": [
+            62,
+            38,
+            35
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 2,
+            "pace": 2
+          },
+          "median": 54,
+          "repeats": [
+            62,
+            53,
+            54
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 79,
+          "repeats": [
+            80,
+            79,
+            77
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 62,
+      "median_gain": 62,
+      "improved_by_at_least_ten": 80,
+      "median_calculation_ms": 257.903375,
+      "maximum_calculation_ms": 607.14775,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 72.18518518518519,
+            "passing": 27,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 58.03703703703704,
+            "passing": 27,
+            "best": 72
+          },
+          "3": {
+            "mean_median": 52.074074074074076,
+            "passing": 26,
+            "best": 72
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 63.407407407407405,
+            "passing": 26,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 63.77777777777778,
+            "passing": 27,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 55.111111111111114,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 54.44444444444444,
+            "passing": 26,
+            "best": 78
+          },
+          "2": {
+            "mean_median": 62.03703703703704,
+            "passing": 27,
+            "best": 77
+          },
+          "3": {
+            "mean_median": 65.81481481481481,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 62.074074074074076,
+            "passing": 27,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 59.148148148148145,
+            "passing": 27,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 61.074074074074076,
+            "passing": 26,
+            "best": 79
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 2,
+        "middle": 23,
+        "very_good": 54
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 36,
+          "repeats": [
+            36,
+            47,
+            32
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 54,
+          "repeats": [
+            51,
+            57,
+            54
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            72,
+            80
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 1,
+      "median_final_score": 69,
+      "median_gain": 68,
+      "improved_by_at_least_ten": 80,
+      "median_calculation_ms": 164.62237499999998,
+      "maximum_calculation_ms": 553.444292,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 77.11111111111111,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 61.407407407407405,
+            "passing": 26,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 59.18518518518518,
+            "passing": 26,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 66.22222222222223,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.29629629629629,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 63.18518518518518,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 59.592592592592595,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 66.33333333333333,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 71.77777777777777,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 61.925925925925924,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 66.07407407407408,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 69.70370370370371,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 5,
+        "middle": 19,
+        "very_good": 55
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 36,
+          "repeats": [
+            39,
+            36,
+            29
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            49,
+            55,
+            68
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            77,
+            80
+          ],
+          "initial_repeats": [
+            2,
+            1,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 1,
+      "median_final_score": 69,
+      "median_gain": 68,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 168.298542,
+      "maximum_calculation_ms": 497.61641699999996,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 76.77777777777777,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 63.18518518518518,
+            "passing": 26,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 58.851851851851855,
+            "passing": 26,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 65.51851851851852,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.92592592592592,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 64.37037037037037,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 59.22222222222222,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.11111111111111,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 71.48148148148148,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 62.888888888888886,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 63.666666666666664,
+            "passing": 26,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 72.25925925925925,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 0,
+        "middle": 29,
+        "very_good": 50
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 2,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            55,
+            53,
+            62
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            79
+          ],
+          "initial_repeats": [
+            2,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 69,
+      "median_gain": 69,
+      "improved_by_at_least_ten": 80,
+      "median_calculation_ms": 172.51766700000002,
+      "maximum_calculation_ms": 560.990333,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 75.88888888888889,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 65.88888888888889,
+            "passing": 27,
+            "best": 75
+          },
+          "3": {
+            "mean_median": 58.81481481481482,
+            "passing": 25,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 65.85185185185185,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 69,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 65.74074074074075,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 61.74074074074074,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 67.22222222222223,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 71.62962962962963,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 63.2962962962963,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 65.14814814814815,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 72.14814814814815,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 3,
+        "middle": 19,
+        "very_good": 59
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 35,
+          "repeats": [
+            35,
+            27,
+            47
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 54,
+          "repeats": [
+            57,
+            52,
+            54
+          ],
+          "initial_repeats": [
+            0,
+            1,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            75,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 1,
+      "median_final_score": 72,
+      "median_gain": 71,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 179.27558399999998,
+      "maximum_calculation_ms": 367.737167,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 77.81481481481481,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 66.88888888888889,
+            "passing": 27,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 61.851851851851855,
+            "passing": 27,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 71.11111111111111,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 70.18518518518519,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 65.25925925925925,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 63,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 69.18518518518519,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 74.37037037037037,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 67.22222222222223,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 66.92592592592592,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 72.4074074074074,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 22,
+        "very_good": 59
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 2,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 55,
+          "repeats": [
+            66,
+            53,
+            55
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            79
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 1,
+      "median_final_score": 74,
+      "median_gain": 73,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 179.613959,
+      "maximum_calculation_ms": 394.203167,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 78.70370370370371,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.88888888888889,
+            "passing": 27,
+            "best": 78
+          },
+          "3": {
+            "mean_median": 64.77777777777777,
+            "passing": 27,
+            "best": 76
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 73.22222222222223,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 72.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 67.11111111111111,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 66.70370370370371,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 72.62962962962963,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.03703703703704,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 70.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 69.14814814814815,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.18518518518519,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            62,
+            55,
+            54
+          ],
+          "initial_repeats": [
+            0,
+            1,
+            2
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "median_initial_score": 2,
+      "median_final_score": 71,
+      "median_gain": 69,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 182.341416,
+      "maximum_calculation_ms": 387.707375,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 77.66666666666667,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.29629629629629,
+            "passing": 27,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 63.888888888888886,
+            "passing": 27,
+            "best": 77
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 72.14814814814815,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 70.62962962962963,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 67.07407407407408,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 67,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 70.5925925925926,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 72.25925925925925,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 69.29629629629629,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 68.74074074074075,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 71.81481481481481,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 77,
+      "bands": {
+        "passing": 16,
+        "middle": 21,
+        "very_good": 40
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 37,
+          "repeats": [
+            48,
+            37,
+            1
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 2,
+            "pace": 2
+          },
+          "median": 55,
+          "repeats": [
+            79,
+            0,
+            55
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            75
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 64,
+      "median_gain": 64,
+      "improved_by_at_least_ten": 78,
+      "median_calculation_ms": 254.333292,
+      "maximum_calculation_ms": 594.9288329999999,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 72.92592592592592,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 56.25925925925926,
+            "passing": 26,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 45.407407407407405,
+            "passing": 24,
+            "best": 72
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 61.77777777777778,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 60.074074074074076,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 52.74074074074074,
+            "passing": 26,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 44.22222222222222,
+            "passing": 23,
+            "best": 76
+          },
+          "2": {
+            "mean_median": 62.18518518518518,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 68.18518518518519,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 56.48148148148148,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 59.48148148148148,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 58.629629629629626,
+            "passing": 26,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 77,
+      "bands": {
+        "passing": 14,
+        "middle": 26,
+        "very_good": 37
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 36,
+          "repeats": [
+            0,
+            36,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 56,
+          "repeats": [
+            52,
+            56,
+            64
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            77
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 62,
+      "median_gain": 62,
+      "improved_by_at_least_ten": 79,
+      "median_calculation_ms": 250.60495799999998,
+      "maximum_calculation_ms": 519.764417,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 67.62962962962963,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 56.51851851851852,
+            "passing": 27,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 51.2962962962963,
+            "passing": 24,
+            "best": 74
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 58.666666666666664,
+            "passing": 23,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 63.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 53.74074074074074,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 47.2962962962963,
+            "passing": 24,
+            "best": 77
+          },
+          "2": {
+            "mean_median": 61.51851851851852,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 66.62962962962963,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 59.7037037037037,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 57.55555555555556,
+            "passing": 25,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 58.18518518518518,
+            "passing": 26,
+            "best": 78
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 74,
+      "bands": {
+        "passing": 10,
+        "middle": 27,
+        "very_good": 37
+      },
+      "benchmarks": {
+        "passing": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 38,
+          "repeats": [
+            38,
+            1,
+            41
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 55,
+          "repeats": [
+            44,
+            55,
+            68
+          ],
+          "initial_repeats": [
+            0,
+            2,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 2,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            77,
+            80,
+            80
+          ],
+          "initial_repeats": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "median_initial_score": 0,
+      "median_final_score": 63,
+      "median_gain": 63,
+      "improved_by_at_least_ten": 79,
+      "median_calculation_ms": 250.18129099999996,
+      "maximum_calculation_ms": 508.441209,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 70.25925925925925,
+            "passing": 26,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 55.74074074074074,
+            "passing": 25,
+            "best": 76
+          },
+          "3": {
+            "mean_median": 47.22222222222222,
+            "passing": 23,
+            "best": 68
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 61.7037037037037,
+            "passing": 24,
+            "best": 79
+          },
+          "2": {
+            "mean_median": 59.851851851851855,
+            "passing": 26,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 51.666666666666664,
+            "passing": 24,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 46,
+            "passing": 21,
+            "best": 74
+          },
+          "2": {
+            "mean_median": 63.44444444444444,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 63.77777777777778,
+            "passing": 26,
+            "best": 79
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 59.81481481481482,
+            "passing": 25,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 58.2962962962963,
+            "passing": 25,
+            "best": 79
+          },
+          "3": {
+            "mean_median": 55.111111111111114,
+            "passing": 24,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 3,
+        "very_good": 78
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "median": 61,
+          "repeats": [
+            61,
+            67,
+            59
+          ],
+          "initial_repeats": [
+            2,
+            1,
+            3
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            78
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            2
+          ]
+        }
+      },
+      "median_initial_score": 2,
+      "median_final_score": 78,
+      "median_gain": 76,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 174.265791,
+      "maximum_calculation_ms": 438.712417,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 79.37037037037037,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 75.44444444444444,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 72.66666666666667,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 77.96296296296296,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 76.37037037037037,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.14814814814815,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 75.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 76.85185185185185,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 75.5925925925926,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 75.92592592592592,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 75.48148148148148,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 76.07407407407408,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 80
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 2,
+            "selection": 3,
+            "echo": 3,
+            "pace": 1
+          },
+          "median": 62,
+          "repeats": [
+            62,
+            62,
+            80
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            1
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            78,
+            80
+          ],
+          "initial_repeats": [
+            2,
+            0,
+            3
+          ]
+        }
+      },
+      "median_initial_score": 2,
+      "median_final_score": 76,
+      "median_gain": 74,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 172.908167,
+      "maximum_calculation_ms": 441.62129100000004,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 78.85185185185185,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 74.29629629629629,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.81481481481481,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 77.11111111111111,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 76.44444444444444,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.4074074074074,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 74.62962962962963,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 76.88888888888889,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 75.44444444444444,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 75.29629629629629,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 75.48148148148148,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 76.18518518518519,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "recipes": 81,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 79
+      },
+      "benchmarks": {
+        "passing": null,
+        "middle": {
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "median": 55,
+          "repeats": [
+            71,
+            49,
+            55
+          ],
+          "initial_repeats": [
+            1,
+            0,
+            2
+          ]
+        },
+        "very_good": {
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 2
+          },
+          "median": 80,
+          "repeats": [
+            80,
+            77,
+            80
+          ],
+          "initial_repeats": [
+            1,
+            1,
+            2
+          ]
+        }
+      },
+      "median_initial_score": 1,
+      "median_final_score": 77,
+      "median_gain": 76,
+      "improved_by_at_least_ten": 81,
+      "median_calculation_ms": 175.41004199999998,
+      "maximum_calculation_ms": 477.331167,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "mean_median": 79.37037037037037,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 74.55555555555556,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 72.81481481481481,
+            "passing": 27,
+            "best": 79
+          }
+        },
+        "selection": {
+          "1": {
+            "mean_median": 77.33333333333333,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 75.48148148148148,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 73.92592592592592,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "mean_median": 74.03703703703704,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 76.5925925925926,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 76.11111111111111,
+            "passing": 27,
+            "best": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "mean_median": 75.5925925925926,
+            "passing": 27,
+            "best": 80
+          },
+          "2": {
+            "mean_median": 75.81481481481481,
+            "passing": 27,
+            "best": 80
+          },
+          "3": {
+            "mean_median": 75.33333333333333,
+            "passing": 27,
+            "best": 80
+          }
+        }
+      }
+    }
+  ],
+  "matched_near_best_reversals": {
+    "frozen_defaults:(100000007, 100000037, 100000039):mutation": null,
+    "frozen_defaults:(100000007, 100000037, 100000039):selection": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 79,
+          "right": 65,
+          "case_best": 80
+        },
+        {
+          "family": "branches",
+          "seed": 700002,
+          "left": 76,
+          "right": 64,
+          "case_best": 79
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "left": 71,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000007, 100000037, 100000039):echo": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 1
+      },
+      "left_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "left": 80,
+          "right": 67,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "left": 71,
+          "right": 76,
+          "case_best": 78
+        }
+      ]
+    },
+    "frozen_defaults:(100000007, 100000037, 100000039):pace": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 79,
+          "right": 74,
+          "case_best": 80
+        },
+        {
+          "family": "branches",
+          "seed": 700002,
+          "left": 76,
+          "right": 32,
+          "case_best": 79
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "left": 76,
+          "right": 69,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "left": 71,
+          "right": 80,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000049, 100000073, 100000081):mutation": {
+      "left_recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 1,
+        "pace": 3
+      },
+      "right_recipe": {
+        "mutation": 3,
+        "selection": 2,
+        "echo": 1,
+        "pace": 3
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 77,
+          "right": 68,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700003,
+          "left": 71,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000049, 100000073, 100000081):selection": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 2
+      },
+      "left_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "left": 77,
+          "right": 66,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 69,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000049, 100000073, 100000081):echo": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700002,
+          "left": 76,
+          "right": 2,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 44,
+          "right": 77,
+          "case_best": 80
+        },
+        {
+          "family": "branches",
+          "seed": 700003,
+          "left": 56,
+          "right": 78,
+          "case_best": 80
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "left": 71,
+          "right": 80,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000049, 100000073, 100000081):pace": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700002,
+          "left": 76,
+          "right": 71,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "corridors",
+          "seed": 700002,
+          "left": 2,
+          "right": 75,
+          "case_best": 80
+        },
+        {
+          "family": "branches",
+          "seed": 700003,
+          "left": 56,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000123, 100000127, 100000193):mutation": {
+      "left_recipe": {
+        "mutation": 2,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "right_recipe": {
+        "mutation": 3,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 76,
+          "right": 71,
+          "case_best": 80
+        },
+        {
+          "family": "foraging",
+          "seed": 700003,
+          "left": 78,
+          "right": 72,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700003,
+          "left": 68,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000123, 100000127, 100000193):selection": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "left_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700002,
+          "left": 75,
+          "right": 66,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "left": 68,
+          "right": 76,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000123, 100000127, 100000193):echo": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 1
+      },
+      "left_near_best_wins": [
+        {
+          "family": "corridors",
+          "seed": 700001,
+          "left": 54,
+          "right": 42,
+          "case_best": 57
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "left": 75,
+          "right": 80,
+          "case_best": 80
+        },
+        {
+          "family": "foraging",
+          "seed": 700002,
+          "left": 64,
+          "right": 78,
+          "case_best": 80
+        }
+      ]
+    },
+    "frozen_defaults:(100000123, 100000127, 100000193):pace": {
+      "left_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "right_recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "left_near_best_wins": [
+        {
+          "family": "foraging",
+          "seed": 700001,
+          "left": 80,
+          "right": 73,
+          "case_best": 80
+        }
+      ],
+      "right_near_best_wins": [
+        {
+          "family": "branches",
+          "seed": 700001,
+          "left": 68,
+          "right": 79,
+          "case_best": 80
+        }
+      ]
+    }
+  }
+}

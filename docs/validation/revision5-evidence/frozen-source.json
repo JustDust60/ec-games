@@ -1,0 +1,134 @@
+{
+  "coordinator_freeze_reference": "Coordinator explicit freeze acknowledgment for source69f87e8 and immutablebinary; recorded before freshqualification",
+  "source_commit": "69f87e84497a4b2f547b6d5d0d87cf23411d8dd1",
+  "binary_sha256": "0c22abd3d2ad47709e6d397e64f9863dcb6a049e105dedef35bba52a315dd245",
+  "controller": "recurrent",
+  "metadata": {
+    "engine_version": "db2-reactive-v5",
+    "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+    "budgets": {
+      "generations": 64,
+      "horizon": 192,
+      "hunger_limit": null,
+      "memory_limit": 20,
+      "mutation_floor": [
+        0.05000000074505806,
+        0.5,
+        1.0
+      ],
+      "population": 80,
+      "start_spread": 0
+    },
+    "levels": {
+      "echo": [
+        {
+          "cost": 0.1,
+          "description": "4 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +0,1 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+          "label": "\u0411\u043b\u0438\u0437\u043a\u043e",
+          "level": 1,
+          "range": 4
+        },
+        {
+          "cost": 0.4,
+          "description": "10 \u043a\u043b\u0435\u0442\u043e\u043a; \u0433\u043e\u043b\u043e\u0434 +0,4 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+          "label": "\u0421\u0440\u0435\u0434\u043d\u0435",
+          "level": 2,
+          "range": 10
+        },
+        {
+          "cost": 1.0,
+          "description": "20 \u043a\u043b\u0435\u0442\u043e\u043a; \u0433\u043e\u043b\u043e\u0434 +1 \u0437\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435",
+          "label": "\u0414\u0430\u043b\u0435\u043a\u043e",
+          "level": 3,
+          "range": 20
+        }
+      ],
+      "mutation": [
+        {
+          "description": "\u041c\u0430\u043b\u044b\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f",
+          "initial_immigrants": 0,
+          "initial_sigma": 0.22169364988803864,
+          "label": "\u041c\u044f\u0433\u043a\u0438\u0435",
+          "late_sigma": 0.05000000074505806,
+          "level": 1
+        },
+        {
+          "description": "\u0421\u0440\u0435\u0434\u043d\u0438\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f; \u0432\u043d\u0430\u0447\u0430\u043b\u0435 \u0435\u0441\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u043c\u044b\u0448\u0438",
+          "initial_immigrants": 4,
+          "initial_sigma": 1.0246195793151855,
+          "label": "\u0421\u0440\u0435\u0434\u043d\u0438\u0435",
+          "late_sigma": 0.5,
+          "level": 2
+        },
+        {
+          "description": "\u0421\u0438\u043b\u044c\u043d\u044b\u0435 \u0438\u0437\u043c\u0435\u043d\u0435\u043d\u0438\u044f; \u0432\u043d\u0430\u0447\u0430\u043b\u0435 \u0435\u0441\u0442\u044c \u043d\u043e\u0432\u044b\u0435 \u043c\u044b\u0448\u0438",
+          "initial_immigrants": 8,
+          "initial_sigma": 2.049239158630371,
+          "label": "\u0421\u043c\u0435\u043b\u044b\u0435",
+          "late_sigma": 1.0,
+          "level": 3
+        }
+      ],
+      "pace": [
+        {
+          "cost": 0.5,
+          "description": "1 \u043a\u043b\u0435\u0442\u043a\u0430; \u0433\u043e\u043b\u043e\u0434 +0,5 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+          "distance": 1,
+          "label": "\u041c\u0435\u0434\u043b\u0435\u043d\u043d\u043e",
+          "level": 1
+        },
+        {
+          "cost": 0.75,
+          "description": "2 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +0,75 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+          "distance": 2,
+          "label": "\u041e\u0431\u044b\u0447\u043d\u043e",
+          "level": 2
+        },
+        {
+          "cost": 1.1,
+          "description": "3 \u043a\u043b\u0435\u0442\u043a\u0438; \u0433\u043e\u043b\u043e\u0434 +1,1 \u0437\u0430 \u043a\u043b\u0435\u0442\u043a\u0443",
+          "distance": 3,
+          "label": "\u0411\u044b\u0441\u0442\u0440\u043e",
+          "level": 3
+        }
+      ],
+      "selection": [
+        {
+          "description": "\u0418\u0437 40 \u043b\u0443\u0447\u0448\u0438\u0445",
+          "label": "\u041c\u043d\u043e\u0433\u043e",
+          "level": 1
+        },
+        {
+          "description": "\u0418\u0437 20 \u043b\u0443\u0447\u0448\u0438\u0445",
+          "label": "\u0421\u0440\u0435\u0434\u043d\u0435",
+          "level": 2
+        },
+        {
+          "description": "\u0418\u0437 8 \u043b\u0443\u0447\u0448\u0438\u0445",
+          "label": "\u041c\u0430\u043b\u043e",
+          "level": 3
+        }
+      ]
+    },
+    "qualification_starts": [
+      [
+        314159,
+        271828,
+        161803
+      ],
+      [
+        4248371487,
+        2506840368,
+        4051070756
+      ],
+      [
+        386300352,
+        1287833218,
+        598781722
+      ]
+    ],
+    "search": null
+  },
+  "signature_hash": "451bfea15c1e0f5c10f5cc3ed36c12cb3adc32f7aa9debd0f1d580fdbc22f82f",
+  "outcomes_verified": false
+}

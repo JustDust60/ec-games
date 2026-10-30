@@ -1,0 +1,628 @@
+{
+  "records": 2187,
+  "cases": [
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 27,
+      "passing_recipes": 17,
+      "bands": {
+        "passing": 10,
+        "middle": 7,
+        "very_good": 0
+      },
+      "best": 62,
+      "median_request_ms": 882.2129169711843,
+      "maximum_request_ms": 2046.9619170180522,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 28,
+      "passing_recipes": 13,
+      "bands": {
+        "passing": 8,
+        "middle": 5,
+        "very_good": 0
+      },
+      "best": 57,
+      "median_request_ms": 924.8259159503505,
+      "maximum_request_ms": 2133.368459006306,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 30,
+      "passing_recipes": 23,
+      "bands": {
+        "passing": 14,
+        "middle": 6,
+        "very_good": 3
+      },
+      "best": 70,
+      "median_request_ms": 873.0781250051223,
+      "maximum_request_ms": 2084.618958993815,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 3,
+      "passing_recipes": 67,
+      "bands": {
+        "passing": 20,
+        "middle": 26,
+        "very_good": 21
+      },
+      "best": 78,
+      "median_request_ms": 352.4256249656901,
+      "maximum_request_ms": 619.1633749986067,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 2,
+      "passing_recipes": 66,
+      "bands": {
+        "passing": 15,
+        "middle": 31,
+        "very_good": 20
+      },
+      "best": 80,
+      "median_request_ms": 356.05954099446535,
+      "maximum_request_ms": 603.1392080476508,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 3,
+      "passing_recipes": 61,
+      "bands": {
+        "passing": 12,
+        "middle": 35,
+        "very_good": 14
+      },
+      "best": 79,
+      "median_request_ms": 360.1058750064112,
+      "maximum_request_ms": 629.7952500171959,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 20,
+      "passing_recipes": 33,
+      "bands": {
+        "passing": 17,
+        "middle": 14,
+        "very_good": 2
+      },
+      "best": 71,
+      "median_request_ms": 391.75904099829495,
+      "maximum_request_ms": 655.5471660103649,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 22,
+      "passing_recipes": 37,
+      "bands": {
+        "passing": 19,
+        "middle": 13,
+        "very_good": 5
+      },
+      "best": 74,
+      "median_request_ms": 385.550917009823,
+      "maximum_request_ms": 658.7575000012293,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 24,
+      "passing_recipes": 23,
+      "bands": {
+        "passing": 10,
+        "middle": 9,
+        "very_good": 4
+      },
+      "best": 74,
+      "median_request_ms": 388.88354203663766,
+      "maximum_request_ms": 720.0103749637492,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 2,
+        "middle": 24,
+        "very_good": 53
+      },
+      "best": 80,
+      "median_request_ms": 192.37674999749288,
+      "maximum_request_ms": 469.0442919963971,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 3,
+        "middle": 24,
+        "very_good": 52
+      },
+      "best": 80,
+      "median_request_ms": 196.70679100090638,
+      "maximum_request_ms": 481.2849590089172,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 5,
+        "middle": 24,
+        "very_good": 51
+      },
+      "best": 80,
+      "median_request_ms": 195.95058396225795,
+      "maximum_request_ms": 495.8328749635257,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 5,
+        "middle": 38,
+        "very_good": 37
+      },
+      "best": 80,
+      "median_request_ms": 269.197833025828,
+      "maximum_request_ms": 623.04595799651,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 8,
+        "middle": 38,
+        "very_good": 34
+      },
+      "best": 80,
+      "median_request_ms": 252.0983330323361,
+      "maximum_request_ms": 592.7612920058891,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 80,
+      "bands": {
+        "passing": 10,
+        "middle": 34,
+        "very_good": 36
+      },
+      "best": 79,
+      "median_request_ms": 259.68483299948275,
+      "maximum_request_ms": 613.134709012229,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 2,
+        "middle": 23,
+        "very_good": 54
+      },
+      "best": 80,
+      "median_request_ms": 167.46087500359863,
+      "maximum_request_ms": 567.2760410234332,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 5,
+        "middle": 19,
+        "very_good": 55
+      },
+      "best": 80,
+      "median_request_ms": 171.9087920500897,
+      "maximum_request_ms": 509.43937501870096,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "branches",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 79,
+      "bands": {
+        "passing": 0,
+        "middle": 29,
+        "very_good": 50
+      },
+      "best": 80,
+      "median_request_ms": 173.89499995624647,
+      "maximum_request_ms": 564.301542006433,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 3,
+        "middle": 19,
+        "very_good": 59
+      },
+      "best": 80,
+      "median_request_ms": 180.530582962092,
+      "maximum_request_ms": 368.9940000185743,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 22,
+        "very_good": 59
+      },
+      "best": 80,
+      "median_request_ms": 181.10716697992757,
+      "maximum_request_ms": 395.41225001448765,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700001,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 17,
+        "very_good": 64
+      },
+      "best": 80,
+      "median_request_ms": 184.85695798881352,
+      "maximum_request_ms": 388.7957500410266,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 77,
+      "bands": {
+        "passing": 16,
+        "middle": 21,
+        "very_good": 40
+      },
+      "best": 80,
+      "median_request_ms": 255.8497079880908,
+      "maximum_request_ms": 596.3474159943871,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 77,
+      "bands": {
+        "passing": 14,
+        "middle": 26,
+        "very_good": 37
+      },
+      "best": 80,
+      "median_request_ms": 251.6791659872979,
+      "maximum_request_ms": 521.1249170242809,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700002,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 1,
+      "passing_recipes": 74,
+      "bands": {
+        "passing": 10,
+        "middle": 27,
+        "very_good": 37
+      },
+      "best": 80,
+      "median_request_ms": 251.30066700512543,
+      "maximum_request_ms": 509.74329200107604,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 3,
+        "very_good": 78
+      },
+      "best": 80,
+      "median_request_ms": 176.14150000736117,
+      "maximum_request_ms": 440.02412498230115,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000123,
+        100000127,
+        100000193
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 80
+      },
+      "best": 80,
+      "median_request_ms": 176.4197499724105,
+      "maximum_request_ms": 443.8724999781698,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "frozen_defaults",
+      "family": "foraging",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 81,
+      "complete_menu": true,
+      "zero": 0,
+      "passing_recipes": 81,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 79
+      },
+      "best": 80,
+      "median_request_ms": 176.5476670116186,
+      "maximum_request_ms": 478.6725420271978,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}

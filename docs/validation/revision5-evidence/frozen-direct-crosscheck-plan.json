@@ -1,0 +1,364 @@
+{
+  "phase": "qualification",
+  "purpose": "Direct ordinary-experiment crosschecks of selected native initial low/middle/high cases; no full audit duplication",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "frozen_defaults",
+      "request": {
+        "controller": "recurrent"
+      },
+      "expect": {
+        "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+        "engine_version": "db2-reactive-v5",
+        "budgets": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": null,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.5,
+            1.0
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "execution": {
+    "maximum_concurrency": 6
+  },
+  "cases": [
+    {
+      "id": "branches-5-passing",
+      "family": "branches",
+      "seed": 5,
+      "recipe": [
+        3,
+        3,
+        1,
+        2
+      ],
+      "expected_median": 40,
+      "expected_repeats": [
+        32,
+        40,
+        47
+      ]
+    },
+    {
+      "id": "branches-5-middle",
+      "family": "branches",
+      "seed": 5,
+      "recipe": [
+        2,
+        3,
+        3,
+        2
+      ],
+      "expected_median": 55,
+      "expected_repeats": [
+        46,
+        58,
+        55
+      ]
+    },
+    {
+      "id": "branches-5-very_good",
+      "family": "branches",
+      "seed": 5,
+      "recipe": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "expected_median": 80,
+      "expected_repeats": [
+        73,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "branches-2-passing",
+      "family": "branches",
+      "seed": 2,
+      "recipe": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "expected_median": 37,
+      "expected_repeats": [
+        37,
+        0,
+        49
+      ]
+    },
+    {
+      "id": "branches-2-middle",
+      "family": "branches",
+      "seed": 2,
+      "recipe": [
+        1,
+        1,
+        2,
+        3
+      ],
+      "expected_median": 54,
+      "expected_repeats": [
+        78,
+        1,
+        54
+      ]
+    },
+    {
+      "id": "branches-2-very_good",
+      "family": "branches",
+      "seed": 2,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "expected_median": 80,
+      "expected_repeats": [
+        80,
+        80,
+        71
+      ]
+    },
+    {
+      "id": "foraging-100-passing",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "expected_median": 37,
+      "expected_repeats": [
+        43,
+        37,
+        34
+      ]
+    },
+    {
+      "id": "foraging-100-middle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "expected_median": 54,
+      "expected_repeats": [
+        0,
+        54,
+        79
+      ]
+    },
+    {
+      "id": "foraging-100-very_good",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "expected_median": 80,
+      "expected_repeats": [
+        80,
+        76,
+        80
+      ]
+    },
+    {
+      "id": "corridors-100-passing",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        3,
+        3,
+        1,
+        3
+      ],
+      "expected_median": 37,
+      "expected_repeats": [
+        31,
+        37,
+        42
+      ]
+    },
+    {
+      "id": "corridors-100-middle",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        3,
+        1,
+        2,
+        1
+      ],
+      "expected_median": 54,
+      "expected_repeats": [
+        54,
+        47,
+        69
+      ]
+    },
+    {
+      "id": "corridors-100-very_good",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "expected_median": 80,
+      "expected_repeats": [
+        79,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "foraging-103-passing",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": [
+        3,
+        1,
+        2,
+        2
+      ],
+      "expected_median": 37,
+      "expected_repeats": [
+        37,
+        50,
+        14
+      ]
+    },
+    {
+      "id": "foraging-103-middle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "expected_median": 54,
+      "expected_repeats": [
+        54,
+        1,
+        62
+      ]
+    },
+    {
+      "id": "foraging-103-very_good",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": [
+        1,
+        3,
+        3,
+        3
+      ],
+      "expected_median": 80,
+      "expected_repeats": [
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "id": "corridors-107-passing",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": [
+        3,
+        3,
+        2,
+        1
+      ],
+      "expected_median": 37,
+      "expected_repeats": [
+        23,
+        37,
+        41
+      ]
+    },
+    {
+      "id": "corridors-107-middle",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": [
+        2,
+        2,
+        1,
+        2
+      ],
+      "expected_median": 53,
+      "expected_repeats": [
+        53,
+        55,
+        48
+      ]
+    },
+    {
+      "id": "corridors-107-very_good",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "expected_median": 77,
+      "expected_repeats": [
+        77,
+        78,
+        13
+      ]
+    }
+  ],
+  "outcomes_verified": false
+}

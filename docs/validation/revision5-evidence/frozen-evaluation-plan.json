@@ -1,0 +1,110 @@
+{
+  "phase": "evaluation",
+  "purpose": "Preregistered nine-map independent frozen evaluation; all81 recipes on three disjoint starts; retain every failure and no substitutions",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "frozen_defaults",
+      "request": {
+        "controller": "recurrent"
+      },
+      "expect": {
+        "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+        "engine_version": "db2-reactive-v5",
+        "budgets": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": null,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.5,
+            1.0
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ],
+    [
+      100000049,
+      100000073,
+      100000081
+    ],
+    [
+      100000123,
+      100000127,
+      100000193
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "corridors",
+        "seed": 700003
+      },
+      {
+        "family": "branches",
+        "seed": 700001
+      },
+      {
+        "family": "branches",
+        "seed": 700002
+      },
+      {
+        "family": "branches",
+        "seed": 700003
+      },
+      {
+        "family": "foraging",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700002
+      },
+      {
+        "family": "foraging",
+        "seed": 700003
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 6,
+    "actual_calculations": 2187
+  },
+  "evaluation_protocol_sha256": "d6b44321acfe4e1319596bd0046c4d57ae94e4b2a8fadc5ba632bcf2587b4b6e",
+  "admission_manifest_sha256": "20c9caf3aa1ad3df8938eeec32857958d5287c870091d6c8435225667a3dafd5",
+  "outcomes_verified": false
+}

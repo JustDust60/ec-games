@@ -1,0 +1,941 @@
+{
+  "scope": "Diagnostics on the unchanged frozen cohort; thresholds are not relaxed and no new acceptance is claimed.",
+  "outcomes_verified": false,
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "family_pairs": [
+    {
+      "family_a": "corridors",
+      "family_b": "branches",
+      "pairs_with_some_two_triplet_support_in_both_directions": 0,
+      "pairs_meeting_two_maps_each_before_dominator_filter": 0,
+      "pairs_meeting_all_original_clauses": 0,
+      "strongest_complete_recipe_witnesses": [],
+      "all_pairs_meeting_support_before_dominator_filter": [],
+      "strongest_matched_single_choice_witnesses": {
+        "mutation": null,
+        "selection": null,
+        "echo": null,
+        "pace": null
+      }
+    },
+    {
+      "family_a": "corridors",
+      "family_b": "foraging",
+      "pairs_with_some_two_triplet_support_in_both_directions": 2,
+      "pairs_meeting_two_maps_each_before_dominator_filter": 0,
+      "pairs_meeting_all_original_clauses": 0,
+      "strongest_complete_recipe_witnesses": [
+        {
+          "family_a": "corridors",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "support_a": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 79,
+                  "other": 52,
+                  "case_best": 80,
+                  "advantage": 27,
+                  "gap_from_best": 1
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 79,
+                  "other": 71,
+                  "case_best": 79,
+                  "advantage": 8,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "support_b": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 80,
+                  "other": 75,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 74,
+                  "case_best": 80,
+                  "advantage": 6,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "corridors: 1 supported maps; requires 2",
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        },
+        {
+          "family_a": "corridors",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "support_a": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 57,
+                  "other": 0,
+                  "case_best": 57,
+                  "advantage": 57,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 70,
+                  "other": 0,
+                  "case_best": 70,
+                  "advantage": 70,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 3,
+            "pace": 1
+          },
+          "support_b": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 80,
+                  "other": 75,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 74,
+                  "case_best": 80,
+                  "advantage": 6,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "corridors: 1 supported maps; requires 2",
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        }
+      ],
+      "all_pairs_meeting_support_before_dominator_filter": [],
+      "strongest_matched_single_choice_witnesses": {
+        "mutation": null,
+        "selection": null,
+        "echo": null,
+        "pace": null
+      }
+    },
+    {
+      "family_a": "branches",
+      "family_b": "foraging",
+      "pairs_with_some_two_triplet_support_in_both_directions": 32,
+      "pairs_meeting_two_maps_each_before_dominator_filter": 0,
+      "pairs_meeting_all_original_clauses": 0,
+      "strongest_complete_recipe_witnesses": [
+        {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "support_a": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 75,
+                  "other": 60,
+                  "case_best": 80,
+                  "advantage": 15,
+                  "gap_from_best": 5
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 75,
+                  "other": 61,
+                  "case_best": 80,
+                  "advantage": 14,
+                  "gap_from_best": 5
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 80,
+                  "other": 67,
+                  "case_best": 80,
+                  "advantage": 13,
+                  "gap_from_best": 0
+                }
+              ]
+            },
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 79,
+                  "other": 72,
+                  "case_best": 80,
+                  "advantage": 7,
+                  "gap_from_best": 1
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 78,
+                  "other": 68,
+                  "case_best": 80,
+                  "advantage": 10,
+                  "gap_from_best": 2
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 78,
+                  "other": 67,
+                  "case_best": 79,
+                  "advantage": 11,
+                  "gap_from_best": 1
+                }
+              ]
+            },
+            {
+              "seed": 700003,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 77,
+                  "other": 72,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 3
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 80,
+                  "other": 73,
+                  "case_best": 80,
+                  "advantage": 7,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 79,
+                  "other": 72,
+                  "case_best": 80,
+                  "advantage": 7,
+                  "gap_from_best": 1
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 2,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "support_b": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 76,
+                  "other": 71,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 4
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 75,
+                  "other": 36,
+                  "case_best": 80,
+                  "advantage": 39,
+                  "gap_from_best": 5
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            3,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        },
+        {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 3,
+            "selection": 1,
+            "echo": 3,
+            "pace": 1
+          },
+          "support_a": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 76,
+                  "other": 69,
+                  "case_best": 80,
+                  "advantage": 7,
+                  "gap_from_best": 4
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 76,
+                  "other": 57,
+                  "case_best": 80,
+                  "advantage": 19,
+                  "gap_from_best": 4
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 2
+          },
+          "support_b": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 78,
+                  "other": 69,
+                  "case_best": 80,
+                  "advantage": 9,
+                  "gap_from_best": 2
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 75,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 0
+                }
+              ]
+            },
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 77,
+                  "other": 66,
+                  "case_best": 80,
+                  "advantage": 11,
+                  "gap_from_best": 3
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 76,
+                  "other": 65,
+                  "case_best": 80,
+                  "advantage": 11,
+                  "gap_from_best": 4
+                }
+              ]
+            },
+            {
+              "seed": 700003,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 80,
+                  "other": 75,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 79,
+                  "other": 72,
+                  "case_best": 80,
+                  "advantage": 7,
+                  "gap_from_best": 1
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            3
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "branches: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        },
+        {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 1,
+            "pace": 3
+          },
+          "support_a": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 80,
+                  "other": 69,
+                  "case_best": 80,
+                  "advantage": 11,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 79,
+                  "other": 57,
+                  "case_best": 80,
+                  "advantage": 22,
+                  "gap_from_best": 1
+                }
+              ]
+            },
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 70,
+                  "case_best": 80,
+                  "advantage": 10,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 78,
+                  "other": 73,
+                  "case_best": 79,
+                  "advantage": 5,
+                  "gap_from_best": 1
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 2
+          },
+          "support_b": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 77,
+                  "other": 69,
+                  "case_best": 80,
+                  "advantage": 8,
+                  "gap_from_best": 3
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 76,
+                  "other": 68,
+                  "case_best": 80,
+                  "advantage": 8,
+                  "gap_from_best": 4
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            2,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        }
+      ],
+      "all_pairs_meeting_support_before_dominator_filter": [],
+      "strongest_matched_single_choice_witnesses": {
+        "mutation": null,
+        "selection": {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "support_a": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 75,
+                  "other": 66,
+                  "case_best": 80,
+                  "advantage": 9,
+                  "gap_from_best": 5
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 76,
+                  "other": 64,
+                  "case_best": 79,
+                  "advantage": 12,
+                  "gap_from_best": 3
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 1,
+            "pace": 1
+          },
+          "support_b": [
+            {
+              "seed": 700001,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 76,
+                  "other": 71,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 4
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 76,
+                  "other": 68,
+                  "case_best": 80,
+                  "advantage": 8,
+                  "gap_from_best": 4
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "branches: 1 supported maps; requires 2",
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        },
+        "echo": {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 3,
+            "pace": 3
+          },
+          "support_a": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 79,
+                  "other": 73,
+                  "case_best": 80,
+                  "advantage": 6,
+                  "gap_from_best": 1
+                },
+                {
+                  "starts": [
+                    100000007,
+                    100000037,
+                    100000039
+                  ],
+                  "winner": 78,
+                  "other": 67,
+                  "case_best": 79,
+                  "advantage": 11,
+                  "gap_from_best": 1
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 2,
+            "pace": 3
+          },
+          "support_b": [
+            {
+              "seed": 700002,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 75,
+                  "other": 36,
+                  "case_best": 80,
+                  "advantage": 39,
+                  "gap_from_best": 5
+                },
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 80,
+                  "other": 0,
+                  "case_best": 80,
+                  "advantage": 80,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "branches: 1 supported maps; requires 2",
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        },
+        "pace": {
+          "family_a": "branches",
+          "recipe_a": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 1,
+            "pace": 3
+          },
+          "support_a": [
+            {
+              "seed": 700003,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 80,
+                  "other": 69,
+                  "case_best": 80,
+                  "advantage": 11,
+                  "gap_from_best": 0
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 74,
+                  "case_best": 80,
+                  "advantage": 6,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "family_b": "foraging",
+          "recipe_b": {
+            "mutation": 1,
+            "selection": 3,
+            "echo": 1,
+            "pace": 2
+          },
+          "support_b": [
+            {
+              "seed": 700003,
+              "supporting_triplets": [
+                {
+                  "starts": [
+                    100000123,
+                    100000127,
+                    100000193
+                  ],
+                  "winner": 77,
+                  "other": 72,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 3
+                },
+                {
+                  "starts": [
+                    100000049,
+                    100000073,
+                    100000081
+                  ],
+                  "winner": 80,
+                  "other": 75,
+                  "case_best": 80,
+                  "advantage": 5,
+                  "gap_from_best": 0
+                }
+              ]
+            }
+          ],
+          "support_counts": [
+            1,
+            1
+          ],
+          "third_recipe_dominators": [],
+          "excluded_by": [
+            "branches: 1 supported maps; requires 2",
+            "foraging: 1 supported maps; requires 2"
+          ],
+          "passes_original_gate": false
+        }
+      }
+    }
+  ]
+}
