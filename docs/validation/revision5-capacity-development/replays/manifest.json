@@ -1,0 +1,140 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T21:51:31.169934+00:00",
+  "plan": {
+    "phase": "development",
+    "purpose": "Exactly4 fixed repeat0 trajectories: recipe1232, corridors900001/900004, first declared triplet, bothG. Literal expected repeats will be copied from the SAME predeclared calculations after completion; no case/repeat selection.",
+    "candidate": {
+      "source_commit": "f3323257bf5c5bf38c8902b5cfad86e558901ff3",
+      "engine_fingerprint": "68cc1ebe9c5b48eda0f550524a3c94202116ee255602838465bbf23b7c5df0cf",
+      "binary_sha256": "123503b56a6d7a87a9797e5e2b41b0d8a25432bbc577eb991c441f6b803df6b8",
+      "version": "db2-reactive-v5-capacity-pilot1"
+    },
+    "cases": [
+      {
+        "id": "corridors-900001-1232-g128",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "family": "corridors",
+          "seed": 900001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            200000033,
+            200000039,
+            200000051
+          ],
+          "search": {
+            "generations": 128,
+            "horizon": 192
+          }
+        },
+        "expected_repeats": [
+          57,
+          57,
+          67
+        ]
+      },
+      {
+        "id": "corridors-900001-1232-g256",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "family": "corridors",
+          "seed": 900001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            200000033,
+            200000039,
+            200000051
+          ],
+          "search": {
+            "generations": 256,
+            "horizon": 192
+          }
+        },
+        "expected_repeats": [
+          54,
+          80,
+          0
+        ]
+      },
+      {
+        "id": "corridors-900004-1232-g128",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "family": "corridors",
+          "seed": 900004,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            200000033,
+            200000039,
+            200000051
+          ],
+          "search": {
+            "generations": 128,
+            "horizon": 192
+          }
+        },
+        "expected_repeats": [
+          35,
+          65,
+          38
+        ]
+      },
+      {
+        "id": "corridors-900004-1232-g256",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "family": "corridors",
+          "seed": 900004,
+          "recipe": {
+            "mutation": 1,
+            "selection": 2,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            200000033,
+            200000039,
+            200000051
+          ],
+          "search": {
+            "generations": 256,
+            "horizon": 192
+          }
+        },
+        "expected_repeats": [
+          57,
+          68,
+          59
+        ]
+      }
+    ],
+    "outcomes_verified": false
+  },
+  "plan_sha256": "6a0f0322b4a5125318a70a6720d3891e1a32b6dfc3fbe4a2eb060401e8477e1b",
+  "binary_sha256": "123503b56a6d7a87a9797e5e2b41b0d8a25432bbc577eb991c441f6b803df6b8",
+  "client_sha256": "3dc6df6c32e2f4ec219ed02f5ec00dd52df82ba94000ec130b3a3f29925c0be6",
+  "complete": true,
+  "completed_records": 4,
+  "outcomes_verified": false,
+  "owned_server_stopped": true
+}
