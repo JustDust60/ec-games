@@ -39,7 +39,7 @@ Manual examples:
 3 E 3 3 3 2
 ```
 
-For bats, the four option numbers are Изменения / Родители / Эхо / Темп, each 1–3. [Reproducible teacher-trial cases](docs/trials/bats-prototype.md) show successful choices and useful one-choice comparisons. Each team has a different qualified generated castle; raw results and awards remain under teacher control.
+For bats, the four option numbers are Изменения / Родители / Эхо / Темп, each 1–3. The [historical revision 4 teacher-trial cases](docs/trials/bats-prototype.md) retain that old engine's scores and comparisons; they do not describe the current checkout or staged candidate. See [the guide](docs/user-guide.md) for pending-candidate status. Each team has a different qualified generated castle; raw results and awards remain under teacher control.
 
 The [new A4 bats sheet](output/pdf/bats-form-v4.pdf) is ready to print, but its camera layout is not integrated yet: enter its four choices manually. Legacy two-choice bats scans leave echo and pace explicitly unselected until corrected.
 

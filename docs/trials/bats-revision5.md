@@ -1,32 +1,31 @@
-# Revision 5 bats teacher trial
+# First-freeze revision 5 bats: historical trial record
 
-Status: these are verified scores for the first frozen revision 5 candidate, including direct ordinary-execution reproductions. Its later independent study failed the preregistered robust cross-family ranking gate. An engineering response and integrated release are in progress; these examples are not final acceptance or a ready release. No teacher acceptance is recorded yet.
+Status: these are historical measured scores for the first frozen revision 5 candidate, including direct ordinary-execution checks of that source. Its independent study failed the preregistered robust cross-family ranking gate. These rows are not current-candidate scores, a current trial procedure or release acceptance. No teacher acceptance was recorded.
 
 This teacher-only document contains solutions. Keep it off the projected wall and out of the children's handouts. The game has unlimited transient runs; record scored attempts manually.
 
-## Launch and scope
+## Historical source and evidence
 
-After the final candidate is ready, stop the previous server yourself and run:
+The exact first-freeze source is `69f87e84497a4b2f547b6d5d0d87cf23411d8dd1`, recorded in the [frozen source metadata](../validation/revision5-evidence/frozen-source.json). Only that source and retained evidence are referenced here; no immutable runnable first-freeze release is known to be available. The historical executable checksum in the metadata is provenance, not an available-package reference.
 
-```sh
-cd /Users/melikhov/Repos/ec-games
-./.local/releases/revision5/run.sh
-```
+The mutable staged package and the checkout launcher can contain a different engine. They must not be used to reproduce the counts below merely because the team, recipe and map seed match. A new current trial will be written after the next selected candidate and its source-bound qualification are ready; its commands/counts must come from that candidate. See [the guide](../user-guide.md) for pending-candidate status.
 
-Open the teacher page and `/wall` at the usual local URLs. Select **Летучие мыши**. A fresh server assigns six different maps with normal hunger, target **30** and default starts **[314159, 271828, 161803]**. Keep these settings for the table. Do not replace maps or press **Новые старты** halfway through a comparison.
+The historical measurements used the six initial maps below, normal hunger, target **30** and default starts **[314159, 271828, 161803]**. These conditions belong to the declared old source, not a promise about a fresh launch of the current package.
 
-The frozen selected engine is `db2-reactive-v5`: a genuine four-unit recurrent controller, 80 bats, 64 generations, 192 decisions per flight, normal finite hunger limit 180, median of three actual arrival counts. Source fingerprint: `452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027`.
+That frozen engine was `db2-reactive-v5`: a genuine four-unit recurrent controller, 80 bats, 64 generations, 192 decisions per flight, normal finite hunger limit 180, median of three actual arrival counts. Source fingerprint: `452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027`.
 
-## Quick trial
+## Historical planned checks
 
-1. On a fresh manual editor, start each team once. Its displayed default must be an actually passing recipe for that map/current audited starts. Scanned or manually edited input must never be overwritten by defaults.
-2. Choose one team's three examples below to see passing, middle and strong outcomes. **Быстрый ввод** creates a preview; press that team's **Старт** once. Watch playback or use **Результат** to reveal its raw median.
-3. Try a different team to see that a different problem can favor different settings. A complete recipe is ordered **Изменения / Родители / Эхо / Темп**, numbered 1/2/3 left to right. These examples can differ in several choices; they are score-band examples, not isolated causal comparisons.
-4. If desired, repeat all six strong examples together to inspect wall readability and responsiveness. Use **Поровну** after resizing; expansion and other teams' runs must remain independent.
+The original uncompleted teacher plan covered:
 
-## Actual reproducible examples
+1. Passing defaults for fresh manual editors on each map/audited start triplet, without overwriting scanned or manually edited input.
+2. One team's passing, middle and strong examples, with an editable **Быстрый ввод** preview, explicit **Старт**, playback and raw **Результат**.
+3. Different problems favoring different settings. Recipe order was **Изменения / Родители / Эхо / Темп**, numbered 1/2/3 left to right. These rows can differ in several choices; they are score-band examples, not isolated causal comparisons.
+4. Six simultaneous strong examples, wall readability, **Поровну**, expansion and independent team runs.
 
-Each row retains all three counts, including failures. No favorable repeat is selected and no score is clipped. The median is the middle of the three counts; e.g. 37 / 0 / 49 gives 37. Current hunger/target/starts and the map must match the declared scope.
+## Recorded first-freeze examples
+
+Each historical row retains all three counts, including failures. No favorable repeat was selected and no score was clipped. The median is the middle of the three counts; e.g. 37 / 0 / 49 gives 37. These counts bind to the exact old source, maps and conditions above.
 
 | Team | Initial map | Band | Preview command | Actual three counts | Raw median / 80 |
 | --- | --- | --- | --- | --- | --- |
@@ -49,19 +48,19 @@ Each row retains all three counts, including failures. No favorable repeat is se
 | 6 | foraging / 103 | Middle | `6 E 2 1 2 1` | 54 / 1 / 62 | **54** |
 | 6 | foraging / 103 | Strong | `6 E 1 3 3 3` | 80 / 80 / 80 | **80** |
 
-Fresh native full-menu checks evaluate all 81 complete recipes on every initial map over all three offered start triplets. Each map has at least three distinct passing recipes per triplet. All three grade bands are required on the default triplet only; other triplets and additionally prepared maps disclose only bands actually measured. A changed practice target or hunger-off setting does not create a new certificate. Repeating identical settings on unchanged starts should reproduce the same counts.
+At that first freeze, native full-menu checks evaluated all 81 complete recipes on every initial map over all three offered start triplets. Each map had at least three distinct passing recipes per triplet. All three grade bands were required on the default triplet only; other triplets and additionally prepared maps disclosed only measured bands. Those certificates and counts do not transfer to a changed engine, even with identical recipe/start values.
 
-Evidence: [fresh initial audit summary](../validation/revision5-evidence/frozen-initial/verified-summary.json), [literal direct-check plan](../validation/revision5-evidence/frozen-direct-crosscheck-plan.json). These will be integrated with the calibration branch before release. Historical revision 4 scores in `bats-prototype.md` describe a different engine and should not be used here.
+Retained evidence: [first-freeze initial audit summary](../validation/revision5-evidence/frozen-initial/verified-summary.json), [literal direct-check plan](../validation/revision5-evidence/frozen-direct-crosscheck-plan.json), [direct-check results](../validation/revision5-evidence/frozen-direct-crosscheck/summary.json), and [the failed first-freeze independent study](../validation/revision5-calibration.md). The separate [revision 4 record](bats-prototype.md) belongs to an earlier engine. Neither historical table describes the current staged package.
 
-## Observe operation
+## Historical planned observations
 
-- Check that teacher benchmark details reveal solutions only on the teacher page, without adding solution controls to the wall.
-- Inspect one actual inheritance/demo scene. Its recurrent connections must not be presented as eight direct feature priorities. The five-stage lesson and **Повторять** remain available.
-- Try **Новые старты**: a fresh untouched editor should use a passing recipe for that audited triplet; existing results/replays keep their original inputs.
-- Prepare new maps separately from ordinary runs. Preparation can be much slower and should report progress/rejections; it must not silently assign an unchecked problem.
-- Upload a printed four-choice sheet through the separately revised scanner. Check its exact input before Start. Scanner correctness is recorded separately in [the limited-sheet checklist](scanner-revision5.md).
+- Teacher benchmark details limited to the teacher page, without solution controls on the wall.
+- Actual recurrent inheritance/connections in the five-stage demo, with **Повторять**.
+- Passing fresh defaults after **Новые старты**, with existing results/replays retaining their original inputs.
+- Separate map preparation with progress/rejections and no unchecked assignment.
+- Editable four-choice scanner input and explicit Start, covered separately by [the limited-sheet checklist](scanner-revision5.md).
 
-## Your record
+## Uncompleted historical teacher record
 
 **Candidate release:**
 
@@ -73,4 +72,4 @@ Evidence: [fresh initial audit summary](../validation/revision5-evidence/frozen-
 
 **Requested corrections or acceptance statement:**
 
-Blank fields do not mean acceptance. Task/issue status and internal calibration do not verify the teacher trial, fresh phone recognition or actual projector readability. Stop the server with **Control-C** when finished; there is no persistent score history.
+These original fields remain blank. Blank fields do not mean acceptance. Task/issue status and internal calibration do not verify a teacher trial, fresh phone recognition or actual projector readability. A new current trial record has not been finalized here.
