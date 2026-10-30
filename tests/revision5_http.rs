@@ -975,3 +975,76 @@ async fn an_experimental_256_generation_search_keeps_the_ordinary_128_generation
     let response = app.oneshot(request(257)).await.unwrap();
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
 }
+
+#[tokio::test]
+async fn actual_breeding_diagnostics_observe_local_checkpoint_copies_without_changing_the_run() {
+    let app = router(AppState::memory());
+    let mut outputs = vec![];
+    for enabled in [false, true] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","generator":"regular_foraging","family":"corridors","seed":100,"recipe":{"mutation":1,"selection":2,"echo":3,"pace":2},"search":{"generations":16,"horizon":96},"replay":false,"breeding_diagnostics":enabled}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        outputs.push(body);
+    }
+    for field in [
+        "repeats",
+        "median_arrivals",
+        "progress",
+        "budgets",
+        "traits",
+        "course",
+    ] {
+        assert_eq!(outputs[0]["result"][field], outputs[1]["result"][field]);
+    }
+    assert!(outputs[0].get("breeding_diagnostics").is_none());
+    let diagnostic = &outputs[1]["breeding_diagnostics"];
+    assert_eq!(diagnostic["schema"], "db2-breeding-diagnostic-v1");
+    assert_eq!(diagnostic["normal_flight_evaluations"], 80 * 16 * 3);
+    assert_eq!(diagnostic["extra_flight_evaluations"], 1476);
+    assert_eq!(diagnostic["checkpoint_generations"], json!([4, 8, 12]));
+    assert_eq!(diagnostic["child_indices"], json!([1, 20, 40, 79]));
+    assert_eq!(diagnostic["normal_progress_matches"], true);
+    assert_eq!(diagnostic["checkpoint_checks"].as_array().unwrap().len(), 9);
+    assert!(diagnostic["checkpoint_checks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|c| c["matches"] == true));
+    let samples = diagnostic["samples"].as_array().unwrap();
+    assert_eq!(samples.len(), 36);
+    for sample in samples {
+        assert_eq!(
+            sample["child_generation"].as_u64().unwrap(),
+            sample["generation"].as_u64().unwrap() + 1
+        );
+        assert!([1, 20, 40, 79].contains(&sample["child_index"].as_u64().unwrap()));
+        let a = sample["parents"][0]["genome"]["values"].as_array().unwrap();
+        let b = sample["parents"][1]["genome"]["values"].as_array().unwrap();
+        let crossed = sample["crossed"]["genome"]["values"].as_array().unwrap();
+        let child = sample["child"]["genome"]["values"].as_array().unwrap();
+        assert_eq!(a.len(), 57);
+        assert_eq!(crossed.len(), 57);
+        assert_eq!(child.len(), 57);
+        let split = sample["crossover_at"].as_u64().unwrap() as usize;
+        assert_eq!(&crossed[..split], &a[..split]);
+        assert_eq!(&crossed[split..], &b[split..]);
+        let changed = crossed
+            .iter()
+            .zip(child)
+            .enumerate()
+            .filter(|(_, (before, after))| before != after)
+            .map(|(index, _)| index)
+            .collect::<Vec<_>>();
+        assert_eq!(sample["changed_indices"], json!(changed));
+        assert_eq!(
+            sample["self_mating"],
+            sample["parent_indices"][0] == sample["parent_indices"][1]
+        );
+        assert_eq!(sample["same_genome_parents"], a == b);
+    }
+}

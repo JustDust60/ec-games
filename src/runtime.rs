@@ -1400,6 +1400,8 @@ struct ExperimentRequest {
     qualify: bool,
     #[serde(default)]
     full_menu: bool,
+    #[serde(default)]
+    breeding_diagnostics: bool,
 }
 fn experiment_replay() -> bool {
     true
@@ -1424,6 +1426,11 @@ async fn bats_experiment(
             .generation
             .is_some_and(|g| !(1..=request.search.generations).contains(&g))
         || (request.full_menu && !request.qualify)
+        || (request.breeding_diagnostics
+            && (request.inspect_only
+                || request.qualify
+                || request.recipe.mutation != 1
+                || request.search.start_spread != 0))
         || (request.qualify
             && (request.generator != crate::bats_v4::SELECTED_GENERATOR
                 || request.search != crate::bats_v4::SearchConfig::default()
@@ -1448,7 +1455,10 @@ async fn bats_experiment(
         if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,request.full_menu,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"initial_bands_complete":crate::bats_maps::teacher_summary(&audit.map.evidence,0)["benchmarks"].as_array().is_some_and(|r|r.len()==3),"evidence":audit.map.evidence,"controller":crate::bats_v4::controller(request.controller),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION});}
         if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels_for(request.search),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
         let calculated=crate::bats_v4::calculate_config(request.recipe,request.seeds,&course,request.controller,request.search);
-        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})}
+        let diagnostics=request.breeding_diagnostics.then(||calculated.breeding_diagnostics());
+        let mut output=if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})};
+        if let Some(diagnostics)=diagnostics {output["breeding_diagnostics"]=diagnostics;}
+        output
     }).await.map_err(|_|AppError::internal())?;
     Ok(Json(output))
 }
