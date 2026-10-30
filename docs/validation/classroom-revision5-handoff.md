@@ -1,6 +1,6 @@
 # Revision 5 classroom handoff — 2026-10-31
 
-Status: final source-selection merge and independent handoff review in progress. The existing reviewed package is selected under answered Q46 A and remains byte-identical. This report records software evidence; it does not imply physical phone/projector or teacher acceptance.
+Status: software handoff complete under answered Q46 A; independent final review has no findings. The existing reviewed package is selected and remains byte-identical. This report records software evidence; it does not imply physical phone/projector or teacher acceptance.
 
 ## Accepted scope
 
@@ -35,7 +35,7 @@ The [integrated checkpoint](revision5-integrated-checkpoint.md), [independent in
 - All 13 model/data CLI cases passed. Five initially skipped native cases were explicitly enabled and passed.
 - Negative staging checks rejected old weights, a mismatched model manifest and an existing destination without overwriting it. Source-free startup served teacher, wall and capture routes and six certified defaults.
 
-These tests apply to the unchanged selected functional source and payload. The final source-restoration checks and independent handoff review are recorded below when complete; the broader suites are not represented as freshly rerun for documentation-only changes.
+These tests apply to the unchanged selected functional source and payload. The final source-restoration checks and independent handoff review are recorded below; the broader suites are not represented as freshly rerun for documentation-only changes.
 
 The earlier [quiet offline rehearsal](revision5-evidence/freeze2/offline-rehearsal.json) completed six concurrent starts in 380–1,211 ms and the development HEIC preview in 1,088 ms, with 93 MB server RSS, readable six-pane canvases and no external application requests/browser errors.
 
@@ -51,7 +51,13 @@ Corrected optics and the selected hybrid tied on every whole-sheet validation/ho
 
 ## Final review and source selection
 
-Pending the separate source-selection merge and independent final review. Later unselected source remains archived at `revision5/runtime` / `0f336c7`; current selected functional files must match the reviewed source before this section is finalized.
+The separate merger integrated selection `ab2e472` as **`33b2412a67ccc9fee48c1901b5d58c292b5d816d`**. Implementer, merger, coordinator and independent reviewer confirmed exact reviewed `11c0073` functional bytes across Rust source, bundled assets, Cargo files, browser application/public files, scripts/tools and the restored HTTP test file. Engine/pool/model hashes match the table above. Browser test-isolation improvements remain.
+
+The selected-default public regression went red on the experimental checkout (`ready=false`), then the exact restored `revision5_http` suite passed **16 cases**, with its one existing expensive exhaustive audit left as an opt-in. An owned public HTTP smoke reproduced six certificates/bands and an ordinary median-80 run with exact cached repeats; it stopped afterward. No new catalogue or independent matrix was generated.
+
+The [final independent review](classroom-revision5-final-review.md) targets `33b2412` and reports **no findings against the authorized software handoff**. Its separate source-free, GET-only temporary startup smoke passed teacher/wall/capture/team/health routes and certified defaults, created no drafts/runs and stopped afterward. The review independently confirms package identity, exact trial vectors, resolved D1 history, usable guide links and honest physical/research limits. No additional fix implementation was necessary.
+
+Later unselected source remains archived at `revision5/runtime` / `0f336c7`; both frozen failures and all later raw research remain committed. The separate merger rechecked 64 first-freeze and 181 second-freeze historical artifact hashes. Six temporary worktrees were verified clean and fully merged, then removed; all branches and commits remain. The integration branch is `integration/classroom-revision-5`. GitHub software tasks #23–#28 are closed for this explicitly amended/provisional scope; #1/#6 remain open for physical-classroom follow-up.
 
 ## Manual launch
 

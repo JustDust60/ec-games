@@ -8,7 +8,7 @@ The official minimum is one complete passing recipe (actual median ≥30/80) per
 
 - Launch manually with `./.local/releases/revision5/run.sh`; full instructions are in [the guide](user-guide.md). Keep this existing package unchanged. It contains source `11c0073`, engine `db2-reactive-v5-2`, fingerprint `d77410dc…`, pool `e6510a11…` and scanner weights `f2c7608a…`.
 - Selected budgets: 80 bats, 128 generations, 192 decisions, three repeats, normal hunger 180, genuine recurrent four-state controllers and balanced-castle generation. Six default medians are 80/76/79/78/79/79 on declared default starts.
-- The integration branch is `integration/classroom-revision-5`. Exact reviewed application source is being restored from the later unselected research checkout. Experimental source remains at `revision5/runtime` / `0f336c7`, with all raw studies committed. No third freeze or new cohort is authorized/needed for the selected unchanged runtime.
+- The integration branch is `integration/classroom-revision-5`. Exact reviewed application source was restored through separate merge `33b2412`; independent final review found no issues under Q46 A. Experimental source remains at `revision5/runtime` / `0f336c7`, with all raw studies committed. No third freeze or new cohort is authorized/needed for the selected unchanged runtime.
 - The supplied HEIC now reads team 1 and exactly C3/C6/D2/E2/E6/F2/F3/F4/F5, zero warnings/edits. CNN weights used only synthetic training, but optical rules used this photo for development. Corrected optics and hybrid tie at whole-sheet level; no measured added NN benefit is claimed.
 - Printed Life/legacy/new E4 geometry stays fixed. Dark fills are primary; global poor quality requests a retake, local ambiguity stays unselected/unresolved and blocks Start. One explicit Start confirms clear inputs. Manual input remains independent.
 - User-owned server, port 3000, current teams/scans, original installed assets/models/binary and legacy state files stay untouched. Owned checks use ephemeral servers stopped afterward. Never launch the classroom app for the user.
@@ -35,26 +35,26 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-SCAN-DESIGN | Agree scanner marking, ambiguity and real-photo validation requirements | done | main | R4-SCAN-DIAG, R4-FORMS |
 | R4-SCANNER | Repair Life/new bats recognition and model/data pipeline — #29 | done | /root/revision5_scanner | R5-SCAN-DESIGN |
 | R5-SCAN-CHECKS | Independent scanner review/fix recheck and phone trial checklist — #30 | done | /root/revision5_scanner_review | R4-SCANNER, R5-REVIEW-FIXES |
-| R4-FINAL | Verify agreed form/scanner behavior and complete the documented clean handoff | planned | main | R5-SCAN-CHECKS, R5-CHECKS |
+| R4-FINAL | Complete provisional software handoff; physical scanner trial stays separate | done | main | R5-SCAN-CHECKS, R5-CHECKS |
 | R5-RESEARCH | Diagnose defaults, grade distribution and physical/controller limits | done | /root/revision5_fact_finding | R4-CHECKS |
 | R5-DESIGN | Agree revised defaults, grade guarantees, budget and flock variation in Round 6 | done | main | R5-RESEARCH |
 | R5-SPEC | Publish the revised bats specification and issue graph — #23 | done | main | R5-DESIGN |
-| R5-IMPLEMENT | Restore exact reviewed classroom source; archive unselected research — #24 | active | /root/revision5_runtime | R5-SPEC |
+| R5-IMPLEMENT | Restore exact reviewed classroom source; archive unselected research — #24 | done | /root/revision5_runtime | R5-SPEC |
 | R5-UI | Implement verified fresh defaults, teacher benchmarks and truthful progress/replays — #25 | done | /root/revision5_interface | R5-IMPLEMENT |
 | R5-CALIB | Preserve native certificates and both failed frozen studies under answered Q46 A — #26 | done | /root/revision5_calibration | R5-IMPLEMENT |
 | R5-REVIEW-FIXES | Initial fixes/61 browser cases retained; D1 historical trial/source references corrected with manual docs checks — #29/#27 | done | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
-| R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | active | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
+| R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | planned | Teacher | R4-FINAL |
 
 ## Outcome criteria
 
-Goal revision 4 records answered Q46 A with the same six outcome IDs and preserved evidence history. Reverify against the selected source and accepted scope; fresh physical observations remain unverified.
+Goal revision 4 records answered Q46 A with the same six outcome IDs and preserved evidence history. Design, prototype, classroom tradeoffs and software checks are verified against the selected source and actual evidence. Fresh physical observations remain unverified.
 
-- **design:** Answered Q46 A and published #23 amendment select classroom solvability and preserve costs/budgets, initial bands and scanner limits.
-- **prototype:** Exact reviewed offline package/source provides six independent unique runners, passing defaults, real four-choice evolution and immutable replays.
-- **tradeoffs:** Actual native certificates prove the retained three passing recipes on every offered map/profile and all initial score bands. Failed strict-ranking studies remain failed research.
-- **checks:** Public HTTP/real-Chrome/model-data regressions, independent review/fixes, package identity, offline six-run/upload evidence and clean manual handoff.
+- **design — verified:** Answered Q46 A and published #23 amendment select classroom solvability and preserve costs/budgets, initial bands and scanner limits.
+- **prototype — verified:** Exact reviewed offline package/source provides six independent unique runners, passing defaults, real four-choice evolution and immutable replays.
+- **tradeoffs — verified:** Actual native certificates prove the retained three passing recipes on every offered map/profile and all initial score bands. Failed strict-ranking studies remain failed research.
+- **checks — verified:** Public HTTP/real-Chrome/model-data regressions, independent review/fixes, package identity, offline six-run/upload evidence and clean manual handoff.
 - **teacher-trial — unverified:** Teacher records actual counts, usability and acceptance/corrections for the revised build.
 - **forms-scanner — unverified physical readiness:** Delivered measured software and synthetic pipeline do not establish fresh phone/daylight performance. Reserve distinct spare sheets before tuning.
 
@@ -62,6 +62,6 @@ Goal revision 4 records answered Q46 A with the same six outcome IDs and preserv
 
 The [integrated checkpoint](validation/revision5-integrated-checkpoint.md) retains 76 native cases, 61 real-Chrome cases, 13 model/data cases, stage guards and the quiet offline rehearsal: six concurrent starts complete in 380–1,211 ms, HEIC preview in 1,088 ms, 93 MB server RSS and no external application requests/errors. These apply to unchanged source `11c0073`/`d77410dc…`, not later experiments. The [integrated independent review](validation/revision5-integrated-review.md) and [scanner recheck](validation/revision5-scanner-recheck.md) retain findings and fixes. The [second-freeze study](validation/revision5-evidence/freeze2/report.md) remains failed on its strict ranking predicate.
 
-Finish source selection through the separate merger, independent final review and any same-implementer fixes. Check the package remains unchanged and the selected checkout matches its reviewed functional source. Complete [the handoff report](validation/classroom-revision5-handoff.md), close completed software issues #23–#28 with explicit Q46 A/provisional scanner scope, and clean only clean fully merged worktrees. Earlier #1/#6 retain physical-classroom follow-up.
+The separate source-selection merge is `33b2412`; its 16 focused HTTP cases pass, with one existing exhaustive opt-in unchanged. The [independent final review](validation/classroom-revision5-final-review.md) has no findings. All selected functional bytes match `11c0073`; all 22 staged payloads and 16 original installed runtime files remain unchanged. Six clean, fully merged worktrees were removed with branches/commits retained. [The completed handoff report](validation/classroom-revision5-handoff.md) records package identity, checks, limits and manual launch. Software issues #23–#28 are closed under explicit Q46 A/provisional scanner scope; earlier #1/#6 remain open for physical-classroom follow-up.
 
 Then the user launches and follows the [three bats examples](trials/bats-revision5-2.md) and [limited-sheet scanner checklist](trials/scanner-revision5.md). Those observation fields remain blank until actually performed. No outcome is verified merely by a task/issue being done.
