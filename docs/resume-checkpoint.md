@@ -1,6 +1,6 @@
-# Paused by user — revision 4 prototype integrated
+# Revision 4 — final prototype verification in progress
 
-The user explicitly requested a pause after receiving the urgent print design. All implementation agents' work is committed and merged; the independent reviewer saved an incomplete review and stopped. Do not continue implementation, review, calibration or tests until the user resumes. Keep the user-facing app stopped. Task status below preserves reported work and does not override this pause.
+The user explicitly resumed after the saved pause. All three implementation tracks are merged. Independent review rechecked the integrated source and confirmed two interface coordination defects; one isolated implementer is fixing both through the approved browser seam. Final release checks and trial handoff follow. Keep the user-facing app stopped; owned isolated check servers are allowed and must be stopped afterward.
 
 The visually checked A4 four-choice sheet is delivered in `output/pdf/bats-form-v4.pdf`, with generator and future geometry; manual entry works independently of scanning. The printshop request explicitly advances paper design ahead of the teacher trial. Scanner migration and recognition claims remain pending. Optional Zoetrope tracking is authorized for this exact revision; source status never verifies outcomes.
 
@@ -11,7 +11,7 @@ The visually checked A4 four-choice sheet is delivered in `output/pdf/bats-form-
 - [Round 5](discovery/questions.md#round-5), Q34–Q38, is answered all A; the user explicitly says to proceed. Controller choice/numeric tuning is delegated to measured engineering. No required prototype design decision remains open. The subsequent printshop request advances paper design only; scanner changes still wait for the actual teacher trial.
 - Follow [the approved specification](specs/procedural-bats-prototype.md) and [coordinated HTTP contract](specs/revision4-http-interface.md). Published parent [#18](https://github.com/JustDust60/ec-games/issues/18), runtime [#19](https://github.com/JustDust60/ec-games/issues/19), interface [#20](https://github.com/JustDust60/ec-games/issues/20), calibration [#21](https://github.com/JustDust60/ec-games/issues/21), integration [#22](https://github.com/JustDust60/ec-games/issues/22). No user-facing process is started.
 - Runtime worker `/root/revision4_runtime`, branch `revision4/runtime`, owns all Rust/tests/derived pool/pilot/contract. Interface worker `/root/revision4_interface`, branch `revision4/interface`, owns all TypeScript/CSS/browser checks. Root owns this projection, guide/trial and final acceptance. Worktree locations, tracking executable/state paths and native session identity stay in local operational context.
-- Calibration worker `/root/revision4_calibration`, branch `revision4/calibration`, prepares the public HTTP harness and independent development pilot. Frozen held-out evaluation waits for the completed engine/pilot freeze; development evidence must not be presented as final validation.
+- Calibration worker `/root/revision4_calibration`, branch `revision4/calibration`, prepares the public HTTP harness and independent development pilot. Frozen held-out evaluation is complete and retained separately from development evidence.
 - [Current integration evidence](validation/revision4-integration.md) is explicitly in progress. The frozen rules controller `db2-reactive-v4-1` uses 80/32/96, memory 20, hunger cap 120. Twelve bundled maps are certified and the preregistered nine-map independent evaluation is complete; see [calibration evidence](validation/revision4-calibration.md). Final integration checks, an unrelated-team pending-map guard fix identified by independent review, and actual teacher acceptance are still pending.
 - [Controller/procedural research](research/revision-4-controller-and-procedural-challenges.md) records primary sources, alternatives and proposed validation, not measured new-model performance.
 - [Current-engine diagnosis](research/revision-4-current-engine-diagnosis.md) and [retained evidence](research/revision4-evidence/) establish the current failure. Existing approved public HTTP/browser/model-CLI boundaries carry forward.
@@ -44,7 +44,8 @@ This table is the current revision's local working projection of the GitHub work
 | R4-UI | Implement four-choice input, per-team preparation and truthful classic demos — #20 | done | /root/revision4_interface | R4-SPEC |
 | R4-CALIB | Freeze settings and evaluate disjoint maps/starts with a public HTTP calibration harness — #21 | done | /root/revision4_calibration | R4-ENGINE, R4-PILOT |
 | R4-PROTOTYPE | Integrate the offline four-choice prototype through a separate merger | done | main | R4-ENGINE, R4-UI |
-| R4-CHECKS | Independently review/fix and verify the launchable trial build | active | main | R4-PROTOTYPE, R4-CALIB |
+| R4-FIXES | Fix both independent-review interface findings through the real browser seam | active | /root/revision4_review_fixes | R4-PROTOTYPE |
+| R4-CHECKS | Verify final release, guide and stopped trial handoff | active | main | R4-FIXES, R4-CALIB |
 | R4-TRIAL | Run teacher trial cases and record acceptance or requested corrections | planned | Teacher | R4-CHECKS |
 | R4-FORMS | Deliver the urgently requested four-choice A4 bats design and future geometry | done | main | R4-DESIGN |
 | R4-SCANNER | After teacher trial, adapt synthetic generation/recognition and retrain weights only if justified | planned | main | R4-FORMS, R4-TRIAL |
@@ -65,15 +66,15 @@ Design agreement/publication is now supported by the user's recorded answers and
 
 ## Next steps and process ownership
 
-**Paused checkpoint, 2026-10-30.** All three implementer worktrees are clean and retained; no worktree cleanup, issue closure or prototype acceptance has occurred. The merger is done. The reviewer and all owned temporary servers/Chrome sessions are stopped. No listeners were found on the app/test ports at pause.
+**Saved pause checkpoint, now resumed.** All three implementer worktrees are clean and retained; no worktree cleanup, issue closure or prototype acceptance has occurred. The merger is done. The reviewer and all owned temporary servers/Chrome sessions are stopped. No listeners were found on the app/test ports at pause.
 
-On explicit resume:
+Remaining work after resume:
 
-1. Read [the saved incomplete review](validation/revision4-review-paused.md). It contains two real Chrome-confirmed P2 findings: a per-team map change blocks all other teams, and an already-pending Start can race a settings change and launch on a map the teacher has not yet seen. Integrated `d9795690` has not received the reviewer's final recheck.
-2. Finish independent review, then assign all findings to one isolated implementer worktree with TDD and use the separate merger. Preserve the frozen engine; changes to controller/physics/generator require fresh qualification/evaluation rather than silently reusing certificates.
+1. The independent reviewer completed the integrated-source recheck at `9b97c70`, confirming the two saved P2 findings: a per-team map change blocks all other teams, and an already-pending Start can race a settings change and launch on a map the teacher has not yet seen. No additional defects were confirmed. The final review will be retained with its fixes in the integration evidence.
+2. The single review-fix implementer is handling all findings with TDD; integrate through the separate merger. Preserve the frozen engine; changes to controller/physics/generator require fresh qualification/evaluation rather than silently reusing certificates.
 3. Build final optimized release and run the integrated browser suite, relevant Rust/model-CLI checks, stale/empty-pool checks and offline six-run/native-upload rehearsal. The interface track's last full batch was 45/46, followed by a passing corrected fixture; do not present that as a final combined 46/46 pass.
 4. Fill the final validation report, refreshed screenshots, guide and actual teacher-trial cases. The release helper is prepared but unexecuted; the teacher-trial document remains a draft. Do not close #18–#22 yet.
-5. Update Zoetrope scope for the new early-print authorization, preserving evidence history. Root independently reran the raw-evidence verifier: 27 admission audits, 9 maps, 2,187 actual runs, 6,561 repeats and all registered predicates passed. Outcome verification remains a separate action; local tracking still has only design verified. Teacher trial and scanner outcomes remain pending.
+5. Zoetrope scope is updated to revision 2 for the early-print authorization, preserving design evidence history. Root independently reran the raw-evidence verifier: 27 admission audits, 9 maps, 2,187 actual runs, 6,561 repeats and all registered predicates passed. Outcome verification remains a separate action; local tracking still has only design verified. Teacher trial and scanner outcomes remain pending.
 
 Recommended initial six-team recipes in mutation/selection/echo/pace order are `1112, 3221, 3332, 3322, 1112, 3222`; qualification evidence gives default medians `79, 77, 80, 79, 80, 80`. Use these for the final offline rehearsal and confirm against the final executable before publishing release expectations. Exact one-knob pairs and default triplets are retained in the frozen initial-pool evidence.
 
