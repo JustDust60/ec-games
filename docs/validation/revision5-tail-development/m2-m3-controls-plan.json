@@ -1,6 +1,11 @@
 {
   "phase": "development",
-  "candidate": null,
+  "candidate": {
+    "source_commit": "fa6153a3990a611606b88e18d07e75273e2c5132",
+    "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+    "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+    "version": "db2-reactive-v5-tail-pilot1"
+  },
   "target": 30,
   "bands": {
     "passing": [
@@ -41,6 +46,19 @@
           "breeding": "standard",
           "breeding_proof": true
         }
+      },
+      "expect": {
+        "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+        "engine_version": "db2-reactive-v5-tail-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging",
+        "breeding.profile": "standard",
+        "breeding.late_start_generation": 96,
+        "breeding.final_breeding_generation": 127
       }
     },
     {
@@ -54,6 +72,19 @@
           "breeding": "late_m1_gentle",
           "breeding_proof": true
         }
+      },
+      "expect": {
+        "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+        "engine_version": "db2-reactive-v5-tail-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging",
+        "breeding.profile": "late_m1_gentle",
+        "breeding.late_start_generation": 96,
+        "breeding.final_breeding_generation": 127
       }
     }
   ],
