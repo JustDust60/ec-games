@@ -1,0 +1,110 @@
+{
+  "phase": "development",
+  "candidate": {
+    "source_commit": "fa6153a3990a611606b88e18d07e75273e2c5132",
+    "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+    "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+    "version": "db2-reactive-v5-tail-pilot1"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "late_m1_gentle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192,
+          "breeding": "late_m1_gentle",
+          "breeding_proof": false
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+        "engine_version": "db2-reactive-v5-tail-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging",
+        "breeding.profile": "late_m1_gentle",
+        "breeding.late_start_generation": 96,
+        "breeding.final_breeding_generation": 127,
+        "breeding.late_parent_a_enabled": false,
+        "breeding.late_gentle_m1_enabled": true
+      }
+    }
+  ],
+  "purpose": "Authorized conditional initial-six complete-menu development check after the fixed consumed main gate passed. No selection, recertification, new cohort or tuning.",
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 100
+      },
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "foraging",
+        "seed": 100
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      },
+      {
+        "family": "foraging",
+        "seed": 103
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_calculations": 486
+  },
+  "minimum_passing_per_case": 3,
+  "required_grade_bands_per_original_map": [
+    "passing",
+    "middle",
+    "very_good"
+  ],
+  "conditional_main_evidence": {
+    "plan_sha256": "e1524cde4537ed3c01afc095011225fd2beb6b074292e5376ed8cad8db2db3ef",
+    "journal_sha256": "351b583b3852d2a5d5a85385780f949444e78674237e18c11cf4e9a27ea26358",
+    "assessment_sha256": "c0029690305a392c8dd8a7c6b22ca7d8aaab053c0377bc8cf83c3b0fc6eaff51",
+    "predicate_pass": true
+  },
+  "authorization": "Root5553297 explicitly authorizes this already conditional factfinding despite pending Q46; selection/sourceACK/newcohort/retuning remain held.",
+  "stop_rule": "If initial coverage OR any original-map grade band fails, stop mechanical tuning and report failures/concrete options for Q46. No more campaign may start if user chooses classroom handoff; preserve an already inflight campaign.",
+  "outcomes_verified": false
+}
