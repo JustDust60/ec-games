@@ -1,10 +1,10 @@
 # Design questions
 
-**Current work: [Round 4](#round-4).** Rounds 1–3 record earlier decisions and completed software. The latest request is a richer bats controller, more meaningful parameter choices and genuinely generated maps, followed by a hands-on teacher trial before changing paper forms or recognition.
+**Current work: [Round 5](#round-5).** Round 4 is answered. The prototype will combine learning choices and bat abilities, with different generated problems per team and flexible measured budgets. The remaining decisions below precede implementation; the teacher trial still precedes paper/scanner changes.
 
 Edit this file in place. Check one option per question or write an answer in your own words. You can add constraints under any question. Leave unanswered questions blank; they will not be treated as approval.
 
-Each round records its decision frontier at that time. Revision 3 is implemented. Round 4 reopens the controller/parameter/map design; its unanswered choices are not approval to implement a particular design. Existing confirmed HTTP/browser/model-CLI test boundaries carry forward.
+Each round records its decision frontier at that time. Revision 3 is implemented. Rounds 4–5 reopen the controller/parameter/map design; blank follow-up answers are not approval to implement a particular design. Existing confirmed HTTP/browser/model-CLI test boundaries carry forward.
 
 ## Already agreed
 
@@ -423,7 +423,7 @@ After your answers and go-ahead, I will publish the agreed maze/demo specificati
 
 ## Round 4
 
-**Status: awaiting answers.** Check an option or write your answer under each question. “Yes” accepts that question's recommendation; blank answers do not. These questions concern the new prototype, not the final paper layout. A further short round will settle controller/sensors/memory and exact knobs once the learning goal and constraints below are clear.
+**Status: answered; the user says to proceed.** Selected: Q29 A, Q30 B, Q31 A, Q32 B, Q33 A. Checkmarks and written answers below are the source of truth. Round 5 settles the consequences before implementation; these choices concern the prototype rather than the final paper layout.
 
 ### Confirmed by your latest request
 
@@ -449,7 +449,7 @@ Evidence and alternatives: [reproducible current-engine diagnosis](../research/r
 
 ➡️ **Recommended: keep a visible adjustable flock target and the actual median arrival count. Start calibration around 30/80, but require a broad usable region of choices that reaches it reliably across shared starting populations. Keep some weaker choices and harder problems. Do not quietly lower the target to make a failing setup look solved.**
 
-- [ ] **A — Recommended:** a substantial flock reaches the target; retain the median-of-three count. Thirty is a calibration starting point, not a guarantee already achieved by the new model.
+- [X] **A — Recommended:** a substantial flock reaches the target; retain the median-of-three count. Thirty is a calibration starting point, not a guarantee already achieved by the new model.
 - [ ] **B:** one escaped bat is the main achievement; use that as completion and show the count as additional information.
 - [ ] **C:** aim for nearly all/all bats to escape; accept that this changes difficulty and required calibration substantially.
 
@@ -462,7 +462,7 @@ Evidence and alternatives: [reproducible current-engine diagnosis](../research/r
 ➡️ **Recommended: keep the genetic-learning lesson. Children choose how learning explores and keeps good solutions; a richer bat controller can sense/remember without requiring children to understand neural-network layers. Exact choices will be selected after controller research and calibration.**
 
 - [ ] **A — Recommended:** evolution/learning settings, such as how often/how strongly candidate solutions change, selection pressure and preserving variety. Use simple child-facing names and short explanations.
-- [ ] **B:** a mixture of learning settings and visible bat abilities/behavior, such as sensing or caution, with explicit costs so larger values are not free advantages.
+- [X] **B:** a mixture of learning settings and visible bat abilities/behavior, such as sensing or caution, with explicit costs so larger values are not free advantages.
 - [ ] **C:** primarily visible bat abilities/strategies; evolution runs behind the scenes and technical learning settings stay teacher-only.
 
 **Answer / what you want a child to reason about when comparing mazes:**
@@ -471,7 +471,7 @@ Evidence and alternatives: [reproducible current-engine diagnosis](../research/r
 
 ➡️ **Recommended: four meaningful team choices with three named levels each, keeping exact numerical values inspectable by the teacher. That gives 81 combinations without requiring children to manage a large settings panel. The prototype remains manual; the paper subset is decided only after your trial.**
 
-- [ ] **A — Recommended:** four choices × three levels; keep the main teacher editor compact.
+- [X] **A — Recommended:** four choices × three levels; keep the main teacher editor compact.
 - [ ] **B:** up to six choices × three levels, with advanced choices in a disclosure; accept the larger 729-combination search space.
 - [ ] **C:** first explore several expert controls in the teacher prototype, then choose a smaller child-facing subset from measured usefulness and your trial.
 
@@ -482,7 +482,7 @@ Evidence and alternatives: [reproducible current-engine diagnosis](../research/r
 ➡️ **Recommended: generate one seeded problem for all six teams, show it before choices are submitted, and use the same evaluation starts for comparisons. You generate the next shared problem when ready. Rotate among genuinely different challenge families, and verify that parameter rankings change across families rather than declaring every random seed educationally useful.**
 
 - [ ] **A — Recommended:** one common visible generated problem at a time; a new-problem button changes it for future runs, preserving old replays.
-- [ ] **B:** each team receives a different generated problem; raw arrival counts across teams are not directly comparable without an agreed normalization.
+- [X] **B:** each team receives a different generated problem; raw arrival counts across teams are not directly comparable without an agreed normalization.
 - [ ] **C:** each submission is evaluated on a small common set of problems, with an aggregate result; this emphasizes robust solutions and takes longer to explain/run.
 
 **Answer / when you would change the problem:**
@@ -493,7 +493,7 @@ The current 80 bats / 60 generations / 120 movements / three repeats are histori
 
 ➡️ **Recommended: let engineering retune the global budgets after measuring the new controller on this Mac, keep compute allowance comparable between team choices, and initially target roughly one second of calculation per team during six-team operation. Retain three shared repeats unless measurement gives a reason to propose otherwise. This is a prototype performance target to test, not a benchmark already achieved.**
 
-- [ ] **A — Recommended:** permit measured budget changes under a shared cost/latency allowance; prioritize useful learning and quick classroom operation.
+- [X] **A — Recommended:** permit measured budget changes under a shared cost/latency allowance; prioritize useful learning and quick classroom operation.
 - [ ] **B:** preserve all original numerical budgets strictly; the controller and generator must fit them.
 - [ ] **C:** allow several seconds per team (roughly 3–5 seconds) if the richer model and generated problems benefit; keep choices comparable in cost.
 
@@ -506,3 +506,84 @@ These are the current independent decisions. Detailed controller type, sensory i
 After design agreement: publish the prototype specification/task graph, implement with TDD at the already-approved boundaries, test parameter effects on held-out maps/starts, independently review, and provide a launchable trial plus a short Markdown trial checklist. **Your actual trial comes before freezing new paper fields, changing the printed sheets or changing the scanner/model.** Trial notes are manual; this does not add attempt/history persistence to the app.
 
 The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “Do not act on it until the user confirms you have reached a shared understanding.” The missing controller/product choices are why implementation waits for answers here. Your instruction to proceed authorizes the ongoing diagnosis/research; it does not answer blank design choices.
+
+## Round 5
+
+**Status: awaiting answers.** This is the remaining prototype design frontier opened by your Round 4 answers. All A is the recommended package; write exceptions or an alternative below any question. Exact network size, numeric trait levels and global population/generation/horizon budgets can then be chosen from measurements without another product-choice round. Existing HTTP/browser/model-CLI test approvals carry forward.
+
+### Already settled by your answers
+
+- A substantial escaped-flock target and the median of three repeats remain; start calibration around 30/80.
+- Four three-level team choices combine learning settings with visible abilities/behavior and real costs.
+- Each team gets its own generated problem. This replaces the previous common-map rule.
+- Engineering may retune global budgets while keeping team choices comparable in computation and aiming for roughly one second per team under six-run operation. This remains an unmeasured target.
+- Manual teacher prototype and your hands-on trial come before paper redesign or scanner/model changes.
+
+Research and current-engine diagnosis are complete. A small reactive policy can receive local observations and keep bounded state; a larger fixed movement plan cannot do that. A neural policy is one implementation, and compact evolved rules with memory are another. Neither architecture guarantees learnability within a short run. The [research note](../research/revision-4-controller-and-procedural-challenges.md) records primary sources and limitations.
+
+### ❓ Q34 — What behavior must replace the fixed flight plan?
+
+➡️ **Recommended: bats sense nearby walls, food/danger and their hunger, have a compass pointing toward the exit and limited memory, and can recover from a costly wall bump. They do not receive a shortest route or a prepared winning plan. Evolution improves their inherited controller between generations. Let engineering benchmark a small recurrent neural controller against compact evolved rules and choose the simplest implementation that actually meets the success/speed criteria.**
+
+The same sensor information and physical rules must apply to compared controllers. A bump stays in place, consumes time/hunger, and supplies feedback; it does not silently teleport or grant a free turn. Controller weights/rules stay fixed during one flight, while the bat's memory may change. Exact costs and bounded memory size will be documented after measurement. Map-aware selection guidance, if retained, must be disclosed separately from what a bat can sense.
+
+- [ ] **A — Recommended:** require this reactive, bounded-memory/recoverable-bump behavior; delegate the neural-versus-rule implementation to measured results.
+- [ ] **B:** require a small evolving recurrent neural controller specifically, with the same sensing/memory/bump behavior; do not substitute a rule controller.
+- [ ] **C:** require an explainable evolving rule controller with bounded memory and the same flight behavior; do not add a neural flight model.
+
+**Answer / change the compass, memory or wall-bump behavior if desired:**
+
+### ❓ Q35 — Which four choices should children experiment with?
+
+➡️ **Recommended: two learning choices—Изменения and Родители—and two abilities—Эхо and Темп. Longer-range echo costs more hunger per decision. Faster movement covers more ground before the flight limit but costs more hunger per distance and is harder to maneuver through turns. Slower/shorter sensing therefore has real benefits, rather than merely being worse. Choose three calibrated levels for each; retain inspectable teacher numbers.**
+
+“Изменения” controls a documented mutation schedule/strength; “Родители” controls selection pressure while preserving some diversity. Exact levels are calibration work. Every trait must be reflected in real sensing/movement/resource rules and replay evidence. Faster movement requires checking the complete swept path, including walls/runes/food; it must not jump through walls. Controller computation must remain within the common allowance.
+
+- [ ] **A — Recommended:** learning: Изменения + Родители; abilities: Эхо + Темп, with the costs above.
+- [ ] **B:** three learning choices (mutation frequency, mutation strength, parent selection) plus one ability (Эхо with hunger cost); no selectable movement pace.
+
+**Answer / preferred child-facing terms or another concrete four-choice set:**
+
+### ❓ Q36 — How should results be interpreted across different team maps?
+
+➡️ **Recommended: keep each map in a calibrated classroom difficulty band, display its raw median out of 80 and the common target, and leave cross-team awards to your manual judgment. Show the map/family/seed in teacher details for reproducibility. Do not invent a normalized leaderboard while the prototype is still being tested.**
+
+Equal difficulty bands help comparison but do not prove two distinct problems equally difficult. A relative score would require a reference policy or baseline distribution, its failure handling and an explanation for the children. It is additional product behavior, not a change that follows automatically from choosing individual maps.
+
+- [ ] **A — Recommended:** raw count + common visible target; calibrated difficulty band and manual teacher decisions, without automatic cross-map ranking.
+- [ ] **B:** also calculate normalized points against a disclosed per-map reference distribution; settle that formula before implementation.
+
+**Answer / what you want to compare or award between teams:**
+
+### ❓ Q37 — How should genuinely generated maps be admitted for classroom use?
+
+➡️ **Recommended: generate new topology/resource layouts from a seed, then validate both physical feasibility and a usable region of learning/ability choices before offering them as classroom problems. Prepare an initial qualified set offline; additional generation/calibration is an explicit teacher preparation action with visible progress. A team keeps its current map until you replace it. Normal runs stay quick; creating and qualifying new problems may take longer and must be measured.**
+
+This is not a cycle through six hand-coded arrangements. Keep varied families and multiple useful recipes: do not accept maps only because one favorite preset wins. Freeze the generator/parameter choices before held-out evaluation and report failures/rejection rates. Measured reliability across unseen search starts is still not a mathematical guarantee for every random population. Exact acceptance thresholds will be published with the prototype spec and cannot be relaxed silently after failures.
+
+- [ ] **A — Recommended:** real seeded generation plus explicit qualification/preparation, with an initial varied qualified pool and further generated problems when requested. Accept preparation time separate from ordinary run time.
+- [ ] **B:** only sample from a larger procedurally generated pool qualified before the lesson; keep the classroom app's map changes immediate and defer runtime qualification/new seeds.
+- [ ] **C:** generate arbitrary fresh seeds immediately, checking physical feasibility only; accept that an occasional problem may have no attainable flock target within the runtime budget.
+
+**Answer / acceptable preparation delay, desired pool size or regeneration workflow:**
+
+### ❓ Q38 — How should the bats demonstration explain the richer controller?
+
+➡️ **Recommended: preserve the classic manual teaching layout and Повторять button, but make the inheritance example truthful to the new controller. Show what a bat senses/remembers, how two inherited controllers produce a child and how a change affects behavior. Use a fixed simple course and a genuine evolved success, separate from team maps.**
+
+An arrow-per-time-step genome is the current plan model. Showing that diagram as if it were the new reactive controller's genome would be misleading. The exact visual can use colored rule/weight groups and real reproduction metadata without requiring children to read neural-network equations.
+
+- [ ] **A — Recommended:** adapt the existing five-stage bats lesson to the actual new controller, keeping its classic presentation and one loop control.
+- [ ] **B:** retain the current fixed-plan lesson explicitly labeled as a different/simple model, with the new controller taught separately; accept the additional distinction for children.
+
+**Answer / a teaching point you especially want to keep:**
+
+### Implementation and trial after these answers
+
+After answers and go-ahead, publish the agreed prototype spec/task graph and implement through the existing skill pipeline. Choose numeric settings and the simplest capable controller from a measured pilot, then freeze them before disjoint-map/start evaluation. Tests must check actual trait costs/effects, sensor limits, memory resets, collision/resource ordering, per-team immutable map/settings snapshots, meaningful parameter tradeoffs and existing Life/scanner/demo/wall behavior. Keep the approved real HTTP/browser/model-CLI boundaries.
+
+The trial handoff must include reproducible attainable cases, useful weak choices, and parameter changes that help different problem families; also report difficult cases and actual six-team latency. You then run several cases yourself and record acceptance/corrections. Only afterward do we finalize paper fields, layout, template/QR transition, synthetic training data and any scanner retraining justified by evaluation.
+
+[Zoetrope task/outcome tracking](../resume-checkpoint.md#tasks) follows this same plan. All six proposed outcomes remain unverified until actual evidence supports them; a task's status cannot verify an outcome.
+
+The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) requires: “Do not act on it until the user confirms you have reached a shared understanding.” Your Round 4 choices are accepted; the different per-team maps and mixed abilities make these remaining behavior/scoring choices necessary before application implementation.

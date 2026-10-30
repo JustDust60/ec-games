@@ -25,6 +25,14 @@ GitHub issues and pull requests share a number space. Resolve ambiguous referenc
 - “Fetch the relevant ticket” means read the issue, its comments, and its relationships.
 - Keep the integration branch and ticket references together. When a pull request closes the work, reference the spec and tickets with closing keywords; otherwise close completed issues explicitly after validation.
 
+<!-- zoetrope-tracking:start -->
+## Optional Zoetrope tracking
+
+When local tracking is enabled for the current goal, coordinators use `zoetrope-tracking` on startup/resume to check local opt-in and bind only that exact goal's selected sources. GitHub remains the issue tracker; `docs/resume-checkpoint.md#Tasks` is the current revision's local working projection, with links to published tickets when available. Do not bind historical revisions by default.
+
+Workers maintain their assigned ordinary task's status, owner and dependencies at meaningful transitions. Source status is reported work; it never verifies an outcome. Runtime paths and session identities stay in local state.
+<!-- zoetrope-tracking:end -->
+
 ## Dependencies
 
 Prefer GitHub's native issue dependencies. Add an edge with `gh api --method POST repos/JustDust60/ec-games/issues/<child>/dependencies/blocked_by -F issue_id=<blocker-db-id>`. Obtain the numeric database ID with `gh api repos/JustDust60/ec-games/issues/<blocker-number> --jq .id`.
