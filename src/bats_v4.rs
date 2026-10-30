@@ -14,8 +14,40 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 32;
 pub(crate) const HORIZON: usize = 96;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v4-1";
+pub(crate) const VERSION: &str = "db2-reactive-v5-pilot1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Rules;
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
+#[serde(default, deny_unknown_fields)]
+pub(crate) struct SearchConfig {
+    pub generations: usize,
+    pub horizon: usize,
+}
+impl Default for SearchConfig {
+    fn default() -> Self {
+        Self {
+            generations: GENERATIONS,
+            horizon: HORIZON,
+        }
+    }
+}
+impl SearchConfig {
+    pub fn valid(self) -> bool {
+        (16..=192).contains(&self.generations) && (96..=384).contains(&self.horizon)
+    }
+    fn replay_generations(self) -> [usize; 5] {
+        [
+            1,
+            self.generations / 4,
+            self.generations / 2,
+            self.generations * 3 / 4,
+            self.generations,
+        ]
+    }
+    pub fn budgets(self) -> Value {
+        json!({"population":POPULATION,"generations":self.generations,"horizon":self.horizon,"memory_limit":MEMORY})
+    }
+}
+
 pub(crate) fn fingerprint() -> &'static str {
     static VALUE: OnceLock<String> = OnceLock::new();
     VALUE
@@ -619,7 +651,14 @@ struct Flight {
     exhausted: bool,
     stop_reason: &'static str,
 }
-fn fly(g: &Genotype, world: &World, recipe: Recipe, trace: bool, observations: bool) -> Flight {
+fn fly(
+    g: &Genotype,
+    world: &World,
+    recipe: Recipe,
+    config: SearchConfig,
+    trace: bool,
+    observations: bool,
+) -> Flight {
     let abilities = traits(recipe);
     let rules = &world.spec.hunger;
     let mut p = world.spec.start;
@@ -644,7 +683,7 @@ fn fly(g: &Genotype, world: &World, recipe: Recipe, trace: bool, observations: b
         exhausted: false,
         stop_reason: "horizon",
     };
-    for tick in 0..HORIZON {
+    for tick in 0..config.horizon {
         let distances = world.rays[world.index(p)].map(|n| i32::from(n).min(abilities.echo_range));
         let food = if rules.enabled {
             world
@@ -834,11 +873,12 @@ fn reproduce(
     recipe: Recipe,
     random: &mut Random,
     generation: usize,
+    config: SearchConfig,
     capture: bool,
 ) -> (Vec<Genotype>, Value) {
     let pool = [40, 20, 8][recipe.selection as usize - 1];
     let profile = recipe.mutation as usize - 1;
-    let progress = generation as f32 / GENERATIONS as f32;
+    let progress = generation as f32 / config.generations as f32;
     let decay = (1. - progress).powi(3);
     let chance = 0.25 + ([0.22, 0.35, 0.5][profile] - 0.25) * decay;
     let sigma = 0.025 + [0.18, 0.55, 1.1][profile] * decay;
@@ -894,20 +934,9 @@ pub(crate) struct Calculation {
     pub result: Value,
     world: Arc<World>,
     recipe: Recipe,
+    config: SearchConfig,
     checkpoints: Vec<Checkpoint>,
     cache: Mutex<VecDeque<((usize, usize), Value)>>,
-}
-pub(crate) fn replay_generations() -> [usize; 5] {
-    [
-        1,
-        GENERATIONS / 4,
-        GENERATIONS / 2,
-        GENERATIONS * 3 / 4,
-        GENERATIONS,
-    ]
-}
-pub(crate) fn budgets() -> Value {
-    json!({"population":POPULATION,"generations":GENERATIONS,"horizon":HORIZON,"memory_limit":MEMORY})
 }
 fn controller(kind: ControllerKind) -> Value {
     json!({"kind":kind,"version":VERSION,"labels":LABELS})
@@ -917,6 +946,15 @@ pub(crate) fn calculate(
     seeds: [u64; 3],
     spec: &CourseSpec,
     kind: ControllerKind,
+) -> Calculation {
+    calculate_config(recipe, seeds, spec, kind, SearchConfig::default())
+}
+pub(crate) fn calculate_config(
+    recipe: Recipe,
+    seeds: [u64; 3],
+    spec: &CourseSpec,
+    kind: ControllerKind,
+    config: SearchConfig,
 ) -> Calculation {
     let started = Instant::now();
     let world = Arc::new(World::new(spec.clone()));
@@ -929,8 +967,8 @@ pub(crate) fn calculate(
             .map(|_| genotype(kind, &mut random))
             .collect::<Vec<_>>();
         let mut arrivals = 0;
-        for generation in 1..=GENERATIONS {
-            if replay_generations().contains(&generation) {
+        for generation in 1..=config.generations {
+            if config.replay_generations().contains(&generation) {
                 checkpoints.push(Checkpoint {
                     repeat,
                     generation,
@@ -940,14 +978,22 @@ pub(crate) fn calculate(
             }
             let flights = population
                 .iter()
-                .map(|g| fly(g, &world, recipe, false, false))
+                .map(|g| fly(g, &world, recipe, config, false, false))
                 .collect::<Vec<_>>();
             arrivals = flights.iter().filter(|f| f.arrived).count();
             let order = rank(&flights);
             progress.push(json!({"repeat":repeat,"generation":generation,"arrivals":arrivals,"best_distance":flights[order[0]].best}));
-            if generation < GENERATIONS {
-                population =
-                    reproduce(&population, &order, recipe, &mut random, generation, false).0;
+            if generation < config.generations {
+                population = reproduce(
+                    &population,
+                    &order,
+                    recipe,
+                    &mut random,
+                    generation,
+                    config,
+                    false,
+                )
+                .0;
             }
         }
         repeats.push(json!({"seed":seed,"arrivals":arrivals}));
@@ -962,11 +1008,12 @@ pub(crate) fn calculate(
         .iter()
         .position(|r| r["arrivals"] == median)
         .unwrap();
-    let result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":budgets(),"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":replay_generations(),"demo_generations":[1,1,1,GENERATIONS/2,GENERATIONS],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
+    let result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":config.budgets(),"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":config.replay_generations(),"demo_generations":[1,1,1,config.generations/2,config.generations],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
     Calculation {
         result,
         world,
         recipe,
+        config,
         checkpoints,
         cache: Mutex::new(VecDeque::new()),
     }
@@ -989,26 +1036,51 @@ impl Calculation {
         for g in cp.generation..generation {
             let flights = pop
                 .iter()
-                .map(|v| fly(v, &self.world, self.recipe, false, false))
+                .map(|v| fly(v, &self.world, self.recipe, self.config, false, false))
                 .collect::<Vec<_>>();
-            pop = reproduce(&pop, &rank(&flights), self.recipe, &mut random, g, false).0;
+            pop = reproduce(
+                &pop,
+                &rank(&flights),
+                self.recipe,
+                &mut random,
+                g,
+                self.config,
+                false,
+            )
+            .0;
         }
         let flights = pop
             .iter()
-            .map(|v| fly(v, &self.world, self.recipe, true, false))
+            .map(|v| fly(v, &self.world, self.recipe, self.config, true, false))
             .collect::<Vec<_>>();
         let order = rank(&flights);
         let mut ranks = vec![0; POPULATION];
         for (rank, &i) in order.iter().enumerate() {
             ranks[i] = rank;
         }
-        let leader = fly(&pop[order[0]], &self.world, self.recipe, true, true);
-        let example = if generation < GENERATIONS {
-            reproduce(&pop, &order, self.recipe, &mut random, generation, true).1
+        let leader = fly(
+            &pop[order[0]],
+            &self.world,
+            self.recipe,
+            self.config,
+            true,
+            true,
+        );
+        let example = if generation < self.config.generations {
+            reproduce(
+                &pop,
+                &order,
+                self.recipe,
+                &mut random,
+                generation,
+                self.config,
+                true,
+            )
+            .1
         } else {
             Value::Null
         };
-        let value = json!({"repeat":repeat,"generation":generation,"course":self.world.spec,"budgets":budgets(),"horizon":HORIZON,"engine_fingerprint":fingerprint(),"controller":controller(pop[0].kind),"traits":traits(self.recipe),"recipe":self.recipe,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":false,"rank":ranks[i],"hunger":f.hunger,"pickups":f.pickups,"exhausted":f.exhausted,"stop_reason":f.stop_reason,"bumps":f.bumps,"origin":pop[i].origin})).collect::<Vec<_>>(),"best_genome":pop[order[0]],"parent_pool_size":([40,20,8][self.recipe.selection as usize-1]),"eligible_parent_indices":order[..[40,20,8][self.recipe.selection as usize-1]].to_vec(),"breeding_example":example,"leader_trace":{"individual_index":order[0],"memory_initial":0,"observations":leader.observations}});
+        let value = json!({"repeat":repeat,"generation":generation,"course":self.world.spec,"budgets":self.config.budgets(),"horizon":self.config.horizon,"engine_fingerprint":fingerprint(),"controller":controller(pop[0].kind),"traits":traits(self.recipe),"recipe":self.recipe,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":false,"rank":ranks[i],"hunger":f.hunger,"pickups":f.pickups,"exhausted":f.exhausted,"stop_reason":f.stop_reason,"bumps":f.bumps,"origin":pop[i].origin})).collect::<Vec<_>>(),"best_genome":pop[order[0]],"parent_pool_size":([40,20,8][self.recipe.selection as usize-1]),"eligible_parent_indices":order[..[40,20,8][self.recipe.selection as usize-1]].to_vec(),"breeding_example":example,"leader_trace":{"individual_index":order[0],"memory_initial":0,"observations":leader.observations}});
         if let Ok(mut cache) = self.cache.lock() {
             cache.push_back(((repeat, generation), value.clone()));
             while cache.len() > 2 {

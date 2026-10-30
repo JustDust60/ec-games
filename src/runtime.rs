@@ -1288,8 +1288,10 @@ struct ExperimentRequest {
     recipe: crate::bats_v4::Recipe,
     #[serde(default = "experiment_seeds")]
     seeds: [u64; 3],
-    #[serde(default = "experiment_generation")]
-    generation: usize,
+    #[serde(default)]
+    generation: Option<usize>,
+    #[serde(default)]
+    search: crate::bats_v4::SearchConfig,
     #[serde(default)]
     inspect_only: bool,
     #[serde(default)]
@@ -1305,9 +1307,6 @@ fn experiment_replay() -> bool {
 fn experiment_seeds() -> [u64; 3] {
     crate::bats_v4::SEEDS
 }
-fn experiment_generation() -> usize {
-    crate::bats_v4::GENERATIONS
-}
 async fn bats_experiment(
     State(state): State<AppState>,
     request: Result<Json<ExperimentRequest>, JsonRejection>,
@@ -1320,7 +1319,13 @@ async fn bats_experiment(
         .is_some_and(|v| !["normal", "off"].contains(&v))
         || !request.recipe.valid()
         || !["corridors", "branches", "foraging"].contains(&request.family.as_str())
-        || !(1..=crate::bats_v4::GENERATIONS).contains(&request.generation)
+        || !request.search.valid()
+        || request
+            .generation
+            .is_some_and(|g| !(1..=request.search.generations).contains(&g))
+        || (request.qualify
+            && (request.search.generations != crate::bats_v4::GENERATIONS
+                || request.search.horizon != crate::bats_v4::HORIZON))
     {
         return Err(AppError::bad(
             "invalid_experiment",
@@ -1337,9 +1342,9 @@ async fn bats_experiment(
         let mut course=crate::bats_v4::generate(request.seed,&request.family);
         course.hunger.enabled=request.hunger.as_deref()!=Some("off");
         if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"evidence":audit.map.evidence});}
-        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels(),"budgets":crate::bats_v4::budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
-        let calculated=crate::bats_v4::calculate(request.recipe,request.seeds,&course,request.controller);
-        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation)})}else{json!({"result":calculated.result})}
+        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels(),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
+        let calculated=crate::bats_v4::calculate_config(request.recipe,request.seeds,&course,request.controller,request.search);
+        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})}
     }).await.map_err(|_|AppError::internal())?;
     Ok(Json(output))
 }
