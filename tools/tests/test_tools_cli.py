@@ -1,5 +1,6 @@
 """Public command-line behavior checks; no imports from tool internals."""
 import json
+import hashlib
 import importlib.util
 import os
 from pathlib import Path
@@ -208,6 +209,52 @@ class NativeEvaluation(unittest.TestCase):
 
 
 class NativeCameraDataset(unittest.TestCase):
+    def test_fresh_quality_rejections_retain_their_actual_native_exports(self):
+        scanner = os.environ.get('DB2_TEST_SCANNER')
+        if not scanner:
+            self.skipTest('Set DB2_TEST_SCANNER to the public native CLI')
+        with tempfile.TemporaryDirectory() as folder:
+            generated = subprocess.run([sys.executable, str(ROOT/'tools/scanner_dataset.py'), 'generate',
+                '--scanner', scanner, '--output', folder, '--count', '22', '--variants', '1',
+                '--seed', '6103', '--include-unclear'], text=True, capture_output=True)
+            self.assertEqual(generated.returncode, 0, generated.stderr)
+            sample = json.loads((Path(folder)/'manifest.json').read_text())['samples'][21]
+            self.assertEqual(sample['development_read']['error']['code'], 'photo_quality')
+            self.assertEqual(len(sample['fields']), 70)
+            self.assertTrue(all((Path(folder)/field['tensor']).stat().st_size == 16384
+                                for field in sample['fields']))
+
+    def test_regeneration_refuses_existing_data_before_a_failed_scan_can_relabel_tensors(self):
+        scanner = os.environ.get('DB2_TEST_SCANNER')
+        if not scanner:
+            self.skipTest('Set DB2_TEST_SCANNER to the public native CLI')
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / 'dataset'
+            command = [sys.executable, str(ROOT/'tools/scanner_dataset.py'), 'generate',
+                '--scanner', scanner, '--output', str(output), '--count', '2', '--seed', '77']
+            first = subprocess.run(command + ['--variants', '1'], text=True, capture_output=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(json.loads(first.stdout)['native_crops'], 88)
+            before = {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
+                      for p in output.rglob('*') if p.is_file()}
+            failed_model = {**os.environ, 'EC_GAMES_MODEL': str(Path(folder)/'missing.onnx')}
+            regenerated = subprocess.run(command + ['--variants', '2'], env=failed_model,
+                                         text=True, capture_output=True)
+            self.assertNotEqual(regenerated.returncode, 0)
+            self.assertIn('not empty', regenerated.stderr)
+            after = {str(p.relative_to(output)): hashlib.sha256(p.read_bytes()).hexdigest()
+                     for p in output.rglob('*') if p.is_file()}
+            self.assertEqual(after, before, 'Refused regeneration must preserve every original photo/label/tensor')
+            fresh = Path(folder)/'fresh-failed'
+            failed = subprocess.run([sys.executable, str(ROOT/'tools/scanner_dataset.py'), 'generate',
+                '--scanner', scanner, '--output', str(fresh), '--count', '2', '--variants', '2', '--seed', '77'],
+                env=failed_model, text=True, capture_output=True)
+            self.assertEqual(failed.returncode, 0, failed.stderr)
+            self.assertEqual(json.loads(failed.stdout)['native_crops'], 0)
+            samples = json.loads((fresh/'manifest.json').read_text())['samples']
+            self.assertEqual(len(samples), 4)
+            self.assertTrue(all('error' in sample['development_read'] and not sample['fields'] for sample in samples))
+
     def test_camera_dataset_uses_exact_native_registered_tensors_for_related_views(self):
         scanner = os.environ.get('DB2_TEST_SCANNER')
         if not scanner:
