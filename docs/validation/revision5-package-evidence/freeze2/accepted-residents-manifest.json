@@ -1,0 +1,90 @@
+{
+  "scope": "Derived accepted-resident input; native objects copied literally from independently verified journals; rejected source rows remain in their original journal.",
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "sources": {
+    "resident": {
+      "journal_sha256": "dd306473116344aa9fd7ea5f1bb938d28fc31bc27113a4049c8d46723ada6a21",
+      "independent_summary_sha256": "4d6c50f85738332ff220fe11ddbf3a1d0cc8cf4c034a1992b0cb88e662e5173b"
+    },
+    "supplemental": {
+      "journal_sha256": "594dea319ee836e52018c818df75912e87fa60b76abc21b9f75c444bab90822d",
+      "independent_summary_sha256": "f274dfa4836b0229472b49805cc46e4b9920b2a75aa6c6067af00aea26d131da"
+    }
+  },
+  "accepted": [
+    {
+      "id": "corridors-113",
+      "accepted": true,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "source": "resident"
+    },
+    {
+      "id": "branches-17",
+      "accepted": true,
+      "passing_per_start": [
+        4,
+        3,
+        4
+      ],
+      "source": "resident"
+    },
+    {
+      "id": "corridors-111",
+      "accepted": true,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "source": "resident"
+    },
+    {
+      "id": "foraging-105",
+      "accepted": true,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "source": "resident"
+    },
+    {
+      "id": "foraging-104",
+      "accepted": true,
+      "passing_per_start": [
+        4,
+        4,
+        3
+      ],
+      "source": "resident"
+    },
+    {
+      "id": "branches-1000001",
+      "accepted": true,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "source": "supplemental"
+    }
+  ],
+  "excluded_rejections": [
+    {
+      "id": "branches-6",
+      "accepted": false,
+      "passing_per_start": [
+        2,
+        4,
+        2
+      ],
+      "source": "resident"
+    }
+  ],
+  "derived_journal_sha256": "bafdc64eba98fadbfc4770752ecad7870252d35e6ac5205eea85fae950f0455f",
+  "outcomes_verified": false
+}

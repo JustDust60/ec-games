@@ -1,0 +1,39 @@
+{
+  "phase": "qualification-package",
+  "scope": "Literal independently verified native initial and accepted-resident objects; failed resident audit remains in its source evidence. Runtime checks and independent evaluation are separate.",
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "coordinator_freeze_reference": "root-freeze2-2026-10-30-d77410dc",
+  "bundle_sha256": "e6510a112fd9b28b180363381852f381b40a8be900b7874bbac7be85f472b7b0",
+  "bundle_bytes": 86751,
+  "initial_journal_sha256": "b6163dd7057ba6e8517d148560841b160628d4616adc99de88742afa10c265f6",
+  "accepted_residents_manifest_sha256": "38b579d0ffcf45d28026602275578a8611724b54583743eb43bc01328f5882cb",
+  "initial_ids": [
+    "corridors-100",
+    "branches-2",
+    "foraging-100",
+    "corridors-107",
+    "branches-5",
+    "foraging-103"
+  ],
+  "map_ids": [
+    "corridors-100",
+    "branches-2",
+    "foraging-100",
+    "corridors-107",
+    "branches-5",
+    "foraging-103",
+    "corridors-113",
+    "branches-17",
+    "corridors-111",
+    "foraging-105",
+    "foraging-104",
+    "branches-1000001"
+  ],
+  "literal_native_objects_match": 12,
+  "excluded_native_rejections": [
+    "branches-6"
+  ],
+  "checks_pending": [],
+  "outcomes_verified": false,
+  "source_matching_checks": "checks.json"
+}

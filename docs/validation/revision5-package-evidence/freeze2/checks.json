@@ -1,0 +1,41 @@
+{
+  "scope": "Source-matching second-freeze derived bundle checks; independent evaluation and quiet release latency are separate.",
+  "source_commit": "e07d00c3f3cc26cd96c88cba7b14423322f7db74",
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "bundle_sha256": "e6510a112fd9b28b180363381852f381b40a8be900b7874bbac7be85f472b7b0",
+  "packaged_binary_sha256": "770b74e4cfb1210874ea56c0273e1ec16d75014d054add27d5d4f217da7ce86a",
+  "ordinary_default_runs": 18,
+  "offered_start_triplets": 3,
+  "literal_repeat_vectors_match": true,
+  "cached_teacher_examples_match_current_triplet": true,
+  "loaded_slow_distance_deadend_predicates_pass": true,
+  "full_optimized_native_suite": {
+    "passed": 76,
+    "failed": 0,
+    "ignored": 2,
+    "bounded_test_threads": 1,
+    "ignored_cases": [
+      "expensive full native certificate audit: fresh independent original6 exhaustive native audits cover it",
+      "stale starter pool: explicitly passed before replacing the historical asset"
+    ]
+  },
+  "strict_all_target_clippy_pass": true,
+  "first_freeze_files_unchanged": 64,
+  "owned_startup_servers_stopped": true,
+  "live_user_process_untouched": true,
+  "root_build_assets_untouched": true,
+  "outcomes_verified": false,
+  "packaged_executable_public_cached_lookup": {
+    "ready": true,
+    "initial_ids": [
+      "corridors-100",
+      "branches-2",
+      "foraging-100",
+      "corridors-107",
+      "branches-5",
+      "foraging-103"
+    ],
+    "default_triplet_all_three_bands": true,
+    "owned_server_stopped": true
+  }
+}
