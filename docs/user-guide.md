@@ -11,6 +11,8 @@ cd /Users/melikhov/Repos/ec-games
 ./.local/releases/revision5/run.sh
 ```
 
+After switching releases, reload every open teacher, wall and phone tab to load the revised interface. On the Mac, use **Command-R**.
+
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 
 For the previously installed release, the original launch command remains:
@@ -163,7 +165,7 @@ Teacher controls pause/resume, reset to the original seed, or stop endless evolu
 
 Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Every offered problem must have at least three distinct complete recipes with verified passing medians on each offered start triplet. Initial six problems also have actual passing (30–44), middle (45–64) and strong (65–80) examples on the default triplet. This does not mean every choice succeeds, or that every additional map/start triplet has all three bands. The old [revision 4 trial](trials/bats-prototype.md) is historical; use the renewed revision 5 trial when the candidate is released.
 
-Each run evolves **80 bats over 64 generations**, with up to **192 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Each bat has four small recurrent memory units. Its 57 inherited connection values evolve between generations; its internal state changes during an actual flight. No prepared winning route or controller is supplied. The paper-recognition network is a separate system.
+Each run evolves **80 bats over 128 generations**, with up to **192 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Each bat has four small recurrent memory units. Its 57 inherited connection values evolve between generations; its internal state changes during an actual flight. No prepared winning route or controller is supplied. The paper-recognition network is a separate system.
 
 | Choice | Left: 1 | Middle: 2 | Right: 3 |
 | --- | --- | --- | --- |
