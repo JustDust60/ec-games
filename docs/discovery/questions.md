@@ -1,10 +1,10 @@
 # Design questions
 
-**Current work: [Round 3](#round-3).** Rounds 1–2 record earlier decisions. The latest feedback requests harder branching bats mazes, meaningful help/hurt mechanics, an older demo presentation with a loop button, and equal-pane reset.
+**Current work: [Round 4](#round-4).** Rounds 1–3 record earlier decisions and completed software. The latest request is a richer bats controller, more meaningful parameter choices and genuinely generated maps, followed by a hands-on teacher trial before changing paper forms or recognition.
 
 Edit this file in place. Check one option per question or write an answer in your own words. You can add constraints under any question. Leave unanswered questions blank; they will not be treated as approval.
 
-Each round records its decision frontier at that time. Revision 2 is implemented; the new maze/demo rules in Round 3 are awaiting decisions. The independently requested equal-pane reset has no unanswered design choices and is handled separately. Existing confirmed test boundaries carry forward.
+Each round records its decision frontier at that time. Revision 3 is implemented. Round 4 reopens the controller/parameter/map design; its unanswered choices are not approval to implement a particular design. Existing confirmed HTTP/browser/model-CLI test boundaries carry forward.
 
 ## Already agreed
 
@@ -15,7 +15,7 @@ Each round records its decision frontier at that time. Revision 2 is implemented
 - Prefer lightweight, efficient Rust/C implementation and existing components where they fit.
 - Prefer an existing lightweight neural solution if one actually fits the form-recognition task. Generate synthetic data for training and scanner validation; a few real examples may be available on October 30, but a large real training set will not be available.
 - Keep game operation, model inference, assets, and stored results local and usable offline. Phone-to-Mac transfer may use networking; Tailscale is an option.
-- Preserve the supplied DB-2 printed forms and numerical contract. The phone scanner must include an editable preview and explicit teacher confirmation.
+- Preserve the current DB-2 forms during the new prototype and teacher trial. Round 4 reopens bats form redesign afterward and asks whether numerical budgets may change. The phone scanner must retain an editable preview and explicit teacher confirmation.
 - Keep keyboard and graphical input usable independently of the camera/model.
 
 ## Q1 — How will the six teams see the game?
@@ -420,3 +420,89 @@ Layout and teaching-course difficulty are separate decisions. Currently the demo
 These are the current independent decisions. Detailed sensing/fitness/trait questions depend on your choices and will only be asked if needed; accepting the recommended preserved-controller package avoids a new controller-design round. Proposed harder maps and resources have not been calibrated yet and are not being implemented before this agreement. The wall-reset task is independent and already fully specified.
 
 After your answers and go-ahead, I will publish the agreed maze/demo specification, implement through isolated worktrees with TDD, calibrate real outcomes, review, update the guide and leave test processes stopped. The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “Do not act on it until the user confirms you have reached a shared understanding.” It is why the new maze rules and exact demo restoration wait for this design round; it is not another test-permission request.
+
+## Round 4
+
+**Status: awaiting answers.** Check an option or write your answer under each question. “Yes” accepts that question's recommendation; blank answers do not. These questions concern the new prototype, not the final paper layout. A further short round will settle controller/sensors/memory and exact knobs once the learning goal and constraints below are clear.
+
+### Confirmed by your latest request
+
+- Keep the castle presentation and interesting branching levels.
+- Reconsider the current fixed movement-plan model; adding controls alone is insufficient.
+- Allow more parameter choices with real effects.
+- Generate genuinely different problems for which different choices can work best. Rotating/reflection variants and cosmetic wall changes do not establish that.
+- Build and test the game prototype first, using editable manual controls. You must be able to run it yourself and assess it before paper redesign proceeds.
+- After your trial and agreement on the final choices, redesign the bats sheet and its scanner/template/data pipeline. Evaluate whether the existing mark classifier still works before deciding that new weights are necessary. The simulation controller and paper-recognition NN are separate systems.
+- Keep offline Rust operation, six independent runners, English collaboration/docs, simple Russian game UI, no attempts/groups/persistence, and user-controlled launch. Do not start the user-facing app automatically.
+
+### What diagnosis has established
+
+The current installed release reproduces the previous default-start calibration, including 37 arrivals on map 0 for M1/O2. That does **not** establish reliable success for all new starts.
+
+A new real-HTTP sweep found a reproducible counterexample: after five shared-start shuffles, map 0 with normal hunger and target 30 gives medians **0, 15, 29, 0, 0, 3, 0, 0, 0** across all nine choices. No available choice reaches the target. Map 2 has the same issue. Across 270 checked runs, no run reaches all 80. This supports your report of a setup with no passing choice; it does not recover your exact last run because current runs are deliberately transient and the server is stopped.
+
+The current model executes a fixed sequence of directions. It cannot observe a wrong turn, remember a junction and change its action during that flight. A richer controller is a real behavior change, not an extra display setting. The new prototype must validate usable success rates and different useful parameter regions on held-out generated problems; physical reachability alone is insufficient.
+
+Evidence and alternatives: [reproducible current-engine diagnosis](../research/revision-4-current-engine-diagnosis.md), [controller and procedural-map research](../research/revision-4-controller-and-procedural-challenges.md).
+
+### ❓ Q29 — What should “passing” mean in the new prototype?
+
+➡️ **Recommended: keep a visible adjustable flock target and the actual median arrival count. Start calibration around 30/80, but require a broad usable region of choices that reaches it reliably across shared starting populations. Keep some weaker choices and harder problems. Do not quietly lower the target to make a failing setup look solved.**
+
+- [ ] **A — Recommended:** a substantial flock reaches the target; retain the median-of-three count. Thirty is a calibration starting point, not a guarantee already achieved by the new model.
+- [ ] **B:** one escaped bat is the main achievement; use that as completion and show the count as additional information.
+- [ ] **C:** aim for nearly all/all bats to escape; accept that this changes difficulty and required calibration substantially.
+
+**Answer / desired success rate or target:**
+
+**Optional diagnosis detail:** in the runs you tried, did no bats escape, did some escape but miss the target, or did they fail to follow the path in the animation? If you remember the shared maze/start/hunger setup, add it here; this is helpful evidence, not a prerequisite for the redesign.
+
+### ❓ Q30 — What should the children's choices teach?
+
+➡️ **Recommended: keep the genetic-learning lesson. Children choose how learning explores and keeps good solutions; a richer bat controller can sense/remember without requiring children to understand neural-network layers. Exact choices will be selected after controller research and calibration.**
+
+- [ ] **A — Recommended:** evolution/learning settings, such as how often/how strongly candidate solutions change, selection pressure and preserving variety. Use simple child-facing names and short explanations.
+- [ ] **B:** a mixture of learning settings and visible bat abilities/behavior, such as sensing or caution, with explicit costs so larger values are not free advantages.
+- [ ] **C:** primarily visible bat abilities/strategies; evolution runs behind the scenes and technical learning settings stay teacher-only.
+
+**Answer / what you want a child to reason about when comparing mazes:**
+
+### ❓ Q31 — How many choices should the first hands-on prototype expose?
+
+➡️ **Recommended: four meaningful team choices with three named levels each, keeping exact numerical values inspectable by the teacher. That gives 81 combinations without requiring children to manage a large settings panel. The prototype remains manual; the paper subset is decided only after your trial.**
+
+- [ ] **A — Recommended:** four choices × three levels; keep the main teacher editor compact.
+- [ ] **B:** up to six choices × three levels, with advanced choices in a disclosure; accept the larger 729-combination search space.
+- [ ] **C:** first explore several expert controls in the teacher prototype, then choose a smaller child-facing subset from measured usefulness and your trial.
+
+**Answer / your preferred upper limit:**
+
+### ❓ Q32 — How should generated problems be shared fairly?
+
+➡️ **Recommended: generate one seeded problem for all six teams, show it before choices are submitted, and use the same evaluation starts for comparisons. You generate the next shared problem when ready. Rotate among genuinely different challenge families, and verify that parameter rankings change across families rather than declaring every random seed educationally useful.**
+
+- [ ] **A — Recommended:** one common visible generated problem at a time; a new-problem button changes it for future runs, preserving old replays.
+- [ ] **B:** each team receives a different generated problem; raw arrival counts across teams are not directly comparable without an agreed normalization.
+- [ ] **C:** each submission is evaluated on a small common set of problems, with an aggregate result; this emphasizes robust solutions and takes longer to explain/run.
+
+**Answer / when you would change the problem:**
+
+### ❓ Q33 — May the original simulation budgets change to support the new controller?
+
+The current 80 bats / 60 generations / 120 movements / three repeats are historical defaults. A reactive controller may need different amounts of search and flight time. More population, more generations or longer sight should not be unrestricted free child advantages if we want meaningful tradeoffs.
+
+➡️ **Recommended: let engineering retune the global budgets after measuring the new controller on this Mac, keep compute allowance comparable between team choices, and initially target roughly one second of calculation per team during six-team operation. Retain three shared repeats unless measurement gives a reason to propose otherwise. This is a prototype performance target to test, not a benchmark already achieved.**
+
+- [ ] **A — Recommended:** permit measured budget changes under a shared cost/latency allowance; prioritize useful learning and quick classroom operation.
+- [ ] **B:** preserve all original numerical budgets strictly; the controller and generator must fit them.
+- [ ] **C:** allow several seconds per team (roughly 3–5 seconds) if the richer model and generated problems benefit; keep choices comparable in cost.
+
+**Answer / acceptable wait for a six-team calculation:**
+
+### What follows
+
+These are the current independent decisions. Detailed controller type, sensory information, memory, collision/recovery rules, exact hyperparameters and how to teach their inheritance depend on the answers. They will be resolved before application implementation. Research and reproducible diagnosis can continue now.
+
+After design agreement: publish the prototype specification/task graph, implement with TDD at the already-approved boundaries, test parameter effects on held-out maps/starts, independently review, and provide a launchable trial plus a short Markdown trial checklist. **Your actual trial comes before freezing new paper fields, changing the printed sheets or changing the scanner/model.** Trial notes are manual; this does not add attempt/history persistence to the app.
+
+The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “Do not act on it until the user confirms you have reached a shared understanding.” The missing controller/product choices are why implementation waits for answers here. Your instruction to proceed authorizes the ongoing diagnosis/research; it does not answer blank design choices.

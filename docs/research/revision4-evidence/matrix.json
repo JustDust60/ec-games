@@ -1,0 +1,6976 @@
+{
+  "initial": {
+    "course": {
+      "food": [
+        {
+          "position": [
+            28,
+            12
+          ],
+          "radius": 3
+        },
+        {
+          "position": [
+            30,
+            40
+          ],
+          "radius": 4
+        },
+        {
+          "position": [
+            70,
+            40
+          ],
+          "radius": 4
+        }
+      ],
+      "height": 80,
+      "hunger": {
+        "enabled": true,
+        "food_relief": 15,
+        "initial": 20,
+        "limit": 120,
+        "move_cost": 1,
+        "rune_cost": 3
+      },
+      "runes": [
+        [
+          24,
+          28,
+          12,
+          24
+        ],
+        [
+          44,
+          28,
+          12,
+          24
+        ],
+        [
+          64,
+          28,
+          12,
+          24
+        ]
+      ],
+      "start": [
+        10,
+        40
+      ],
+      "target": [
+        88,
+        40
+      ],
+      "target_arrivals": 30,
+      "target_radius": 5,
+      "walls": [
+        [
+          19,
+          0,
+          2,
+          7
+        ],
+        [
+          19,
+          17,
+          2,
+          9
+        ],
+        [
+          0,
+          25,
+          3,
+          2
+        ],
+        [
+          17,
+          25,
+          3,
+          2
+        ],
+        [
+          39,
+          0,
+          2,
+          7
+        ],
+        [
+          39,
+          17,
+          2,
+          9
+        ],
+        [
+          20,
+          25,
+          20,
+          2
+        ],
+        [
+          59,
+          0,
+          2,
+          7
+        ],
+        [
+          59,
+          17,
+          2,
+          9
+        ],
+        [
+          40,
+          25,
+          20,
+          2
+        ],
+        [
+          79,
+          0,
+          2,
+          7
+        ],
+        [
+          79,
+          17,
+          2,
+          9
+        ],
+        [
+          60,
+          25,
+          20,
+          2
+        ],
+        [
+          80,
+          25,
+          3,
+          2
+        ],
+        [
+          97,
+          25,
+          3,
+          2
+        ],
+        [
+          19,
+          26,
+          2,
+          3
+        ],
+        [
+          19,
+          39,
+          2,
+          15
+        ],
+        [
+          0,
+          53,
+          3,
+          2
+        ],
+        [
+          17,
+          53,
+          3,
+          2
+        ],
+        [
+          39,
+          26,
+          2,
+          15
+        ],
+        [
+          39,
+          51,
+          2,
+          3
+        ],
+        [
+          20,
+          53,
+          20,
+          2
+        ],
+        [
+          59,
+          26,
+          2,
+          3
+        ],
+        [
+          59,
+          39,
+          2,
+          15
+        ],
+        [
+          40,
+          53,
+          3,
+          2
+        ],
+        [
+          57,
+          53,
+          3,
+          2
+        ],
+        [
+          79,
+          26,
+          2,
+          15
+        ],
+        [
+          79,
+          51,
+          2,
+          3
+        ],
+        [
+          60,
+          53,
+          3,
+          2
+        ],
+        [
+          77,
+          53,
+          3,
+          2
+        ],
+        [
+          80,
+          53,
+          20,
+          2
+        ],
+        [
+          19,
+          54,
+          2,
+          9
+        ],
+        [
+          19,
+          73,
+          2,
+          7
+        ],
+        [
+          39,
+          54,
+          2,
+          26
+        ],
+        [
+          59,
+          54,
+          2,
+          26
+        ],
+        [
+          79,
+          54,
+          2,
+          9
+        ],
+        [
+          79,
+          73,
+          2,
+          7
+        ]
+      ],
+      "width": 100
+    },
+    "hunger": "normal",
+    "maze_seed": 0,
+    "seeds": [
+      314159,
+      271828,
+      161803
+    ],
+    "target": 30
+  },
+  "results": [
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        5,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 60.112792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        35,
+        45,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 70.191292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        46
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.754041,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.369792000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        1,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.768167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        0,
+        10,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.556,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.311375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.405125000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.834708,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        3,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.874792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 39,
+      "arrivals": [
+        35,
+        39,
+        47
+      ],
+      "reached_target": true,
+      "elapsed_ms": 70.74641600000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 49,
+      "arrivals": [
+        31,
+        50,
+        49
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.483041,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.258958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.262249999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.746375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.697792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.97625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.411834,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        3
+      ],
+      "reached_target": false,
+      "elapsed_ms": 64.64766700000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        35,
+        45,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 68.754542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        46
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.16345799999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.856584,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 1,
+      "arrivals": [
+        0,
+        1,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.582625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        0,
+        10,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.103458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.862458000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.980042,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.02925,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.578250000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 39,
+      "arrivals": [
+        35,
+        39,
+        47
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.765375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 49,
+      "arrivals": [
+        31,
+        50,
+        49
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.99050000000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.117166000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.579125,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.594833,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.882791999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.658083000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.644916,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.628457999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        35,
+        45,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 68.491667,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        46
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.826042,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.677,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        1,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.890917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        0,
+        10,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.195166,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.360625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.143375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.00675,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        3,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.806875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 39,
+      "arrivals": [
+        35,
+        39,
+        47
+      ],
+      "reached_target": true,
+      "elapsed_ms": 70.42245799999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 49,
+      "arrivals": [
+        31,
+        50,
+        49
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.42299999999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.890917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.430667,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.813624999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.409834000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.340917000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.148542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.030875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 33,
+      "arrivals": [
+        34,
+        30,
+        33
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.816666,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 31,
+      "arrivals": [
+        0,
+        31,
+        40
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.29866600000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.893458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.717915999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.025709,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.908083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.571958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.856333,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        2,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.189917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 35,
+      "arrivals": [
+        42,
+        35,
+        31
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.946417,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 34,
+      "arrivals": [
+        39,
+        32,
+        34
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.960916,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 41.785999999999994,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.031083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.948875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.759541999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.191250000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.394291,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.177584,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 30,
+      "arrivals": [
+        0,
+        30,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.701958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 31,
+      "arrivals": [
+        0,
+        31,
+        42
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.381833,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.923666,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.658417,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.695750000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.628583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.392624999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.396167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.312416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 35,
+      "arrivals": [
+        42,
+        35,
+        31
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.78937499999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 34,
+      "arrivals": [
+        39,
+        32,
+        34
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.353542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 41.006541,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.224166999999994,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 81.126084,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 42.446875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 38.331042000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.327583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.80416699999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 33,
+      "arrivals": [
+        34,
+        0,
+        33
+      ],
+      "reached_target": true,
+      "elapsed_ms": 68.823292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 31,
+      "arrivals": [
+        0,
+        31,
+        40
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.114459,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.069,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        1,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.428459,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.523792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.895792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.882875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.933417000000006,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.475,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 35,
+      "arrivals": [
+        42,
+        35,
+        31
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.18054099999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 34,
+      "arrivals": [
+        39,
+        32,
+        34
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.726334,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.677708,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.14275,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.37925,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.01575,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.131875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.889625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.520583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 15,
+      "arrivals": [
+        40,
+        15,
+        3
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.20474999999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 29,
+      "arrivals": [
+        43,
+        24,
+        29
+      ],
+      "reached_target": false,
+      "elapsed_ms": 71.50445900000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.315292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.701958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 3,
+      "arrivals": [
+        3,
+        4,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 48.368083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.61725,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.988375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.648959000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.23775,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        47,
+        32,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.5175,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 33,
+      "arrivals": [
+        33,
+        22,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.727583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 41.245999999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.796875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.078292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.593584,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.319875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.573083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.952875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 15,
+      "arrivals": [
+        42,
+        15,
+        3
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.172334,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 29,
+      "arrivals": [
+        40,
+        24,
+        29
+      ],
+      "reached_target": false,
+      "elapsed_ms": 69.305,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 39.58325,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.11725,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        1,
+        4,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.8145,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.382917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.355625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.600792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 64.812917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        47,
+        28,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 70.91425,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 33,
+      "arrivals": [
+        33,
+        22,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.79083299999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 42.53875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 48.574916,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.337125,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.094958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.694625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.497082999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.924166,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 11,
+      "arrivals": [
+        40,
+        11,
+        3
+      ],
+      "reached_target": false,
+      "elapsed_ms": 68.02158299999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 30,
+      "arrivals": [
+        43,
+        30,
+        29
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.33604100000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.19575,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        3,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.448209000000006,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        1,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.695541,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.377667,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.971625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.407166999999994,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.698583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        47,
+        32,
+        37
+      ],
+      "reached_target": true,
+      "elapsed_ms": 68.858041,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 33,
+      "arrivals": [
+        33,
+        22,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.06491700000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.920125,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.380540999999994,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.8135,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.410416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.715042000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.308,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 2,
+      "arrivals": [
+        2,
+        4,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 59.688334000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 42,
+      "arrivals": [
+        38,
+        45,
+        42
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.62475,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 35,
+      "arrivals": [
+        43,
+        34,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.55525,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.177541999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.032541,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.761583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.597917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.269083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.256499999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        13,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 59.554875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 38,
+      "arrivals": [
+        29,
+        46,
+        38
+      ],
+      "reached_target": true,
+      "elapsed_ms": 66.953583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        40,
+        49,
+        28
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.68579199999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 38.169292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 55.583625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        1,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 48.007,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.185875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.272375000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.587375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 4,
+      "arrivals": [
+        4,
+        4,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.891584,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 42,
+      "arrivals": [
+        31,
+        45,
+        42
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.01875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 35,
+      "arrivals": [
+        36,
+        34,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 66.492917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.1385,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.804458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.19120899999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.221084000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.227167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.29825,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        13,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 60.166,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 38,
+      "arrivals": [
+        29,
+        46,
+        38
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.105708,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        40,
+        49,
+        28
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.418458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.28725,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.711875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        1,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.562458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.960209,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.445416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.432666000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        8,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.39875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 42,
+      "arrivals": [
+        38,
+        42,
+        42
+      ],
+      "reached_target": true,
+      "elapsed_ms": 71.586417,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 35,
+      "arrivals": [
+        43,
+        34,
+        35
+      ],
+      "reached_target": true,
+      "elapsed_ms": 64.18775000000001,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 39.191416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 43.539167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 2,
+      "arrivals": [
+        3,
+        2,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.977542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.226708,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.408708999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.1775,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 2,
+      "arrivals": [
+        2,
+        0,
+        46
+      ],
+      "reached_target": false,
+      "elapsed_ms": 56.089667000000006,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 41,
+      "arrivals": [
+        41,
+        46,
+        0
+      ],
+      "reached_target": true,
+      "elapsed_ms": 65.378125,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        40,
+        49,
+        38
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.1895,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.396083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.763833000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        0,
+        7
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.364792,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.833999999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.0335,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.259,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 62.701875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 36,
+      "arrivals": [
+        49,
+        3,
+        36
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.1605,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 51,
+      "arrivals": [
+        40,
+        52,
+        51
+      ],
+      "reached_target": true,
+      "elapsed_ms": 63.131333,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.382416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.683833,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 3,
+      "arrivals": [
+        3,
+        4,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.662167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.401917,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.304500000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.041833000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 5,
+      "arrivals": [
+        5,
+        13,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.855458000000006,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        52,
+        37,
+        0
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.518541,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        50,
+        40,
+        40
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.4295,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.847708000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 47.230083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        1,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.631083,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.912667000000006,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.862167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 34.775583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.344458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 36,
+      "arrivals": [
+        49,
+        3,
+        36
+      ],
+      "reached_target": true,
+      "elapsed_ms": 69.063625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 51,
+      "arrivals": [
+        40,
+        52,
+        51
+      ],
+      "reached_target": true,
+      "elapsed_ms": 61.884125,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 39.754208,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.479541999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 3,
+      "arrivals": [
+        3,
+        4,
+        1
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.651542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.6625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.175667000000004,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.408875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 5,
+      "arrivals": [
+        5,
+        13,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.74458299999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 37,
+      "arrivals": [
+        52,
+        37,
+        0
+      ],
+      "reached_target": true,
+      "elapsed_ms": 66.912167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        50,
+        40,
+        40
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.819458,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.94,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 44.942333,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        1,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.455833,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.276292000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.203417,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.770542,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 61.604292,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 43,
+      "arrivals": [
+        49,
+        3,
+        43
+      ],
+      "reached_target": true,
+      "elapsed_ms": 68.183834,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 44,
+      "arrivals": [
+        40,
+        52,
+        44
+      ],
+      "reached_target": true,
+      "elapsed_ms": 62.741375000000005,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 40.024249999999995,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.008958,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 4,
+      "arrivals": [
+        3,
+        4,
+        4
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.538167,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 37.004625,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.295209,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.165875,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 1,
+      "median": 1,
+      "arrivals": [
+        5,
+        1,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 63.0305,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 2,
+      "median": 43,
+      "arrivals": [
+        52,
+        37,
+        43
+      ],
+      "reached_target": true,
+      "elapsed_ms": 66.27666599999999,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 1,
+      "selection": 3,
+      "median": 40,
+      "arrivals": [
+        50,
+        40,
+        40
+      ],
+      "reached_target": true,
+      "elapsed_ms": 67.068416,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 39.731583,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        2,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 45.805749999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 2,
+      "selection": 3,
+      "median": 1,
+      "arrivals": [
+        1,
+        1,
+        2
+      ],
+      "reached_target": false,
+      "elapsed_ms": 46.174459,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 1,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.723290999999996,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 2,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 36.691375,
+      "engine_version": "db2-maze-v3"
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "hunger": "normal",
+      "target": 30,
+      "mutation": 3,
+      "selection": 3,
+      "median": 0,
+      "arrivals": [
+        0,
+        0,
+        0
+      ],
+      "reached_target": false,
+      "elapsed_ms": 35.373625,
+      "engine_version": "db2-maze-v3"
+    }
+  ],
+  "groups": [
+    {
+      "start_ordinal": 0,
+      "maze": 0,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        37,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 1,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        39,
+        49,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 49,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 2,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        37,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 3,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        39,
+        49,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 49,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 4,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        37,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 0,
+      "maze": 5,
+      "seeds": [
+        314159,
+        271828,
+        161803
+      ],
+      "medians": [
+        0,
+        39,
+        49,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 49,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 0,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        33,
+        31,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 33,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 1,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        35,
+        34,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 35,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 2,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        30,
+        31,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 31,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 3,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        35,
+        34,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 35,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 4,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        33,
+        31,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 33,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 4,
+      "maze": 5,
+      "seeds": [
+        3538697622,
+        166506669,
+        1994532477
+      ],
+      "medians": [
+        0,
+        35,
+        34,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 35,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 0,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        15,
+        29,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "best": 29,
+      "any_arrival": true,
+      "target30": false,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 1,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        37,
+        33,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 2,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        15,
+        29,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 29,
+      "any_arrival": true,
+      "target30": false,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 3,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        37,
+        33,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 4,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        11,
+        30,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 30,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 5,
+      "maze": 5,
+      "seeds": [
+        386300352,
+        1287833218,
+        598781722
+      ],
+      "medians": [
+        0,
+        37,
+        33,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 37,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 0,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        2,
+        42,
+        35,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 42,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 1,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        0,
+        38,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "best": 40,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 2,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        4,
+        42,
+        35,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 42,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 3,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        0,
+        38,
+        40,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "best": 40,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 4,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        0,
+        42,
+        35,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "best": 42,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 6,
+      "maze": 5,
+      "seeds": [
+        3759214122,
+        541255700,
+        2345134104
+      ],
+      "medians": [
+        2,
+        41,
+        40,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 41,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 0,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        0,
+        36,
+        51,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "best": 51,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 1,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        5,
+        37,
+        40,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 40,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 2,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        0,
+        36,
+        51,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "best": 51,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 3,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        5,
+        37,
+        40,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 40,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 4,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        0,
+        43,
+        44,
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "best": 44,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    },
+    {
+      "start_ordinal": 7,
+      "maze": 5,
+      "seeds": [
+        3413806701,
+        844150108,
+        2796331981
+      ],
+      "medians": [
+        1,
+        43,
+        40,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "best": 43,
+      "any_arrival": true,
+      "target30": true,
+      "all80": false
+    }
+  ],
+  "summary": {
+    "groups": 30,
+    "runs": 270,
+    "groups_no_arrival": 0,
+    "groups_below30": 2,
+    "groups_below80": 30,
+    "median_range": [
+      0,
+      51
+    ]
+  }
+}

@@ -1,31 +1,31 @@
-# Revision 3 checkpoint — complete
+# Revision 4 checkpoint — discovery awaiting answers
 
-The user-approved software revision is complete on `integration/classroom-revision-3`. Final app merge: `8ed507e`; acceptance evidence: `cfd0d08`. Specifications and implementation issues #13–#17 are closed. This is a completed handoff, not an active or paused implementation.
+Latest user request: the new castles are liked, but no available parameter choice passes in their trial. They request a more capable model/controller, additional meaningful hyperparameters and genuinely procedural problems with different useful choices. Build/test a game prototype first, then let the user run it; redesign paper and adapt recognition only after that trial. “Proceed” continues this work; unanswered Round 4 choices remain unanswered.
 
-## Delivered and verified
+## Repository and current work
 
-Six calibrated branching castles have real side dead ends, safe/risky routes and optional **Голод**/food rules. The initial setup is normal hunger and target 30; the teacher can disable hunger or set target 1–80. Original paper choices and 80/60/120/three-repeat budgets remain unchanged. Classic light/card/manual demos expose all 13 patterns and one motion-loop control. The bats teaching course is fixed/simple/genuine, independent of team settings. Equal-pane reset, unbounded/endless Life, editable scan confirmation and removal of attempts/groups/persistence remain intact.
+- Current branch: `discovery/bats-revision-4`, based on completed revision 3 (`6bd0e9f`). Only discovery/instructions/research and a diagnostic reproduction/evidence changed. No application implementation, paper edit or model-weight change.
+- [Round 4 questions](discovery/questions.md#round-4), Q29–Q33, await answers in Markdown: success criterion, learning versus ability choices, prototype control count, fair sharing of generated problems, and numerical/latency budget flexibility. Blank answers are not approval.
+- Later frontier: controller type, sensors/memory, collision recovery, exact parameter effects/levels and truthful inheritance-demo changes. These depend on the first answers. Do not silently choose a recurrent NN, NEAT, new budgets or new printed fields.
+- [Controller/procedural research](research/revision-4-controller-and-procedural-challenges.md) records primary sources, alternatives and proposed validation, not measured new-model performance.
+- [Current-engine diagnosis](research/revision-4-current-engine-diagnosis.md) and [retained evidence](research/revision4-evidence/) establish the current failure. Existing approved public HTTP/browser/model-CLI boundaries carry forward.
 
-- 45 Rust HTTP/startup/native-scanner cases pass; clippy/format/build pass.
-- All 35 browser cases pass together on the final release in 53.0 seconds.
-- Calibration covers 432 runs / 1,296 repeat evolutions; median calculation 42.73 ms.
-- Final offline six-run/upload rehearsal passes: score 37 each at target 30, concurrent calculations 72.90–82.27 ms, emulated preview 197 ms, actual local model available, no external app requests or browser errors.
-- Independent review and follow-up found no remaining required corrections. All fixes used one implementer; a separate merger integrated each branch.
-- Guide screenshots were refreshed and visually inspected. See [acceptance](validation/revision3-integration.md), [runtime calibration](validation/revision3-runtime.md), [review](validation/revision3-review.md), [follow-up](validation/revision3-review-followup.md), and [teacher guide](user-guide.md).
+## What is actually reproduced
 
-## Repository and processes
+Five shared-start shuffles produce seeds `[386300352,1287833218,598781722]`. Normal hunger, map 0, target 30: all nine M/O medians are `[0,15,29,0,0,3,0,0,0]`; no choice reaches target. The same problem occurs on map 2. Hunger off still misses target (best 28); default starts or map 1 restore a winner (37). Across 270 checked runs/30 map-start groups, 2 groups have no target-reaching setting. No all-zero menu was found, and no median of 80 was found. Do not conflate these meanings of “pass” or claim to have recovered the user's exact transient last run.
 
-The only remaining worktree is `/Users/melikhov/Repos/ec-games`. All four revision-3 implementation worktrees were checked clean and fully merged before normal removal; their branches/commits remain. No force removal, branch deletion, reset, push or merge into another branch was performed.
+The current engine has fixed 120-direction plans and no reactive bat neural network. The rarest mutation wins every tested map/start group; medium mutation peaks at 4 and frequent mutation scores zero. The map button cycles six fixed variants. The redesign must demonstrate usable success regions and stable parameter-ranking changes on held-out generated maps/starts, beyond physical reachability or larger networks alone.
 
-The app and owned temporary servers/browser processes are stopped. Do not start the user-facing app unless requested. The user launches it with:
+Reproduction, against the existing revision-3 build:
 
 ```sh
-cd /Users/melikhov/Repos/ec-games
-./scripts/run.sh
+python3 docs/research/revision4-evidence/reproduce-menu-failure.py
 ```
 
-Teacher: `http://127.0.0.1:3000/`; wall: `/wall`; capture: `/capture`. The existing private Tailscale Serve proxy was verified unchanged: `https://macos.tail5ba253.ts.net` → `http://127.0.0.1:3000`. No Funnel was enabled. Existing state files and printed source forms were not deleted or rewritten.
+It starts/stops an owned ephemeral loopback server and exits 1 for the expected baseline failure. It was run successfully as a diagnostic; no production fix is claimed.
 
-## Remaining physical rehearsal
+## Next steps and process ownership
 
-Original issues #1/#6 stay open for real printed photographs, actual phone camera/HEIC and network transfer, and classroom projector readability. Synthetic fixtures and desktop browser emulation do not establish those results. Preserve a held-out real-photo subset when examples arrive. No further required software work remains in revision 3.
+Finish grilling in Markdown before publishing an implementation spec/task graph. Once shared understanding is confirmed, follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
+
+All investigation servers are stopped. The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. One root worktree remains; revision-3 implementation branches/commits are preserved. No new implementation GitHub issue was published before agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
