@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-food-pilot1";
+pub(crate) const VERSION: &str = "db2-reactive-v5-capacity-pilot1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -55,7 +55,7 @@ impl Default for SearchConfig {
 impl SearchConfig {
     pub fn valid(self) -> bool {
         self.start_spread <= 4
-            && (16..=192).contains(&self.generations)
+            && (16..=256).contains(&self.generations)
             && (96..=384).contains(&self.horizon)
             && self
                 .mutation_floor

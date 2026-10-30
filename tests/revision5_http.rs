@@ -924,3 +924,54 @@ async fn regular_foraging_places_route_food_and_offroute_rewards_without_replaci
         "development profile must not certify classroom maps"
     );
 }
+
+#[tokio::test]
+async fn an_experimental_256_generation_search_keeps_the_ordinary_128_generation_default() {
+    let app = router(AppState::memory());
+    let request = |generations| {
+        Request::builder().method("POST").uri("/api/bats/experiment")
+            .header("content-type", "application/json")
+            .body(Body::from(json!({"controller":"recurrent","generator":"regular_foraging",
+                "family":"corridors","seed":100,"recipe":{"mutation":1,"selection":2,"echo":3,"pace":2},
+                "search":{"generations":generations,"horizon":192},"replay":false}).to_string())).unwrap()
+    };
+    let response = app.clone().oneshot(request(256)).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let result: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(result["result"]["budgets"]["generations"], 256);
+    let progress = result["result"]["progress"].as_array().unwrap();
+    assert_eq!(progress.len(), 256 * 3);
+    for repeat in 0..3 {
+        let actual = progress
+            .iter()
+            .filter(|p| p["repeat"] == repeat)
+            .map(|p| p["generation"].as_u64().unwrap())
+            .collect::<Vec<_>>();
+        assert_eq!(actual, (1..=256).collect::<Vec<_>>());
+    }
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .uri("/api/bats/benchmarks")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let ordinary: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 16 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(ordinary["budgets"]["generations"], 128);
+    let response = app.oneshot(request(257)).await.unwrap();
+    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+}
