@@ -1,10 +1,10 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The reviewed provisional build is available for the [limited-sheet scanner trial](trials/scanner-revision5.md) and [three quick bats runs](trials/bats-revision5-2.md). Bats defaults and score bands work on their checked profiles, but its robust cross-family balance test still fails; the final balance revision remains in progress. The previous server stays in place until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The selected classroom build is ready for the [three quick bats runs](trials/bats-revision5-2.md) and [limited-sheet scanner trial](trials/scanner-revision5.md). Bats have certified passing setups and initial score examples on their checked profiles. Q46 A parks stricter ranking research; its failed studies stay recorded. Fresh physical scanner readiness remains provisional. The previous server stays in place until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 
-The reviewed provisional build is staged separately. To test it, stop the old server with **Control-C in its own Terminal**, then run:
+The selected classroom build is staged separately. To launch it, stop the old server with **Control-C in its own Terminal**, then run:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
@@ -13,7 +13,7 @@ cd /Users/melikhov/Repos/ec-games
 
 After switching releases, reload every open teacher, wall and phone tab to load the revised interface. On the Mac, use **Command-R**.
 
-This path currently identifies the retained second-freeze build (`11c0073`, G128, game fingerprint `d77410dc…`). Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Ongoing bats experiments do not change this package. A later bats build will use a different directory and a new source-bound trial.
+This path currently identifies the retained second-freeze build (`11c0073`, G128, game fingerprint `d77410dc…`). Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Further controller tuning is parked; archived experiments do not change this package. Any future changed engine needs a different release directory and new source-bound evidence.
 
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 
@@ -31,7 +31,7 @@ The private phone URL needs Tailscale connected on both devices, the Mac awake, 
 
 To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-The working source checkout currently contains unselected experiments and certificates from an earlier fingerprint. Use the retained staged package above for the provisional trial. Source rebuilds are a development procedure until a new candidate has fresh qualification:
+The selected source checkout matches this package's application code and certificates. Use the staged command above for the complete reviewed installation. Source rebuilds replace the checkout's separate installed files:
 
 ```sh
 ./scripts/build.sh
@@ -76,7 +76,7 @@ The clean wall is for viewing. Inputs, uploads, settings, and playback controls 
 Use whole portrait A4 sheets at **100% / Actual Size**, one sheet per page:
 
 - **Life:** the original DB-2 sheet; mark one team and 1–12 cells in the 8×8 grid.
-- **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. The revised candidate recognizes this exact four-choice layout; the previous installed release still requires manual entry.
+- **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. The selected classroom package recognizes this exact four-choice layout; the older checkout installation still requires manual entry.
 - **Legacy bats sheet:** camera-preview support remains available for the old two-choice layout. It cannot encode Эхо or Темп. The old printed mutation percentages describe the previous game model; review choices against the current controls.
 
 Fill the chosen squares clearly with black or dark-blue pen/marker. Leave other squares empty. Faint pencil, ticks, crosses and erased marks are not the supported first-release protocol.
@@ -96,7 +96,7 @@ Keep the whole page, four corner targets, and QR visible. The player reference i
 5. Wait for the success message. If no team was confidently read, choose it on the Mac.
 6. Use **Следующий бланк** for another sheet.
 
-Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The revised reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically. Fresh real-phone/night/daylight validation follows [the limited-sheet checklist](trials/scanner-revision5.md); synthetic checks and the development photograph do not establish that readiness.
+Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The selected reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically. Fresh real-phone/night/daylight validation follows [the limited-sheet checklist](trials/scanner-revision5.md); synthetic checks and the development photograph do not establish that readiness.
 
 To import an image already on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow.
 
@@ -270,4 +270,4 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 5. Keep the Mac awake, the server terminal open, and manual score notes ready.
 6. Start a fresh server if you want empty slots, then open the desired game/demo.
 
-Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. The [revision 4 integration report](validation/revision4-integration.md) is historical. Revision 5 results will be documented separately; physical rehearsal remains necessary with fresh real examples. Reserve distinct sheets/photos for validation rather than tuning on every spare copy.
+Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. The [classroom handoff report](validation/classroom-revision5-handoff.md) records revision 5 software/performance evidence. The revision 4 reports are historical; physical rehearsal remains necessary with fresh real examples. Reserve distinct sheets/photos for validation rather than tuning on every spare copy.

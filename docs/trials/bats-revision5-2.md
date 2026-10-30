@@ -1,6 +1,6 @@
-# Retained second-freeze bats trial
+# Classroom bats: three quick score examples
 
-This is a short trial of the reviewed provisional build, not acceptance of the unfinished balance revision. Its six initial maps have checked passing defaults and three score bands. Its independent cross-family ranking test failed; that separate engineering work continues. These examples belong only to the retained second-freeze package and must not be copied into a later build's trial.
+This is the selected classroom build under answered Q46 A. Its six initial maps have checked passing defaults and three score bands; every offered map/audited start triplet retains three verified passing recipes. Its stricter cross-family ranking test failed and is now parked research, not a classroom release blocker. These examples belong only to this exact second-freeze package and must not be copied into a later engine's trial.
 
 This is teacher-only material. Children still choose four settings on paper and do not see solutions. Practice runs are unlimited; you choose and record scored runs manually.
 
@@ -43,4 +43,4 @@ The [scanner trial](scanner-revision5.md) can run independently using the same p
 
 **Any acceptance statement and its scope:**
 
-Blank fields do not mean acceptance. This trial cannot verify a future changed engine or fresh phone/daylight recognition. The retained global ranking failure stays visible regardless of these three passing examples. Stop the server yourself with Control-C when finished.
+Blank fields do not mean acceptance. This trial cannot verify a future changed engine or fresh phone/daylight recognition. The retained global ranking failure stays visible regardless of these three passing examples; Q46 A changes its release role, not its result. Stop the server yourself with Control-C when finished.
