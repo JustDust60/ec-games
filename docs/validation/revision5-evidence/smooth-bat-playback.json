@@ -1,0 +1,51 @@
+{
+  "reproduction": {
+    "playback_duration_ms": 6000,
+    "displayed_generations": [
+      1,
+      32,
+      64,
+      96,
+      128
+    ],
+    "milliseconds_per_flight": 1200,
+    "rendered_samples": 1703,
+    "intermediate_positions": 0
+  },
+  "rendering_only_probe": {
+    "milliseconds_per_flight": 1200,
+    "rendered_samples": 1667,
+    "intermediate_positions": 1092
+  },
+  "fixed": {
+    "playback_duration_ms": 40000,
+    "displayed_generations": [
+      1,
+      32,
+      64,
+      96,
+      128
+    ],
+    "milliseconds_per_flight": 8000,
+    "rendered_samples": 1840,
+    "intermediate_positions": 1440,
+    "off_recorded_route_positions": 0,
+    "six_pane_callback_median_ms": 16.7,
+    "six_pane_callback_p95_ms": 16.7,
+    "teacher_wall_pause_tolerance_cells": 0.0001
+  },
+  "checks": {
+    "focused_browser_cases": 2,
+    "existing_relevant_browser_cases": 12,
+    "public_revision2_http_cases": 6,
+    "strict_clippy": true,
+    "rust_format": true,
+    "typescript_and_production_build": true
+  },
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "pool_sha256": "e6510a112fd9b28b180363381852f381b40a8be900b7874bbac7be85f472b7b0",
+  "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "implementation_commit": "09df89c",
+  "handoff_commit": "c080e70d9194319859dc65dd8f2413abd01ba8ac",
+  "physical_observation_verified": false
+}
