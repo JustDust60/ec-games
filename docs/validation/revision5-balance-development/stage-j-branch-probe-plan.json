@@ -31,7 +31,8 @@
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
         "course.hunger.limit": 180,
-        "course.qualification.generator_profile": "passage_runes"
+        "course.qualification.generator_profile": "passage_runes",
+        "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1"
       }
     },
     {
@@ -48,7 +49,8 @@
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
         "course.hunger.limit": 180,
-        "course.qualification.generator_profile": "balanced_castle"
+        "course.qualification.generator_profile": "balanced_castle",
+        "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1"
       }
     }
   ],
@@ -95,5 +97,11 @@
     "maximum_concurrency": 2,
     "actual_calculations": 12
   },
-  "outcomes_verified": false
+  "outcomes_verified": false,
+  "candidate": {
+    "source_commit": "8f5f6faac87c4ba0f8092595a9dfb9d499f59a3c",
+    "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1",
+    "binary_sha256": "309db236f209d5a3fa52f7b68606f5d865c6af336a9a0280dfb6ea62925ed0a2",
+    "version": "db2-reactive-v5-balance-pilot4"
+  }
 }

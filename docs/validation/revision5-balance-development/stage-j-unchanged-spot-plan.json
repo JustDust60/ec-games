@@ -1,0 +1,132 @@
+{
+  "phase": "development",
+  "purpose": "Literalunchanged-familycrosschecks includingfailures; no source-relabeling or certificateclaim",
+  "candidate": {
+    "source_commit": "8f5f6faac87c4ba0f8092595a9dfb9d499f59a3c",
+    "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1",
+    "binary_sha256": "309db236f209d5a3fa52f7b68606f5d865c6af336a9a0280dfb6ea62925ed0a2",
+    "version": "db2-reactive-v5-balance-pilot4"
+  },
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "expected_repeats": [
+        80,
+        73,
+        71
+      ]
+    },
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "recipe": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "expected_repeats": [
+        54,
+        64,
+        72
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "starts": [
+        100000007,
+        100000037,
+        100000039
+      ],
+      "expected_repeats": [
+        77,
+        78,
+        72
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "expected_repeats": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "expected_repeats": [
+        59,
+        76,
+        56
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "recipe": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "expected_repeats": [
+        50,
+        21,
+        14
+      ]
+    }
+  ]
+}

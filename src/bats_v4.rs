@@ -11,10 +11,10 @@ use std::{
 pub(crate) const SEEDS: [u64; 3] = [314159, 271828, 161803];
 pub(crate) const DEMO_SEEDS: [u64; 3] = [42424242, 42424243, 42424244];
 pub(crate) const POPULATION: usize = 80;
-pub(crate) const GENERATIONS: usize = 64;
+pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot4";
+pub(crate) const VERSION: &str = "db2-reactive-v5-2";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -25,7 +25,7 @@ pub(crate) enum GeneratorProfile {
     DeepCastle,
     BalancedCastle,
 }
-pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::Classic;
+pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::BalancedCastle;
 impl Default for GeneratorProfile {
     fn default() -> Self {
         SELECTED_GENERATOR
