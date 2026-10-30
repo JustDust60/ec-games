@@ -113,13 +113,16 @@ def main():
         for recipe in ((1, 1, 2, 1), (1, 2, 3, 2)):
             case = {'family': identity[0], 'seed': identity[1], 'recipe': list(recipe), 'arms': {}}
             for arm in PROFILES:
-                rr = sorted([r for r in rows if (r['family'], r['map_seed']) == identity and tuple(r['recipe'][f] for f in FIELDS) == recipe], key=lambda r: r['starts'])
+                rr = sorted([r for r in rows if r['arm'] == arm and (r['family'], r['map_seed']) == identity and tuple(r['recipe'][f] for f in FIELDS) == recipe], key=lambda r: r['starts'])
+                assert len(rr) == 3
                 case['arms'][arm] = {'medians': [r['result']['median_arrivals'] for r in rr], 'raw_repeats': [[v['arrivals'] for v in r['result']['repeats']] for r in rr]}
             cases.append(case)
     analysis = {'phase': 'development', 'scope': 'Fixed two-recipe factorial only; no full-menu near-best, grade, final-default or acceptance claim.',
                 'actual_calculations': 144, 'm2_m3_controls': 8, 'literal_standard_historical_matches': standard_matches,
                 'all_prefix96_progress_genotype_and_rng_checks': True, 'prefix_and_final_rng_comparisons': prefix_comparisons,
-                'm2_m3_B_only_entire_result_and_final_genotype_rng_equal': True, 'historical_source_identities_preserved': provenance,
+                'm2_m3_B_only_full_numeric_result_and_final_genotype_rng_equal': True, 'historical_source_identities_preserved': provenance,
+                'case_table_arm_filter_validated': True,
+                'analysis_correction_note': 'Initial uncommitted case-table view pooled all four arms; arm filter corrected before reporting. Aggregate/proof calculations and all raw records were unaffected.',
                 'arms': arms, 'cases': cases, 'outcomes_verified': False}
     (args.main/'analysis.json').write_text(json.dumps(analysis, indent=2)+'\n')
     print(json.dumps({'proofs_pass': True, 'arms': arms}, indent=2))

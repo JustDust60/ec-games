@@ -20,3 +20,11 @@ Actual late-copy origin is `single_parent`, with ONE used parent. Expose drawn-u
 All 144 and all eight controls are retained at max 4 concurrent HTTP calls on owned ephemeral servers, stopped afterward. Work/timing is developmental, not quiet release latency. If promising, full NEW 81-recipe menus across the complete nine-map consumed study cohort and initial-six band development are mandatory before selecting/finalizing a source, followed by a new ACK, fresh certificates and disjoint independent evaluation. No old-operator rows can be relabeled as the changed operator.
 
 The public tracer went RED on unsupported search fields (400), then GREEN with whole-prefix population/RNG equality, final RNG alignment, actual late single-parent ancestry/unmutated-gene checks and genuine early crossover. Nineteen focused HTTP regressions and strict all-target Clippy pass. No registered factorial calculation has run. M2/M3 proof controls are fixed at eight extra calls as declared.
+
+## Retained factorial result
+
+All 144 factorial calls and eight M2/M3 controls complete. All 324 per-repeat prefix/final-RNG comparisons pass, including every 96-generation progress prefix and rolling hashes of all prefix populations/RNG states. All 40 standard historical count/progress/configuration matches pass. B-only M2/M3 full numeric results and final genotype/RNG hashes are identical to standard. All owned servers are stopped.
+
+Standard/A/B/Both pass 20/21/19/21 of 36 fixed recipe/map/start cases. Mean median changes are 0/+2.61/+4.39/+9.56; improved cases 0/14/19/21, worse 0/6/2/0. B-only raises corridor 1232 on 900001 from 57/45/73 to 78/64/76 and on 900004 from 38/53/46 to 76/56/70, but hard forage 900001/1121 regresses 1/50/63 to 0/72/5; Both gives 73/67/65 there. These are not complete-menu near-best results or a default selection. Preserving M2/M3 is a genuine minimal-arm advantage; current initial bands still require actual checks under the regular-food world and any proposed operator.
+
+During derived-table validation, a missing arm filter briefly pooled twelve values per displayed case instead of three. The filter and three-row assertion were corrected before reporting. Aggregate/proof calculations and raw records were unaffected; the analysis artifact records the correction. No simulation arm, threshold or failed case was removed.
