@@ -1,0 +1,476 @@
+{
+  "arms": {
+    "rules32h96": {
+      "runs": 20,
+      "passing": 9,
+      "zero": 11,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 8
+      },
+      "median_calculation_ms": 44.432562499999996,
+      "maximum_calculation_ms": 81.469,
+      "failed_recipe_cases": [
+        {
+          "case_id": "observed_team2_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case_id": "observed_team3_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            78
+          ]
+        }
+      ]
+    },
+    "rules64h192": {
+      "runs": 20,
+      "passing": 11,
+      "zero": 9,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 10
+      },
+      "median_calculation_ms": 87.2564375,
+      "maximum_calculation_ms": 298.65191699999997,
+      "failed_recipe_cases": [
+        {
+          "case_id": "observed_team2_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case_id": "observed_team3_failure",
+          "median": 55,
+          "repeats": [
+            55,
+            0,
+            80
+          ]
+        }
+      ]
+    },
+    "rules128h256": {
+      "runs": 20,
+      "passing": 11,
+      "zero": 9,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 10
+      },
+      "median_calculation_ms": 169.512063,
+      "maximum_calculation_ms": 659.363166,
+      "failed_recipe_cases": [
+        {
+          "case_id": "observed_team2_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case_id": "observed_team3_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            79
+          ]
+        }
+      ]
+    },
+    "recurrent64h192": {
+      "runs": 20,
+      "passing": 13,
+      "zero": 6,
+      "bands": {
+        "passing": 2,
+        "middle": 1,
+        "very_good": 10
+      },
+      "median_calculation_ms": 139.97954199999998,
+      "maximum_calculation_ms": 432.15637499999997,
+      "failed_recipe_cases": [
+        {
+          "case_id": "observed_team2_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "case_id": "observed_team3_failure",
+          "median": 55,
+          "repeats": [
+            75,
+            55,
+            48
+          ]
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "case_id": "observed_team2_failure",
+      "family": "branches",
+      "seed": 2,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "observed_team3_failure",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 55,
+        "rules128h256": 0,
+        "recurrent64h192": 55
+      }
+    },
+    {
+      "case_id": "corridors-100-1111",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 71,
+        "rules128h256": 77,
+        "recurrent64h192": 79
+      }
+    },
+    {
+      "case_id": "corridors-100-2222",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 80,
+        "rules64h192": 80,
+        "rules128h256": 80,
+        "recurrent64h192": 77
+      }
+    },
+    {
+      "case_id": "corridors-100-3333",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 80,
+        "rules64h192": 80,
+        "rules128h256": 80,
+        "recurrent64h192": 76
+      }
+    },
+    {
+      "case_id": "branches-2-1111",
+      "family": "branches",
+      "seed": 2,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 73,
+        "rules64h192": 77,
+        "rules128h256": 65,
+        "recurrent64h192": 34
+      }
+    },
+    {
+      "case_id": "branches-2-2222",
+      "family": "branches",
+      "seed": 2,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "branches-2-3333",
+      "family": "branches",
+      "seed": 2,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "foraging-100-1111",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 1
+      }
+    },
+    {
+      "case_id": "foraging-100-2222",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 77,
+        "rules64h192": 80,
+        "rules128h256": 75,
+        "recurrent64h192": 77
+      }
+    },
+    {
+      "case_id": "foraging-100-3333",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "corridors-107-1111",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "corridors-107-2222",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 75,
+        "rules64h192": 74,
+        "rules128h256": 79,
+        "recurrent64h192": 66
+      }
+    },
+    {
+      "case_id": "corridors-107-3333",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 0
+      }
+    },
+    {
+      "case_id": "branches-5-1111",
+      "family": "branches",
+      "seed": 5,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 60,
+        "rules64h192": 75,
+        "rules128h256": 80,
+        "recurrent64h192": 76
+      }
+    },
+    {
+      "case_id": "branches-5-2222",
+      "family": "branches",
+      "seed": 5,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 76,
+        "rules64h192": 80,
+        "rules128h256": 80,
+        "recurrent64h192": 80
+      }
+    },
+    {
+      "case_id": "branches-5-3333",
+      "family": "branches",
+      "seed": 5,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 0,
+        "recurrent64h192": 80
+      }
+    },
+    {
+      "case_id": "foraging-103-1111",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "medians": {
+        "rules32h96": 0,
+        "rules64h192": 0,
+        "rules128h256": 60,
+        "recurrent64h192": 38
+      }
+    },
+    {
+      "case_id": "foraging-103-2222",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 2,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "medians": {
+        "rules32h96": 76,
+        "rules64h192": 76,
+        "rules128h256": 76,
+        "recurrent64h192": 78
+      }
+    },
+    {
+      "case_id": "foraging-103-3333",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 3,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "medians": {
+        "rules32h96": 80,
+        "rules64h192": 80,
+        "rules128h256": 80,
+        "recurrent64h192": 80
+      }
+    }
+  ],
+  "phase": "development",
+  "outcomes_verified": false
+}

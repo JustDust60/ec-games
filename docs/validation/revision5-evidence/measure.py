@@ -46,8 +46,8 @@ def cases_for(plan):
         matrix = plan['matrix']
         recipes = (list(itertools.product((1, 2, 3), repeat=4))
                    if matrix['recipes'] == 'all' else matrix['recipes'])
-        cases = [{**course, 'id': f"{course['family']}-{course['seed']}-{''.join(map(str, recipe))}",
-                  'recipe': recipe} for course in matrix['maps'] for recipe in recipes]
+        cases = cases + [{**course, 'id': f"{course['family']}-{course['seed']}-{''.join(map(str, recipe))}",
+                          'recipe': recipe} for course in matrix['maps'] for recipe in recipes]
     if not cases:
         raise ValueError('The plan contains no cases')
     keys = []
@@ -170,6 +170,8 @@ def main():
                     if identity not in inspected_courses:
                         inspected = call({**arm['request'], 'family': case['family'], 'seed': case['seed'],
                                           'recipe': dict(zip(FIELDS, case['recipe'])), 'inspect_only': True})
+                        if inspected['course']['family'] != case['family'] or inspected['course']['seed'] != case['seed']:
+                            raise ValueError('Inspected course changed requested family/seed')
                         current = {key: inspected.get(key) for key in ('engine_version', 'engine_fingerprint', 'budgets', 'levels', 'qualification_starts', 'search')}
                         if not current['engine_fingerprint']:
                             raise ValueError('Actual engine fingerprint is absent')
@@ -207,8 +209,15 @@ def main():
                         counts = [item['arrivals'] for item in repeats]
                         if any(type(count) is not int or not 0 <= count <= 80 for count in counts) or statistics.median(counts) != result['median_arrivals']:
                             raise ValueError('Counts/median do not describe three real 80-bat repeats')
-                        if result['budgets']['population'] != 80 or result['budgets'] != signature['budgets'] or result['engine_fingerprint'] != signature['engine_fingerprint']:
+                        if result['budgets']['population'] != 80 or result['budgets'] != signature['budgets'] or result['engine_fingerprint'] != signature['engine_fingerprint'] or result['engine_version'] != signature['engine_version']:
                             raise ValueError('Result changed actual engine/budgets')
+                        progress = result['progress']
+                        observed = {(item['repeat'], item['generation']): item['arrivals'] for item in progress}
+                        required = {(repeat, generation) for repeat in range(3) for generation in range(1, result['budgets']['generations'] + 1)}
+                        if len(progress) != len(required) or set(observed) != required:
+                            raise ValueError('Progress does not contain every actual repeat/generation')
+                        if any(observed[(repeat, result['budgets']['generations'])] != counts[repeat] for repeat in range(3)):
+                            raise ValueError('Final progress and actual repeat counts disagree')
                         if digest({key: result['course'][key] for key in PHYSICAL}) != digest({key: course[key] for key in PHYSICAL}):
                             raise ValueError('Result changed physical course')
                         if phase == 'development':
