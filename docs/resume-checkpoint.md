@@ -9,6 +9,8 @@ Latest user request: the new castles are liked, but no available parameter choic
 - [Round 5](discovery/questions.md#round-5), Q34–Q38, is answered all A; the user explicitly says to proceed. Controller choice/numeric tuning is delegated to measured engineering. No required prototype design decision remains open. Paper/scanner changes still wait for the actual teacher trial.
 - Follow [the approved specification](specs/procedural-bats-prototype.md) and [coordinated HTTP contract](specs/revision4-http-interface.md). Published parent [#18](https://github.com/JustDust60/ec-games/issues/18), runtime [#19](https://github.com/JustDust60/ec-games/issues/19), interface [#20](https://github.com/JustDust60/ec-games/issues/20), calibration [#21](https://github.com/JustDust60/ec-games/issues/21), integration [#22](https://github.com/JustDust60/ec-games/issues/22). No user-facing process is started.
 - Runtime worker `/root/revision4_runtime`, branch `revision4/runtime`, owns all Rust/tests/derived pool/pilot/contract. Interface worker `/root/revision4_interface`, branch `revision4/interface`, owns all TypeScript/CSS/browser checks. Root owns this projection, guide/trial and final acceptance. Worktree locations, tracking executable/state paths and native session identity stay in local operational context.
+- Calibration worker `/root/revision4_calibration`, branch `revision4/calibration`, prepares the public HTTP harness and independent development pilot. Frozen held-out evaluation waits for the completed engine/pilot freeze; development evidence must not be presented as final validation.
+- [Current integration evidence](validation/revision4-integration.md) is explicitly in progress. Development search now supports the simpler rule controller; canonical candidate `db2-reactive-v4-1` is numerically frozen at 80/32/96, memory 20, hunger cap 120. [The preregistered evaluation plan](validation/revision4-evidence/evaluation-plan.json) fixes fresh admission seeds and independent start triplets before measurement. Final pool certification and held-out evaluation are still pending; no prototype acceptance is claimed.
 - [Controller/procedural research](research/revision-4-controller-and-procedural-challenges.md) records primary sources, alternatives and proposed validation, not measured new-model performance.
 - [Current-engine diagnosis](research/revision-4-current-engine-diagnosis.md) and [retained evidence](research/revision4-evidence/) establish the current failure. Existing approved public HTTP/browser/model-CLI boundaries carry forward.
 
@@ -35,9 +37,10 @@ This table is the current revision's local working projection of the GitHub work
 | R4-RESEARCH | Diagnose current failures and research controllers/procedural maps | done | main | None |
 | R4-DESIGN | Agree controller, traits, per-team grading, map qualification and demo decisions | done | main | R4-RESEARCH |
 | R4-SPEC | Publish the agreed prototype specification and GitHub task graph — #18 | done | main | R4-DESIGN |
+| R4-PILOT | Independently measure controller/recipe development matrices for the engineering choice | active | /root/revision4_calibration | R4-SPEC |
 | R4-ENGINE | Implement and pilot reactive controllers, generated maps and qualification/runtime behavior — #19 | active | /root/revision4_runtime | R4-SPEC |
 | R4-UI | Implement four-choice input, per-team preparation and truthful classic demos — #20 | active | /root/revision4_interface | R4-SPEC |
-| R4-CALIB | Freeze settings and evaluate disjoint maps/starts with a public HTTP calibration harness | planned | main | R4-ENGINE |
+| R4-CALIB | Freeze settings and evaluate disjoint maps/starts with a public HTTP calibration harness — #21 | planned | /root/revision4_calibration | R4-ENGINE, R4-PILOT |
 | R4-PROTOTYPE | Integrate the offline four-choice prototype through a separate merger | planned | main | R4-ENGINE, R4-UI |
 | R4-CHECKS | Independently review/fix and verify the launchable trial build | planned | main | R4-PROTOTYPE, R4-CALIB |
 | R4-TRIAL | Run teacher trial cases and record acceptance or requested corrections | planned | Teacher | R4-CHECKS |
@@ -56,8 +59,10 @@ These concise criteria are editable as the remaining design is agreed. Every cri
 - **teacher-trial:** The user runs representative prototype cases and records acceptance or corrections before paper fields are frozen.
 - **forms-scanner:** Only after accepted trial, agreed form/contract/data/scanner changes are validated; retraining is justified by evaluation, synthetic and available real-photo evidence remain distinct, and final documentation/checks are complete.
 
+Design agreement/publication is now supported by the user's recorded answers and a direct comparison of published issue #18 with the committed specification. That criterion was verified separately in local tracking; no source task status supplied the verification. Prototype, tradeoff, checks, teacher-trial and form/scanner outcomes remain unverified. Development pilot scores are not held-out acceptance.
+
 ## Next steps and process ownership
 
 Grilling is complete for the prototype. Follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
 
-The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. Isolated worker servers are allowed and must be stopped by their owners. Root plus the two revision-4 implementation worktrees exist; revision-3 branches/commits are preserved. The prototype issues were published after agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
+The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. Isolated worker servers are allowed and must be stopped by their owners. Root plus three revision-4 worker worktrees exist; revision-3 branches/commits are preserved. The prototype issues were published after agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
