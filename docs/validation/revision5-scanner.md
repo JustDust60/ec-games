@@ -22,7 +22,7 @@ The corpus contains 120 base sheets and two related views each, rendered from th
 | --- | ---: | ---: |
 | Nonambiguous synthetic validation fields | 1,458 | 1,458 |
 | Raw NN field errors | 270 | 0 |
-| Current real development photo: raw NN false cells | 22 | 7 |
+| Current real development photo (converted PNG): raw NN false cells | 22 | 7 |
 | Current real development photo: native final false/missed cells | original reader 3 / 0 | hybrid 0 / 0 |
 | Current real development photo: warnings/unresolved | original reader 43 warnings | hybrid 0 / 0 |
 
@@ -60,3 +60,10 @@ The independent holdout contains 12 reserved base sheets/two views each with hel
 Fresh real phone/night/daylight readiness remains unverified. Synthetic accuracy is not described as real-photo accuracy. The limited-sheet trial is documented separately by the coordinator. Final integrated code review and quiet concurrent-game/upload timing remain coordinator checks.
 
 The user-owned server, root served assets, installed reference weights, teams and scans were untouched. Owned temporary browser-test servers are stopped after checks. Staging copies the selected model, manifest/report/license, reference artifact and native runtime/notices into a separate models directory; it exports explicit model/hash/runtime paths. The policy is compiled into the binary, so the staged package needs no source assets directory. The current user session must be stopped/replaced only when the user chooses to launch the staged candidate.
+
+
+## Integrated verification checkpoint
+
+After merging integration `a61e3d0` into the scanner branch, 36 optimized native public-boundary checks pass (16 runtime HTTP, 18 scanner HTTP, two scanner CLI), together with strict Clippy across all targets, formatting and the integrated TypeScript/Vite build. All 11 model/data CLI checks pass. Four focused real-Chrome checks pass against an owned isolated release server using the standalone prepared model directory: both legacy bats correction cases, weak-cell empty confirmation and the private original HEIC with zero edits/one Start. The final visual review removes a duplicate cell-warning bar because the focused review already lists that cell. Temporary servers are stopped afterward.
+
+An exploratory debug-profile runtime sweep timed out on three existing bats calculations under the larger revision-5 budgets; the same complete 16-test runtime suite passes optimized. Those debug timeouts are not scanner failures or release latency evidence. Root's separate integrated review and quiet contention rehearsal remain necessary.

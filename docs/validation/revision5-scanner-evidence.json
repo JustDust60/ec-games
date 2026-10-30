@@ -442,7 +442,8 @@
     "hybrid_unresolved": 0,
     "hybrid_warnings": 0,
     "native_heic_and_png": "exact",
-    "chrome": "zero edits and one Start"
+    "chrome": "zero edits and one Start",
+    "nn_comparison_input": "converted PNG through native registration"
   },
   "heic_diagnostic_only": {
     "full_png_ms": 2194.778459,
@@ -450,5 +451,19 @@
     "not_percentiles": true
   },
   "fresh_real_night": "unverified",
-  "fresh_real_daylight": "unverified"
+  "fresh_real_daylight": "unverified",
+  "verification": {
+    "optimized_native_checks": 36,
+    "runtime_http": 16,
+    "scanner_http": 18,
+    "scanner_cli": 2,
+    "model_data_cli": 11,
+    "focused_chrome_cases": 4,
+    "strict_clippy": "passed",
+    "formatting": "passed",
+    "integrated_web_build": "passed",
+    "integrated_base": "a61e3d0",
+    "debug_bats_timeouts": 3,
+    "debug_bats_timeouts_resolved_by_optimized_profile": true
+  }
 }
