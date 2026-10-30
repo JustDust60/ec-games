@@ -1,11 +1,11 @@
 {
   "phase": "development",
-  "purpose": "Literalunchanged-familycrosschecks includingfailures; no source-relabeling or certificateclaim",
+  "purpose": "Six literal nonbranch result and physical-course crosschecks after the family-wide branch-exit change; includes failures; development only, no certificate claim.",
   "candidate": {
-    "source_commit": "8f5f6faac87c4ba0f8092595a9dfb9d499f59a3c",
-    "engine_fingerprint": "6fb704474305a41124180c9c82e869b343774264deb2ca4253428256f8b718e1",
-    "binary_sha256": "309db236f209d5a3fa52f7b68606f5d865c6af336a9a0280dfb6ea62925ed0a2",
-    "version": "db2-reactive-v5-balance-pilot4"
+    "source_commit": "724e3310b916e518183005ded1a1133947c8dfbd",
+    "engine_fingerprint": "61bc69599cf0ec4db33e2736d1728410fc4e413cf1254956d86a4915c0e0e650",
+    "binary_sha256": "4a05818f5ddb7dff9c06cac72e2624b4bb05e391f091b60a032eaa7a357141c0",
+    "version": "db2-reactive-v5-2"
   },
   "cases": [
     {
@@ -26,7 +26,9 @@
         80,
         73,
         71
-      ]
+      ],
+      "expected_physical_digest": "13c9776aeb238656006c4ec2c0d2b89ca8762a2d0f159a3d857cae7212378292",
+      "reference_journal": "stage-h-menu/records.jsonl.gz"
     },
     {
       "family": "corridors",
@@ -46,7 +48,9 @@
         54,
         64,
         72
-      ]
+      ],
+      "expected_physical_digest": "e152054d4b3f905726c33b5ca827bce74f58d89f99294eed35f76ef88180c55b",
+      "reference_journal": "stage-h-menu/records.jsonl.gz"
     },
     {
       "family": "foraging",
@@ -66,7 +70,9 @@
         77,
         78,
         72
-      ]
+      ],
+      "expected_physical_digest": "304194a4c1216315607eb0a70688543330a8331b9c6036e25ef011fe9aa0455f",
+      "reference_journal": "stage-h-menu/records.jsonl.gz"
     },
     {
       "family": "foraging",
@@ -86,7 +92,9 @@
         0,
         0,
         0
-      ]
+      ],
+      "expected_physical_digest": "3564b98b626bc67afa705a29851b0528b7e4c8bd358b451c525326bcc1eefec6",
+      "reference_journal": "stage-h-menu/records.jsonl.gz"
     },
     {
       "family": "corridors",
@@ -106,7 +114,9 @@
         59,
         76,
         56
-      ]
+      ],
+      "expected_physical_digest": "55152a374d32b74bf27e5a7cc9b12d5f453081e22927917605335182ec1b55f2",
+      "reference_journal": "stage-i-initial/records.jsonl.gz"
     },
     {
       "family": "foraging",
@@ -126,7 +136,9 @@
         50,
         21,
         14
-      ]
+      ],
+      "expected_physical_digest": "53ef554875d396a090473a203f8a11bdf8aa4ecd26566b785c3c7bf6b36206a5",
+      "reference_journal": "stage-i-initial/records.jsonl.gz"
     }
   ]
 }
