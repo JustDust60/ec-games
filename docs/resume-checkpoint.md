@@ -1,6 +1,6 @@
 # Revision 4 prototype ready: awaiting the teacher trial
 
-The user resumed the saved pause. Implementation, independent review/fixes, frozen evaluation and final offline release checks are complete. The app is stopped for the user to launch themselves. The next required evidence is the user's actual hands-on trial; do not infer acceptance from task/issue status or continue scanner migration before it.
+The user resumed the saved pause. Implementation, independent review/fixes, frozen evaluation and final offline release checks are complete. The user has now launched the app and is testing it; leave their running process and current teams untouched. Their first real Life-photo scan exposed three false cells and 43 warnings. [The measured diagnosis](research/real-photo-scanner-diagnosis.md) and public-CLI reproduction are saved. Game-control acceptance and new-template migration remain pending; do not infer either from task/issue status.
 
 ## Current handoff
 
@@ -36,8 +36,9 @@ This table is the maintained local projection of the current goal's GitHub workf
 | R4-PROTOTYPE | Integrate the offline four-choice prototype through a separate merger | done | main | R4-ENGINE, R4-UI |
 | R4-FIXES | Fix both independent-review interface findings through the real browser seam | done | /root/revision4_review_fixes | R4-PROTOTYPE |
 | R4-CHECKS | Verify final release, guide and stopped trial handoff | done | main | R4-FIXES, R4-CALIB |
-| R4-TRIAL | Run teacher trial cases and record acceptance or requested corrections | planned | Teacher | R4-CHECKS |
+| R4-TRIAL | Run teacher trial cases and record acceptance or requested corrections | active | Teacher | R4-CHECKS |
 | R4-FORMS | Deliver the urgently requested four-choice A4 bats design and future geometry | done | main | R4-DESIGN |
+| R4-SCAN-DIAG | Diagnose the first real Life-photo failure and record measured improvements | done | main | R4-CHECKS |
 | R4-SCANNER | After teacher trial, adapt synthetic generation/recognition and retrain weights only if justified | planned | main | R4-FORMS, R4-TRIAL |
 | R4-FINAL | Verify agreed form/scanner behavior and complete the documented clean handoff | planned | main | R4-SCANNER |
 
@@ -53,6 +54,9 @@ The six editable criteria are recorded in local tracking, goal revision 2. Evide
 - **forms-scanner:** Deliver the authorized print design now; after accepted trial validate runtime contract/data/scanner changes, retraining only if justified. Keep synthetic and real-photo evidence distinct. **Pending.**
 
 ## Next action
+
+Latest scanner evidence: local `IMG_3794.HEIC` is a supported Life sheet, team 1 with 9 filled cells. HEIC/QR/registration pass; the reader adds A2/G3/H4 and 43 warnings. The final selection uses a 2.5% ink cutoff; false cells score 3.8–6.2%, true fills 100%. The unchanged NN alone misclassifies 22/55 empty cells; isolated brightness normalization reduces that to 6, while naive masking is worse. This is analysis, not a deployed fix. The runtime model/server are unchanged. Use this photo as development data, preserve other real photos for validation, and fix photometric decisions/data-pipeline mismatch before assuming a larger NN is needed. See the research report for rejected experiments and the exact failing CLI case. The new bats template is a separate pending migration.
+
 
 The user should run [the three trial pairs](trials/bats-prototype.md#three-core-comparisons-six-runs) and write observations/acceptance in that Markdown file. No new grilling round is needed before this trial: Rounds 4–5 are already answered and implementation was authorized. If they request control changes, resolve those before scanner/template migration; the existing print design is already delivered, so flag any proposed change that would affect it.
 
