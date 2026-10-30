@@ -58,3 +58,217 @@ async fn a_capacity_experiment_uses_the_requested_flight_and_evolution_limits_wi
         .iter()
         .all(|team| team["run"].is_null() && team["draft"].is_null()));
 }
+
+#[tokio::test]
+async fn bounded_experiments_reject_invalid_work_without_computing_a_team_run() {
+    let app = router(AppState::memory());
+    for search in [
+        json!({"generations":0,"horizon":192}),
+        json!({"generations":64,"horizon":100000}),
+    ] {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(
+                        json!({"controller":"rules","family":"branches","seed":2,
+            "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"search":search})
+                        .to_string(),
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+        let body: Value =
+            serde_json::from_slice(&to_bytes(response.into_body(), 1024 * 1024).await.unwrap())
+                .unwrap();
+        assert_eq!(body["error"]["code"], "invalid_experiment");
+    }
+}
+
+#[tokio::test]
+async fn a_larger_recurrent_candidate_evolves_actual_inherited_values_and_reset_bounded_state() {
+    let app = router(AppState::memory());
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/bats/experiment")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({"controller":"memory","family":"branches","seed":2,
+            "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+            "search":{"generations":16,"horizon":192},"generation":1})
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let units = body["result"]["controller"]["hidden_units"]
+        .as_u64()
+        .unwrap();
+    assert!(units > 4);
+    let replay = &body["replay"];
+    assert_eq!(replay["best_genome"]["kind"], "memory");
+    assert!(replay["best_genome"]["values"].as_array().unwrap().len() > 57);
+    let observations = replay["leader_trace"]["observations"].as_array().unwrap();
+    assert!(observations[0]["controller_state"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|x| x.as_f64() == Some(0.0)));
+    assert!(observations.iter().skip(1).any(|o| o["controller_state"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|x| x.as_f64().unwrap().abs() > 0.001)));
+    assert!(observations
+        .iter()
+        .all(|o| o["controller_state"].as_array().unwrap().len() == units as usize));
+    assert!(!replay["breeding_example"]["parent_genomes"][0]["values"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+}
+
+#[tokio::test]
+async fn a_schedule_pilot_changes_real_offspring_while_keeping_the_same_random_initial_parents() {
+    let app = router(AppState::memory());
+    let mut outcomes = vec![];
+    for floor in [0.0, 0.12] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment")
+            .header("content-type","application/json")
+            .body(Body::from(json!({"controller":"rules","family":"branches","seed":2,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+                "search":{"generations":16,"horizon":96,"mutation_floor":[floor,floor,floor]},"generation":1}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert!(
+            (body["result"]["budgets"]["mutation_floor"][1]
+                .as_f64()
+                .unwrap()
+                - floor)
+                .abs()
+                < 0.00001
+        );
+        outcomes.push(body);
+    }
+    assert_eq!(
+        outcomes[0]["replay"]["breeding_example"]["parent_genomes"],
+        outcomes[1]["replay"]["breeding_example"]["parent_genomes"]
+    );
+    assert_ne!(
+        outcomes[0]["replay"]["breeding_example"]["child_genome"]["values"],
+        outcomes[1]["replay"]["breeding_example"]["child_genome"]["values"]
+    );
+}
+
+#[tokio::test]
+async fn a_resource_pilot_reports_the_actual_resource_budget_used_by_every_trace() {
+    let app = router(AppState::memory());
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/bats/experiment")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({"controller":"rules","family":"branches","seed":2,
+            "recipe":{"mutation":3,"selection":3,"echo":3,"pace":2},
+            "search":{"generations":16,"horizon":192,"hunger_limit":180.0}})
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(body["result"]["course"]["hunger"]["limit"], 180.0);
+    assert_eq!(body["replay"]["course"], body["result"]["course"]);
+    assert!(body["replay"]["individuals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|bat| bat["hunger"].as_array().unwrap())
+        .all(|n| n.as_f64().unwrap() <= 180.0));
+}
+
+#[tokio::test]
+async fn conditional_start_variation_is_seeded_local_and_exactly_replayed() {
+    let app = router(AppState::memory());
+    let mut bodies = vec![];
+    for _ in 0..2 {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(
+                        json!({"controller":"rules","family":"branches","seed":2,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+                "search":{"generations":16,"horizon":96,"start_spread":2},"generation":1})
+                        .to_string(),
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        bodies.push(
+            serde_json::from_slice::<Value>(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+        );
+    }
+    let flights = bodies[0]["replay"]["individuals"].as_array().unwrap();
+    let start = &bodies[0]["result"]["course"]["start"];
+    let positions = flights
+        .iter()
+        .map(|b| b["points"][0].to_string())
+        .collect::<std::collections::BTreeSet<_>>();
+    assert!(positions.len() > 1);
+    for bat in flights {
+        for axis in 0..2 {
+            assert!(
+                (bat["points"][0][axis].as_i64().unwrap() - start[axis].as_i64().unwrap()).abs()
+                    <= 2
+            );
+        }
+    }
+    assert_eq!(
+        bodies[0]["replay"]["individuals"],
+        bodies[1]["replay"]["individuals"]
+    );
+    assert_eq!(
+        bodies[0]["result"]["progress"],
+        bodies[1]["result"]["progress"]
+    );
+}
