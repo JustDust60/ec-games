@@ -28,7 +28,8 @@
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
         "course.hunger.limit": 180,
-        "course.qualification.generator_profile": "classic"
+        "course.qualification.generator_profile": "classic",
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8"
       }
     },
     {
@@ -42,7 +43,8 @@
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
         "course.hunger.limit": 180,
-        "course.qualification.generator_profile": "long_foraging"
+        "course.qualification.generator_profile": "long_foraging",
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8"
       }
     },
     {
@@ -56,7 +58,8 @@
         "budgets.horizon": 192,
         "budgets.start_spread": 0,
         "course.hunger.limit": 180,
-        "course.qualification.generator_profile": "passage_runes"
+        "course.qualification.generator_profile": "passage_runes",
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8"
       }
     }
   ],
@@ -113,5 +116,11 @@
     "maximum_concurrency": 2,
     "actual_calculations": 36
   },
-  "outcomes_verified": false
+  "outcomes_verified": false,
+  "candidate": {
+    "source_commit": "ea11a89134d6becec357736f618fa24bd0a8b5d0",
+    "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+    "binary_sha256": "16fdfe26d5e33a68fc2c2b6e8fc72aa87f1f58d27ff0af243070aa58ee3adbba",
+    "version": "db2-reactive-v5-balance-pilot1"
+  }
 }

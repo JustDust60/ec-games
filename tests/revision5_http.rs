@@ -645,3 +645,41 @@ async fn generated_passage_runes_charge_real_flights_without_replacing_the_long_
         hunger.windows(2).any(|pair|pair[1].as_f64().unwrap()-pair[0].as_f64().unwrap()>2.0)
     }),"visible passage runes must actually consume hunger beyond the1.9 ordinary two-cell decision");
 }
+
+#[tokio::test]
+async fn far_echo_energy_is_paid_and_reported_by_actual_two_cell_flights() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":2,"recipe":{"mutation":1,"selection":1,"echo":3,"pace":2},"search":{"generations":16},"generation":1}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert!((body["result"]["traits"]["echo_cost"].as_f64().unwrap() - 0.7).abs() < 1e-9);
+    assert!(
+        body["replay"]["individuals"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|bat| {
+                let points = bat["points"].as_array().unwrap();
+                if points.len() < 2 {
+                    return false;
+                }
+                let stride = (0..2)
+                    .map(|axis| {
+                        (points[1][axis].as_i64().unwrap() - points[0][axis].as_i64().unwrap())
+                            .abs()
+                    })
+                    .max()
+                    .unwrap();
+                let hunger = bat["hunger"].as_array().unwrap();
+                stride == 2
+                    && (hunger[1].as_f64().unwrap() - hunger[0].as_f64().unwrap() - 2.2).abs()
+                        < 1e-6
+            }),
+        "a plain two-cell flight must pay0.7 echo +1.5 movement"
+    );
+}

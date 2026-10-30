@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 64;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot1";
+pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot2";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -459,7 +459,7 @@ pub(crate) struct Traits {
 pub(crate) fn traits(recipe: Recipe) -> Traits {
     Traits {
         echo_range: [4, 10, 20][recipe.echo as usize - 1],
-        echo_cost: [0.1, 0.4, 1.0][recipe.echo as usize - 1],
+        echo_cost: [0.1, 0.4, 0.7][recipe.echo as usize - 1],
         pace: [1, 2, 3][recipe.pace as usize - 1],
         move_cost_per_unit: [0.5, 0.75, 1.1][recipe.pace as usize - 1],
         bump_cost: 1.5,
@@ -473,7 +473,7 @@ pub(crate) fn levels_for(config: SearchConfig) -> Value {
     let mut levels = json!({
      "mutation":[{"level":1,"label":"Мягкие","description":"Малые изменения","initial_sigma":0.18,"late_sigma":0.025,"initial_immigrants":0},{"level":2,"label":"Средние","description":"Средние изменения; вначале есть новые мыши","initial_sigma":0.55,"late_sigma":0.025,"initial_immigrants":4},{"level":3,"label":"Смелые","description":"Сильные изменения; вначале есть новые мыши","initial_sigma":1.1,"late_sigma":0.025,"initial_immigrants":8}],
      "selection":[{"level":1,"label":"Много","description":"Из 40 лучших"},{"level":2,"label":"Средне","description":"Из 20 лучших"},{"level":3,"label":"Мало","description":"Из 8 лучших"}],
-     "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +1 за решение","range":20,"cost":1.}],
+     "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +0,7 за решение","range":20,"cost":0.7}],
      "pace":[{"level":1,"label":"Медленно","description":"1 клетка; голод +0,5 за клетку","distance":1,"cost":0.5},{"level":2,"label":"Обычно","description":"2 клетки; голод +0,75 за клетку","distance":2,"cost":0.75},{"level":3,"label":"Быстро","description":"3 клетки; голод +1,1 за клетку","distance":3,"cost":1.1}]
     });
     for i in 0..3 {

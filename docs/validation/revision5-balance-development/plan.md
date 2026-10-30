@@ -30,3 +30,9 @@ Do not begin a broad menu search. Add bounded experimental generator profiles at
 Declare the exact finite maps/recipes/arms before scoring the implemented profile. Check cheap-slow physical/resource witnesses and actual completions first. If the small sample cannot preserve useful solutions, revise the mechanism before any full matrix. A later mutation-schedule comparison may separate early exploration from final refinement; do not use starting variation merely to lower scores.
 
 After capability is demonstrated, a single selected development menu audit may assess the original ranking clauses. Any selected source requires a new coordinator freeze, freshly computed initial/resident certificates and a fresh preregistered independent cohort. No development result is held-out acceptance.
+
+## Stage C: bounded far-echo affordability ablation (45 calculations)
+
+Stage B created actual economy differences but did not establish three solutions on every map. Retain its failures. Compare far echo cost1.0 versus0.7, still above medium0.4, with the same passage-rune profile and unchanged recurrent64/192 model. The hard corridor's138-unit route alone approximately costs182.5 with E3/P2 including initial hunger, before food; cheaper sensing should create recovery slack without removing costs.
+
+Control18 and candidate18: three consumed corridors700001–700003 × recipes1121/1132 × all three consumed100000xxx triplets. Candidate9: the three consumed foraging maps ×1121/1132/1321 × the first consumed triplet. Concurrency2. Retain actual costs/traits/repeats/progress and compare support; no complete-menu near-best or ranking claim follows from this window.
