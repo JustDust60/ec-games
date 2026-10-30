@@ -1,5 +1,5 @@
 import { drawCastle } from './castle';
-import type { Cell, LifeFrame, Replay } from './types';
+import type { Cell, FlightScene, LifeFrame } from './types';
 export interface Bounds {
     left: number;
     top: number;
@@ -56,7 +56,7 @@ export function drawLife(canvas: HTMLCanvasElement, cells: Cell[], bounds: Bound
         ctx.fillRect(ox + (x - bounds.left) * scale + gap, oy + (y - bounds.top) * scale + gap, scale - gap * 2, scale - gap * 2);
     }
 }
-export function drawBats(canvas: HTMLCanvasElement, replay: Replay, tick: number, time: number, parents = false) {
+export function drawBats(canvas: HTMLCanvasElement, replay: FlightScene, tick: number, time: number, parents = false) {
     const ctx = canvasContext(canvas);
     if (ctx) drawCastle(canvas, ctx, replay, tick, time, parents);
 }

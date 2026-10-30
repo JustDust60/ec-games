@@ -1119,3 +1119,41 @@ button.primary {
 .wall-pane .metric-detail {
   display:none;
 }
+
+/* Preparation and map diagnostics belong to the teacher's disclosures. */
+.map-tools {
+  position: relative;
+  font-size: 13px;
+}
+.map-tools > summary, .course-details > summary {
+  cursor: pointer;
+  padding: 6px 0;
+  color: #c7dacd;
+}
+.map-tools[open] {
+  flex-basis: 100%;
+  padding: 8px 10px;
+  border: 1px solid #405064;
+  border-radius: 6px;
+}
+.map-tool-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.map-pool, .map-job { margin: 7px 0 0; color: #c1d3cd; }
+.map-job[data-status=failed] { color: #ffc58b; }
+.map-progress { display: block; margin-top: 8px; width: min(100%, 420px); accent-color: #a5ddbb; }
+.course-details {
+  margin: 0 0 10px;
+  font-size: 12px;
+}
+.course-description p { margin: 5px 0; color: #b6cbc5; line-height: 1.4; }
+.course-details .new-team-map { margin-top: 7px; padding: 5px 8px; font-size: 12px; }
+.parameter-details { margin: 7px 0; }
+.parameter-details > div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 6px; margin: 5px 0; }
+.parameter-details dt { color: #d6e5db; }
+.parameter-details dd { margin: 0; color: #a9c3b7; line-height: 1.4; }
+.bats-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 520px) { .bats-editor { grid-template-columns: minmax(0, 1fr); } }

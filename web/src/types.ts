@@ -16,6 +16,8 @@ export interface Submission {
     cells: Cell[];
     mutation: number | null;
     selection: number | null;
+    echo: number | null;
+    pace: number | null;
 }
 export interface Draft extends Omit<Submission, 'team'> {
     id: string;
@@ -102,6 +104,18 @@ export interface HungerRules {
     food_relief: number;
 }
 export interface Course {
+    id?: string;
+    family?: 'corridors' | 'branches' | 'foraging';
+    seed?: number;
+    qualification?: {
+        status: 'qualified' | 'teaching' | 'experimental';
+        target: number;
+        passing_recipes: number;
+        starts_tested: number;
+        hunger?: 'normal' | 'off';
+        version?: string;
+        engine_version?: string;
+    };
     width: number;
     height: number;
     start: Cell;
@@ -115,11 +129,33 @@ export interface Course {
 }
 export interface Settings {
     seeds: number[];
+    qualified_start_sets?: number[][];
     course: Course;
+    courses?: Course[];
     maze_seed: number;
     procedural?: boolean;
     hunger?: 'off' | 'normal';
     target?: number;
+    levels?: Partial<Record<BatsChoice, ParameterLevel[]>>;
+}
+export type BatsChoice = 'mutation' | 'selection' | 'echo' | 'pace';
+export interface ParameterLevel {
+    level: number;
+    label: string;
+    description: string;
+}
+export interface PreparationJob {
+    id: string;
+    status: 'queued' | 'running' | 'complete' | 'failed' | 'cancelled';
+    completed: number;
+    total: number;
+    accepted: number;
+    rejected: number;
+    message: string;
+}
+export interface PreparationState {
+    job: PreparationJob | null;
+    pool: { available?: number; total?: number; by_family?: Record<string, number> };
 }
 export interface BatsResult {
     kind: 'bats';
@@ -137,7 +173,46 @@ export interface BatsResult {
         arrivals: number;
     }[];
     course: Course;
+    recipe: Record<BatsChoice, number>;
+    seeds: number[];
+    controller: { kind: 'rules' | 'recurrent'; version: string; labels: string[] };
+    budgets: BatsBudgets;
+    traits: BatsTraits;
+    replay_generations: number[];
+    demo_generations: number[];
     elapsed_ms: number;
+}
+export interface BatsBudgets {
+    population: number;
+    generations: number;
+    horizon: number;
+    memory_limit: number;
+}
+export interface BatsTraits {
+    echo_range: number;
+    echo_cost: number;
+    pace: number;
+    move_cost_per_unit: number;
+    bump_cost: number;
+    memory_limit: number;
+}
+export interface Genome {
+    kind: 'rules' | 'recurrent';
+    values: number[];
+    labels: string[];
+}
+export interface LeaderObservation {
+    tick: number;
+    position: Cell;
+    wall_distances: number[];
+    echo_range: number;
+    food: Cell | null;
+    danger: number[];
+    hunger: number;
+    previous_action: number | null;
+    previous_bump: boolean;
+    memory_cells: number;
+    memory_limit: number;
 }
 export interface Run {
     id: string;
@@ -154,6 +229,15 @@ export interface Replay {
     repeat: number;
     generation: number;
     course: Course;
+    horizon?: number;
+    budgets?: BatsBudgets;
+    traits?: BatsTraits;
+    controller?: BatsResult['controller'];
+    leader_trace?: {
+        individual_index: number;
+        memory_initial: number;
+        observations: LeaderObservation[];
+    };
     individuals: {
         points: Cell[];
         arrived: boolean;
@@ -161,20 +245,22 @@ export interface Replay {
         rank?: number;
         hunger?: number[];
         pickups?: { tick: number; item: number }[];
+        bumps?: number[];
         exhausted?: boolean;
-        stop_reason?: 'arrived' | 'wall' | 'hunger' | 'plan_end';
+        stop_reason?: 'arrived' | 'hunger' | 'horizon';
     }[];
-    best_genome: Cell[];
+    best_genome: Genome;
     parent_pool_size?: number;
     eligible_parent_indices?: number[];
     breeding_example?: {
         parent_indices: number[];
         crossover_at: number;
-        parent_genomes: Cell[][];
-        child_genome: Cell[];
+        parent_genomes: Genome[];
+        child_genome: Genome;
         mutated_indices: number[];
     } | null;
 }
+export type FlightScene = Pick<Replay, 'course' | 'individuals'>;
 export function message(error: unknown): string {
     if (error instanceof Error && /[А-Яа-яЁё]/.test(error.message))
         return error.message;

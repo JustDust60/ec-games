@@ -4,7 +4,7 @@ test('all active hunger meters remain readable beside wall controls in grid, foc
     await request.post('/api/settings/bats', { data: { hunger: 'normal' } });
     await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });
     for (let team = 1; team <= 6; team++) {
-        const { draft } = await (await request.post('/api/preview', { data: { input: `${team} E 1 2` } })).json();
+        const { draft } = await (await request.post('/api/preview', { data: { input: `${team} E 1 2 2 2` } })).json();
         const { run_id: id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
         await expect.poll(async () => (await (await request.get(`/api/runs/${id}`)).json()).status).toBe('complete');
         await request.post(`/api/runs/${id}/control`, { data: { action: 'reset' } });
@@ -16,7 +16,8 @@ test('all active hunger meters remain readable beside wall controls in grid, foc
         await expect(page.getByRole('meter', { name: 'Голод ведущей мыши', exact: true })).toHaveCount(count);
         for (const meter of await page.getByRole('meter', { name: 'Голод ведущей мыши', exact: true }).all()) {
             await expect(meter).toBeVisible();
-            await expect(meter.locator('output')).toContainText('/ 120');
+            const limit = Number(await meter.getAttribute('aria-valuemax'));
+            await expect(meter.locator('output')).toContainText(`/ ${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(limit)}`);
         }
         await expect.poll(() => page.locator('.wall-pane:visible').evaluateAll(panes => {
             const rect = (element: Element) => element.getBoundingClientRect();

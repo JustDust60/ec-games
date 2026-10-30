@@ -23,7 +23,7 @@ test('shared hunger and target changes affect future bats runs without rewriting
     const changed = page.waitForResponse(response => response.url().endsWith('/api/settings/bats') && response.request().method() === 'POST');
     await page.getByRole('combobox', { name: 'Голод', exact: true }).selectOption('normal');
     expect((await changed).status()).toBe(200);
-    const preview = await (await request.post('/api/preview', { data: { input: '1 E 1 2' } })).json();
+    const preview = await (await request.post('/api/preview', { data: { input: '1 E 1 2 2 2' } })).json();
     const started = await (await request.post('/api/run', { data: { draft_id: preview.draft.id, submission: preview.draft } })).json();
     await expect.poll(async () => (await (await request.get(`/api/runs/${started.run_id}`)).json()).status).toBe('complete');
     const wall = await context.newPage();
@@ -48,7 +48,7 @@ test('shared hunger and target changes affect future bats runs without rewriting
 test('one projected hunger meter follows the real leading bat and disappears when results are revealed', async ({ page, request }) => {
     await request.post('/api/settings/bats', { data: { hunger: 'normal', target: 80 } });
     await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: 2 } });
-    const preview = await (await request.post('/api/preview', { data: { input: '2 E 1 2' } })).json();
+    const preview = await (await request.post('/api/preview', { data: { input: '2 E 1 2 2 2' } })).json();
     const { run_id: id } = await (await request.post('/api/run', { data: { draft_id: preview.draft.id, submission: preview.draft } })).json();
     await expect.poll(async () => (await (await request.get(`/api/runs/${id}`)).json()).status).toBe('complete');
     await request.post(`/api/runs/${id}/control`, { data: { action: 'speed', speed: .25 } });
@@ -69,15 +69,16 @@ test('one projected hunger meter follows the real leading bat and disappears whe
     await expect.poll(async () => Number(await meter.getAttribute('aria-valuenow')), { intervals: [50] }).toBeGreaterThan(replay.course.hunger.initial);
     await request.post(`/api/runs/${id}/control`, { data: { action: 'pause' } });
     const paused = await (await request.get(`/api/runs/${id}`)).json();
-    const tick = Math.floor(paused.playback.position_ms / (paused.playback.duration_ms / 5) * 120);
-    expect(tick).toBeLessThan(120);
+    const horizon = replay.horizon ?? initial.result.budgets.horizon;
+    const tick = Math.floor(paused.playback.position_ms / (paused.playback.duration_ms / initial.result.replay_generations.length) * horizon);
+    expect(tick).toBeLessThan(horizon);
     const expected = leader.hunger[Math.min(tick, leader.points.length - 1)];
     await expect(meter).toHaveAttribute('aria-valuenow', String(expected));
-    await expect(meter.locator('output')).toHaveText(`${expected} / ${replay.course.hunger.limit}`);
+    await expect(meter.locator('output')).toHaveText(`${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(expected)} / ${new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 }).format(replay.course.hunger.limit)}`);
     await request.post(`/api/runs/${id}/control`, { data: { action: 'finish' } });
     await expect(meter).toBeHidden();
     await expect(pane.locator('[data-metric="median"]')).toHaveText(String(paused.result.median_arrivals));
-    await expect(pane.locator('.run-metrics')).toHaveAttribute('data-outcome', paused.result.median_arrivals === 0 ? 'none' : 'partial');
+    await expect(pane.locator('.run-metrics')).toHaveAttribute('data-outcome', paused.result.median_arrivals >= paused.result.target_arrivals ? 'reached' : paused.result.median_arrivals === 0 ? 'none' : 'partial');
 });
 
 test('shared setup saves are serialized while the actual server response is pending', async ({ page, request }) => {
@@ -115,8 +116,9 @@ test('active food and dangerous tiles match course geometry and disappear for th
     const canvas = page.getByTestId('runner').nth(5).locator('canvas');
     for (const profile of ['normal', 'off']) {
         const { settings } = await (await request.post('/api/settings/bats', { data: { hunger: profile } })).json();
-        expect(settings.course.runes.length).toBeGreaterThan(0);
-        expect(settings.course.food.length).toBeGreaterThan(0);
+        const course = settings.courses[5];
+        expect(course.runes.length).toBeGreaterThan(0);
+        expect(course.food.length).toBeGreaterThan(0);
         await expect.poll(async () => canvas.evaluate((element, course) => {
             const canvas = element as HTMLCanvasElement;
             const image = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
@@ -138,25 +140,20 @@ test('active food and dangerous tiles match course geometry and disappear for th
             const food = course.food.map((item: { position: number[]; radius: number }) => count(item.position[0] - item.radius, item.position[1] - item.radius, item.radius * 2, item.radius * 2, true));
             const runes = course.runes.map((rect: number[]) => count(rect[0], rect[1], rect[2], rect[3], false));
             return [...food, ...runes].every(value => course.hunger.enabled ? value > 2 : value === 0);
-        }, settings.course)).toBe(true);
+        }, course)).toBe(true);
         if (profile === 'normal') await canvas.screenshot({ path: test.info().outputPath('active-castle.png') });
     }
 });
 
 test('a genuine partial flock turns green only when it reaches the run target', async ({ page, request }) => {
-    let state = await (await request.get('/api/state')).json();
-    for (let changed = 0; state.settings.maze_seed !== 0 && changed < 6; changed++) {
-        await request.post('/api/settings/maze', { data: {} });
-        state = await (await request.get('/api/state')).json();
-    }
-    expect(state.settings.maze_seed).toBe(0);
-    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: 4 } });
+    // Measured default corridor, normal hunger and recipe 1/1/1/2: median 79.
+    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: 1 } });
     await page.goto('/wall');
-    const pane = page.getByTestId('wall-pane').nth(3);
+    const pane = page.getByTestId('wall-pane').first();
     let median = -1;
     for (const target of [80, 1]) {
-        await request.post('/api/settings/bats', { data: { hunger: 'off', target } });
-        const { draft } = await (await request.post('/api/preview', { data: { input: '4 E 1 2' } })).json();
+        await request.post('/api/settings/bats', { data: { hunger: 'normal', target } });
+        const { draft } = await (await request.post('/api/preview', { data: { input: '1 E 1 1 1 2' } })).json();
         const { run_id: id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
         await expect.poll(async () => (await (await request.get(`/api/runs/${id}`)).json()).status).toBe('complete');
         const run = await (await request.get(`/api/runs/${id}`)).json();
