@@ -272,3 +272,100 @@ async fn conditional_start_variation_is_seeded_local_and_exactly_replayed() {
         bodies[1]["result"]["progress"]
     );
 }
+
+#[tokio::test]
+async fn classroom_calculation_progress_tracks_real_completed_generations() {
+    let app = router(AppState::memory());
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/demos/bats")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::ACCEPTED);
+    let started: Value =
+        serde_json::from_slice(&to_bytes(response.into_body(), 1024 * 1024).await.unwrap())
+            .unwrap();
+    let path = format!("/api/runs/{}", started["run_id"].as_str().unwrap());
+    let mut previous = 0;
+    let mut observed_incomplete = false;
+    for _ in 0..1000 {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(&path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        let run: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        let progress = &run["calculation_progress"];
+        let completed = progress["completed"]
+            .as_u64()
+            .expect("actual calculation progress");
+        let total = progress["total"].as_u64().unwrap();
+        assert!(completed >= previous && completed <= total);
+        previous = completed;
+        if run["status"] == "complete" {
+            assert_eq!(completed, total);
+            assert_eq!(
+                total,
+                run["result"]["progress"].as_array().unwrap().len() as u64
+            );
+            assert!(observed_incomplete);
+            return;
+        }
+        observed_incomplete = true;
+        tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+    }
+    panic!("bounded demo calculation did not complete");
+}
+
+#[tokio::test]
+async fn teacher_benchmarks_are_cached_scoped_metadata_without_solutions_in_wall_state() {
+    let app = router(AppState::memory());
+    async fn get(app: &axum::Router, path: &str) -> Value {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    let before = get(&app, "/api/state").await;
+    let benchmarks = get(&app, "/api/bats/benchmarks").await;
+    assert_eq!(benchmarks["teams"].as_array().unwrap().len(), 6);
+    assert_eq!(benchmarks["starts"], before["settings"]["seeds"]);
+    assert_eq!(benchmarks["checked_target"], 30);
+    assert!(benchmarks["engine_fingerprint"].as_str().unwrap().len() == 64);
+    for (index, team) in benchmarks["teams"].as_array().unwrap().iter().enumerate() {
+        assert_eq!(team["team"], index + 1);
+        assert_eq!(
+            team["course_id"],
+            before["settings"]["courses"][index]["id"]
+        );
+        let serialized = before["settings"]["courses"][index]["qualification"].to_string();
+        assert!(!serialized.contains("\"recipe\":"));
+        assert!(!serialized.contains("default_recipe"));
+    }
+    let after = get(&app, "/api/state").await;
+    for field in ["revision", "teams", "settings", "display", "unassigned"] {
+        assert_eq!(
+            before[field], after[field],
+            "a teacher lookup must not evolve or alter {field}"
+        );
+    }
+}

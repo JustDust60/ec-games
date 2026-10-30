@@ -391,15 +391,19 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
         walls,
         runes,
         food,
-        hunger: HungerRules {
-            enabled: true,
-            initial: 10.,
-            limit: 120.,
-            move_cost: 0.5,
-            rune_cost: 2.,
-            food_relief: 24.,
-        },
+        hunger: normal_hunger(),
         target_arrivals: 30,
+    }
+}
+
+pub(crate) fn normal_hunger() -> HungerRules {
+    HungerRules {
+        enabled: true,
+        initial: 10.,
+        limit: 120.,
+        move_cost: 0.5,
+        rune_cost: 2.,
+        food_relief: 24.,
     }
 }
 
@@ -986,7 +990,7 @@ pub(crate) struct Calculation {
     starts: Vec<Vec<[i32; 2]>>,
     cache: Mutex<VecDeque<((usize, usize), Value)>>,
 }
-fn controller(kind: ControllerKind) -> Value {
+pub(crate) fn controller(kind: ControllerKind) -> Value {
     json!({"kind":kind,"version":VERSION,"labels":LABELS,"hidden_units":hidden_units(kind)})
 }
 fn starting_positions(world: &World, seed: u64, spread: u8) -> Vec<[i32; 2]> {
@@ -1032,6 +1036,17 @@ pub(crate) fn calculate_config(
     kind: ControllerKind,
     config: SearchConfig,
 ) -> Calculation {
+    calculate_controlled(recipe, seeds, spec, kind, config, None, |_| true).unwrap()
+}
+pub(crate) fn calculate_controlled(
+    recipe: Recipe,
+    seeds: [u64; 3],
+    spec: &CourseSpec,
+    kind: ControllerKind,
+    config: SearchConfig,
+    deadline: Option<Instant>,
+    mut on_progress: impl FnMut(Value) -> bool,
+) -> Option<Calculation> {
     let started = Instant::now();
     let spec = configured_course(spec, config);
     let world = Arc::new(World::new(spec.clone()));
@@ -1057,14 +1072,21 @@ pub(crate) fn calculate_config(
                     random: random.clone(),
                 });
             }
-            let flights = population
-                .iter()
-                .zip(&starts[repeat])
-                .map(|(g, &start)| fly(g, &world, recipe, config, start, false, false))
-                .collect::<Vec<_>>();
+            let mut flights = Vec::with_capacity(POPULATION);
+            for (g, &start) in population.iter().zip(&starts[repeat]) {
+                if deadline.is_some_and(|limit| Instant::now() >= limit) {
+                    return None;
+                }
+                flights.push(fly(g, &world, recipe, config, start, false, false));
+            }
             arrivals = flights.iter().filter(|f| f.arrived).count();
             let order = rank(&flights);
             progress.push(json!({"repeat":repeat,"generation":generation,"arrivals":arrivals,"best_distance":flights[order[0]].best}));
+            if !on_progress(
+                json!({"completed":repeat*config.generations+generation,"total":seeds.len()*config.generations,"repeat":repeat,"generation":generation,"elapsed_ms":started.elapsed().as_secs_f64()*1000.}),
+            ) {
+                return None;
+            }
             if generation < config.generations {
                 population = reproduce(
                     &population,
@@ -1091,7 +1113,7 @@ pub(crate) fn calculate_config(
         .position(|r| r["arrivals"] == median)
         .unwrap();
     let result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":config.budgets(),"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":config.replay_generations(),"demo_generations":[1,1,1,config.generations/2,config.generations],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
-    Calculation {
+    Some(Calculation {
         result,
         world,
         recipe,
@@ -1099,7 +1121,7 @@ pub(crate) fn calculate_config(
         checkpoints,
         starts,
         cache: Mutex::new(VecDeque::new()),
-    }
+    })
 }
 impl Calculation {
     pub fn replay(&self, repeat: usize, generation: usize) -> Value {

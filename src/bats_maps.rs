@@ -125,7 +125,7 @@ pub(crate) fn certified(course: &CourseSpec) -> bool {
         && q["starts"] == json!(DEVELOPMENT_STARTS)
 }
 
-pub(crate) fn bundled() -> Vec<CourseSpec> {
+pub(crate) fn bundled() -> Vec<QualifiedMap> {
     let Ok(pool) = serde_json::from_str::<Pool>(include_str!("../assets/bats/qualified-pool.json"))
     else {
         return vec![];
@@ -197,20 +197,60 @@ pub(crate) fn bundled() -> Vec<CourseSpec> {
             {
                 return None;
             }
-            Some(item.course)
+            Some(item)
         })
         .collect::<Vec<_>>();
     let unique = maps
         .iter()
-        .map(|c| &c.id)
+        .map(|c| &c.course.id)
         .collect::<std::collections::BTreeSet<_>>();
     if unique.len() != maps.len()
         || ["corridors", "branches", "foraging"]
             .iter()
-            .any(|family| maps.iter().filter(|c| c.family == *family).count() < 4)
+            .any(|family| maps.iter().filter(|c| c.course.family == *family).count() < 4)
     {
         vec![]
     } else {
         maps
     }
+}
+
+/// Select only retained actual measurements; this lookup never evolves a controller.
+pub(crate) fn teacher_summary(evidence: &Value, start: usize) -> Value {
+    let mut passing = evidence["recipes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|record| {
+            let median = record["medians"][start].as_u64()?;
+            if median < 30 {
+                return None;
+            }
+            let values = record["repeats"][start].as_array()?;
+            let repeats = DEVELOPMENT_STARTS[start]
+                .iter()
+                .zip(values)
+                .map(|(seed, arrivals)| json!({"seed":seed,"arrivals":arrivals}))
+                .collect::<Vec<_>>();
+            Some(json!({"recipe":record["recipe"],"median_arrivals":median,"repeats":repeats}))
+        })
+        .collect::<Vec<_>>();
+    passing.sort_by_key(|record| std::cmp::Reverse(record["median_arrivals"].as_u64().unwrap()));
+    let mut benchmarks = vec![];
+    for (band, low, high, center) in [
+        ("passing", 30, 44, 37),
+        ("middle", 45, 64, 54),
+        ("strong", 65, 80, 73),
+    ] {
+        if let Some(record) = passing
+            .iter()
+            .filter(|r| (low..=high).contains(&r["median_arrivals"].as_i64().unwrap()))
+            .min_by_key(|r| (r["median_arrivals"].as_i64().unwrap() - center).abs())
+        {
+            let mut entry = record.clone();
+            entry["band"] = json!(band);
+            benchmarks.push(entry);
+        }
+    }
+    json!({"default_recipe":passing.first().map(|r|r["recipe"].clone()),"available_bands":benchmarks.iter().map(|r|r["band"].clone()).collect::<Vec<_>>(),"benchmarks":benchmarks,"passing_recipes":passing})
 }
