@@ -1,0 +1,20 @@
+{
+  "phase": "qualification-package-preparation",
+  "scope": "Literal six-map initial-only preflight; final additional-resident bundle and runtime checks pending",
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "coordinator_freeze_reference": "root-freeze2-2026-10-30-d77410dc",
+  "initial_journal_sha256": "b6163dd7057ba6e8517d148560841b160628d4616adc99de88742afa10c265f6",
+  "independent_summary_sha256": "05616a2224bcfffaf98f41ef13465cae14e1ca96215e74bce02ca5239358bcaa",
+  "packager_sha256": "759d18cdc53ca4176a64361a9b41e82ca451b4c749dcf06c35223b9873e0a98b",
+  "initial_ids": [
+    "corridors-100",
+    "branches-2",
+    "foraging-100",
+    "corridors-107",
+    "branches-5",
+    "foraging-103"
+  ],
+  "literal_native_objects_match": 6,
+  "full_bundle_pending": true,
+  "outcomes_verified": false
+}

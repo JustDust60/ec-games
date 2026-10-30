@@ -545,6 +545,30 @@ async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed
             if triplet == 0 {
                 assert_eq!(team["benchmarks"].as_array().unwrap().len(), 3);
             }
+            for benchmark in team["benchmarks"].as_array().unwrap() {
+                let mut raw = benchmark["repeats"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|repeat| repeat["arrivals"].as_u64().unwrap())
+                    .collect::<Vec<_>>();
+                assert_eq!(raw.len(), 3);
+                raw.sort_unstable();
+                assert_eq!(benchmark["median_arrivals"], raw[1]);
+                let range = match benchmark["band"].as_str().unwrap() {
+                    "passing" => 30..=44,
+                    "middle" => 45..=64,
+                    "strong" => 65..=80,
+                    other => panic!("unknown teacher score band: {other}"),
+                };
+                assert!(range.contains(&raw[1]));
+                let retained = passing
+                    .iter()
+                    .find(|record| record["recipe"] == benchmark["recipe"])
+                    .expect("teacher examples must come from this start's retained evidence");
+                assert_eq!(retained["repeats"], benchmark["repeats"]);
+                assert_eq!(retained["median_arrivals"], benchmark["median_arrivals"]);
+            }
             let recipe = &team["default_recipe"];
             let expected = passing
                 .iter()
