@@ -1,8 +1,8 @@
 # Revision 5 findings awaiting final independent review
 
-These are development findings, not a completed independent review or acceptance. Keep them visible when reviewing the final integrated candidate. The final review's findings should be handled together by one fix implementer, then separately merged and rechecked.
+This list preserves development findings and their disposition. The independent scanner review and coordinated fix recheck are complete; final bats review and acceptance remain pending. One implementer handles all review fixes through separate merges.
 
-## F1 — preparation cancellation readiness (P2, open)
+## F1 — preparation cancellation readiness (P2, resolved)
 
 The interface regression exposed a real lifecycle gap. `cancel_maps` marks a preparation job cancelled before its cooperative qualification worker releases the preparation permit. `MapControls` then enables another preparation request, while `prepare_maps` can still return 409 `preparation_busy`.
 
@@ -11,6 +11,8 @@ Observed user-facing sequence: the page reports **Подготовка оста�
 The interface implementer independently confirmed this is an application issue. Isolating browser tests onto fresh servers prevents cross-test leakage; it does not fix this path.
 
 Required behavior: expose/communicate an honest cancelling state until preparation is actually ready for another request, and enable controls consistently with that public state. Cover cancellation followed promptly by another preparation through the approved public HTTP/real-browser seam. Do not solve it with an arbitrary sleep in the UI or by deleting the regression.
+
+Resolution: fix `862740e` was separately merged at `2536f8b`. The [independent recheck](revision5-scanner-recheck.md) confirms honest `cancelling` state and controls until worker exit/permit release. The same implementer fixed scanner S1/S2; both are also independently resolved. No recognition/model/engine change was needed.
 
 ## Independent evaluation gate (open, engineering response in progress)
 
