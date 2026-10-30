@@ -53,7 +53,7 @@ This table is the maintained local projection of the current goal's GitHub workf
 | R5-DESIGN | Agree revised defaults, grade guarantees, budget and flock variation in Round 6 | done | main | R5-RESEARCH |
 | R5-SPEC | Publish the revised bats specification and issue graph — #23 | done | main | R5-DESIGN |
 | R5-IMPLEMENT | Pilot and implement stronger bats runtime — #24 | done | /root/revision5_runtime | R5-SPEC |
-| R5-UI | Implement verified fresh defaults, teacher benchmarks and truthful progress/replays — #25 | planned | main | R5-IMPLEMENT |
+| R5-UI | Implement verified fresh defaults, teacher benchmarks and truthful progress/replays — #25 | active | /root/revision5_interface | R5-IMPLEMENT |
 | R5-CALIB | Prepare independent measurement; freeze and validate defaults/bands/held-out levels — #26 | active | /root/revision5_calibration | R5-IMPLEMENT |
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | planned | main | R5-CALIB, R5-UI |
 
