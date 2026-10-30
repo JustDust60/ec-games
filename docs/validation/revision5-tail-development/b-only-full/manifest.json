@@ -1,0 +1,282 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T22:38:12.486966+00:00",
+  "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+  "client_sha256": "65b57f9124ac6c16d48003702bbd0914666c2b6e62ebe0c150543b220edf4b4d",
+  "plan_sha256": "e1524cde4537ed3c01afc095011225fd2beb6b074292e5376ed8cad8db2db3ef",
+  "plan": {
+    "phase": "development",
+    "purpose": "FULL NEW2187 B-only calculations on the exact consumed nine-map cohort; no reused records, new criteria, source edits, early stopping, default choice or acceptance.",
+    "candidate": {
+      "source_commit": "fa6153a3990a611606b88e18d07e75273e2c5132",
+      "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+      "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+      "version": "db2-reactive-v5-tail-pilot1"
+    },
+    "target": 30,
+    "bands": {
+      "passing": [
+        30,
+        44
+      ],
+      "middle": [
+        45,
+        64
+      ],
+      "very_good": [
+        65,
+        80
+      ]
+    },
+    "arms": [
+      {
+        "id": "late_m1_gentle",
+        "request": {
+          "controller": "recurrent",
+          "generator": "regular_foraging",
+          "search": {
+            "generations": 128,
+            "horizon": 192,
+            "breeding": "late_m1_gentle",
+            "breeding_proof": false
+          }
+        },
+        "expect": {
+          "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+          "engine_version": "db2-reactive-v5-tail-pilot1",
+          "budgets.generations": 128,
+          "budgets.horizon": 192,
+          "budgets.population": 80,
+          "budgets.start_spread": 0,
+          "course.hunger.limit": 180,
+          "course.qualification.generator_profile": "regular_foraging",
+          "breeding.profile": "late_m1_gentle",
+          "breeding.late_start_generation": 96,
+          "breeding.final_breeding_generation": 127,
+          "breeding.late_parent_a_enabled": false,
+          "breeding.late_gentle_m1_enabled": true
+        }
+      }
+    ],
+    "starts": [
+      [
+        200000033,
+        200000039,
+        200000051
+      ],
+      [
+        200000069,
+        200000083,
+        200000089
+      ],
+      [
+        200000117,
+        200000123,
+        200000131
+      ]
+    ],
+    "matrix": {
+      "maps": [
+        {
+          "family": "corridors",
+          "seed": 900001
+        },
+        {
+          "family": "corridors",
+          "seed": 900003
+        },
+        {
+          "family": "corridors",
+          "seed": 900004
+        },
+        {
+          "family": "branches",
+          "seed": 900001
+        },
+        {
+          "family": "branches",
+          "seed": 900002
+        },
+        {
+          "family": "branches",
+          "seed": 900003
+        },
+        {
+          "family": "foraging",
+          "seed": 900001
+        },
+        {
+          "family": "foraging",
+          "seed": 900002
+        },
+        {
+          "family": "foraging",
+          "seed": 900004
+        }
+      ],
+      "recipes": "all"
+    },
+    "execution": {
+      "maximum_concurrency": 4,
+      "actual_calculations": 2187
+    },
+    "minimum_passing_per_case": 3,
+    "ranking_rules": {
+      "minimum_advantage": 5,
+      "maximum_gap_from_case_best": 5,
+      "support_maps_per_family": 2,
+      "support_triplets_per_map": 2,
+      "exclude_third_recipe_pair_dominators": true,
+      "require_some_cross_family_reversal": true,
+      "exclude_universal_near_best_complete_recipe": true
+    },
+    "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+    "required_next_step_if_main_passes": "Preregister and run ALL6 original initial identities x81 recipes xDEFAULT314159/271828/161803 triplet =486 actual calculations; require all3 score bands and minimum3 passing before any selection/freeze.",
+    "stop_rule": "If main OR initial-band development fails, stop mechanical tuning and report the clear failure/concrete design options for the promised Markdown design choice; do not run another unapproved round.",
+    "deployment_scope": "Measured Mac remains deployment; no migration or hypothetical PC work authorized. Existing released scanner stage/user3000/defaultStandard remain untouched; any future stage must use a new unique directory.",
+    "outcomes_verified": false
+  },
+  "freeze": null,
+  "expected_records": 2187,
+  "completed_records": 2187,
+  "complete": true,
+  "outcomes_verified": false,
+  "server_log_local_only": true,
+  "signatures": {
+    "late_m1_gentle": {
+      "metadata": {
+        "engine_version": "db2-reactive-v5-tail-pilot1",
+        "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+        "budgets": {
+          "generations": 128,
+          "horizon": 192,
+          "hunger_limit": null,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.5,
+            1.0
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "levels": {
+          "echo": [
+            {
+              "cost": 0.1,
+              "description": "4 клетки; голод +0,1 за решение",
+              "label": "Близко",
+              "level": 1,
+              "range": 4
+            },
+            {
+              "cost": 0.4,
+              "description": "10 клеток; голод +0,4 за решение",
+              "label": "Средне",
+              "level": 2,
+              "range": 10
+            },
+            {
+              "cost": 1.0,
+              "description": "20 клеток; голод +1 за решение",
+              "label": "Далеко",
+              "level": 3,
+              "range": 20
+            }
+          ],
+          "mutation": [
+            {
+              "description": "Малые изменения",
+              "initial_immigrants": 0,
+              "initial_sigma": 0.22581413388252258,
+              "label": "Мягкие",
+              "late_sigma": 0.05000000074505806,
+              "level": 1
+            },
+            {
+              "description": "Средние изменения; вначале есть новые мыши",
+              "initial_immigrants": 4,
+              "initial_sigma": 1.0372097492218018,
+              "label": "Средние",
+              "late_sigma": 0.5,
+              "level": 2
+            },
+            {
+              "description": "Сильные изменения; вначале есть новые мыши",
+              "initial_immigrants": 8,
+              "initial_sigma": 2.0744194984436035,
+              "label": "Смелые",
+              "late_sigma": 1.0,
+              "level": 3
+            }
+          ],
+          "pace": [
+            {
+              "cost": 0.5,
+              "description": "1 клетка; голод +0,5 за клетку",
+              "distance": 1,
+              "label": "Медленно",
+              "level": 1
+            },
+            {
+              "cost": 0.75,
+              "description": "2 клетки; голод +0,75 за клетку",
+              "distance": 2,
+              "label": "Обычно",
+              "level": 2
+            },
+            {
+              "cost": 1.1,
+              "description": "3 клетки; голод +1,1 за клетку",
+              "distance": 3,
+              "label": "Быстро",
+              "level": 3
+            }
+          ],
+          "selection": [
+            {
+              "description": "Из 40 лучших",
+              "label": "Много",
+              "level": 1
+            },
+            {
+              "description": "Из 20 лучших",
+              "label": "Средне",
+              "level": 2
+            },
+            {
+              "description": "Из 8 лучших",
+              "label": "Мало",
+              "level": 3
+            }
+          ]
+        },
+        "qualification_starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "search": null
+      },
+      "sha256": "4913ed260c75ccc01bbc6bb38c5682dd2fe9581236d61a7011064373634c3550"
+    }
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "maximum_inflight_observed": 4,
+    "timing_origin": "Campaign-local monotonic milliseconds"
+  },
+  "owned_server_stopped": true
+}

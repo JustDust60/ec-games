@@ -1,0 +1,19 @@
+{
+  "phase": "development",
+  "scope": "All2187 results newly measured. Historical rows are numeric/source invariance checks only, never reused measurements or recertification.",
+  "records": 2187,
+  "population_evaluation_slots_in_declared_budget": 67184640,
+  "reused_measurement_records": 0,
+  "prefix96_full_progress_checks": 2187,
+  "unchanged_M2_M3_literal_repeat_progress_budget_trait_checks": 1458,
+  "historical_control_sources": {
+    "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000": 972,
+    "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e": 486
+  },
+  "physical_course_and_trait_checks": 2187,
+  "journal_sha256": "351b583b3852d2a5d5a85385780f949444e78674237e18c11cf4e9a27ea26358",
+  "historical_journal_sha256": "46c20cdbd14e634da1983da603d5c2aeb4b664f9f088254c2a54f80bb8c939a6",
+  "client_sha256": "d9b37493cec1bd8ae9322e001dc8ea0bb9b9e6261b5dab5281db0f3e1a1f6e16",
+  "metadata_raw_counts_and_progress_valid": true,
+  "outcomes_verified": false
+}
