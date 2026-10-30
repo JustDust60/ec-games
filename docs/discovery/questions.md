@@ -594,7 +594,7 @@ The user explicitly requested a new bats blank immediately because their printsh
 
 ## Round 6 — reliable defaults, graded scores and stronger bats
 
-**Status: awaiting answers.** The user reports further failures and requests useful default configurations, ideally one very good result, one middle result and one barely passing result. They permit fixed seeds, require at least one unique level per team and prefer more evolution or smarter evolving controllers over restricting level variety. These directions supersede the old prototype's broad-menu-only acceptance. The current four printed choices and parent counts 40/20/8 are already on paper; preserve them unless explicitly agreed otherwise.
+**Status: answered by the user.** Q39 A with written minimum three solutions on every presented problem; Q40 A for initial score bands, with the stronger written three-solution minimum also applying to additional assigned levels; Q41 A ideal/C hard limit; Q42 conditional on measured benefit. Do not ask these decisions again. The user reports further failures and requests useful default configurations, ideally one very good result, one middle result and one barely passing result. They permit fixed seeds, require at least one unique level per team and prefer more evolution or smarter evolving controllers over restricting level variety. These directions supersede the old prototype's broad-menu-only acceptance. The current four printed choices and parent counts 40/20/8 are already on paper; preserve them unless explicitly agreed otherwise.
 
 ### Facts established before asking
 
@@ -611,11 +611,12 @@ The user explicitly requested a new bats blank immediately because their printsh
 
 Per-level recipes can differ so that a memorized combination does not win everywhere. They are combinations of the four actual choices, not extra abilities or prepared successful populations. A scanned sheet still overrides them and needs explicit review; never silently fill an uncertain scan from a default.
 
-- [ ] **A — Recommended:** per-level teacher benchmarks (good / middle / passing) and a known-passing initial editor; no extra preset buttons on the main display.
+- [X] **A — Recommended:** per-level teacher benchmarks (good / middle / passing) and a known-passing initial editor; no extra preset buttons on the main display.
 - [ ] **B:** three explicit recipe buttons in the teacher's expanded level details, plus the four normal controls. Children still submit four paper choices.
 - [ ] **C:** specifically use the obvious `1111`, `2222`, `3333` combinations as the three benchmarks. Their rank may change between levels; changing the available recipes per level is not allowed.
 
 **Answer / what you meant by defaults:**
+Yeah, I just want to ensure that there exists at least 3 solutions to each of the presented problems. Kids shouldn't know them but the problem should always have those solutions because currently it doesn't seem to be the case. The blank system should remain as you made it in the previous round
 
 ### ❓ Q40 — What score bands and guarantee scope should we require?
 
@@ -623,7 +624,7 @@ Per-level recipes can differ so that a memorized combination does not win everyw
 
 Keep 80 bats, median of 3 repeats, common target 30 and raw scores/manual awards. Other child-chosen settings may fail. No artificial score caps, forced bad individuals or selected easy repeat may manufacture a band. Qualification must test the defaults the teacher actually receives. Fixed starts make these checks reproducible; they do not prove arbitrary random starts will work.
 
-- [ ] **A — Recommended:** the three bands on all six initial levels; at least one passing default on every additional generated level, with its measured benchmark results disclosed.
+- [X] **A — Recommended:** the three bands on all six initial levels; at least one passing default on every additional generated level, with its measured benchmark results disclosed.
 - [ ] **B:** require all three bands on every assigned/generated level, accepting potentially much slower preparation and genuine rejection of a candidate that cannot satisfy them after capacity improvements.
 - [ ] **C:** use different numerical bands; write the desired passing/middle/very-good ranges below and whether they apply to initial or all generated levels.
 
@@ -635,11 +636,12 @@ Keep 80 bats, median of 3 repeats, common target 30 and raw scores/manual awards
 
 The old optimized batch took 56–100 ms per team, leaving room beyond the original 32 generations/96 decisions. More generations do not guarantee improvement when a flight is too short, too hungry or the policy cannot express the needed behavior. Compare genuine candidates and retain bounded work/memory rather than running forever until a preferred score appears.
 
-- [ ] **A — Recommended:** target at most 3 seconds per team during six simultaneous runs; a longer preparation job is separate.
+- [X] **A — Recommended:** target at most 3 seconds per team during six simultaneous runs; a longer preparation job is separate.
 - [ ] **B:** retain the approximate 1 second target and accept a smaller search/controller budget if needed.
-- [ ] **C:** allow up to 10 seconds per team with progress if that is what the measured capability needs.
+- [X] **C:** allow up to 10 seconds per team with progress if that is what the measured capability needs.
 
 **Answer / acceptable wait:**
+A is ideal, but C should be the limit per run
 
 ### ❓ Q42 — May bats in one flock have slightly different starting conditions?
 
@@ -647,13 +649,74 @@ The old optimized batch took 56–100 ms per team, leaving room beyond the origi
 
 Currently identical inherited policies starting from the same point follow identical deterministic flights. Combined with convergence, this encourages scores near 0 or 80. Increasing generations can make that convergence stronger. Genuine individual starting variation can make partial flocks measure robustness rather than an intentionally weak final population. It still needs calibration; it does not automatically guarantee the desired middle scores.
 
-- [ ] **A — Recommended:** seeded individual starting variation, shown honestly in replay/demo; keep 80 bats and genuine genetic evolution.
+- [X] **A — Recommended:** seeded individual starting variation, shown honestly in replay/demo; keep 80 bats and genuine genetic evolution.
 - [ ] **B:** keep identical starting conditions for every bat and obtain graded outcomes from actual inherited population diversity and calibrated search/controller behavior alone.
 
 **Answer / any variation you want or want to exclude:**
+If you think this ensures better chances for completion - yes, otherwise why?
+
+### Recorded interpretation of the written answers
+
+- Every classroom level presented to a team, including future generated levels, needs at least **three distinct genuinely passing complete recipes**. The written “at least 3 solutions to each” takes precedence over Q40 A’s weaker one-solution allowance for additional levels. Initial six levels must additionally have the agreed passing/middle/very-good bands. Children are not shown solutions.
+- Preserve the printed four-choice blank system and parent counts 40/20/8. No child-visible preset picker is requested. Fresh teacher editors may use verified passing settings as in Q39 A; uncertain scans must never be silently filled from them.
+- Calculation target is 3 seconds per team during six concurrent runs, with 10 seconds the hard per-run limit and visible progress. Preparation is separate.
+- Q42 is conditional: individual variation is a pilot candidate, not a guaranteed improvement or a mandatory way to lower scores. Adopt it only if measurements support useful completion/robustness. Do not add failure noise just to manufacture a middle score.
 
 ### What follows these answers
 
-No revised application implementation begins while these required choices are unanswered. After shared understanding, publish the revised specification/task graph, pilot controllers/search/flight budgets, freeze the actual engine and declared starts, then run fresh qualification on the exact default recipes and new held-out cases. Use the established public HTTP/Chrome/model-tool seams and separate implementer/merger/review workflow. Preserve printed fields, offline operation, six panes, demos, unlimited runs and manual records. Leave the user's currently running server and teams untouched until they choose to restart a validated build.
+Bats choices are answered and shared understanding is recorded above. Publish the revised specification/task graph, pilot controllers/search/flight budgets, freeze the actual engine and declared starts, then run fresh qualification on the exact default recipes and new held-out cases. Use the established public HTTP/Chrome/model-tool seams and separate implementer/merger/review workflow. Preserve printed fields, offline operation, six panes, demos, unlimited runs and manual records. Leave the user's currently running server and teams untouched until they choose to restart a validated build.
 
 Scanner work is still open: the existing Life reader has a separately reproduced real-photo failure; see `docs/research/real-photo-scanner-diagnosis.md`. It must not be lost while revising bats. The new bats paper layout remains a distinct pending scanner migration.
+
+## Round 7 — scanner repair, marking rules and real-photo acceptance
+
+**Status: awaiting answers.** This is a required scanner workstream alongside bats, not a task to defer until all bat simulations are finished. The user explicitly requests action on the network/training/marking approach. The printed Life form and new four-choice bats layout are already fixed; preserve their geometry and paper fields. Existing editable previews, explicit team assignment/Start and local offline inference remain required.
+
+### What the investigation already established
+
+`IMG_3794.HEIC` is a readable Life sheet with team 1 and 9 solid black fills. The native reader finds the team and all 9 fills, adds A2/G3/H4 and emits 43 warnings. The final selection is currently controlled by a permissive ink-area rule; the NN mainly adds warnings. The NN by itself calls 22/55 empty grid cells marked. White-point normalization reduced that to 6 in one controlled experiment; naive masking made it worse. These results do not justify deploying either experiment as a fix.
+
+Your photographed marks already satisfy the proposed simple filling rules. We must fix the reader regardless of which marking policy you choose. Better filling instructions alone are insufficient.
+
+Engineering will compare robust local contrast/ink processing with corrected training inputs, fine-tuning the existing tiny network, and a tiny replacement if it performs better. Exact architecture, thresholds and dataset sizes are engineering decisions measured on the same disjoint cases. Most training data will be synthetic; a small real set calibrates/evaluates the actual camera domain. No cloud runtime, large vision model, new paper layout or silent wrong-team selection is proposed. Existing HTTP/Chrome/model-data CLI seams remain approved.
+
+### ❓ Q43 — Which marks must work reliably in the lesson?
+
+➡️ **Recommended: make clearly filled black/dark-blue pen or marker squares the supported primary protocol. Children fill most of the interior, as in your photo. Treat faint pencil, ticks/crosses and heavy erasures as correction/rescan cases until separately validated. No reprint is needed.**
+
+This gives the first repaired release a concrete, teachable target. The synthetic generator should still include partial fills, nearby filled cells, paper texture and erasures as hard examples; it must not pretend every unclear stroke has an obvious intended meaning.
+
+- [ ] **A — Recommended:** reliable dark filled squares first; other styles may be flagged for review. I can tell children to use this protocol.
+- [ ] **B:** pencil, pen, ticks and crosses must all be supported reliably from the first repaired release; include them in the real validation set.
+- [ ] **C:** specify another required writing tool or marking convention below, keeping the existing printed fields.
+
+**Answer / tools the children will actually use:**
+
+### ❓ Q44 — What should happen when a cell genuinely remains ambiguous?
+
+➡️ **Recommended: use a conservative reader. Clear valid sheets need zero cell corrections and one Start. For genuinely unclear cells, show only the affected fields as unresolved and require correction or a retake rather than silently guessing. Team ambiguity always requires explicit assignment.**
+
+This must not turn normal sheets into 43 warnings. The model/quality calibration is responsible for keeping ordinary solid fills automatic. This choice concerns the exceptional case after that repair.
+
+- [ ] **A — Recommended:** prefer a small number of explicit corrections/retakes over confidently wrong patterns; unresolved fields block Start until reviewed.
+- [ ] **B:** return the best-guess cell pattern with localized warnings; one Start confirms the entire preview without requiring each warned cell to be separately resolved. Team ambiguity still requires explicit assignment.
+
+**Answer / tolerance for rare correction versus retake:**
+
+### ❓ Q45 — What small real-photo pack can we use for validation?
+
+➡️ **Recommended: about 8–12 additional photos across Life and the new bats form, using the agreed writing tools, different teams/patterns and ordinary desk lighting/angles. I will annotate clear photos and keep related views together; reserve independent sheets/photos before tuning. You do not need to produce the training set.**
+
+Use the existing photo for development. A fresh angle of that same marked sheet is useful, but is not an independent validation sheet. The acceptance goal is exact team and full-sheet reconstruction on clear supported cases, plus correctly surfaced ambiguity on difficult cases; average crop accuracy alone is insufficient. Synthetic data supplies the bulk of training and hard negative coverage. With fewer real cases, report exact case outcomes and correction counts rather than claim general real-camera accuracy.
+
+- [ ] **A — Recommended:** I can provide roughly 8–12 additional photos; use separate real cases for final validation.
+- [ ] **B:** I can provide 2–4 additional photos; repair and compare candidates now, but clearly label real-photo reliability as provisional until more validation is available.
+- [ ] **C:** only the current photo is available now; proceed with synthetic development and a provisional candidate, then I will test fresh phone photos before we call recognition ready.
+
+**Answer / local filenames when available (no need to upload a training set):**
+
+### Next steps
+
+Bats Round 6 is answered and can proceed independently. After the scanner answers, publish its explicit acceptance contract/task graph and implement the repair through the same TDD/separate-merger/review pipeline. Fix the existing Life-photo failure and connect the already-printed four-choice bats geometry; evaluate old/fine-tuned/replacement models with identical deployed preprocessing. Keep a versioned checksum and export parity checks for any promoted model. Never claim the current photo is held out after using it for development, or that synthetic success proves classroom-camera accuracy.
+
+The running server, teams and current scans belong to the user and stay untouched during development. Test candidates use isolated stopped-afterward servers. Deploy/restart only as a concrete reviewed handoff under the existing manual-launch preference.
