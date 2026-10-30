@@ -2,7 +2,7 @@
 
 **Draft — release cases and measured expectations are not populated yet.** Do not use this as acceptance of the new controller. The app is kept stopped; launch instructions below apply once the validated prototype handoff is ready.
 
-The purpose is to try the actual game before freezing new paper fields. Use the Mac teacher page and a separate projected wall; no new printed sheet or scanner weights are needed for this trial. Existing bats sheets lack Эхо and Темп, so their previews require manual choices for those fields.
+The purpose is to try the actual game before freezing new paper fields. Use the Mac teacher page and a separate projected wall; no new printed sheet or scanner weights are needed for this trial. Use the four manual controls for game comparisons. Existing bats sheets describe the older plan model and lack Эхо and Темп; use them for capture/preview checks, review the current profile definitions and manually choose the missing traits.
 
 ## Start the trial
 
