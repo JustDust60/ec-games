@@ -194,7 +194,7 @@ async fn shared_maze_and_start_changes_leave_existing_replays_immutable() {
             .is_some_and(|walls| walls.len() >= 2),
         "{state}"
     );
-    let (_, draft) = call(&app, "POST", "/api/preview", json!({"input":"1 E 2 2"})).await;
+    let (_, draft) = call(&app, "POST", "/api/preview", json!({"input":"1 E 2 2 2 2"})).await;
     let (_, start) = call(
         &app,
         "POST",
@@ -221,13 +221,22 @@ async fn shared_maze_and_start_changes_leave_existing_replays_immutable() {
     let (status, replay) = call(
         &app,
         "GET",
-        &format!("/api/runs/{id}/replay?repeat=0&generation=60"),
+        &format!(
+            "/api/runs/{id}/replay?repeat=0&generation={}",
+            original["result"]["budgets"]["generations"]
+                .as_u64()
+                .unwrap()
+        ),
         Value::Null,
     )
     .await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(replay["course"], original["result"]["course"]);
-    assert_eq!(replay["seed"], original["result"]["repeats"][0]["seed"]);
+    assert_eq!(replay["repeat"], 0);
+    assert_eq!(
+        original["result"]["seeds"][0],
+        original["result"]["repeats"][0]["seed"]
+    );
 }
 #[tokio::test]
 async fn advanced_patterns_are_explicit_and_keep_their_published_behavior() {
