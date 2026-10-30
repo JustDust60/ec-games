@@ -2,6 +2,14 @@
 
 The existing public HTTP/Chrome seams remain approved. This additive contract coordinates runtime, interface and independent calibration; it is not a new teacher control surface.
 
+## Moving an edited draft
+
+`POST /api/drafts/assign` retains `{draft_id,team}` for inbox assignment. A runner also sends optional `submission` (the current editor, with the explicitly selected destination team) and `reviewed_fields` (explicit acknowledgments). The server moves that editor atomically under the same draft ID, removes only team uncertainty and the named review requirements/warnings, and retains all other unresolved fields. Moving incomplete choices or a temporarily invalid scored seed does not confirm it: `/api/run` still validates the complete submission and outstanding review. An occupied destination returns `409 target_occupied` without changing either draft; prior runs are unchanged. Runner transfer and Start cannot be submitted concurrently from the same editor.
+
+## Preparation cancellation
+
+`POST /api/settings/maps/cancel` changes an active job to `cancelling`; its message and controls describe work still stopping. `GET /api/settings/maps/prepare` retains that status until the cooperative worker has exited. Only then does the job become `cancelled` and the preparation slot become available atomically. All terminal statuses (`cancelled`, `complete`, `failed`) imply the previous worker has released its slot. The UI keeps preparation disabled during `cancelling`, disables repeated cancellation, and enables another preparation on terminal status. Accepted inventory, current assignments and runs survive cancellation.
+
 ## Experimental comparison
 
 `POST /api/bats/experiment` retains controller/family/seed/recipe/seeds/hunger/inspect_only/replay. It adds optional `search:{generations?:number,horizon?:number,mutation_floor?:[number,number,number],hunger_limit?:number|null,start_spread?:number}`. Omitted fields now use the selected 64 generations / 192 decisions, mutation floors[0.05,0.5,1.0], the normal course hunger limit 180, and zero start spread. Bounds are generations 16–192, horizon 96–384, each mutation floor 0–1, optional hunger limit 64–300, and integer start spread 0–4. The replay `generation` is optional and defaults to the actual requested final generation; it must be within the requested generation budget. Result/replay `budgets`, replay horizon/checkpoints and actual progress use this immutable request configuration. The experimental replay is repeat 0, which may differ from `result.median_repeat_index`; validate it against the corresponding raw repeat. Ordinary `/api/runs/{id}/replay?repeat=...` allows an explicit repeat, so scored playback can use the actual median repeat.

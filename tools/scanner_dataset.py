@@ -86,6 +86,8 @@ def pattern_split(submission, template):
 
 def generate(args):
     root = Path(args.output).resolve(); root.mkdir(parents=True,exist_ok=True)
+    if any(root.iterdir()):
+        raise SystemExit(f'Dataset output is not empty: {root}. Choose a new directory; existing data was not changed.')
     rng = random.Random(args.seed)
     blanks = {t:printed_blank(t,args.forms_dir) for t in TEMPLATES}
     samples = []

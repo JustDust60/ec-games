@@ -323,13 +323,35 @@ async fn bounded_map_preparation_can_be_cancelled_without_replacing_any_teams_co
     assert_eq!(started["job"]["total"], 1);
     let (status, cancelled) = call(&app, "POST", "/api/settings/maps/cancel", json!({})).await;
     assert_eq!(status, StatusCode::OK, "{cancelled}");
-    assert_eq!(cancelled["job"]["status"], "cancelled");
+    assert_eq!(cancelled["job"]["status"], "cancelling");
     let (_, after) = call(&app, "GET", "/api/state", Value::Null).await;
     assert_eq!(after["settings"]["courses"], before["settings"]["courses"]);
-    let (_, progress) = call(&app, "GET", "/api/settings/maps/prepare", Value::Null).await;
+    let progress = tokio::time::timeout(std::time::Duration::from_secs(30), async {
+        loop {
+            let (_, progress) = call(&app, "GET", "/api/settings/maps/prepare", Value::Null).await;
+            if progress["job"]["status"] == "cancelled" {
+                break progress;
+            }
+            assert_eq!(progress["job"]["status"], "cancelling");
+            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+        }
+    })
+    .await
+    .unwrap();
     assert_eq!(progress["job"]["id"], started["job"]["id"]);
     assert_eq!(progress["job"]["status"], "cancelled");
     assert!(progress["pool"]["available"].is_u64());
+    let (status, restarted) = call(
+        &app,
+        "POST",
+        "/api/settings/maps/prepare",
+        json!({"count":1}),
+    )
+    .await;
+    assert_eq!(status, StatusCode::ACCEPTED, "{restarted}");
+    assert_ne!(restarted["job"]["id"], started["job"]["id"]);
+    let (_, stopped) = call(&app, "POST", "/api/settings/maps/cancel", json!({})).await;
+    assert_eq!(stopped["job"]["status"], "cancelling");
 }
 
 #[tokio::test]
