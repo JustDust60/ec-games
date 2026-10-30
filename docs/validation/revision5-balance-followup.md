@@ -39,4 +39,6 @@ Together, the retained unchanged four initial maps and the two new branch matric
 
 The approved qualification change requires unit shortest≤H192, unchanged deadendminimum3 and a real pace1 arrival in retained repeats; early-stop and loader both enforce that physical/resource witness. Its public test went red on the absent proof, then green.
 
-The selected candidate still needs coherent source defaults, a new coordinator freeze, fresh native certificates and a fresh preregistered independent cohort. Browser/UI/performance and teacher acceptance remain separate.
+The selected source now uses coherent classroom defaults: four-state recurrent policy, 128 generations, 192 decisions, hunger 180, unchanged mutation floors and original echo costs, with `balanced_castle` generation. Six [literal nonbranch crosschecks](revision5-balance-development/stage-j-unchanged-spot/manifest.json) match every raw repeat and physical-course digest, including a zero-score case. The 15 focused public HTTP tests and strict all-target Clippy pass. The historical bundled pool intentionally fails closed under the new fingerprint.
+
+The candidate requires a new coordinator freeze, fresh native certificates and a fresh preregistered independent cohort. The broader suite is being checked before freeze; the ordinary initial-default test waits for the source-matching pool. Browser/UI/performance and teacher acceptance remain separate.
