@@ -46,6 +46,7 @@ for (const fixture of ['bats-missing.png', 'bats-conflicting.png']) test(`uncert
 });
 
 test('bats stay finite after an endless Life selection and show results on teacher and wall', async ({ page, context, request }) => {
+    await request.post('/api/preview', { data: { input: '1 L P1' } });
     await page.goto('/');
     const first = page.getByTestId('runner').first();
     await first.getByRole('combobox', { name: 'Режим Жизни команды 1' }).selectOption('endless');

@@ -53,6 +53,7 @@ test('a legacy bats preview leaves both new traits unresolved until explicit tea
 
 test('map preparation and per-team replacement live in teacher controls rather than the projected wall', async ({ page, context, request }) => {
     await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });
+    for (let team = 1; team <= 6; team++) await request.post('/api/preview', { data: { input: `${team} E 2 2 2 2` } });
     await page.goto('/');
     await page.locator('.map-tools > summary').click();
     await expect(page.getByRole('button', { name: 'Подготовить карты', exact: true })).toBeVisible();
