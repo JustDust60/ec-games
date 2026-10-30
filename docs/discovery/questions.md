@@ -328,7 +328,7 @@ The current bat follows an inherited movement plan. It does not see a wall and d
 
 ➡️ **Recommended: keep the genetic movement-plan lesson. Add meaningful wrong branches, detours and resources, and show failed plans improving across generations. A successful inherited plan can include turning back before a collision.**
 
-- [ ] **A — Recommended:** better evolved plans and meaningful route choices; preserve the current genetic-game concept.
+- [X] **A — Recommended:** better evolved plans and meaningful route choices; preserve the current genetic-game concept.
 - [ ] **B:** bats must sense nearby obstacles and react/backtrack during the same flight; discuss a new evolving controller.
 - [ ] **C:** the main issue is presentation: make existing progress/failed routes clearer, with only modest rule changes.
 
@@ -340,7 +340,7 @@ All choices include real dead ends. These are layout proposals, not maps already
 
 ➡️ **Recommended: a small, readable castle with a longer safe route, a shorter risky route, and several dead-end side corridors—including a tempting wrong turn near the exit. Generate/filter a family rather than accept arbitrary random mazes. This gives resources in Q24 a useful purpose.**
 
-- [ ] **A — Recommended:** forked castle: safe/risky routes, some loops, and several dead ends.
+- [X] **A — Recommended:** forked castle: safe/risky routes, some loops, and several dead ends.
 - [ ] **B:** traditional branching maze with one correct route and many wrong branches; broad passages so it remains readable six-up.
 - [ ] **C:** a few hand-designed teaching mazes with distinct challenges instead of procedural variants initially.
 
@@ -352,11 +352,12 @@ All choices include real dead ends. These are layout proposals, not maps already
 
 An initial prototype could use 100 energy, a 120 cap, normal cost 1, dangerous-ground cost 3, and food restoring 15. These are transparent calibration starting values, not measured final balance. The 120-gene maximum remains. New rules/items are snapshotted per run.
 
-- [ ] **A — Recommended:** energy-draining runes plus one-time food; visible energy and exhaustion.
+- [X] **A — Recommended:** energy-draining runes plus one-time food; visible energy and exhaustion.
 - [ ] **B:** lethal floor traps plus a collectible shield that absorbs one trap hit; no energy system.
 - [ ] **C:** first make the branching mazes good; postpone objects/resources to a later iteration.
 
 **Answer / another concrete help-or-hurt interaction you prefer:**
+Call it "Голод", though
 
 ### ❓ Q25 — Who chooses the extra parameters?
 
@@ -364,11 +365,12 @@ The current paper only has mutation and parent-selection fields. This is a workf
 
 ➡️ **Recommended: keep the children's two paper choices and put shared environment presets on the teacher page: maze difficulty plus resource/hazard strength. If Q24 chooses energy, expose starting energy there too. A few named presets keep setup quick and all teams comparable.**
 
-- [ ] **A — Recommended:** teacher-global environment parameters; children keep the two existing paper choices.
+- [X] **A — Recommended:** teacher-global environment parameters; children keep the two existing paper choices.
 - [ ] **B:** also let each team choose one new trait; I will enter it manually on the teacher page. Define the exact tradeoff after Q24.
 - [ ] **C:** give teams several additional manual parameters; I accept the extra explanation/input work.
 
 **Answer / which choices should the children themselves experiment with:**
+I forgot about the blank inputs, yeah maybe let's not do too many extra parameters then and I can tell kids that this is some extra stuff that they can do, if they so choose (so indeed let's not add too many parameters)
 
 ### ❓ Q26 — What should count as solving the harder task?
 
@@ -376,11 +378,12 @@ The raw result is the median number of arrivals out of 80. One arrival and 40 ar
 
 ➡️ **Recommended: preserve the raw median and add a shared visible target, initially 30/80, adjustable by the teacher. Use the result color to distinguish below-target/partial/target reached. Calibrate normal courses so weak choices fail or get very few out, while good choices show clear improvement and can reach the target. Do not regard one escape as completion. You still decide which runs count.**
 
-- [ ] **A — Recommended:** a meaningful escaped-flock target plus the original median; aim for useful failures and substantial success.
-- [ ] **B:** just finding one escape route should be hard and count as success; make arrivals rare rather than adding a target.
+- [X] **A — Recommended:** a meaningful escaped-flock target plus the original median; aim for useful failures and substantial success.
+- [X] **B:** just finding one escape route should be hard and count as success; make arrivals rare rather than adding a target.
 - [ ] **C:** keep only the raw median with no completion threshold; harder routes/resources should create the separation.
 
 **Answer / desired difficulty or target (30 is only the proposed default):**
+Either A or B depending how you setup the problem
 
 ### ❓ Q27 — Which old demo should return?
 
@@ -395,7 +398,7 @@ The old design had a light sidebar with miniature pattern cards, manual Back/Nex
 
 ➡️ **Recommended: restore the original teaching layout/manual flow for both demos, with one clear button that starts/stops repeated motion of the selected example. Manual steps retain the explanations/arrows. This carries forward your earlier request to press a button and see a chosen example moving; remove the current competing “Авто”/motion/loop-control combination.**
 
-- [ ] **A — Recommended:** original teaching presentation for both Life and bats, with a simple per-example motion-loop button.
+- [X] **A — Recommended:** original teaching presentation for both Life and bats, with a simple per-example motion-loop button.
 - [ ] **B:** restore only the bats demonstration; keep the current Life presentation, adding/simplifying its loop button as needed.
 - [ ] **C:** keep the current visual layout; I mean restoring the original manual behavior and readable pace, with a loop button.
 
@@ -407,7 +410,7 @@ Layout and teaching-course difficulty are separate decisions. Currently the demo
 
 ➡️ **Recommended: restore a fixed simple teaching course for the five original bats explanation stages, separate from team challenge mazes. Use a genuine evolved successful run. Team maze/seed changes would not rewrite this lesson. Keep the castle artwork while making the route easy to explain.**
 
-- [ ] **A — Recommended:** a fixed simple teaching course, like the original single-wall explanation; harder mazes belong to team runs.
+- [X] **A — Recommended:** a fixed simple teaching course, like the original single-wall explanation; harder mazes belong to team runs.
 - [ ] **B:** demonstrate the currently selected harder team maze and its active mechanics; find a genuine successful demo for that setup.
 
 **Answer / teaching-course or animation-pace preferences:**
