@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/isolated-runtime';
 import { resolve } from 'node:path';
 
 test.beforeEach(async ({ request }) => {
@@ -122,6 +122,7 @@ test('bats keep their team castle setup and the genuine demo explains inherited 
     expect(after.settings.seeds).not.toEqual(before.settings.seeds);
     const sixth = page.getByTestId('runner').nth(5);
     if (await sixth.getByRole('button', { name: 'Изменить', exact: true }).isVisible()) await sixth.getByRole('button', { name: 'Изменить', exact: true }).click();
+    await expect(sixth.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
     await sixth.getByRole('button', { name: 'Старт', exact: true }).click();
     await expect(sixth.getByRole('button', { name: 'Результат', exact: true })).toBeVisible();
     await sixth.getByRole('button', { name: 'Результат', exact: true }).click();
@@ -129,8 +130,13 @@ test('bats keep their team castle setup and the genuine demo explains inherited 
     const wall = await context.newPage();
     await wall.goto('/wall');
     await expect(wall.getByTestId('wall-pane').nth(5).locator('[data-metric="median"]')).toHaveText(/\d+/);
+    const teachingRun = page.waitForResponse(response => response.url().endsWith('/api/demos/bats') && response.request().method() === 'POST');
     await page.getByRole('button', { name: 'Показ', exact: true }).click();
     await page.getByRole('button', { name: 'Показ мышей', exact: true }).click();
+    const { run_id: teachingId } = await (await teachingRun).json();
+    await expect.poll(async () => (await (await page.request.get(`/api/runs/${teachingId}`)).json()).status).toBe('complete');
+    const teaching = await (await page.request.get(`/api/runs/${teachingId}`)).json();
+    expect(teaching.result.median_arrivals).toBeGreaterThan(0);
     await expect(page.getByTestId('demo-caption')).toContainText('Первые', { timeout: 15000 });
     await page.getByRole('button', { name: 'Дальше', exact: true }).click();
     await expect(wall.getByTestId('demo-caption')).toContainText('родителей');
@@ -140,7 +146,7 @@ test('bats keep their team castle setup and the genuine demo explains inherited 
     await page.getByRole('button', { name: 'Дальше', exact: true }).click();
     await page.getByRole('button', { name: 'Дальше', exact: true }).click();
     await expect(wall.getByTestId('demo-caption')).toHaveText('Путь найден');
-    await expect(wall.locator('.demo-description')).toContainText(/у выхода [1-9]\d* мышей/);
+    await expect(wall.locator('.demo-description')).toContainText(`у выхода ${teaching.result.median_arrivals} из ${teaching.result.budgets.population} мышей`);
 });
 
 test('teacher controls are separate from a viewport-filling expandable projection wall', async ({ page, context }) => {

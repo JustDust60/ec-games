@@ -57,7 +57,7 @@ This table is the maintained local projection of the current goal's GitHub workf
 | R5-IMPLEMENT | Resolve failed ranking gate with a declared mechanical/controller pilot — #24 | active | /root/revision5_runtime | R5-SPEC |
 | R5-UI | Implement verified fresh defaults, teacher benchmarks and truthful progress/replays — #25 | done | /root/revision5_interface | R5-IMPLEMENT |
 | R5-CALIB | Retain failed second-freeze ranking study and independent raw crosscheck; engineering response needed — #26 | active | /root/revision5_calibration | R5-IMPLEMENT |
-| R5-REVIEW-FIXES | Fix transfer/review loss, stale dataset exports and cancellation readiness together; focused checks and independent recheck pass; diagnose three later full-suite Start regressions — #29/#27 | active | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
+| R5-REVIEW-FIXES | Initial three fixes rechecked; isolated historical browser preconditions, all 61 browser cases pass; no app guard changes — #29/#27 | done | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | active | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 
 ## Outcome criteria
