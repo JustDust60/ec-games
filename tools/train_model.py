@@ -75,8 +75,13 @@ class Crops(torch.utils.data.Dataset):
             for field in sample["fields"]:
                 if field["split"] != sample["split"]: raise ValueError("Crop leaks across splits")
                 if field["split"] != split or field.get("ambiguous", False): continue
-                image = (path.parent/field["image"]).resolve()
-                if not image.is_relative_to(path.parent): raise ValueError("Unsafe image path")
+                if field.get("tensor"):
+                    if field.get("preprocessing") != "registered-gray64-v1":
+                        raise ValueError("Unknown native tensor preprocessing")
+                    image = (path.parent/field["tensor"]).resolve()
+                else:
+                    image = (path.parent/field["image"]).resolve()
+                if not image.is_relative_to(path.parent): raise ValueError("Unsafe image/tensor path")
                 self.items.append((image, float(field["marked"])))
         if maximum: self.items = self.items[:maximum]
 
@@ -84,8 +89,14 @@ class Crops(torch.utils.data.Dataset):
 
     def __getitem__(self, index):
         path, label = self.items[index]
-        image = Image.open(path).convert("L").resize((64,64), Image.Resampling.BILINEAR)
-        data = (np.asarray(image).astype(np.float32)/255.0 - .5)/.5
+        if path.suffix == '.f32':
+            data = np.fromfile(path,dtype='<f4')
+            if data.size != 64*64 or not np.all(np.isfinite(data)) or np.any(np.abs(data)>1.00001):
+                raise ValueError(f"Invalid native tensor: {path.name}")
+            data = data.reshape(64,64)
+        else:
+            image = Image.open(path).convert("L").resize((64,64), Image.Resampling.BILINEAR)
+            data = (np.asarray(image).astype(np.float32)/255.0 - .5)/.5
         return torch.from_numpy(data.copy()).unsqueeze(0), torch.tensor([label], dtype=torch.float32)
 
 
@@ -110,9 +121,12 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=.0003)
     parser.add_argument("--max-samples", type=int)
     parser.add_argument("--seed", type=int, default=314159)
+    parser.add_argument("--threads",type=int,default=2)
     args = parser.parse_args()
     if args.epochs < 1 or args.batch_size < 1: parser.error("epochs and batch-size must be positive")
-    torch.set_num_threads(2)
+    if args.threads < 1: parser.error("threads must be positive")
+    torch.set_num_threads(args.threads)
+    session_options = ort.SessionOptions(); session_options.intra_op_num_threads=args.threads; session_options.inter_op_num_threads=1
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
     torch.use_deterministic_algorithms(True)
     train = Crops(args.manifest, "train", args.max_samples)
@@ -120,7 +134,7 @@ def main():
     if not len(train): parser.error("No nonambiguous training crops")
     network = ImportedSmallOMRNet(args.base_model)
     example = torch.stack([train[i][0] for i in range(min(8,len(train)))])
-    reference = ort.InferenceSession(args.base_model, providers=["CPUExecutionProvider"])
+    reference = ort.InferenceSession(args.base_model, sess_options=session_options, providers=["CPUExecutionProvider"])
     reference_logits = reference.run(None, {reference.get_inputs()[0].name:example.numpy()})[0]
     with torch.no_grad(): source_logits = network(example).numpy()
     if not np.allclose(reference_logits, source_logits, atol=1e-4, rtol=1e-4):
@@ -151,7 +165,7 @@ def main():
         export_options["dynamo"] = False
     torch.onnx.export(network, example, str(output), **export_options)
     onnx.checker.check_model(onnx.load(output))
-    exported = ort.InferenceSession(str(output), providers=["CPUExecutionProvider"])
+    exported = ort.InferenceSession(str(output), sess_options=session_options, providers=["CPUExecutionProvider"])
     exported_logits = exported.run(None,{"input":example.numpy()})[0]
     with torch.no_grad(): expected = network(example).numpy()
     parity = float(np.max(np.abs(expected-exported_logits)))
@@ -160,6 +174,8 @@ def main():
         raise ValueError(f"Export parity failed: max absolute logit error {parity}")
     report = {"seed":args.seed,"epochs":args.epochs,"optimizer_steps":steps,
               "train_fields":len(train),"validation_fields":len(validation),"history":history,
+              "native_tensor_fields":sum(path.suffix==".f32" for path,_ in train.items),
+              "preprocessing":"registered-gray64-v1",
               "base_model_sha256":hashlib.sha256(Path(args.base_model).read_bytes()).hexdigest(),
               "sha256":hashlib.sha256(output.read_bytes()).hexdigest(),"license":"AGPL-3.0",
               "export_parity_max_abs_logit_error":parity,"domain":"synthetic",

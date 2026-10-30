@@ -1,0 +1,54 @@
+{
+  "seed": 314159,
+  "epochs": 4,
+  "optimizer_steps": 216,
+  "train_fields": 5102,
+  "validation_fields": 1458,
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": 0.018010903137520292,
+      "validation": {
+        "fields": 1458,
+        "accuracy": 1.0,
+        "domain": "synthetic"
+      }
+    },
+    {
+      "epoch": 2,
+      "training_loss": 0.0001675026824198649,
+      "validation": {
+        "fields": 1458,
+        "accuracy": 1.0,
+        "domain": "synthetic"
+      }
+    },
+    {
+      "epoch": 3,
+      "training_loss": 0.00011041394025590256,
+      "validation": {
+        "fields": 1458,
+        "accuracy": 1.0,
+        "domain": "synthetic"
+      }
+    },
+    {
+      "epoch": 4,
+      "training_loss": 7.783838320662779e-05,
+      "validation": {
+        "fields": 1458,
+        "accuracy": 1.0,
+        "domain": "synthetic"
+      }
+    }
+  ],
+  "native_tensor_fields": 5102,
+  "preprocessing": "registered-gray64-v1",
+  "base_model_sha256": "ada735da9eef990edc82e0c98c0621426b8b85bc35f204e3256f7ea89057e115",
+  "sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "license": "AGPL-3.0",
+  "export_parity_max_abs_logit_error": 3.814697265625e-06,
+  "domain": "synthetic",
+  "real_photos_validated": false,
+  "test_split_used_for_training_or_tuning": false
+}

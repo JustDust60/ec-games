@@ -276,7 +276,7 @@ export class Runner {
         this.find<HTMLElement>('.finish-button').hidden = endlessRun;
         this.find<HTMLElement>('.stop-button').hidden = !endlessRun;
         const warning = this.find<HTMLElement>('.runner-warning');
-        warning.textContent = this.error || (!this.editing ? this.runError() : '') || this.draft?.warnings.map(w => w.message).join(' ') || '';
+        warning.textContent = this.error || (!this.editing ? this.runError() : '') || this.draft?.warnings.filter(w => !(w.code === 'uncertain_mark' && /^[A-H][1-8]$/.test(w.field || ''))).map(w => w.message).join(' ') || '';
         warning.hidden = !warning.textContent;
         this.lastFrame = '';
         this.draw();

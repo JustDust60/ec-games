@@ -1,0 +1,51 @@
+{
+  "version": "scanner-v3",
+  "status": "provisional_candidate",
+  "model_file": "omr_model.onnx",
+  "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "model_bytes": 154318,
+  "architecture": "SmallOMRNet; 35,377 FP32 parameters; existing pinned architecture fine-tuned on native camera crops",
+  "license": "AGPL-3.0",
+  "source_model": "https://huggingface.co/hermitkk/omr-checkbox-classifier/tree/046c24e341099033cc565fa5ff0fbaea01fde938",
+  "base_model_sha256": "ada735da9eef990edc82e0c98c0621426b8b85bc35f204e3256f7ea89057e115",
+  "preprocessing": "registered-gray64-v1",
+  "input": "float32[N,1,64,64]; four-target homography at 840x1188; 15% context; bilinear samples; gray/127.5-1",
+  "output": "raw logits; exactly one sigmoid in Rust",
+  "decision_policy": "local-paper-and-smallomr-v3",
+  "policy": {
+    "strong_contrast": 0.45,
+    "weak_contrast": 0.14,
+    "strong_area": 0.08,
+    "ambiguous_strong_area": 0.015,
+    "ambiguous_weak_area": 0.035,
+    "minimum_weak_span_samples": 12,
+    "interior_samples": 32,
+    "neural_confirmation_probability": 0.5,
+    "global_uncertain_limit": 12,
+    "global_uncertain_fraction": 0.5,
+    "global_fraction_minimum_fields": 5,
+    "registration_border_minimum": 0.45
+  },
+  "synthetic_dataset": {
+    "generator": "native-camera-v3",
+    "seed": 6103,
+    "base_sheets": 120,
+    "views_per_base": 2,
+    "content_sha256": "73811acf2b0b9b564b5cd622cd9a358d9df0ea6fdf190e9fb9237d1c9a251f83",
+    "training_fields": 5102,
+    "validation_fields": 1458,
+    "exact_printed_forms": true,
+    "split_isolation": "base sheet, related views, mark-pattern signature and lighting/rotation families",
+    "test_labels_used_for_training_or_tuning": false
+  },
+  "real_validation": {
+    "current_photo": "development_only",
+    "fresh_night": "unverified",
+    "fresh_daylight": "unverified"
+  },
+  "source_model_file": "assets/scanner/omr-v3.onnx",
+  "photo_preparation": {
+    "maximum_long_side": 1800,
+    "heic": "local ImageIO bounded preview before PNG encoding; native orientation then registration"
+  }
+}
