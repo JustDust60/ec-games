@@ -38,6 +38,8 @@ All 13 additional preserved-flow checks passed: offline bundled art, manual edit
 
 The inheritance diagram was visually inspected at 390×844 and 900×600; minimum measured text sizes were 14.1 px and 13.6 px respectively (19.6 px at 1440×900). Captions and manual controls fit.
 
+The raw-score/color regression also passes with a measured real corridor run: recipe 1/1/1/2 under normal hunger produced repeats 79/77/80 and median 79. It remained amber for target 80 and became green for target 1 without changing that raw score. This is UI scoring evidence, not a certificate for the development map.
+
 Final qualified-map and clean-handoff checks remain pending. The pilot runtime uses experimental development maps until its measured qualified inventory is bundled; this report does not claim those maps are classroom-ready.
 
 ## Limits

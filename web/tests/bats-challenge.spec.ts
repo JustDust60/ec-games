@@ -146,13 +146,14 @@ test('active food and dangerous tiles match course geometry and disappear for th
 });
 
 test('a genuine partial flock turns green only when it reaches the run target', async ({ page, request }) => {
-    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: 4 } });
+    // Measured default corridor, normal hunger and recipe 1/1/1/2: median 79.
+    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: 1 } });
     await page.goto('/wall');
-    const pane = page.getByTestId('wall-pane').nth(3);
+    const pane = page.getByTestId('wall-pane').first();
     let median = -1;
     for (const target of [80, 1]) {
-        await request.post('/api/settings/bats', { data: { hunger: 'off', target } });
-        const { draft } = await (await request.post('/api/preview', { data: { input: '4 E 1 2 2 2' } })).json();
+        await request.post('/api/settings/bats', { data: { hunger: 'normal', target } });
+        const { draft } = await (await request.post('/api/preview', { data: { input: '1 E 1 1 1 2' } })).json();
         const { run_id: id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
         await expect.poll(async () => (await (await request.get(`/api/runs/${id}`)).json()).status).toBe('complete');
         const run = await (await request.get(`/api/runs/${id}`)).json();
