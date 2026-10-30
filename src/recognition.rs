@@ -364,6 +364,7 @@ fn qr_template(payload: &str) -> Result<String, AppError> {
     match payload {
         "DB2|L|A4P" => Ok("DB2-L".into()),
         "DB2|E|A4P" => Ok("DB2-E".into()),
+        "DB2|E4|A4P|1" => Ok("DB2-E4".into()),
         _ => Err(error(
             "unknown_qr",
             "Этот QR-код не подходит. Нужен бланк DB-2.",
@@ -494,32 +495,51 @@ fn model_crop(image: &GrayImage, bbox: [f64; 4]) -> Vec<f32> {
         .collect()
 }
 
+// Measure ink against nearby paper, rather than treating a shaded rectangle as
+// ink. Bright local corner patches estimate smooth illumination independently
+// of the cell interior. A neighboring fill may darken a corner; discard those
+// contaminated estimates before interpolating the paper surface.
 fn ink(image: &GrayImage, bbox: [f64; 4]) -> (f64, f64) {
-    let [x, y, width, height] = bbox;
-    let crop = |margin: f64| -> Vec<u8> {
-        let left = ((x + width * margin) * SCALE) as u32;
-        let right = ((x + width * (1.0 - margin)) * SCALE) as u32;
-        let top = ((y + height * margin) * SCALE) as u32;
-        let bottom = ((y + height * (1.0 - margin)) * SCALE) as u32;
-        (top..bottom)
-            .flat_map(|y| (left..right).map(move |x| image.get_pixel(x, y)[0]))
-            .collect()
-    };
-    let mut background = crop(-0.12);
-    background.sort_unstable();
-    let paper = background[background.len() * 95 / 100] as f64;
-    let interior = crop(0.17);
-    let ratio = |difference: f64| {
-        interior
-            .iter()
-            .filter(|&&p| paper - p as f64 > difference)
-            .count() as f64
-            / interior.len() as f64
-    };
-    (
-        ratio((paper * 0.10).max(16.0)),
-        ratio((paper * 0.045).max(9.0)),
-    )
+    let [x, y, width, height] = bbox.map(|v| v * SCALE);
+    let mut anchors = [0.0; 4];
+    for (index, (dx, dy)) in [(-0.12, -0.12), (0.97, -0.12), (-0.12, 0.97), (0.97, 0.97)]
+        .into_iter().enumerate()
+    {
+        let mut patch = Vec::new();
+        for row in 0..10 {
+            for column in 0..10 {
+                patch.push(sample(image, Point {
+                    x: x + width * (dx + column as f64 * 0.015),
+                    y: y + height * (dy + row as f64 * 0.015),
+                }));
+            }
+        }
+        patch.sort_by(f64::total_cmp);
+        anchors[index] = patch[85];
+    }
+    let brightest = anchors.iter().copied().fold(0.0, f64::max);
+    for anchor in &mut anchors {
+        if *anchor < brightest * 0.72 {
+            *anchor = brightest;
+        }
+    }
+    let mut strong = 0;
+    let mut weak = 0;
+    let mut total = 0;
+    for row in 0..32 {
+        for column in 0..32 {
+            let u = 0.20 + (column as f64 + 0.5) * 0.60 / 32.0;
+            let v = 0.20 + (row as f64 + 0.5) * 0.60 / 32.0;
+            let paper = anchors[0] * (1.0-u) * (1.0-v) + anchors[1] * u * (1.0-v)
+                + anchors[2] * (1.0-u) * v + anchors[3] * u * v;
+            let pixel = sample(image, Point { x: x + width*u, y: y + height*v });
+            let contrast = (paper - pixel) / paper.max(40.0);
+            strong += usize::from(contrast > 0.45);
+            weak += usize::from(contrast > 0.14);
+            total += 1;
+        }
+    }
+    (strong as f64 / total as f64, weak as f64 / total as f64)
 }
 
 fn border_quality(image: &GrayImage, definitions: &[Field]) -> f64 {
@@ -584,7 +604,7 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     if options
         .template
         .as_ref()
-        .is_some_and(|template| !["DB2-L", "DB2-E"].contains(&template.as_str()))
+        .is_some_and(|template| !["DB2-L", "DB2-E", "DB2-E4"].contains(&template.as_str()))
     {
         return Err(error(
             "unknown_template",
@@ -691,23 +711,20 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             field: None,
         });
     }
+    let mut unresolved = std::collections::BTreeSet::new();
     let mut selected: std::collections::BTreeMap<String, Vec<Value>> =
         std::collections::BTreeMap::new();
-    for (index, field) in definitions.iter().enumerate() {
+    for field in &definitions {
         if field.name == "attempt" {
             continue;
         }
         let (strong, weak) = ink(&page, field.bbox);
-        let marked = strong > 0.025;
-        let neural = predictions
-            .as_ref()
-            .ok()
-            .and_then(|p| p.get(index))
-            .copied();
-        let uncertain = (strong > 0.005 && strong <= 0.025)
-            || (!marked && weak > 0.035)
-            || neural.is_some_and(|p| (p >= 0.5) != marked || (0.15..=0.85).contains(&p));
+        let marked = strong >= 0.08;
+        // The legacy classifier is an evaluated diagnostic, not a calibrated
+        // confidence score. Intermediate optical evidence requires review.
+        let uncertain = !marked && (strong > 0.015 || weak > 0.035);
         if uncertain {
+            unresolved.insert(field.coordinate.clone());
             warnings.push(Warning {
                 code: "uncertain_mark".into(),
                 message: if field.name == "cells" {
@@ -726,7 +743,7 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
                 field: Some(field.coordinate.clone()),
             });
         }
-        if marked {
+        if marked && !uncertain {
             selected
                 .entry(field.name.clone())
                 .or_default()
@@ -735,9 +752,10 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     }
     let mut choice = |name: &str, label: &str| -> Option<u8> {
         let values = selected.get(name).map(Vec::as_slice).unwrap_or(&[]);
-        if values.len() == 1 {
+        if values.len() == 1 && !unresolved.contains(name) {
             return values[0].as_u64().map(|v| v as u8);
         }
+        unresolved.insert(name.into());
         warnings.push(Warning {
             code: "invalid_choice".into(),
             message: format!("Выберите один вариант: {label}."),
@@ -761,6 +779,8 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     } else {
         None
     };
+    let echo = (template == "DB2-E4").then(|| choice("echo", "эхо")).flatten();
+    let pace = (template == "DB2-E4").then(|| choice("pace", "темп")).flatten();
     let cells: Vec<[i32; 2]> = selected
         .get("cells")
         .map(|values| {
@@ -777,7 +797,8 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             field: Some("cells".into()),
         });
     }
-    if game == Game::Bats {
+    if game == Game::Bats && template != "DB2-E4" {
+        unresolved.extend(["echo".to_owned(), "pace".to_owned()]);
         warnings.push(Warning {
             code: "missing_echo".into(),
             message: "На этом бланке нет эха. Выберите его на экране.".into(),
@@ -798,9 +819,10 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
         cells,
         mutation,
         selection,
-        echo: None,
-        pace: None,
+        echo,
+        pace,
         warnings,
+        unresolved_fields: unresolved.into_iter().collect(),
         source: "scan".into(),
     };
     Ok(Recognition {

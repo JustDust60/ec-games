@@ -125,6 +125,7 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
                     field: Some("D4".into()),
                 },
             ],
+            unresolved_fields: vec!["team".into(), "D4".into()],
             source: "scan".into(),
         })
         .unwrap();

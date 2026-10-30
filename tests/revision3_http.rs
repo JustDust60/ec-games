@@ -217,13 +217,13 @@ async fn assigned_castles_have_real_connected_dead_ends_and_different_physical_l
 async fn normal_hunger_can_pass_or_fail_with_four_choices_and_actual_evolution() {
     let app = router(AppState::memory());
     let mut scores = vec![];
-    for (echo, pace) in [(1, 3), (3, 1)] {
+    for (echo, pace) in [(1, 1), (3, 1)] {
         let (status, body) = call(
             &app,
             "POST",
             "/api/bats/experiment",
             json!({
-                "controller":"rules","family":"branches","seed":17,"replay":false,
+                "controller":"recurrent","family":"branches","seed":2,"replay":false,
                 "recipe":{"mutation":1,"selection":1,"echo":echo,"pace":pace}
             }),
         )

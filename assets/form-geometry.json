@@ -340,6 +340,258 @@
           ]
         }
       }
+    },
+    "DB2-E4": {
+      "qr_payload": "DB2|E4|A4P|1",
+      "qr_bbox_mm": [
+        173,
+        17,
+        25,
+        25
+      ],
+      "registration_markers": [
+        {
+          "center_mm": [
+            10,
+            10
+          ],
+          "outer_size_mm": 6,
+          "white_inner_mm": 3,
+          "black_center_mm": 1.2
+        },
+        {
+          "center_mm": [
+            200,
+            10
+          ],
+          "outer_size_mm": 6,
+          "white_inner_mm": 3,
+          "black_center_mm": 1.2
+        },
+        {
+          "center_mm": [
+            200,
+            287
+          ],
+          "outer_size_mm": 6,
+          "white_inner_mm": 3,
+          "black_center_mm": 1.2
+        },
+        {
+          "center_mm": [
+            10,
+            287
+          ],
+          "outer_size_mm": 6,
+          "white_inner_mm": 3,
+          "black_center_mm": 1.2
+        }
+      ],
+      "fields": {
+        "team": {
+          "kind": "single_choice",
+          "choices": [
+            {
+              "value": 1,
+              "bbox_mm": [
+                68,
+                57,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 2,
+              "bbox_mm": [
+                89,
+                57,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 3,
+              "bbox_mm": [
+                110,
+                57,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 4,
+              "bbox_mm": [
+                131,
+                57,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 5,
+              "bbox_mm": [
+                152,
+                57,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 6,
+              "bbox_mm": [
+                173,
+                57,
+                8,
+                8
+              ]
+            }
+          ]
+        },
+        "mutation": {
+          "kind": "single_choice",
+          "label": "Изменения",
+          "choices": [
+            {
+              "value": 1,
+              "label": "Мягкие",
+              "bbox_mm": [
+                48,
+                112,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 2,
+              "label": "Средние",
+              "bbox_mm": [
+                101,
+                112,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 3,
+              "label": "Смелые",
+              "bbox_mm": [
+                154,
+                112,
+                8,
+                8
+              ]
+            }
+          ]
+        },
+        "selection": {
+          "kind": "single_choice",
+          "label": "Родители",
+          "choices": [
+            {
+              "value": 1,
+              "label": "Много: 40",
+              "bbox_mm": [
+                48,
+                157,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 2,
+              "label": "Средне: 20",
+              "bbox_mm": [
+                101,
+                157,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 3,
+              "label": "Мало: 8",
+              "bbox_mm": [
+                154,
+                157,
+                8,
+                8
+              ]
+            }
+          ]
+        },
+        "echo": {
+          "kind": "single_choice",
+          "label": "Эхо",
+          "choices": [
+            {
+              "value": 1,
+              "label": "Близко",
+              "bbox_mm": [
+                48,
+                202,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 2,
+              "label": "Средне",
+              "bbox_mm": [
+                101,
+                202,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 3,
+              "label": "Далеко",
+              "bbox_mm": [
+                154,
+                202,
+                8,
+                8
+              ]
+            }
+          ]
+        },
+        "pace": {
+          "kind": "single_choice",
+          "label": "Темп",
+          "choices": [
+            {
+              "value": 1,
+              "label": "Медленно",
+              "bbox_mm": [
+                48,
+                247,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 2,
+              "label": "Обычно",
+              "bbox_mm": [
+                101,
+                247,
+                8,
+                8
+              ]
+            },
+            {
+              "value": 3,
+              "label": "Быстро",
+              "bbox_mm": [
+                154,
+                247,
+                8,
+                8
+              ]
+            }
+          ]
+        }
+      }
     }
   }
 }

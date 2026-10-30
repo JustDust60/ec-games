@@ -1,6 +1,6 @@
 # Reliable bats solutions and graded teacher benchmarks
 
-Status: bats Round 6 is answered; published as GitHub issue #23. Scanner Round 7 is a separate pending decision tree. Preserve the existing printed blank system.
+Status: bats Round 6 is answered; published as GitHub issue #23. Scanner Round 7 is answered and its parallel repair is specified separately in `robust-local-form-recognition.md`. Preserve the existing printed blank system.
 
 ## Problem Statement
 
@@ -66,7 +66,7 @@ Give every presented classroom level at least three verified distinct passing re
 - Printed-field/layout changes, more child parameters, attempts/groups/history/persistence, automatic awards or cloud runtime.
 - Guaranteed success for every arbitrary child recipe or arbitrary unchecked random starts.
 - A universal prepared solver, fabricated intermediate scores or hidden changes to the raw median.
-- Scanner architecture/style/ambiguity choices before the separate scanner grilling answers. Scanner repair remains an active parallel workstream rather than waiting for all bats work to finish.
+- Scanner implementation details belong to the separate answered scanner specification. Scanner repair remains an active parallel workstream rather than waiting for all bats work to finish.
 
 ## Further Notes
 
