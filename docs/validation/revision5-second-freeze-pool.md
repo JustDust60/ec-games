@@ -6,17 +6,17 @@ The frozen engine is `db2-reactive-v5-2`, fingerprint `d77410dc1afc48ee973e73990
 
 The previous [derived pool](revision5-package-evidence/freeze1/qualified-pool.json) and its [archive identity](revision5-package-evidence/freeze1/archive.json) are preserved literally. The original first-freeze reports and raw evidence remain unchanged; their score tables describe their historical source. The old pool intentionally cannot enable classroom Start under this new source.
 
-Fresh packaging will retain the same initial identities and order: corridors100, branches2, foraging100, corridors107, branches5, foraging103. Native full menus must supply all three default-triplet bands and at least three distinct genuinely passing recipes on every offered triplet. Every offered resident also requires each triplet's passing minimum, connected unit distance at most192, at least three extra dead ends and a real pace1 arrival in retained raw repeats. Slow feasibility is a physical/resource witness, rather than a promise that every slow recipe passes.
+Fresh packaging will retain the same initial identities and order: corridors-100, branches-2, foraging-100, corridors-107, branches-5, foraging-103. Native full menus must supply all three default-triplet bands and at least three distinct genuinely passing recipes on every offered triplet. Every offered resident also requires each triplet's passing minimum, connected unit distance at most 192, at least three extra dead ends and a real pace 1 arrival in retained raw repeats. Slow feasibility is a physical/resource witness, rather than a promise that every slow recipe passes.
 
 `tools/package_bats_pool.py` copies native course/certificate/evidence objects literally and rejects a source mismatch. It does not decorate or relabel first-freeze certificates. The runtime loader rechecks source, generated geometry, raw medians, per-triplet minima, initial bands and the new slow/distance/deadend predicates. Derived assets will be replaced only after the independent verifier accepts the fresh native journals.
 
-The existing public HTTP package regression will then execute all18 ordinary defaults across three offered triplets, comparing actual repeats with each cached certificate. It also checks each loaded certificate's physical predicates and every teacher benchmark's score band, literal raw median and current-triplet provenance. Cached lookup must leave simulation state unchanged; practice target/hunger changes cannot imply recertification. The complete optimized native suite and strict all-target Clippy will run after the fresh bundle is present. Quiet concurrent latency and fresh independent evaluation remain separate checks.
+The existing public HTTP package regression will then execute all 18 ordinary defaults across three offered triplets, comparing actual repeats with each cached certificate. It also checks each loaded certificate's physical predicates and every teacher benchmark's score band, literal raw median and current-triplet provenance. Cached lookup must leave simulation state unchanged; practice target/hunger changes cannot imply recertification. The complete optimized native suite and strict all-target Clippy will run after the fresh bundle is present. Quiet concurrent latency and fresh independent evaluation remain separate checks.
 
 ## Fresh initial audits
 
-Independent verification accepts all1,458 actual three-repeat calculations (4,374 repeat evolutions):81 unique recipes on every offered triplet for each original map. Source/profile/budgets, literal medians, connected geometry, deadends and retained positive pace1 counts all pass. All six default-triplet score bands are present.
+Independent verification accepts all 1,458 actual three-repeat calculations (4,374 repeat evolutions): 81 unique recipes on every offered triplet for each original map. Source/profile/budgets, literal medians, connected geometry, dead ends and retained positive pace 1 counts all pass. All six default-triplet score bands are present.
 
-| Initial map | Passing recipes per triplet | Default bands: passing / middle / strong | Unit distance / extra deadends |
+| Initial map | Passing recipes per triplet | Default bands: passing / middle / strong | Unit distance / extra dead ends |
 | --- | --- | --- | --- |
 | corridors-100 | 81 / 81 / 81 | 4 / 32 / 45 | 106 / 7 |
 | branches-2 | 33 / 31 / 34 | 11 / 13 / 9 | 97 / 4 |
@@ -25,4 +25,4 @@ Independent verification accepts all1,458 actual three-repeat calculations (4,37
 | branches-5 | 62 / 59 / 66 | 8 / 29 / 25 | 62 / 5 |
 | foraging-103 | 46 / 45 / 41 | 12 / 18 / 16 | 131 / 3 |
 
-A non-runtime initial-only packaging preflight copied all six native course/evidence objects exactly and retained the agreed ID order. The runtime asset is still awaiting the final additional-resident records; this preflight supplies no substitute certificates. These native preparation times are separate from the10-second ordinary run limit.
+A non-runtime initial-only packaging preflight copied all six native course/evidence objects exactly and retained the agreed ID order. The runtime asset is still awaiting the final additional-resident records; this preflight supplies no substitute certificates. These native preparation times are separate from the 10-second ordinary run limit.
