@@ -1,0 +1,53 @@
+{
+  "phase": "development_only",
+  "engine_version": "db2-reactive-v4-pilot3",
+  "engine_fingerprint": "0883aa213f0ccca92b5a5456b19c0c95c3c00052caefc95db9ecf407d7d29cc6",
+  "controller": "rules",
+  "qualification_starts": [
+    [
+      314159,
+      271828,
+      161803
+    ],
+    [
+      4248371487,
+      2506840368,
+      4051070756
+    ],
+    [
+      386300352,
+      1287833218,
+      598781722
+    ]
+  ],
+  "protocol": "Initial three seeds100\u2013102 per family; then branch17 and bounded ascending corridor/foraging103\u2013124 in two-request batches until four accepted per family including seed100; parallel branch search0\u201340 stopping at three accepted excluding17/100\u2013102. All attempted candidates retained.",
+  "first_four_selected": {
+    "corridors": [
+      100,
+      107,
+      111,
+      113
+    ],
+    "branches": [
+      2,
+      5,
+      6,
+      17
+    ],
+    "foraging": [
+      100,
+      103,
+      104,
+      105
+    ]
+  },
+  "extra_accepted": {
+    "corridors": [
+      114
+    ]
+  },
+  "audits": 33,
+  "full_matrices": 32,
+  "accepted": 13,
+  "outcomes_verified": false
+}

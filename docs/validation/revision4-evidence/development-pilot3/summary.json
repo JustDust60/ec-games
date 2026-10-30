@@ -1,0 +1,2031 @@
+{
+  "runs": 486,
+  "cases": [
+    {
+      "controller": "rules",
+      "family": "corridors",
+      "map_seed": 11,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 75,
+      "zero": 80,
+      "passing": 1,
+      "weak": 80,
+      "best_recipes": [
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 63.355250000000005
+    },
+    {
+      "controller": "recurrent",
+      "family": "corridors",
+      "map_seed": 11,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 74,
+      "zero": 75,
+      "passing": 5,
+      "weak": 76,
+      "best_recipes": [
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 104.367333
+    },
+    {
+      "controller": "rules",
+      "family": "branches",
+      "map_seed": 17,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 22,
+      "passing": 58,
+      "weak": 23,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 33.952208999999996
+    },
+    {
+      "controller": "recurrent",
+      "family": "branches",
+      "map_seed": 17,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 18,
+      "passing": 54,
+      "weak": 27,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 62.792916000000005
+    },
+    {
+      "controller": "rules",
+      "family": "foraging",
+      "map_seed": 23,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 9,
+      "passing": 72,
+      "weak": 9,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 37.525916
+    },
+    {
+      "controller": "recurrent",
+      "family": "foraging",
+      "map_seed": 23,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 6,
+      "passing": 70,
+      "weak": 11,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 1,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 1
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 3,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 62.280625
+    }
+  ],
+  "controllers": {
+    "recurrent": {
+      "runs": 243,
+      "zero": 99,
+      "passing": 129,
+      "median_score": 59,
+      "median_calculation_ms": 74.244709,
+      "median_initial_score": 0,
+      "median_gain": 59,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "runs": 81,
+            "passing": 41,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 43,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 45,
+            "maximum": 80
+          }
+        },
+        "selection": {
+          "1": {
+            "runs": 81,
+            "passing": 34,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 47,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 48,
+            "maximum": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "runs": 81,
+            "passing": 40,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 54,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 35,
+            "maximum": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "runs": 81,
+            "passing": 43,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 55,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 31,
+            "maximum": 80
+          }
+        }
+      }
+    },
+    "rules": {
+      "runs": 243,
+      "zero": 111,
+      "passing": 131,
+      "median_score": 71,
+      "median_calculation_ms": 41.264375,
+      "median_initial_score": 0,
+      "median_gain": 71,
+      "by_choice": {
+        "mutation": {
+          "1": {
+            "runs": 81,
+            "passing": 42,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 45,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 44,
+            "maximum": 80
+          }
+        },
+        "selection": {
+          "1": {
+            "runs": 81,
+            "passing": 44,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 45,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 42,
+            "maximum": 80
+          }
+        },
+        "echo": {
+          "1": {
+            "runs": 81,
+            "passing": 44,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 52,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 35,
+            "maximum": 80
+          }
+        },
+        "pace": {
+          "1": {
+            "runs": 81,
+            "passing": 45,
+            "maximum": 80
+          },
+          "2": {
+            "runs": 81,
+            "passing": 54,
+            "maximum": 80
+          },
+          "3": {
+            "runs": 81,
+            "passing": 32,
+            "maximum": 80
+          }
+        }
+      }
+    }
+  }
+}

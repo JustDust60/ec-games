@@ -1,0 +1,415 @@
+{
+  "runs": 486,
+  "cases": [
+    {
+      "controller": "rules",
+      "family": "corridors",
+      "map_seed": 11,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 75,
+      "zero": 58,
+      "passing": 16,
+      "weak": 65,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 152.529167
+    },
+    {
+      "controller": "recurrent",
+      "family": "corridors",
+      "map_seed": 11,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 73,
+      "zero": 43,
+      "passing": 22,
+      "weak": 59,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 229.806541
+    },
+    {
+      "controller": "rules",
+      "family": "branches",
+      "map_seed": 17,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 31,
+      "passing": 48,
+      "weak": 33,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 3
+        },
+        {
+          "mutation": 2,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 2,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 116.243125
+    },
+    {
+      "controller": "recurrent",
+      "family": "branches",
+      "map_seed": 17,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 79,
+      "zero": 28,
+      "passing": 50,
+      "weak": 31,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        }
+      ],
+      "median_calculation_ms": 192.38691699999998
+    },
+    {
+      "controller": "rules",
+      "family": "foraging",
+      "map_seed": 23,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 31,
+      "passing": 40,
+      "weak": 41,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 3,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 129.625792
+    },
+    {
+      "controller": "recurrent",
+      "family": "foraging",
+      "map_seed": 23,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "runs": 81,
+      "best": 80,
+      "zero": 29,
+      "passing": 39,
+      "weak": 42,
+      "best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "near_best_recipes": [
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 1,
+          "echo": 3,
+          "pace": 2
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 2,
+          "pace": 3
+        },
+        {
+          "mutation": 1,
+          "selection": 2,
+          "echo": 3,
+          "pace": 2
+        }
+      ],
+      "median_calculation_ms": 204.5245
+    }
+  ],
+  "controllers": {
+    "recurrent": {
+      "runs": 243,
+      "zero": 100,
+      "passing": 111,
+      "median_score": 7,
+      "median_calculation_ms": 207.930875,
+      "median_initial_score": 0,
+      "median_gain": 7
+    },
+    "rules": {
+      "runs": 243,
+      "zero": 120,
+      "passing": 104,
+      "median_score": 1,
+      "median_calculation_ms": 134.01154200000002,
+      "median_initial_score": 0,
+      "median_gain": 1
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "phase": "development",
+  "created_at": "2026-10-30T16:06:00.100174+00:00",
+  "binary_sha256": "049f677b4e07ec16904e9babe74fa1f43dc8a0666bca02f4f5eea17e1320bb02",
+  "controllers": [
+    "rules",
+    "recurrent"
+  ],
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 11
+    },
+    {
+      "family": "branches",
+      "seed": 17
+    },
+    {
+      "family": "foraging",
+      "seed": 23
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "recipe_levels": [
+    1,
+    2,
+    3
+  ],
+  "target": 30,
+  "freeze": null,
+  "verified_outcomes": [],
+  "signature": {
+    "version": "db2-reactive-v4-pilot3",
+    "fingerprint": "0883aa213f0ccca92b5a5456b19c0c95c3c00052caefc95db9ecf407d7d29cc6",
+    "budgets": {
+      "generations": 32,
+      "horizon": 96,
+      "memory_limit": 20,
+      "population": 80
+    },
+    "levels": {
+      "echo": [
+        {
+          "cost": 0.1,
+          "description": "4 клетки; голод +0,1 за решение",
+          "label": "Близко",
+          "level": 1,
+          "range": 4
+        },
+        {
+          "cost": 0.4,
+          "description": "10 клеток; голод +0,4 за решение",
+          "label": "Средне",
+          "level": 2,
+          "range": 10
+        },
+        {
+          "cost": 1.0,
+          "description": "20 клеток; голод +1 за решение",
+          "label": "Далеко",
+          "level": 3,
+          "range": 20
+        }
+      ],
+      "mutation": [
+        {
+          "description": "Малые изменения; к концу — мягкая настройка",
+          "initial_immigrants": 0,
+          "initial_sigma": 0.18,
+          "label": "Мягкие",
+          "late_sigma": 0.025,
+          "level": 1
+        },
+        {
+          "description": "Средние изменения и новые мыши вначале; к концу — мягкая настройка",
+          "initial_immigrants": 4,
+          "initial_sigma": 0.55,
+          "label": "Средние",
+          "late_sigma": 0.025,
+          "level": 2
+        },
+        {
+          "description": "Смелый поиск и новые мыши вначале; к концу — мягкая настройка",
+          "initial_immigrants": 8,
+          "initial_sigma": 1.1,
+          "label": "Смелые",
+          "late_sigma": 0.025,
+          "level": 3
+        }
+      ],
+      "pace": [
+        {
+          "cost": 0.5,
+          "description": "1 клетка; голод +0,5 за клетку",
+          "distance": 1,
+          "label": "Медленно",
+          "level": 1
+        },
+        {
+          "cost": 0.75,
+          "description": "2 клетки; голод +0,75 за клетку",
+          "distance": 2,
+          "label": "Обычно",
+          "level": 2
+        },
+        {
+          "cost": 1.1,
+          "description": "3 клетки; голод +1,1 за клетку",
+          "distance": 3,
+          "label": "Быстро",
+          "level": 3
+        }
+      ],
+      "selection": [
+        {
+          "description": "Из 40 лучших",
+          "label": "Много",
+          "level": 1
+        },
+        {
+          "description": "Из 20 лучших",
+          "label": "Средне",
+          "level": 2
+        },
+        {
+          "description": "Из 8 лучших",
+          "label": "Мало",
+          "level": 3
+        }
+      ]
+    }
+  },
+  "signature_hash": "a821cc26b42c498111eb7f0c7b4b9b937f4fea21e29d8a8ca341e8d8f0004b93"
+}
