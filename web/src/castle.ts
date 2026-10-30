@@ -60,6 +60,24 @@ function makeScene(canvas: HTMLCanvasElement, course: Course, key: string): Scen
         ctx.restore();
     }
 
+    if (course.hunger?.enabled) {
+        for (const [x, y, width, height] of course.runes || []) {
+            const px = ox + x * scale, py = oy + y * scale;
+            const pw = width * scale, ph = height * scale;
+            ctx.fillStyle = '#9a304b66';
+            ctx.fillRect(px, py, pw, ph);
+            ctx.strokeStyle = '#df6880';
+            ctx.lineWidth = Math.max(1, scale * .3);
+            ctx.strokeRect(px, py, pw, ph);
+            const cx = px + pw / 2, cy = py + ph / 2;
+            const rx = Math.max(2, Math.min(pw * .3, 4 * scale)), ry = Math.max(2, Math.min(ph * .3, 4 * scale));
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - ry); ctx.lineTo(cx + rx, cy); ctx.lineTo(cx, cy + ry); ctx.lineTo(cx - rx, cy); ctx.closePath();
+            ctx.moveTo(cx, cy - ry); ctx.lineTo(cx, cy + ry);
+            ctx.stroke();
+        }
+    }
+
     const wall = (x: number, y: number, width: number, height: number, decoration: boolean) => {
         const px = ox + x * scale, py = oy + y * scale;
         const pw = width * scale, ph = height * scale;
@@ -98,6 +116,23 @@ function makeScene(canvas: HTMLCanvasElement, course: Course, key: string): Scen
     ctx.lineWidth = 1;
     ctx.strokeRect(ox - 5, oy - 5, mapW + 10, mapH + 10);
     for (const rect of course.walls) wall(...rect, true);
+
+    if (course.hunger?.enabled) {
+        for (const food of course.food || []) {
+            const x = ox + food.position[0] * scale, y = oy + food.position[1] * scale;
+            const radius = Math.max(3, food.radius * scale);
+            ctx.fillStyle = '#7fe3a52b';
+            ctx.beginPath(); ctx.arc(x, y, radius + 2, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#89e5a3';
+            ctx.beginPath();
+            ctx.moveTo(x - radius * .9, y - radius * .25); ctx.lineTo(x - radius * .5, y - radius * .7);
+            ctx.lineTo(x, y - radius * .45); ctx.lineTo(x + radius * .5, y - radius * .7);
+            ctx.lineTo(x + radius * .9, y - radius * .25); ctx.lineTo(x + radius * .65, y + radius * .7);
+            ctx.lineTo(x - radius * .65, y + radius * .7); ctx.closePath(); ctx.fill();
+            ctx.strokeStyle = '#d1f4b1'; ctx.lineWidth = Math.max(1, scale * .3);
+            ctx.beginPath(); ctx.moveTo(x, y - radius * .35); ctx.lineTo(x + radius * .2, y - radius); ctx.stroke();
+        }
+    }
 
     const [sx, sy] = course.start;
     ctx.strokeStyle = '#af8ce67a';
@@ -181,6 +216,15 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
         const step = Math.max(0, Math.min(Math.floor(tick), individual.points.length - 1));
         const [x, y] = point(individual.points[step]);
         const finished = tick >= individual.points.length - 1;
+        if (finished && !individual.arrived && (individual.exhausted || individual.stop_reason === 'hunger')) {
+            const radius = Math.max(3, Math.min(6, scale * 1.2));
+            ctx.fillStyle = '#593b2b';
+            ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#ffd28a'; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(x - radius * .45, y); ctx.lineTo(x + radius * .45, y); ctx.stroke();
+            continue;
+        }
         if (finished && individual.crashed) {
             ctx.fillStyle = '#a68ab04a';
             ctx.fillRect(x - 1, y - 1, 2, 2);
@@ -220,6 +264,12 @@ export function drawCastle(canvas: HTMLCanvasElement, ctx: CanvasRenderingContex
             ctx.beginPath();
             ctx.arc(x, y, size * .48, 0, Math.PI * 2);
             ctx.stroke();
+        }
+        const pickup = individual.pickups?.find(item => tick >= item.tick && tick - item.tick < 7);
+        if (pickup) {
+            ctx.strokeStyle = '#a6f0ae';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(x, y, size * .6, 0, Math.PI * 2); ctx.stroke();
         }
     }
 }

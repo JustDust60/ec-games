@@ -4,7 +4,7 @@ import { Runner } from './runner';
 import { Demos } from './demos';
 import { renderCapture } from './capture';
 import { Imports } from './imports';
-import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset } from './types';
+import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset, Settings } from './types';
 const root = document.getElementById('app')!;
 const defaultDisplay: DisplayState = { view: 'teams', game: 'life', focus_team: null, demo: { kind: 'life', preset: 'P1', stage: 0, motion: false, loop: true, playing: false, updated_at_ms: 0 } };
 function classroom() {
@@ -14,7 +14,7 @@ function classroom() {
     document.body.className = wall ? 'projection-page' : 'teacher-page';
     let display = { ...defaultDisplay };
     let focusTeam: number | null = dedicated || null;
-    root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button>${dedicated ? '' : '<button class="equal-panes" aria-label="Сделать все окна равными">Поровну</button>'}<button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><button class="shuffle-seeds">Новые старты</button><button class="new-maze">Новый лабиринт</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
+    root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button>${dedicated ? '' : '<button class="equal-panes" aria-label="Сделать все окна равными">Поровну</button>'}<button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><label class="hunger-control">Голод <select aria-label="Голод"><option value="off">Без голода</option><option value="normal">С голодом</option></select></label><details class="bats-target"><summary>Цель</summary><form class="target-form"><label>У выхода <input type="number" min="1" max="80" aria-label="Цель: мышей у выхода"></label><button type="submit">Задать</button></form></details><button class="shuffle-seeds">Новые старты</button><button class="new-maze">Новый лабиринт</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
     const grid = root.querySelector<HTMLElement>(wall ? '.wall-grid' : '.team-grid')!;
     const runners = new Map<number, Runner>();
     const demos = new Demos(wall, change => changeDisplay({ demo: change }));
@@ -70,11 +70,55 @@ function classroom() {
             setFocus(null);
         });
     }
+    let sharedSettings: Settings | undefined;
+    let settingsBusy = false, targetDirty = false;
+    function updateSettingsControls() {
+        root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('.hunger-control select, .target-form input, .target-form button').forEach(control => { control.disabled = settingsBusy || !sharedSettings; });
+    }
+    function applySettings(settings: Settings) {
+        sharedSettings = settings;
+        const hunger = root.querySelector<HTMLSelectElement>('.hunger-control select');
+        const target = root.querySelector<HTMLInputElement>('.target-form input');
+        if (hunger && !settingsBusy) hunger.value = settings.hunger || 'off';
+        if (target && !settingsBusy && !targetDirty) target.value = String(settings.target ?? settings.course.target_arrivals ?? 1);
+        updateSettingsControls();
+        for (const runner of runners.values()) runner.setSettings(settings);
+    }
+    async function saveBatsSettings(update: Partial<Pick<Settings, 'hunger' | 'target'>>) {
+        if (settingsBusy) return;
+        settingsBusy = true;
+        updateSettingsControls();
+        try {
+            const response = await post<{ settings: Settings }>('/api/settings/bats', update);
+            sharedSettings = response.settings;
+            if (update.target !== undefined) targetDirty = false;
+            notice.hidden = true;
+        } catch (error) { showError(error); }
+        finally {
+            settingsBusy = false;
+            if (sharedSettings) applySettings(sharedSettings);
+            updateSettingsControls();
+        }
+    }
+    updateSettingsControls();
     let imports: Imports | null = null;
     if (!wall) {
         imports = new Imports(root.querySelector('.toolbar-links')!, draft => { if (draft.team)
             runners.get(draft.team)?.acceptDraft(draft); });
         root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach(button => button.addEventListener('click', () => { const mode = button.dataset.mode!; display = { ...display, view: mode === 'demo' ? 'demo' : 'teams', game: mode === 'demo' ? display.game : mode as Game }; applyDisplay(); changeDisplay({ view: display.view, game: display.game }); }));
+        root.querySelector<HTMLSelectElement>('.hunger-control select')?.addEventListener('change', async event => {
+            const select = event.target as HTMLSelectElement;
+            await saveBatsSettings({ hunger: select.value as Settings['hunger'] });
+        });
+        root.querySelector<HTMLInputElement>('.target-form input')?.addEventListener('input', () => { targetDirty = true; });
+        root.querySelector<HTMLFormElement>('.target-form')?.addEventListener('submit', async event => {
+            event.preventDefault();
+            if (settingsBusy) return;
+            const input = root.querySelector<HTMLInputElement>('.target-form input')!;
+            const target = Number(input.value);
+            if (!Number.isInteger(target) || target < 1 || target > 80) { showError(new Error('Выберите цель от 1 до 80.')); return; }
+            await saveBatsSettings({ target });
+        });
         root.querySelector('.shuffle-seeds')?.addEventListener('click', async () => { try {
             await post('/api/settings/shuffle', {});
             const button = root.querySelector<HTMLButtonElement>('.shuffle-seeds')!;
@@ -113,7 +157,7 @@ function classroom() {
             runner.setGame(display.game);
     } const bats = root.querySelector<HTMLElement>('.bats-global'); if (bats)
         bats.hidden = showingDemo || display.game !== 'bats'; }
-    let appliedRevision = -1, boot = '', mazeSeed: number | undefined;
+    let appliedRevision = -1, boot = '';
     async function poll() {
         const epoch = stateWriteEpoch();
         try {
@@ -140,17 +184,13 @@ function classroom() {
                     applyFocus();
                 }
             }
-            if (state.settings && mazeSeed !== undefined && mazeSeed !== state.settings.maze_seed)
-                demos.invalidateBats();
-            mazeSeed = state.settings?.maze_seed;
+            if (state.settings) applySettings(state.settings);
             if (state.display)
                 demos.applyRemote(state.display.demo, offset);
             for (const slot of state.teams) {
                 const runner = runners.get(slot.team);
                 if (runner) {
                     runner.setClock(offset);
-                    if (state.settings)
-                        runner.setSettings(state.settings);
                     runner.applySlot(slot);
                 }
             }
