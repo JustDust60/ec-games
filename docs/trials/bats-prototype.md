@@ -1,8 +1,8 @@
 # Bats prototype: teacher trial
 
-**Draft — release cases and measured expectations are not populated yet.** Do not use this as acceptance of the new controller. The app is kept stopped; launch instructions below apply once the validated prototype handoff is ready.
+**Draft — exact frozen-engine cases are populated; final integrated release checks are still running.** Do not use this as acceptance of the new controller. The app is kept stopped; launch instructions below apply once the validated prototype handoff is ready.
 
-The purpose is to try the actual game before freezing new paper fields. Use the Mac teacher page and a separate projected wall; no new printed sheet or scanner weights are needed for this trial. Use the four manual controls for game comparisons. Existing bats sheets describe the older plan model and lack Эхо and Темп; use them for capture/preview checks, review the current profile definitions and manually choose the missing traits.
+The purpose is to try the actual game before accepting the final controls and migrating the scanner. Use the Mac teacher page and a separate projected wall; no scanner-weight changes are needed for this trial. The new four-choice paper design was delivered early at your printshop request; it currently uses manual entry. Use the four manual controls for game comparisons. Existing bats sheets describe the older plan model and lack Эхо and Темп; use them for capture/preview checks, review the current profile definitions and manually choose the missing traits.
 
 ## Start the trial
 
@@ -15,15 +15,40 @@ Open `http://127.0.0.1:3000/` and `http://127.0.0.1:3000/wall` in separate windo
 
 Each team has a different map. The large result is its raw median out of 80, compared with the common target. There is no automatic cross-map ranking. Awards remain your decision. Map families/qualification help comparison but do not prove identical difficulty.
 
-## Three core comparisons
+## Three core comparisons: six runs
 
-The final handoff will fill this table from the frozen release and real public-HTTP evaluation. Expected values are not invented. Recipe order is **Изменения / Родители / Эхо / Темп**; a command creates a preview and the team's **Старт** confirms it.
+Recipe order is **Изменения / Родители / Эхо / Темп**, each numbered left-to-right 1/2/3. A command in **Быстрый ввод** creates a preview; the team's **Старт** confirms it. On a fresh server, keep **С голодом**, target **30**, and default starts `[314159,271828,161803]`. Do not press **Новые старты** or replace maps for these exact comparisons.
 
-| Case | Initial team/map and starts | Recipe or preview command | Measured expectation | Your observation |
-| --- | --- | --- | --- | --- |
-| Attainable flock | Pending final release evidence | Pending | Pending | |
-| Useful change on another family | Pending final release evidence | Pending | Pending | |
-| Weak choice and one-cost tradeoff | Pending final release evidence | Pending | Pending | |
+The counts below come from actual frozen-engine public-HTTP qualification records, not predictions. The final release rehearsal separately checks the six initial strong cases. If your map differs, restart the server to restore initial assignments before using the table; a browser refresh alone does not reset them.
+
+| Pair | Initial team / map | First command and raw median | Change one choice | Second command and raw median | Your observation |
+| --- | --- | --- | --- | --- | --- |
+| A: make a corridor flight fast enough | Team 1, corridors / 100 | `1 E 1 1 1 1` → **0** | Pace: 1 → 2 | `1 E 1 1 1 2` → **79** (repeats 79/77/80) | |
+| B: slower turns help a different problem | Team 2, branches / 2 | `2 E 3 2 1 2` → **0** | Pace: 2 → 1 | `2 E 3 2 1 1` → **75** (75/66/80) | |
+| C: stronger early exploration helps | Team 3, foraging / 100 | `3 E 1 3 3 2` → **0** (74/0/0) | Changes: 1 → 3 | `3 E 3 3 3 2` → **80** (80/80/72) | |
+
+Pairs A/B show that faster is not always better. Pair C demonstrates why the score is the median of three: a single repeat with 74 arrivals does not turn two failed repeats into a successful median.
+
+Optional additional one-choice checks, on those same initial maps/starts:
+
+| Choice | Commands | Actual medians |
+| --- | --- | --- |
+| Parents, team 2 | `2 E 3 3 2 1`, then `2 E 3 2 2 1` | **0 → 77** (winning repeats 77/76/77) |
+| Echo, team 2 | `2 E 3 2 3 1`, then `2 E 3 2 1 1` | **0 → 75** |
+| Pace, team 3 | `3 E 3 3 3 1`, then `3 E 3 3 3 2` | **0 → 80** |
+
+For a six-pane successful-flock demonstration on a fresh server:
+
+| Team | Initial map | Preview command | Raw median |
+| --- | --- | --- | --- |
+| 1 | corridors / 100 | `1 E 1 1 1 2` | 79 |
+| 2 | branches / 2 | `2 E 3 2 2 1` | 77 |
+| 3 | foraging / 100 | `3 E 3 3 3 2` | 80 |
+| 4 | corridors / 107 | `4 E 3 3 2 2` | 79 |
+| 5 | branches / 5 | `5 E 1 1 1 2` | 80 |
+| 6 | foraging / 103 | `6 E 3 2 2 2` | 80 |
+
+These examples do not mean the best-eight parent pool or any complete recipe always wins. Frozen independent evaluation found no complete recipe within five of best on every case. Best-eight parents did contain a case-best recipe in every tested slice, a disclosed bias; holding the other choices fixed still produced meaningful wins for all three parent levels. See [the calibration report](../validation/revision4-calibration.md).
 
 For each comparison, run once, watch some flight/evolution, then use **Результат** if you want to jump to the number. Use **Изменить** to change one choice and Start a fresh run on the same map/starts. Identical input on unchanged starts should reproduce the same number. Do not use new starts or replace the map halfway through a paired comparison.
 
@@ -47,10 +72,10 @@ Check whether the difference is understandable: farther echo costs hunger; faste
 
 **Calculation/preparation wait and wall readability:**
 
-**Corrections wanted before paper design:**
+**Corrections wanted before scanner migration/final control acceptance:**
 
-- [ ] I ran the representative cases and accept these four choices for paper design.
-- [ ] I want the changes recorded above before paper design.
+- [ ] I ran the representative cases and accept these four choices for scanner adaptation.
+- [ ] I want the changes recorded above before scanner adaptation.
 
 **Your notes / acceptance statement:**
 
