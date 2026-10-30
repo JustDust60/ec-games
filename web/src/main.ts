@@ -79,7 +79,8 @@ function classroom() {
         maps?.setBlocked(settingsBusy || !sharedSettings);
         for (const runner of runners.values()) runner.setMapBusy(settingsBusy || mapsBusy || !sharedSettings);
     }
-    function applySettings(settings: Settings) {
+    function applySettings(settings: Settings, acceptedMapAction = false) {
+        if (mapsBusy && !acceptedMapAction) return;
         sharedSettings = settings;
         const hunger = root.querySelector<HTMLSelectElement>('.hunger-control select');
         const target = root.querySelector<HTMLInputElement>('.target-form input');
@@ -123,7 +124,7 @@ function classroom() {
             if (!Number.isInteger(target) || target < 1 || target > 80) { showError(new Error('Выберите цель от 1 до 80.')); return; }
             await saveBatsSettings({ target });
         });
-        maps = new MapControls(root.querySelector<HTMLElement>('.bats-global')!, applySettings, busy => {
+        maps = new MapControls(root.querySelector<HTMLElement>('.bats-global')!, settings => applySettings(settings, true), busy => {
             mapsBusy = busy;
             if (busy) notice.hidden = true;
             updateSettingsControls();

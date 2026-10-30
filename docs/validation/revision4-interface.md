@@ -24,11 +24,11 @@ New cases in `web/tests/reactive-bats.spec.ts` were introduced as vertical slice
 - A terminal teaching flight initially displayed the last pre-decision sensor/memory state. Requiring the exact displayed observation step made the terminal-state check pass.
 - An interrupted preparation request initially left its error visible after a genuine successful retry. Clearing the previous error on the explicit map action made the retry check pass.
 
-Per-team replacement and qualified shared starts remain dependent on the final qualification artifact; their acceptance results are recorded below when exercised against it.
+After the real qualified inventory was packaged, two further cases held actual successful responses. Polling initially exposed a replacement before its action finished, and bats Start stayed enabled during a pending shared-start change. Deferring polled settings during the map transaction and temporarily disabling bats Start made both cases pass. Choices remain editable; the accepted response updates future settings only.
 
 ## Checks
 
-`source scripts/build-env.sh` followed by `npm --prefix web run build` passes strict TypeScript and the Vite production build. The current assets are approximately 74.6 kB JavaScript and 21.3 kB CSS before compression.
+`source scripts/build-env.sh` followed by `npm --prefix web run build` passes strict TypeScript and the Vite production build. The current assets are approximately 74.7 kB JavaScript and 21.3 kB CSS before compression.
 
 The optimized pilot runtime reported 32 generations and a 96-step horizon, rather than the previous 60/120; the earlier reactive slices also ran against a 40-generation pilot. The UI used the reported metadata in both cases.
 
@@ -40,7 +40,7 @@ The inheritance diagram was visually inspected at 390×844 and 900×600; minimum
 
 The raw-score/color regression also passes with a measured real corridor run: recipe 1/1/1/2 under normal hunger produced repeats 79/77/80 and median 79. It remained amber for target 80 and became green for target 1 without changing that raw score. This is UI scoring evidence, not a certificate for the development map.
 
-Final qualified-map and clean-handoff checks remain pending. The pilot runtime uses experimental development maps until its measured qualified inventory is bundled; this report does not claim those maps are classroom-ready.
+The packaged runtime with the current-engine inventory passed genuine per-team replacement and audited shared-start cases. Only the selected future assignment changed; all other team maps and the existing result/replay were preserved. A delayed accepted response kept the previous course details until completion and disabled Start without erasing local choices. Shared starts changed only to one of the three published audited sets, retaining all course geometry and the existing run snapshot. Full-suite and clean-handoff results follow after the final pass.
 
 ## Limits
 

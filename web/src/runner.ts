@@ -151,7 +151,7 @@ export class Runner {
     setGame(game: Game) { if (this.game === game || this.readOnly && !!this.run?.result)
         return; this.game = game; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     setSettings(settings: Settings) { this.settings = settings; this.updateMapDetails(); this.draw(); }
-    setMapBusy(busy: boolean) { this.mapBusy = busy; this.updateMapDetails(); }
+    setMapBusy(busy: boolean) { if (this.mapBusy === busy) return; this.mapBusy = busy; this.updateEditor(); }
     setClock(offset: number) { this.nowOffset = offset; }
     reset() { this.runTarget = null; this.run = null; this.draft = null; this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
@@ -199,7 +199,7 @@ export class Runner {
             button.setAttribute('aria-pressed', String(Number(button.dataset.value) === value));
         });
         const valid = this.game === 'bats' ? [this.mutation, this.selection, this.echo, this.pace].every(value => [1, 2, 3].includes(value ?? 0)) : this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
-        this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid;
+        this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid || this.game === 'bats' && this.mapBusy;
         this.find<HTMLElement>('.start-button').hidden = !this.editing;
         this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
         this.find<HTMLElement>('.play-controls').hidden = this.editing || !this.run?.result;
@@ -262,7 +262,7 @@ export class Runner {
         }
     }
     private async start() {
-        if (this.busy)
+        if (this.busy || this.game === 'bats' && this.mapBusy)
             return;
         this.busy = true;
         this.error = '';

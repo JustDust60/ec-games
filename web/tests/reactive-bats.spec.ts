@@ -118,8 +118,10 @@ test('replacing one team map changes its future assignment and preserves every c
     const { run_id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
     await expect.poll(async () => (await (await request.get(`/api/runs/${run_id}`)).json()).status).toBe('complete');
     const original = await (await request.get(`/api/runs/${run_id}`)).json();
+    await request.post('/api/preview', { data: { input: '1 E 2 2 2 2' } });
     await page.goto('/');
     const team = page.getByTestId('runner').nth(2);
+    await expect(team.getByRole('button', { name: 'Изменить', exact: true })).toBeVisible();
     await team.getByText('Карта', { exact: true }).click();
     await expect(team.locator('.course-description')).toContainText(String(original.result.course.seed));
     let release!: () => void, received!: () => void;
@@ -139,6 +141,7 @@ test('replacing one team map changes its future assignment and preserves every c
         await page.waitForTimeout(900);
         await expect(team.locator('.course-description')).toHaveText(previousDetails!);
         await expect(team.getByRole('button', { name: 'Новая карта для команды 3', exact: true })).toBeDisabled();
+        await expect(page.getByTestId('runner').first().getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
     } finally { release(); }
     expect((await changed).status()).toBe(200);
     const after = await (await request.get('/api/state')).json();
@@ -235,4 +238,47 @@ test('a map-preparation connection failure preserves choices and clears after a 
         await expect(page.locator('.map-job')).toHaveAttribute('data-status', /queued|running/);
         await expect(page.locator('.global-notice')).toBeHidden();
     } finally { await request.post('/api/settings/maps/cancel', { data: {} }); }
+});
+
+test('audited shared starts keep current runs and editable choices while their actual accepted response is pending', async ({ page, request }) => {
+    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });
+    const before = await (await request.get('/api/state')).json();
+    expect(before.settings.qualified_start_sets).toHaveLength(3);
+    const { draft } = await (await request.post('/api/preview', { data: { input: '6 E 2 2 2 2' } })).json();
+    const { run_id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
+    await expect.poll(async () => (await (await request.get(`/api/runs/${run_id}`)).json()).status).toBe('complete');
+    const original = await (await request.get(`/api/runs/${run_id}`)).json();
+    await request.post('/api/preview', { data: { input: '1 E 2 2 2 2' } });
+    await page.goto('/');
+    const team = page.getByTestId('runner').first();
+    await expect(team.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
+    let release!: () => void, received!: () => void;
+    const gate = new Promise<void>(resolve => { release = resolve; });
+    const serverReceived = new Promise<void>(resolve => { received = resolve; });
+    await page.route('**/api/settings/shuffle', async route => {
+        const response = await route.fetch();
+        received();
+        await gate;
+        await route.fulfill({ response });
+    });
+    const changed = page.waitForResponse(response => response.url().endsWith('/api/settings/shuffle') && response.request().method() === 'POST');
+    await page.getByRole('button', { name: 'Новые старты', exact: true }).click();
+    try {
+        await serverReceived;
+        await expect(page.getByRole('button', { name: 'Проверяем старты…', exact: true })).toBeDisabled();
+        await expect(team.getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
+        await expect(page.getByRole('combobox', { name: 'Голод', exact: true })).toBeDisabled();
+        await team.getByRole('group', { name: 'Эхо', exact: true }).getByRole('button').nth(2).click();
+        await page.waitForTimeout(900);
+        expect((await (await request.get(`/api/runs/${run_id}`)).json()).result).toEqual(original.result);
+    } finally { release(); }
+    expect((await changed).status()).toBe(200);
+    await expect(page.getByRole('button', { name: 'Новые старты', exact: true })).toBeEnabled();
+    await expect(team.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
+    await expect(team.getByRole('group', { name: 'Эхо', exact: true }).getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true');
+    const after = await (await request.get('/api/state')).json();
+    expect(after.settings.seeds).not.toEqual(before.settings.seeds);
+    expect(before.settings.qualified_start_sets).toContainEqual(after.settings.seeds);
+    expect(after.settings.courses).toEqual(before.settings.courses);
+    expect((await (await request.get(`/api/runs/${run_id}`)).json()).result).toEqual(original.result);
 });
