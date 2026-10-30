@@ -39,12 +39,15 @@ def summarize(samples):
             'mutation_loss_crossed_arrives': rate(sum(not s['child']['flight']['arrived'] for s in crossed_arrive), len(crossed_arrive)),
             'mutation_gain_crossed_fails': rate(sum(s['child']['flight']['arrived'] for s in crossed_fail), len(crossed_fail)),
             'crossed_fitness_worse_than_BOTH_parents': sum(fitness(s['crossed']['flight']) > max(fitness(p['flight']) for p in s['parents']) for s in samples),
+            'crossed_fitness_better_than_BOTH_parents': sum(fitness(s['crossed']['flight']) < min(fitness(p['flight']) for p in s['parents']) for s in samples),
             'mutation_fitness_worse': sum(fitness(s['child']['flight']) > fitness(s['crossed']['flight']) for s in samples),
             'mutation_fitness_better': sum(fitness(s['child']['flight']) < fitness(s['crossed']['flight']) for s in samples),
             'self_matings': sum(s['self_mating'] for s in samples),
             'same_genome_parent_pairs': sum(s['same_genome_parents'] for s in samples),
             'crossed_equal_to_at_least_one_parent': sum(any(s['crossed']['genome']['values'] == p['genome']['values'] for p in s['parents']) for s in samples),
             'mean_actual_changed_genes': statistics.mean(len(s['changed_indices']) for s in samples),
+            'actual_operator_chance_values': sorted({s['mutation_chance'] for s in samples}),
+            'actual_operator_sigma_values': sorted({s['mutation_sigma'] for s in samples}),
             'zero_actual_changed_genes': sum(not s['changed_indices'] for s in samples),
             'stop_reasons': {stage: dict(Counter(s[stage]['flight']['stop_reason'] for s in samples)) for stage in ('crossed', 'child')}}
 
@@ -69,6 +72,7 @@ def main():
                 gold[k] = row['result']
     samples, groups = [], defaultdict(list)
     extra, normal_checks, plain_matches = 0, 0, 0
+    diagnostic_times = []
     for row in rows:
         request, response = row['request'], row['response']
         if not request['breeding_diagnostics']:
@@ -81,6 +85,7 @@ def main():
         diagnostic = response['breeding_diagnostics']
         assert diagnostic['normal_progress_matches'] and diagnostic['extra_flight_evaluations'] == 1476
         extra += diagnostic['extra_flight_evaluations']
+        diagnostic_times.append(diagnostic['elapsed_ms'])
         normal_checks += len(diagnostic['checkpoint_checks'])
         for sample in diagnostic['samples']:
             samples.append(sample)
@@ -89,6 +94,7 @@ def main():
     assert len(samples) == 648 and extra == 26568 and normal_checks == 162 and plain_matches == 18
     result = {'phase': 'development', 'scope': 'All648 fixed, dependent actual events; no universal operator or final-population improvement claim. Better-parent comparisons are not substituted for the both-parent baseline.',
               'actual_calculations': 36, 'actual_extra_diagnostic_flights': extra, 'actual_current_and_next_checkpoint_checks': normal_checks,
+              'diagnostic_timing_only_not_release_latency': {'median_extra_ms': statistics.median(diagnostic_times), 'maximum_extra_ms': max(diagnostic_times)},
               'plain_diagnostic_pairs_match': 18, 'literal_historical_plain_matches': plain_matches, 'historical_sources_preserved': sources,
               'all_events': summarize(samples), 'by_generation': {str(g): summarize([s for s in samples if s['generation'] == g]) for g in (32, 64, 96)},
               'by_case_and_generation': [{'family': k[0], 'seed': k[1], 'recipe': k[2], 'generation': k[3], **summarize(v)} for k, v in sorted(groups.items())],

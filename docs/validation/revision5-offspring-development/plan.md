@@ -13,3 +13,9 @@ The best-generation-to-final gap is not evidence of breeding damage by itself: m
 No clone policy, alignment, new mutation distribution/frequency, food/cost/flight retuning or selected default is authorized by this plan. Any fitted operator arm needs separate preregistration and review.
 
 The approved public HTTP tracer went RED on the absent flag (400), then GREEN with 36 actual test events, all nine current/next progress crosschecks, actual crossover/changed-gene consistency and identical plain/diagnostic normal results. Eighteen focused runtime HTTP tests and strict all-target Clippy pass. The stale-pool ordinary-default test remains deliberately excluded in this nonselected prototype. No registered 36-case diagnostic has run yet.
+
+## Retained observed results
+
+All 36 paired requests and 648 actual child events complete. All 18 plain results match their preserved historical source count/progress/configuration; all 18 plain/diagnostic pairs match, with 162 current/next checkpoint-pair checks and exactly 26,568 separately counted extra flight evaluations. The owned server is stopped.
+
+Crossover loses arrival in 64/292 BOTH-parents-arrive samples (64/281 distinct-parent subset); mutation loses 50/229 arrived crossed intermediates and gains 13/419 failed crossed intermediates. Crossover has no arrival gain among 346 neither-parent-arrives events, while partial-fitness gains are reported separately. At checkpoint 96, respective arrival losses are 21/120 and 17/99, with mutation gains 4/117. Mean actual changed coefficients increase 12.94→13.81→14.36 across 32/64/96; 30 self/same-genome matings remain in all denominators. These different eligible subsets do not identify one universally dominant operator. Both individual-stage effects are real under the fixed worlds, but an altered reproduction policy still requires a separately declared outcome comparison. No operator, mutation rate, score or default has been changed.

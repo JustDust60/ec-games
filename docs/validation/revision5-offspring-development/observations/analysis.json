@@ -1,0 +1,1508 @@
+{
+  "phase": "development",
+  "scope": "All648 fixed, dependent actual events; no universal operator or final-population improvement claim. Better-parent comparisons are not substituted for the both-parent baseline.",
+  "actual_calculations": 36,
+  "actual_extra_diagnostic_flights": 26568,
+  "actual_current_and_next_checkpoint_checks": 162,
+  "diagnostic_timing_only_not_release_latency": {
+    "median_extra_ms": 43.186896000000004,
+    "maximum_extra_ms": 78.07575
+  },
+  "plain_diagnostic_pairs_match": 18,
+  "literal_historical_plain_matches": 18,
+  "historical_sources_preserved": {
+    "corridors": {
+      "journal_sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+      "native_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000"
+    },
+    "foraging": {
+      "journal_sha256": "6fca85fc2fc92f181204acd20e1af3761a82cfe0dccb7415819f4a50761799ad",
+      "native_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e"
+    }
+  },
+  "all_events": {
+    "events": 648,
+    "parent_arrival_strata": {
+      "0": 346,
+      "1": 10,
+      "2": 292
+    },
+    "crossover_loss_BOTH_parents_arrive": {
+      "events": 64,
+      "eligible": 292,
+      "rate": 0.2191780821917808
+    },
+    "crossover_loss_BOTH_distinct_parents_arrive": {
+      "events": 64,
+      "eligible": 281,
+      "rate": 0.2277580071174377
+    },
+    "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+      "events": 73,
+      "eligible": 302,
+      "rate": 0.24172185430463577
+    },
+    "crossover_gain_neither_parent_arrives": {
+      "events": 0,
+      "eligible": 346,
+      "rate": 0.0
+    },
+    "mutation_loss_crossed_arrives": {
+      "events": 50,
+      "eligible": 229,
+      "rate": 0.2183406113537118
+    },
+    "mutation_gain_crossed_fails": {
+      "events": 13,
+      "eligible": 419,
+      "rate": 0.031026252983293555
+    },
+    "crossed_fitness_worse_than_BOTH_parents": 270,
+    "crossed_fitness_better_than_BOTH_parents": 17,
+    "mutation_fitness_worse": 250,
+    "mutation_fitness_better": 116,
+    "self_matings": 30,
+    "same_genome_parent_pairs": 30,
+    "crossed_equal_to_at_least_one_parent": 34,
+    "mean_actual_changed_genes": 13.703703703703704,
+    "actual_operator_chance_values": [
+      0.23734374344348907,
+      0.2462500035762787,
+      0.24953125417232513
+    ],
+    "actual_operator_sigma_values": [
+      0.05281250178813934,
+      0.07250000536441803,
+      0.12593750655651093
+    ],
+    "zero_actual_changed_genes": 0,
+    "stop_reasons": {
+      "crossed": {
+        "horizon": 120,
+        "hunger": 299,
+        "arrived": 229
+      },
+      "child": {
+        "horizon": 118,
+        "hunger": 338,
+        "arrived": 192
+      }
+    }
+  },
+  "by_generation": {
+    "32": {
+      "events": 216,
+      "parent_arrival_strata": {
+        "0": 145,
+        "1": 7,
+        "2": 64
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 16,
+        "eligible": 64,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 16,
+        "eligible": 59,
+        "rate": 0.2711864406779661
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 22,
+        "eligible": 71,
+        "rate": 0.30985915492957744
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 145,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 14,
+        "eligible": 49,
+        "rate": 0.2857142857142857
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 5,
+        "eligible": 167,
+        "rate": 0.029940119760479042
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 114,
+      "crossed_fitness_better_than_BOTH_parents": 8,
+      "mutation_fitness_worse": 111,
+      "mutation_fitness_better": 52,
+      "self_matings": 18,
+      "same_genome_parent_pairs": 18,
+      "crossed_equal_to_at_least_one_parent": 19,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 49,
+          "hunger": 118,
+          "arrived": 49
+        },
+        "child": {
+          "horizon": 44,
+          "hunger": 132,
+          "arrived": 40
+        }
+      }
+    },
+    "64": {
+      "events": 216,
+      "parent_arrival_strata": {
+        "0": 105,
+        "1": 3,
+        "2": 108
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 27,
+        "eligible": 108,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 27,
+        "eligible": 105,
+        "rate": 0.2571428571428571
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 30,
+        "eligible": 111,
+        "rate": 0.2702702702702703
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 105,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 19,
+        "eligible": 81,
+        "rate": 0.2345679012345679
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 4,
+        "eligible": 135,
+        "rate": 0.02962962962962963
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 87,
+      "crossed_fitness_better_than_BOTH_parents": 5,
+      "mutation_fitness_worse": 79,
+      "mutation_fitness_better": 38,
+      "self_matings": 6,
+      "same_genome_parent_pairs": 6,
+      "crossed_equal_to_at_least_one_parent": 9,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 40,
+          "hunger": 95,
+          "arrived": 81
+        },
+        "child": {
+          "horizon": 40,
+          "hunger": 110,
+          "arrived": 66
+        }
+      }
+    },
+    "96": {
+      "events": 216,
+      "parent_arrival_strata": {
+        "0": 96,
+        "1": 0,
+        "2": 120
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 21,
+        "eligible": 120,
+        "rate": 0.175
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 21,
+        "eligible": 117,
+        "rate": 0.1794871794871795
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 21,
+        "eligible": 120,
+        "rate": 0.175
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 96,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 17,
+        "eligible": 99,
+        "rate": 0.1717171717171717
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 4,
+        "eligible": 117,
+        "rate": 0.03418803418803419
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 69,
+      "crossed_fitness_better_than_BOTH_parents": 4,
+      "mutation_fitness_worse": 60,
+      "mutation_fitness_better": 26,
+      "self_matings": 6,
+      "same_genome_parent_pairs": 6,
+      "crossed_equal_to_at_least_one_parent": 6,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 31,
+          "arrived": 99,
+          "hunger": 86
+        },
+        "child": {
+          "horizon": 34,
+          "hunger": 96,
+          "arrived": 86
+        }
+      }
+    }
+  },
+  "by_case_and_generation": [
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1221",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 32,
+        "1": 0,
+        "2": 4
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 32,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 1,
+        "eligible": 3,
+        "rate": 0.3333333333333333
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 19,
+      "crossed_fitness_better_than_BOTH_parents": 2,
+      "mutation_fitness_worse": 23,
+      "mutation_fitness_better": 9,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 3,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 25,
+          "hunger": 8,
+          "arrived": 3
+        },
+        "child": {
+          "horizon": 23,
+          "hunger": 11,
+          "arrived": 2
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1221",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 24,
+        "1": 0,
+        "2": 12
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 2,
+        "eligible": 12,
+        "rate": 0.16666666666666666
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 2,
+        "eligible": 12,
+        "rate": 0.16666666666666666
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 2,
+        "eligible": 12,
+        "rate": 0.16666666666666666
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 24,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 2,
+        "eligible": 10,
+        "rate": 0.2
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 26,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 16,
+      "crossed_fitness_better_than_BOTH_parents": 2,
+      "mutation_fitness_worse": 17,
+      "mutation_fitness_better": 6,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 2,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 16,
+          "hunger": 10,
+          "arrived": 10
+        },
+        "child": {
+          "horizon": 17,
+          "hunger": 11,
+          "arrived": 8
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1221",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 24,
+        "1": 0,
+        "2": 12
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 3,
+        "eligible": 12,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 3,
+        "eligible": 12,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 3,
+        "eligible": 12,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 24,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 4,
+        "eligible": 9,
+        "rate": 0.4444444444444444
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 2,
+        "eligible": 27,
+        "rate": 0.07407407407407407
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 17,
+      "crossed_fitness_better_than_BOTH_parents": 3,
+      "mutation_fitness_worse": 14,
+      "mutation_fitness_better": 9,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 12,
+          "arrived": 9,
+          "hunger": 15
+        },
+        "child": {
+          "horizon": 15,
+          "hunger": 14,
+          "arrived": 7
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1232",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 16,
+        "1": 5,
+        "2": 15
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 7,
+        "eligible": 15,
+        "rate": 0.4666666666666667
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 7,
+        "eligible": 14,
+        "rate": 0.5
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 11,
+        "eligible": 20,
+        "rate": 0.55
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 16,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 1,
+        "eligible": 9,
+        "rate": 0.1111111111111111
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 3,
+        "eligible": 27,
+        "rate": 0.1111111111111111
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 19,
+      "crossed_fitness_better_than_BOTH_parents": 1,
+      "mutation_fitness_worse": 16,
+      "mutation_fitness_better": 9,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 3,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 9,
+          "hunger": 27
+        },
+        "child": {
+          "arrived": 11,
+          "hunger": 25
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1232",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 8,
+        "1": 0,
+        "2": 28
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 5,
+        "eligible": 28,
+        "rate": 0.17857142857142858
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 5,
+        "eligible": 27,
+        "rate": 0.18518518518518517
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 5,
+        "eligible": 28,
+        "rate": 0.17857142857142858
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 8,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 6,
+        "eligible": 23,
+        "rate": 0.2608695652173913
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 13,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 11,
+      "crossed_fitness_better_than_BOTH_parents": 1,
+      "mutation_fitness_worse": 9,
+      "mutation_fitness_better": 5,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 2,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 23,
+          "hunger": 13
+        },
+        "child": {
+          "arrived": 17,
+          "hunger": 19
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": "1232",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 4,
+        "1": 0,
+        "2": 32
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 6,
+        "eligible": 32,
+        "rate": 0.1875
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 6,
+        "eligible": 31,
+        "rate": 0.1935483870967742
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 6,
+        "eligible": 32,
+        "rate": 0.1875
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 4,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 1,
+        "eligible": 26,
+        "rate": 0.038461538461538464
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 1,
+        "eligible": 10,
+        "rate": 0.1
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 15,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 7,
+      "mutation_fitness_better": 6,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 26,
+          "hunger": 10
+        },
+        "child": {
+          "arrived": 26,
+          "hunger": 10
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 36,
+        "1": 0,
+        "2": 0
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 36,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 36,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 24,
+      "crossed_fitness_better_than_BOTH_parents": 3,
+      "mutation_fitness_worse": 18,
+      "mutation_fitness_better": 15,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 3,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 24,
+          "hunger": 12
+        },
+        "child": {
+          "horizon": 21,
+          "hunger": 15
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 32,
+        "1": 0,
+        "2": 4
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 32,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 0,
+        "eligible": 3,
+        "rate": 0.0
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 20,
+      "crossed_fitness_better_than_BOTH_parents": 2,
+      "mutation_fitness_worse": 18,
+      "mutation_fitness_better": 10,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 2,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 24,
+          "hunger": 9,
+          "arrived": 3
+        },
+        "child": {
+          "horizon": 23,
+          "hunger": 10,
+          "arrived": 3
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 28,
+        "1": 0,
+        "2": 8
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 8,
+        "rate": 0.125
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 8,
+        "rate": 0.125
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 8,
+        "rate": 0.125
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 28,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 3,
+        "eligible": 7,
+        "rate": 0.42857142857142855
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 29,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 16,
+      "crossed_fitness_better_than_BOTH_parents": 1,
+      "mutation_fitness_worse": 20,
+      "mutation_fitness_better": 5,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "horizon": 19,
+          "arrived": 7,
+          "hunger": 10
+        },
+        "child": {
+          "horizon": 19,
+          "arrived": 4,
+          "hunger": 13
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 29,
+        "1": 2,
+        "2": 5
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 2,
+        "eligible": 5,
+        "rate": 0.4
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 2,
+        "eligible": 4,
+        "rate": 0.5
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 4,
+        "eligible": 7,
+        "rate": 0.5714285714285714
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 29,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 2,
+        "eligible": 3,
+        "rate": 0.6666666666666666
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 23,
+      "crossed_fitness_better_than_BOTH_parents": 2,
+      "mutation_fitness_worse": 23,
+      "mutation_fitness_better": 8,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 4,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 3,
+          "hunger": 33
+        },
+        "child": {
+          "hunger": 35,
+          "arrived": 1
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 9,
+        "1": 3,
+        "2": 24
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 10,
+        "eligible": 24,
+        "rate": 0.4166666666666667
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 10,
+        "eligible": 23,
+        "rate": 0.43478260869565216
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 13,
+        "eligible": 27,
+        "rate": 0.48148148148148145
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 9,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 4,
+        "eligible": 14,
+        "rate": 0.2857142857142857
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 2,
+        "eligible": 22,
+        "rate": 0.09090909090909091
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 15,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 13,
+      "mutation_fitness_better": 10,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 14,
+          "hunger": 22
+        },
+        "child": {
+          "arrived": 12,
+          "hunger": 24
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 8,
+        "1": 0,
+        "2": 28
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 7,
+        "eligible": 28,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 7,
+        "eligible": 27,
+        "rate": 0.25925925925925924
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 7,
+        "eligible": 28,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 8,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 6,
+        "eligible": 21,
+        "rate": 0.2857142857142857
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 1,
+        "eligible": 15,
+        "rate": 0.06666666666666667
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 8,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 7,
+      "mutation_fitness_better": 2,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 21,
+          "hunger": 15
+        },
+        "child": {
+          "arrived": 16,
+          "hunger": 20
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 0,
+        "1": 0,
+        "2": 36
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 5,
+        "eligible": 36,
+        "rate": 0.1388888888888889
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 5,
+        "eligible": 33,
+        "rate": 0.15151515151515152
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 5,
+        "eligible": 36,
+        "rate": 0.1388888888888889
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 10,
+        "eligible": 31,
+        "rate": 0.3225806451612903
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 2,
+        "eligible": 5,
+        "rate": 0.4
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 19,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 24,
+      "mutation_fitness_better": 9,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 3,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 31,
+          "hunger": 5
+        },
+        "child": {
+          "hunger": 13,
+          "arrived": 23
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 0,
+        "1": 0,
+        "2": 36
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 8,
+        "eligible": 36,
+        "rate": 0.2222222222222222
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 8,
+        "eligible": 35,
+        "rate": 0.22857142857142856
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 8,
+        "eligible": 36,
+        "rate": 0.2222222222222222
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 7,
+        "eligible": 28,
+        "rate": 0.25
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 2,
+        "eligible": 8,
+        "rate": 0.25
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 15,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 12,
+      "mutation_fitness_better": 5,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 28,
+          "hunger": 8
+        },
+        "child": {
+          "hunger": 13,
+          "arrived": 23
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1221",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 0,
+        "1": 0,
+        "2": 36
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 3,
+        "eligible": 36,
+        "rate": 0.08333333333333333
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 3,
+        "eligible": 35,
+        "rate": 0.08571428571428572
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 3,
+        "eligible": 36,
+        "rate": 0.08333333333333333
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 0,
+        "rate": null
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 3,
+        "eligible": 33,
+        "rate": 0.09090909090909091
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 3,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 7,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 7,
+      "mutation_fitness_better": 3,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "arrived": 33,
+          "hunger": 3
+        },
+        "child": {
+          "arrived": 30,
+          "hunger": 6
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 32,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 32,
+        "1": 0,
+        "2": 4
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 32,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 0,
+        "eligible": 3,
+        "rate": 0.0
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 10,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 7,
+      "mutation_fitness_better": 2,
+      "self_matings": 3,
+      "same_genome_parent_pairs": 3,
+      "crossed_equal_to_at_least_one_parent": 3,
+      "mean_actual_changed_genes": 12.944444444444445,
+      "actual_operator_chance_values": [
+        0.23734374344348907
+      ],
+      "actual_operator_sigma_values": [
+        0.12593750655651093
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "hunger": 33,
+          "arrived": 3
+        },
+        "child": {
+          "hunger": 33,
+          "arrived": 3
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 64,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 32,
+        "1": 0,
+        "2": 4
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 32,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 0,
+        "eligible": 3,
+        "rate": 0.0
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 10,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 10,
+      "mutation_fitness_better": 2,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 13.805555555555555,
+      "actual_operator_chance_values": [
+        0.2462500035762787
+      ],
+      "actual_operator_sigma_values": [
+        0.07250000536441803
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "hunger": 33,
+          "arrived": 3
+        },
+        "child": {
+          "hunger": 33,
+          "arrived": 3
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": "1232",
+      "generation": 96,
+      "events": 36,
+      "parent_arrival_strata": {
+        "0": 32,
+        "1": 0,
+        "2": 4
+      },
+      "crossover_loss_BOTH_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_BOTH_distinct_parents_arrive": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_loss_any_parent_secondary_better_of_two_selection_bias": {
+        "events": 1,
+        "eligible": 4,
+        "rate": 0.25
+      },
+      "crossover_gain_neither_parent_arrives": {
+        "events": 0,
+        "eligible": 32,
+        "rate": 0.0
+      },
+      "mutation_loss_crossed_arrives": {
+        "events": 0,
+        "eligible": 3,
+        "rate": 0.0
+      },
+      "mutation_gain_crossed_fails": {
+        "events": 0,
+        "eligible": 33,
+        "rate": 0.0
+      },
+      "crossed_fitness_worse_than_BOTH_parents": 6,
+      "crossed_fitness_better_than_BOTH_parents": 0,
+      "mutation_fitness_worse": 5,
+      "mutation_fitness_better": 1,
+      "self_matings": 1,
+      "same_genome_parent_pairs": 1,
+      "crossed_equal_to_at_least_one_parent": 1,
+      "mean_actual_changed_genes": 14.36111111111111,
+      "actual_operator_chance_values": [
+        0.24953125417232513
+      ],
+      "actual_operator_sigma_values": [
+        0.05281250178813934
+      ],
+      "zero_actual_changed_genes": 0,
+      "stop_reasons": {
+        "crossed": {
+          "hunger": 33,
+          "arrived": 3
+        },
+        "child": {
+          "hunger": 33,
+          "arrived": 3
+        }
+      }
+    }
+  ],
+  "outcomes_verified": false
+}
