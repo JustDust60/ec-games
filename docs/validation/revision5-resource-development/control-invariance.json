@@ -1,0 +1,356 @@
+{
+  "scope": "Development-only reuse proof: native frozen other-family records retain their original source identity and are not recertified or relabeled.",
+  "old_source_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "pilot_source_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+  "frozen_journal_sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+  "actual_paired_controls": [
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 0,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "c3a8d1b805cc059da4cd851fbc3c7ac4261e2f61134cc700e0bde796a52fa536"
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 0,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "de1087650be659532f44e8acf29a24e1fcc884070889db51f54f96377ecbff97"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 73,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 68,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "55dc52879232f26523dab5c25075b3c79e72f586d6e1a8c395e016422c2dc7a3"
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 57,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 57,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 67,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "0fa2acc4a1b80cfc31ef81a50686178ce19e824b61235e76dd1501f38cf88ac1"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 80,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 79,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "1c73d3dd2f39c973d36218af3fc40ae2fdd5a2dbe316d7ab1f71d85f02c07583"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "generator": "balanced_castle",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 75,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 80,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "b1e94f272cfe2d97bbba1afe1a456e0e62dac5ac1f789ace351a629da40b60f1"
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 0,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "c3a8d1b805cc059da4cd851fbc3c7ac4261e2f61134cc700e0bde796a52fa536"
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 0,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 0,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "de1087650be659532f44e8acf29a24e1fcc884070889db51f54f96377ecbff97"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 73,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 68,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "55dc52879232f26523dab5c25075b3c79e72f586d6e1a8c395e016422c2dc7a3"
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 57,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 57,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 67,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "0fa2acc4a1b80cfc31ef81a50686178ce19e824b61235e76dd1501f38cf88ac1"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 80,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 79,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "1c73d3dd2f39c973d36218af3fc40ae2fdd5a2dbe316d7ab1f71d85f02c07583"
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "generator": "regular_foraging",
+      "literal_repeats": [
+        {
+          "arrivals": 80,
+          "seed": 200000033
+        },
+        {
+          "arrivals": 75,
+          "seed": 200000039
+        },
+        {
+          "arrivals": 80,
+          "seed": 200000051
+        }
+      ],
+      "progress_sha256": "b1e94f272cfe2d97bbba1afe1a456e0e62dac5ac1f789ace351a629da40b60f1"
+    }
+  ],
+  "full_other_family_descriptors": [
+    {
+      "family": "branches",
+      "seed": 900001,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    },
+    {
+      "family": "branches",
+      "seed": 900002,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "both_profiles_equal_frozen_physical_descriptor": true
+    }
+  ],
+  "budgets_traits_controller_layout_equal_except_source_version": true,
+  "old_source_data_keeps_original_G128_200xx_profile": true,
+  "first_freeze_G64_data_not_reused": true,
+  "outcomes_verified": false
+}

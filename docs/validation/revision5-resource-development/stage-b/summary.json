@@ -1,0 +1,6477 @@
+{
+  "phase": "development",
+  "records": [
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        56,
+        65,
+        0
+      ],
+      "median": 56,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 56,
+        "stop_reasons": {
+          "arrived": 56,
+          "hunger": 19,
+          "horizon": 5
+        },
+        "median_decisions": 95.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 109.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        41,
+        42
+      ],
+      "median": 41,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 39,
+          "horizon": 41
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 13.5,
+        "median_paid_peak_hunger": 174.7,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        69,
+        76,
+        70
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 11
+        },
+        "median_decisions": 94.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 130.6,
+        "maximum_paid_peak_hunger": 179.7
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        64,
+        33,
+        0
+      ],
+      "median": 33,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 64,
+        "stop_reasons": {
+          "arrived": 64,
+          "hunger": 4,
+          "horizon": 12
+        },
+        "median_decisions": 99.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 129.4,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        72,
+        72,
+        76
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 8
+        },
+        "median_decisions": 93.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 133.7,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        56,
+        69,
+        61
+      ],
+      "median": 61,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 56,
+        "stop_reasons": {
+          "arrived": 56,
+          "hunger": 24
+        },
+        "median_decisions": 109.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 151.3,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        70,
+        72,
+        71
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 70,
+        "stop_reasons": {
+          "arrived": 70,
+          "hunger": 10
+        },
+        "median_decisions": 52.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 157.25,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        71,
+        78,
+        79
+      ],
+      "median": 78,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 47.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        78,
+        56,
+        69
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 78,
+        "stop_reasons": {
+          "arrived": 78,
+          "hunger": 2
+        },
+        "median_decisions": 47.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        69,
+        53
+      ],
+      "median": 53,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 69,
+          "horizon": 11
+        },
+        "median_decisions": 179.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 178.4,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        57,
+        24,
+        0
+      ],
+      "median": 24,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 57,
+        "stop_reasons": {
+          "arrived": 57,
+          "horizon": 22,
+          "hunger": 1
+        },
+        "median_decisions": 146.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 105.8,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "horizon": 76,
+          "hunger": 4
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 117.2,
+        "maximum_paid_peak_hunger": 179.2
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        79,
+        1,
+        77
+      ],
+      "median": 77,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 133.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 106.8,
+        "maximum_paid_peak_hunger": 178.4
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        73,
+        68,
+        76
+      ],
+      "median": 73,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 73,
+        "stop_reasons": {
+          "arrived": 73,
+          "hunger": 4,
+          "horizon": 3
+        },
+        "median_decisions": 141.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 136.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        70,
+        75,
+        80
+      ],
+      "median": 75,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 70,
+        "stop_reasons": {
+          "arrived": 70,
+          "horizon": 9,
+          "hunger": 1
+        },
+        "median_decisions": 135.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 113.5,
+        "maximum_paid_peak_hunger": 179.6
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        66,
+        69,
+        76
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 71.0,
+        "median_food_pickups": 5.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 145.25,
+        "maximum_paid_peak_hunger": 178.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        80,
+        77,
+        69
+      ],
+      "median": 77,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 67.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 158.75,
+        "maximum_paid_peak_hunger": 158.75
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        77,
+        44,
+        77
+      ],
+      "median": 77,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 77,
+        "stop_reasons": {
+          "arrived": 77,
+          "hunger": 3
+        },
+        "median_decisions": 71.0,
+        "median_food_pickups": 5.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 145.5,
+        "maximum_paid_peak_hunger": 178.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        40,
+        56,
+        54
+      ],
+      "median": 54,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 40,
+        "stop_reasons": {
+          "arrived": 40,
+          "horizon": 31,
+          "hunger": 9
+        },
+        "median_decisions": 170.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 149.2,
+        "maximum_paid_peak_hunger": 179.6
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        31,
+        43,
+        0
+      ],
+      "median": 31,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 31,
+        "stop_reasons": {
+          "arrived": 31,
+          "horizon": 48,
+          "hunger": 1
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 133.2,
+        "maximum_paid_peak_hunger": 178.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        48
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "horizon": 73,
+          "hunger": 7
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 4.5,
+        "median_paid_peak_hunger": 107.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        73,
+        80,
+        57
+      ],
+      "median": 73,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 73,
+        "stop_reasons": {
+          "arrived": 73,
+          "hunger": 7
+        },
+        "median_decisions": 113.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 105.7,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        72,
+        52,
+        77
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 6,
+          "horizon": 2
+        },
+        "median_decisions": 114.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 104.6,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        72,
+        0,
+        69
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "horizon": 7,
+          "hunger": 1
+        },
+        "median_decisions": 114.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 106.6,
+        "maximum_paid_peak_hunger": 179.2
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        64,
+        80
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 146.25,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        72,
+        64,
+        60
+      ],
+      "median": 64,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 8
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 148.25,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        68,
+        66,
+        0
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 68,
+        "stop_reasons": {
+          "arrived": 68,
+          "hunger": 12
+        },
+        "median_decisions": 57.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 144.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        42,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 42,
+        "stop_reasons": {
+          "arrived": 42,
+          "horizon": 26,
+          "hunger": 12
+        },
+        "median_decisions": 138.5,
+        "median_food_pickups": 0.0,
+        "median_bumps": 3.0,
+        "median_paid_peak_hunger": 163.4,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        6,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "horizon": 48,
+          "hunger": 32
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 4.0,
+        "median_paid_peak_hunger": 177.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        49,
+        43,
+        60
+      ],
+      "median": 49,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 49,
+        "stop_reasons": {
+          "arrived": 49,
+          "hunger": 31
+        },
+        "median_decisions": 120.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 167.9,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        2,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 136.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 36.5,
+        "median_paid_peak_hunger": 179.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        52,
+        71,
+        56
+      ],
+      "median": 56,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 52,
+        "stop_reasons": {
+          "arrived": 52,
+          "hunger": 28
+        },
+        "median_decisions": 91.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 150.35,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        65,
+        1,
+        36
+      ],
+      "median": 36,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "hunger": 12,
+          "horizon": 3
+        },
+        "median_decisions": 109.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 164.1,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        78
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 61.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        60
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 48.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.0,
+        "maximum_paid_peak_hunger": 178.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        40,
+        70,
+        58
+      ],
+      "median": 58,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 40,
+        "stop_reasons": {
+          "arrived": 40,
+          "hunger": 40
+        },
+        "median_decisions": 64.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.375,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        74,
+        68
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 108.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 130.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        55,
+        76,
+        77
+      ],
+      "median": 76,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 55,
+        "stop_reasons": {
+          "arrived": 55,
+          "hunger": 23,
+          "horizon": 2
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 110.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        80,
+        78,
+        78
+      ],
+      "median": 78,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 112.2,
+        "maximum_paid_peak_hunger": 114.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        79,
+        79,
+        80
+      ],
+      "median": 79,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.4,
+        "maximum_paid_peak_hunger": 178.6
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        80,
+        80,
+        67
+      ],
+      "median": 80,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 143.4,
+        "maximum_paid_peak_hunger": 155.3
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        72,
+        80
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 107.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 142.3,
+        "maximum_paid_peak_hunger": 178.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        79,
+        61,
+        78
+      ],
+      "median": 78,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 151.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        59,
+        80,
+        70
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 59,
+        "stop_reasons": {
+          "arrived": 59,
+          "hunger": 21
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 151.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        74,
+        75
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 56.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 172.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        55,
+        37,
+        26
+      ],
+      "median": 37,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 55,
+        "stop_reasons": {
+          "arrived": 55,
+          "hunger": 25
+        },
+        "median_decisions": 154.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 164.2,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        48,
+        61,
+        58
+      ],
+      "median": 58,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 48,
+        "stop_reasons": {
+          "arrived": 48,
+          "horizon": 21,
+          "hunger": 11
+        },
+        "median_decisions": 162.5,
+        "median_food_pickups": 1.0,
+        "median_bumps": 3.0,
+        "median_paid_peak_hunger": 164.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        60,
+        0
+      ],
+      "median": 60,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 158.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 166.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        65,
+        0,
+        70
+      ],
+      "median": 65,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "horizon": 5,
+          "hunger": 10
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 167.3,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        77,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 77,
+        "stop_reasons": {
+          "arrived": 77,
+          "hunger": 3
+        },
+        "median_decisions": 138.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 164.2,
+        "maximum_paid_peak_hunger": 179.3
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        75,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.3,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 65.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 65.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 65.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        65,
+        70,
+        0
+      ],
+      "median": 65,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "horizon": 11,
+          "hunger": 4
+        },
+        "median_decisions": 120.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.2,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        58,
+        62
+      ],
+      "median": 58,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 141.5,
+        "median_food_pickups": 1.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 179.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        0,
+        73
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 128.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 132.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        70,
+        70
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 120.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 150.0,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        70,
+        0,
+        70
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 70,
+        "stop_reasons": {
+          "arrived": 70,
+          "hunger": 10
+        },
+        "median_decisions": 119.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 147.1,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        65,
+        66,
+        69
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "hunger": 15
+        },
+        "median_decisions": 121.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 170.9,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        70,
+        79,
+        68
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 70,
+        "stop_reasons": {
+          "arrived": 70,
+          "hunger": 10
+        },
+        "median_decisions": 62.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 171.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        43,
+        78
+      ],
+      "median": 43,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 57.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        63,
+        79,
+        66
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 63,
+        "stop_reasons": {
+          "arrived": 63,
+          "hunger": 17
+        },
+        "median_decisions": 64.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 172.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        72,
+        67,
+        32
+      ],
+      "median": 67,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 3,
+          "horizon": 5
+        },
+        "median_decisions": 158.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 152.8,
+        "maximum_paid_peak_hunger": 179.6
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        44,
+        56,
+        54
+      ],
+      "median": 54,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 44,
+        "stop_reasons": {
+          "arrived": 44,
+          "hunger": 26,
+          "horizon": 10
+        },
+        "median_decisions": 159.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 173.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        35,
+        73,
+        0
+      ],
+      "median": 35,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 35,
+        "stop_reasons": {
+          "arrived": 35,
+          "hunger": 45
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 43.0,
+        "median_paid_peak_hunger": 178.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        53,
+        66,
+        0
+      ],
+      "median": 53,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 53,
+        "stop_reasons": {
+          "arrived": 53,
+          "hunger": 27
+        },
+        "median_decisions": 155.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.95,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 124.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.6,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        38,
+        69,
+        0
+      ],
+      "median": 38,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 38,
+        "stop_reasons": {
+          "arrived": 38,
+          "hunger": 40,
+          "horizon": 2
+        },
+        "median_decisions": 141.5,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 72.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 180.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 74.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": true,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 60.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.0,
+        "maximum_paid_peak_hunger": 178.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        52,
+        69,
+        52
+      ],
+      "median": 52,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 52,
+        "stop_reasons": {
+          "arrived": 52,
+          "hunger": 27,
+          "horizon": 1
+        },
+        "median_decisions": 125.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 167.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        57,
+        76,
+        0
+      ],
+      "median": 57,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 57,
+        "stop_reasons": {
+          "arrived": 57,
+          "hunger": 22,
+          "horizon": 1
+        },
+        "median_decisions": 127.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 175.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        49,
+        43,
+        51
+      ],
+      "median": 49,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 49,
+        "stop_reasons": {
+          "arrived": 49,
+          "hunger": 21,
+          "horizon": 10
+        },
+        "median_decisions": 129.5,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 170.4,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        44,
+        69,
+        72
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 44,
+        "stop_reasons": {
+          "arrived": 44,
+          "hunger": 36
+        },
+        "median_decisions": 120.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        57,
+        56
+      ],
+      "median": 56,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.4,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        66,
+        66,
+        37
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 118.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.2,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 41.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 63.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 61.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        40,
+        57
+      ],
+      "median": 40,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        73,
+        45,
+        62
+      ],
+      "median": 62,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 73,
+        "stop_reasons": {
+          "arrived": 73,
+          "horizon": 7
+        },
+        "median_decisions": 120.5,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 82.3,
+        "maximum_paid_peak_hunger": 127.2
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        66,
+        0,
+        73
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 117.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 105.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        73,
+        71,
+        66
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 73,
+        "stop_reasons": {
+          "arrived": 73,
+          "hunger": 7
+        },
+        "median_decisions": 97.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 113.3,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        71,
+        75,
+        64
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 117.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 115.3,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        69,
+        0,
+        74
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "horizon": 6,
+          "hunger": 5
+        },
+        "median_decisions": 124.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 97.6,
+        "maximum_paid_peak_hunger": 178.7
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        71,
+        70,
+        76
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 61.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 162.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        48,
+        78,
+        70
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 48,
+        "stop_reasons": {
+          "arrived": 48,
+          "hunger": 32
+        },
+        "median_decisions": 70.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 139.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "balanced_castle",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        66,
+        75,
+        77
+      ],
+      "median": 75,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 50.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 157.0,
+        "maximum_paid_peak_hunger": 179.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        72,
+        62,
+        0
+      ],
+      "median": 62,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "horizon": 8
+        },
+        "median_decisions": 102.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 133.2,
+        "maximum_paid_peak_hunger": 142.2
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        42,
+        68
+      ],
+      "median": 42,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 58,
+          "horizon": 22
+        },
+        "median_decisions": 172.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 177.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        75,
+        75,
+        78
+      ],
+      "median": 75,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 75,
+        "stop_reasons": {
+          "arrived": 75,
+          "hunger": 5
+        },
+        "median_decisions": 93.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 157.7,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        38,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 38,
+        "stop_reasons": {
+          "arrived": 38,
+          "hunger": 42
+        },
+        "median_decisions": 138.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 14.5,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        69,
+        69,
+        69
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 11
+        },
+        "median_decisions": 94.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 154.6,
+        "maximum_paid_peak_hunger": 179.7
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        74,
+        78
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 97.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.35,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        60,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 60,
+        "stop_reasons": {
+          "arrived": 60,
+          "hunger": 20
+        },
+        "median_decisions": 55.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 166.75,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        68,
+        75,
+        0
+      ],
+      "median": 68,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 68,
+        "stop_reasons": {
+          "arrived": 68,
+          "hunger": 12
+        },
+        "median_decisions": 51.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.75,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        72,
+        65,
+        51
+      ],
+      "median": 65,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 8
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 175.0,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        70,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 75,
+          "horizon": 5
+        },
+        "median_decisions": 166.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 168.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 179.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        43,
+        22,
+        0
+      ],
+      "median": 22,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 43,
+        "stop_reasons": {
+          "arrived": 43,
+          "hunger": 36,
+          "horizon": 1
+        },
+        "median_decisions": 147.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 154.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        75,
+        79,
+        79
+      ],
+      "median": 79,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 75,
+        "stop_reasons": {
+          "arrived": 75,
+          "hunger": 5
+        },
+        "median_decisions": 132.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        65,
+        60,
+        65
+      ],
+      "median": 65,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "hunger": 15
+        },
+        "median_decisions": 148.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 172.1,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        77,
+        57
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 131.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.9,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 59.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 52.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.0,
+        "maximum_paid_peak_hunger": 176.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 52.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.0,
+        "maximum_paid_peak_hunger": 179.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        51,
+        45,
+        74
+      ],
+      "median": 51,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 51,
+        "stop_reasons": {
+          "arrived": 51,
+          "horizon": 22,
+          "hunger": 7
+        },
+        "median_decisions": 140.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 128.2,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        65,
+        55,
+        0
+      ],
+      "median": 55,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 65,
+        "stop_reasons": {
+          "arrived": 65,
+          "hunger": 15
+        },
+        "median_decisions": 118.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 125.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        70,
+        75,
+        66
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 70,
+        "stop_reasons": {
+          "arrived": 70,
+          "hunger": 6,
+          "horizon": 4
+        },
+        "median_decisions": 125.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 156.5,
+        "maximum_paid_peak_hunger": 179.6
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "horizon": 77,
+          "hunger": 3
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 4.0,
+        "median_paid_peak_hunger": 125.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        69,
+        53,
+        59
+      ],
+      "median": 59,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 8,
+          "horizon": 3
+        },
+        "median_decisions": 114.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 126.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        58,
+        76,
+        72
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 58,
+        "stop_reasons": {
+          "arrived": 58,
+          "hunger": 22
+        },
+        "median_decisions": 113.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 129.7,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        52,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 53.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 178.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 70.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 104,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        79
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 52.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        53,
+        31,
+        0
+      ],
+      "median": 31,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 53,
+        "stop_reasons": {
+          "arrived": 53,
+          "horizon": 16,
+          "hunger": 11
+        },
+        "median_decisions": 97.5,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 125.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 69,
+          "horizon": 11
+        },
+        "median_decisions": 117.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 58.0,
+        "median_paid_peak_hunger": 179.4,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        47,
+        17,
+        68
+      ],
+      "median": 47,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 47,
+        "stop_reasons": {
+          "arrived": 47,
+          "hunger": 33
+        },
+        "median_decisions": 107.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 146.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        64,
+        47,
+        43
+      ],
+      "median": 47,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 64,
+        "stop_reasons": {
+          "arrived": 64,
+          "hunger": 13,
+          "horizon": 3
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 136.7,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        44,
+        0,
+        70
+      ],
+      "median": 44,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 44,
+        "stop_reasons": {
+          "arrived": 44,
+          "hunger": 36
+        },
+        "median_decisions": 103.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 160.7,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        56,
+        52,
+        38
+      ],
+      "median": 52,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 56,
+        "stop_reasons": {
+          "arrived": 56,
+          "hunger": 24
+        },
+        "median_decisions": 104.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 163.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        55,
+        0
+      ],
+      "median": 55,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 68.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.25,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        69,
+        51,
+        0
+      ],
+      "median": 51,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 11
+        },
+        "median_decisions": 69.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.75,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 105,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        48,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 43.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 175.5,
+        "maximum_paid_peak_hunger": 179.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        74,
+        68
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 108.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 130.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        55,
+        76,
+        77
+      ],
+      "median": 76,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 55,
+        "stop_reasons": {
+          "arrived": 55,
+          "hunger": 23,
+          "horizon": 2
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 110.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        80,
+        78,
+        78
+      ],
+      "median": 78,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 112.2,
+        "maximum_paid_peak_hunger": 114.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        79,
+        79,
+        80
+      ],
+      "median": 79,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.4,
+        "maximum_paid_peak_hunger": 178.6
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        80,
+        80,
+        67
+      ],
+      "median": 80,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 106.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 143.4,
+        "maximum_paid_peak_hunger": 155.3
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        72,
+        80
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 107.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 142.3,
+        "maximum_paid_peak_hunger": 178.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        60,
+        66,
+        69
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 60,
+        "stop_reasons": {
+          "arrived": 60,
+          "hunger": 20
+        },
+        "median_decisions": 56.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 172.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        61,
+        80,
+        74
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 61,
+        "stop_reasons": {
+          "arrived": 61,
+          "hunger": 19
+        },
+        "median_decisions": 59.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        79,
+        77,
+        75
+      ],
+      "median": 77,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 151.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        54,
+        63,
+        0
+      ],
+      "median": 54,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 54,
+        "stop_reasons": {
+          "arrived": 54,
+          "hunger": 13,
+          "horizon": 13
+        },
+        "median_decisions": 156.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 139.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        64,
+        51,
+        59
+      ],
+      "median": 59,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 64,
+        "stop_reasons": {
+          "arrived": 64,
+          "horizon": 16
+        },
+        "median_decisions": 148.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.9,
+        "maximum_paid_peak_hunger": 175.2
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        74,
+        80,
+        60
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 74,
+        "stop_reasons": {
+          "arrived": 74,
+          "hunger": 6
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.3,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        71,
+        54,
+        0
+      ],
+      "median": 54,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "horizon": 6,
+          "hunger": 3
+        },
+        "median_decisions": 142.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 142.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        72,
+        73,
+        65
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 8
+        },
+        "median_decisions": 141.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 166.9,
+        "maximum_paid_peak_hunger": 178.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        69,
+        70,
+        57
+      ],
+      "median": 69,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 11
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 141.3,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 56.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.0,
+        "maximum_paid_peak_hunger": 174.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 72.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 180.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 72.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 180.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        69,
+        66,
+        0
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 69,
+        "stop_reasons": {
+          "arrived": 69,
+          "hunger": 11
+        },
+        "median_decisions": 130.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 154.0,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        56,
+        67
+      ],
+      "median": 56,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 168.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 52.0,
+        "median_paid_peak_hunger": 178.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        63,
+        71
+      ],
+      "median": 63,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 139.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 22.0,
+        "median_paid_peak_hunger": 179.4,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        71,
+        77,
+        66
+      ],
+      "median": 71,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 71,
+        "stop_reasons": {
+          "arrived": 71,
+          "hunger": 9
+        },
+        "median_decisions": 120.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 162.0,
+        "maximum_paid_peak_hunger": 178.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        66,
+        74,
+        76
+      ],
+      "median": 74,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 13,
+          "horizon": 1
+        },
+        "median_decisions": 129.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 148.1,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        68,
+        70,
+        76
+      ],
+      "median": 70,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 68,
+        "stop_reasons": {
+          "arrived": 68,
+          "hunger": 9,
+          "horizon": 3
+        },
+        "median_decisions": 119.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 163.1,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        58,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 65.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.5,
+        "maximum_paid_peak_hunger": 178.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 59.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 700003,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 58.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        53,
+        34,
+        0
+      ],
+      "median": 34,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 53,
+        "stop_reasons": {
+          "arrived": 53,
+          "horizon": 13,
+          "hunger": 14
+        },
+        "median_decisions": 157.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 144.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        44,
+        41,
+        27
+      ],
+      "median": 41,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 44,
+        "stop_reasons": {
+          "arrived": 44,
+          "horizon": 10,
+          "hunger": 26
+        },
+        "median_decisions": 137.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 178.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 173.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.7,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        58,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 39,
+          "horizon": 41
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 2.0,
+        "median_paid_peak_hunger": 179.2,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        50,
+        45,
+        42
+      ],
+      "median": 45,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 50,
+        "stop_reasons": {
+          "arrived": 50,
+          "hunger": 30
+        },
+        "median_decisions": 157.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 173.3,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        38,
+        52,
+        52
+      ],
+      "median": 52,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 38,
+        "stop_reasons": {
+          "arrived": 38,
+          "hunger": 40,
+          "horizon": 2
+        },
+        "median_decisions": 172.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.9,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 72.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 174.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 71.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 177.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        0,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 71.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        1,
+        58,
+        37
+      ],
+      "median": 37,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 1,
+        "stop_reasons": {
+          "arrived": 1,
+          "hunger": 79
+        },
+        "median_decisions": 165.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 1.0,
+        "median_paid_peak_hunger": 179.6,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        54,
+        0,
+        34
+      ],
+      "median": 34,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 54,
+        "stop_reasons": {
+          "arrived": 54,
+          "hunger": 11,
+          "horizon": 15
+        },
+        "median_decisions": 121.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 164.6,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        48,
+        57,
+        30
+      ],
+      "median": 48,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 48,
+        "stop_reasons": {
+          "arrived": 48,
+          "hunger": 32
+        },
+        "median_decisions": 126.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 150.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        59,
+        64,
+        77
+      ],
+      "median": 64,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 59,
+        "stop_reasons": {
+          "arrived": 59,
+          "hunger": 21
+        },
+        "median_decisions": 113.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 171.7,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        66,
+        65,
+        70
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 115.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.5,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        68,
+        59,
+        70
+      ],
+      "median": 68,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 68,
+        "stop_reasons": {
+          "arrived": 68,
+          "hunger": 12
+        },
+        "median_decisions": 115.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 169.5,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        73,
+        0,
+        35
+      ],
+      "median": 35,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 73,
+        "stop_reasons": {
+          "arrived": 73,
+          "hunger": 7
+        },
+        "median_decisions": 61.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 176.5,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        0,
+        0,
+        63
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 48.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 180.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100001,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        0,
+        75,
+        0
+      ],
+      "median": 0,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 80
+        },
+        "median_decisions": 70.0,
+        "median_food_pickups": 4.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 179.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        0,
+        70,
+        68
+      ],
+      "median": 68,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 0,
+        "stop_reasons": {
+          "hunger": 7,
+          "horizon": 73
+        },
+        "median_decisions": 192.0,
+        "median_food_pickups": 1.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 137.2,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        66,
+        61,
+        66
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 66,
+        "stop_reasons": {
+          "arrived": 66,
+          "hunger": 14
+        },
+        "median_decisions": 133.5,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 90.3,
+        "maximum_paid_peak_hunger": 179.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        79,
+        78,
+        67
+      ],
+      "median": 78,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 79,
+        "stop_reasons": {
+          "arrived": 79,
+          "hunger": 1
+        },
+        "median_decisions": 99.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 119.1,
+        "maximum_paid_peak_hunger": 178.8
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        63,
+        59,
+        61
+      ],
+      "median": 61,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 63,
+        "stop_reasons": {
+          "arrived": 63,
+          "hunger": 11,
+          "horizon": 6
+        },
+        "median_decisions": 123.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 83.8,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        80,
+        0,
+        68
+      ],
+      "median": 68,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 80,
+        "stop_reasons": {
+          "arrived": 80
+        },
+        "median_decisions": 97.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 89.3,
+        "maximum_paid_peak_hunger": 113.3
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        72,
+        62,
+        66
+      ],
+      "median": 66,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 72,
+        "stop_reasons": {
+          "arrived": 72,
+          "hunger": 8
+        },
+        "median_decisions": 116.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 114.4,
+        "maximum_paid_peak_hunger": 179.9
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000033,
+        200000039,
+        200000051
+      ],
+      "repeats": [
+        77,
+        72,
+        71
+      ],
+      "median": 72,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 77,
+        "stop_reasons": {
+          "arrived": 77,
+          "hunger": 3
+        },
+        "median_decisions": 50.0,
+        "median_food_pickups": 2.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 157.0,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000069,
+        200000083,
+        200000089
+      ],
+      "repeats": [
+        77,
+        52,
+        53
+      ],
+      "median": 53,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 77,
+        "stop_reasons": {
+          "arrived": 77,
+          "hunger": 3
+        },
+        "median_decisions": 61.0,
+        "median_food_pickups": 0.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 162.5,
+        "maximum_paid_peak_hunger": 180.0
+      }
+    },
+    {
+      "arm": "regular_foraging",
+      "family": "foraging",
+      "seed": 1100002,
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "starts": [
+        200000117,
+        200000123,
+        200000131
+      ],
+      "repeats": [
+        75,
+        76,
+        65
+      ],
+      "median": 75,
+      "frozen_control_match": null,
+      "actual_flight": {
+        "repeat": 0,
+        "arrivals": 75,
+        "stop_reasons": {
+          "arrived": 75,
+          "hunger": 5
+        },
+        "median_decisions": 50.0,
+        "median_food_pickups": 3.0,
+        "median_bumps": 0.0,
+        "median_paid_peak_hunger": 133.0,
+        "maximum_paid_peak_hunger": 179.5
+      }
+    }
+  ],
+  "outcomes_verified": false
+}

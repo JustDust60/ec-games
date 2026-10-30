@@ -1,0 +1,69 @@
+{
+  "phase": "development",
+  "actual_three_repeat_calculations": 216,
+  "trait_recipe_case_summary": {
+    "balanced_castle": {
+      "1211": {
+        "passing": 29,
+        "cases": 36,
+        "zero_medians": 5,
+        "repeat0_hunger_stops": 809,
+        "actual_repeat0_bats": 2880
+      },
+      "1221": {
+        "passing": 33,
+        "cases": 36,
+        "zero_medians": 3,
+        "repeat0_hunger_stops": 678,
+        "actual_repeat0_bats": 2880
+      },
+      "1232": {
+        "passing": 23,
+        "cases": 36,
+        "zero_medians": 13,
+        "repeat0_hunger_stops": 1357,
+        "actual_repeat0_bats": 2880
+      }
+    },
+    "regular_foraging": {
+      "1211": {
+        "passing": 28,
+        "cases": 36,
+        "zero_medians": 7,
+        "repeat0_hunger_stops": 978,
+        "actual_repeat0_bats": 2880
+      },
+      "1221": {
+        "passing": 35,
+        "cases": 36,
+        "zero_medians": 1,
+        "repeat0_hunger_stops": 542,
+        "actual_repeat0_bats": 2880
+      },
+      "1232": {
+        "passing": 13,
+        "cases": 36,
+        "zero_medians": 23,
+        "repeat0_hunger_stops": 1921,
+        "actual_repeat0_bats": 2880
+      }
+    }
+  },
+  "candidate_actual_slow_raw_witness_per_map": {
+    "100": true,
+    "103": true,
+    "104": true,
+    "105": true,
+    "700001": true,
+    "700002": true,
+    "700003": true,
+    "900001": true,
+    "900002": true,
+    "900004": true,
+    "1100001": true,
+    "1100002": true
+  },
+  "all12_control_calculations_and6_old_descriptors_literal_match": true,
+  "scope": "Three fixed recipes on all12 forage maps; not complete menus or grade/ranking/independent acceptance. Geometry failures and all recipe zeros remain in journals.",
+  "outcomes_verified": false
+}
