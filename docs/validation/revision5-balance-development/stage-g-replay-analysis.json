@@ -1,0 +1,57 @@
+{
+  "scope": "Actual repeat0; not the medianrepeat unless indices happen to match",
+  "cases": [
+    {
+      "case": "g128-corridors-700001-1132.json",
+      "raw_repeats": [
+        80,
+        73,
+        71
+      ],
+      "replayed_repeat": 0,
+      "median_flight_decisions": 78.0,
+      "median_food_pickups": 3.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 132.25
+    },
+    {
+      "case": "g128-foraging-700001-1132.json",
+      "raw_repeats": [
+        73,
+        76,
+        79
+      ],
+      "replayed_repeat": 0,
+      "median_flight_decisions": 56.0,
+      "median_food_pickups": 2.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 172.0
+    },
+    {
+      "case": "g64-corridors-700001-1132.json",
+      "raw_repeats": [
+        0,
+        68,
+        1
+      ],
+      "replayed_repeat": 0,
+      "median_flight_decisions": 96.0,
+      "median_food_pickups": 3.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 178.0
+    },
+    {
+      "case": "g64-foraging-700001-1132.json",
+      "raw_repeats": [
+        1,
+        2,
+        73
+      ],
+      "replayed_repeat": 0,
+      "median_flight_decisions": 50.0,
+      "median_food_pickups": 1.0,
+      "median_bumps": 0.0,
+      "median_final_hunger": 175.0
+    }
+  ]
+}

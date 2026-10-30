@@ -1,0 +1,79 @@
+{
+  "phase": "development",
+  "purpose": "Mandatory initial6 grade check for the single128-generation passage-rune candidate before any newfreeze; exactoriginal6IDs/all81/defaultdeclaredtriplet",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "passage_runes_g128",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 100
+      },
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "foraging",
+        "seed": 100
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      },
+      {
+        "family": "foraging",
+        "seed": 103
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 486
+  },
+  "outcomes_verified": false
+}

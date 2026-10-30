@@ -48,3 +48,31 @@ First9 calculations: fixed foraging700001–700003 ×1221/2121/3121 × the first
 The complete972-case structural menu passes coverage (minimum10passing) and eliminates universal mutation/selection case-best envelopes, but still fails the original ranking gate: best support1/2 or2/1. Keep that failure. The next ablation retains all four paper traits/costs and introduces `deep_castle`: genuinely seeded depth-first corridor growth plus a far generated exit chosen from actual reachable geometry, capped at160 unit decisions. At horizon192 this preserves at least32 decisions of slow recovery slack, rather than selecting a one-step-from-timeout route. Paid foraging passages remain unchanged. No starting variation, forced failures or prepared controllers are added.
 
 Before scoring, inspect all10 profile/map geometries and record actual slow shortest-route decision slack and hunger peak (cheap echo/slow pace). Then compare `passage_runes` vs`deep_castle` on fixed consumed corridors700001/700002/700003 and initial100/107; recipes1121/1132/2132; the already consumed failing100000049/100000073/100000081 triplet; concurrency2. Stop after30 actual calculations. This is a causal topology comparison, not menu/ranking acceptance. Generation/flight capacity may subsequently change only with a separate declared comparison if the traces justify it.
+
+## Stage F: missing efficient-fast control (12 calculations)
+
+Stage E's expensive E3/P2 recipes largely failed on deeper routes; no candidate was selected. Before diagnosing policy incapacity or adding resources, test the omitted efficient-fast choices1112/1122/1212/1222 on the same deep700002/700003/initial107 maps and the same consumed failing triplet,12 calculations/concurrency2. The original1.0 far cost and all physics/search remain unchanged. Retain initial107's two-deadend ineligibility; this control does not admit it.
+
+## Stage G: preferred search-capacity lever on the selected resource/controller setup (36 calculations)
+
+The12 efficient-fast cases also fail (eleven0, one1), although some repeats discover individual arrivals. The deep topology is not selected and the original three-deadend gate is unchanged. Return to the coherent passage-rune profile and compare64/96/128 generations with exactly the same4-state controller, H192, hunger180, floors[0.05,0.5,1.0] and no spread. Earlier longer-search pilots predate this setup.
+
+Fixed first two corridors and first two foraging maps700001/700002 ×1132/1221/2121 × those three budgets × the consumed failing100000049/100000073/100000081 triplet:36 actual calculations/concurrency2. Retain all raw repeats/progress and actual limits. Report first passing generation, any-repeat discoveries, final-vs-best arrivals and timings. Longer annealing is part of the changed actual schedule. This small comparison does not prove menus, seed robustness or a ranking gate.
+
+## Stage H: one128-generation menu check, same fixed cohort
+
+Stage G passes6/12,10/12 and11/12 at64/96/128 respectively. The exact failed corridor1132 rises1→73→73; actual repeat-zero traces change80 hunger stops to80 arrivals with final median hunger132.25 rather than178, while preserving initial random controllers/physics. Keep all nonmonotonic and failed cases. This supports one128-generation candidate with the original passage-rune structure/costs, not the unselected deep topology.
+
+The proposed complete development check repeats the SAME972cases as Stage D: first two corridors and first two foraging seeds700001/700002, all81 recipes, all three already consumed triplets, concurrency2. Original ranking/coverage clauses are copied unchanged. No threshold, map or RNG-start substitutions. Initial-six grade checks and a new coordinator source freeze/fresh independent cohort remain mandatory after a favorable development result.
+
+## Stage I: initial-six grade and physical check (486 calculations)
+
+Stage H now meets the original ranking clauses on the unchanged consumed972-case development cohort: a nondominated1132/1121 reversal has two maps per family and at least two triplets per map, every case has at least19passing recipes, and no universal near-best complete recipe or universal mutation/selection case-best envelope exists. This is not held-out acceptance.
+
+The mandatory next check retains the exact original six initial identities, all81 recipes and the default314159/271828/161803 triplet under the same128-generation passage-rune candidate:486 calculations/concurrency2. Inspect and retain actual cheap-slow geometry/resource witnesses and all raw score bands. Require30–44/45–64/65–80 on every initial map; do not substitute a map if it fails. The approved new qualification safeguards (unit shortest≤H192, unchanged deadendminimum3 and a real pace1 arrival in retained audited repeats) must be implemented before new source freeze and independently rechecked in fresh native certificates.
+
+## Stage J: general branch-exit depth, not a per-map score adjustment
+
+Stage I retains a real failure: branches5 has no30–44 recipe at128 generations, while the other five initial maps have all three bands. Branches currently chooses the nearest right-side generated exit. Proposed `balanced_castle` keeps the exact same seeded walls/start and chooses the next strictly farther right-side exit for ALL branch-family maps; it retains passage-rune foraging and original corridor geometry/costs. This creates a real extra fork/route challenge, with no arrival caps, seeded exceptions or mutation-floor change.
+
+Inspect both original branch maps and cheap-slow witnesses first. Then12 calculations: controlpassage_runes vsbalanced_castle on originalbranches2/5 ×1111/2222/3333 × the default declared triplet, G128/concurrency2. If relevant capability remains, check all81 recipes on BOTHoriginalbranches/defaulttriplet (162 candidate calculations), without substituting the failing map. The unchanged other four initial maps and Corr/Forage ranking physics remain represented by the retained128-generation evidence; fresh all-source certification/evaluation still follows newfreeze.

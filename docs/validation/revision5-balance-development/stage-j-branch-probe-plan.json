@@ -1,0 +1,99 @@
+{
+  "phase": "development",
+  "purpose": "General branch-exit depth mechanism afterinitial5/6grade coverage; preserve BOTHfixedbranchmaps and seededwalls, no seed-specifichandicap",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "passage_runes",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "passage_runes"
+      }
+    },
+    {
+      "id": "balanced_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "balanced_castle",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "balanced_castle"
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 12
+  },
+  "outcomes_verified": false
+}

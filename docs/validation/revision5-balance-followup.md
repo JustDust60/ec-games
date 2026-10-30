@@ -1,0 +1,38 @@
+# Revision 5 balance engineering follow-up
+
+Status: active development after the failed frozen ranking study. No replacement candidate is frozen or accepted. Historical offered-profile certificates remain valid only for their old source; they are not relabeled. The live app and its state are untouched.
+
+[Declared plans](revision5-balance-development/plan.md) and raw journals preserve every comparison and failure. All scoring uses the approved public HTTP seam on owned temporary servers. Eighty genuinely evolved bats, three raw repeats, target 30, four printed choices and parent pools 40/20/8 remain intact. No winners, paths, arrival caps or forced bad individuals are supplied.
+
+## What failed mechanically
+
+The old consumed foraging routes were 56/96/64 unit decisions with ample food/time/energy slack; one map had 167/243 scores at least 75. Corridors were substantially longer and the four-state controller was start-sensitive. The old mutation1 late perturbation also remained gentler than the other choices. These were diagnoses, not permission to manufacture low scores.
+
+| Declared comparison | Actual calculations | Finding |
+| --- | ---: | --- |
+| A: four-state versus existing eight-state policy |24| Larger policy did not fix the hard corridor and retained the easy-foraging ceiling. Not selected. |
+| B: classic / longer foraging exits / paid passage runes |36| Real resource-economy differences emerge; all nine cheap-slow geometry witnesses remain feasible. Some sampled recipes fail, retained. |
+| C: far-echo cost1.0 versus0.7 |45| Reject0.7: it erases the measured foraging economy without robust corridor improvement. Keep original positive costs. |
+| D preflight / complete menu |9+972| Every complete case has at least10 passing recipes and no universal near-best complete recipe. Mutation/selection case-best envelopes are empty. Original ranking still fails: strongest support1/2 or2/1. No freeze. |
+| E: deeper seeded corridors with fair exit-distance cap |30| Slow slack34–61 decisions and resource peaks46.2–104.8 of180, but sampled learned capability worsens. Initial107 also has only two extra dead ends and is ineligible. Not selected; no gate relaxation. |
+| F: omitted efficient-fast controls |12| Eleven medians0, one1. Some individual arrivals exist, but cheap movement alone does not fix search reliability. |
+| G: same selected policy/resources at64/96/128 generations |36| Passing cases6/12 →10/12 →11/12. The exact failed corridor1132 rises1→73→73. Other failures and nonmonotonic effects remain explicit. |
+
+The deeper topology is not selected. The next single coherent candidate keeps the longer foraging exits/paid passages and original costs, while testing 128 generations on the existing four-state policy, H192/hunger180 and unchanged mutation floors. No starting variation is used.
+
+## Actual capacity traces
+
+The retained [native replays](revision5-balance-development/stage-g-replays/manifest.json) reproduce literal repeat vectors. They validate repeat0, not an assumed median trace.
+
+- Corridor700001/1132: raw vectors change[0,68,1]→[80,73,71]. Repeat0 changes80 hunger stops to80 arrivals. It uses the same median three food pickups, but78 rather than96 decisions, zero median bumps and final median hunger132.25 rather than178. Extra search finds a more efficient learned route.
+- Foraging700001/1132: raw vectors change[1,2,73]→[73,76,79]. Repeat0 changes one arrival/79 hunger stops to73 arrivals/seven hunger stops, with median food pickups increasing from one to two. Physics, costs and initial random-controller protocol are unchanged.
+
+Maximum request times at concurrency2 were667/1028/1331ms for64/96/128 respectively. These are diagnostic measurements, not a quiet six-team/upload performance acceptance.
+
+## Initial-six checks before a new freeze
+
+[Stage H](revision5-balance-development/stage-h-menu-plan.json) repeats the SAME fixed972-case complete development cohort for the single128-generation candidate. Original near-top/support/dominator/no-universal clauses and coverage≥3 are unchanged. Its 972 calculations now pass those development predicates: every case has at least 19 passing recipes,1132/1121 has the required repeated two-map/two-triplet reversal with no third-recipe dominator, and there is no universal near-best complete recipe or learning-level case-best envelope. No sampled maps, starts or failures were substituted.
+
+[Stage I](revision5-balance-development/stage-i-initial-plan.json) checks all 81 recipes on the original six initial maps/default triplet under the same candidate. It is running; no initial band promise is inferred before completion. All six independent cheap-slow witnesses are feasible, with 46–130 spare decisions and peak hunger 29.4–123.8 of180. The approved qualification change now requires unit shortest≤H192, unchanged deadendminimum3 and a real pace1 arrival in retained repeats; early-stop and loader both enforce that physical/resource witness. Its public test went red on the absent proof, then green.
+
+A favorable initial check still needs coherent selected source defaults, a new coordinator freeze, fresh native certificates and a fresh preregistered independent cohort. Browser/UI/performance and teacher acceptance remain separate.

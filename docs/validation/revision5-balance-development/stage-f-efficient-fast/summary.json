@@ -1,0 +1,76 @@
+{
+  "records": 12,
+  "cases": [
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700002,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 4,
+      "complete_menu": false,
+      "zero": 4,
+      "passing_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 0
+      },
+      "best": 0,
+      "median_request_ms": 447.564895497635,
+      "maximum_request_ms": 507.00145901646465,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 700003,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 4,
+      "complete_menu": false,
+      "zero": 3,
+      "passing_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 0
+      },
+      "best": 1,
+      "median_request_ms": 436.5366874844767,
+      "maximum_request_ms": 494.0170830232091,
+      "hard_run_limit_exceeded": 0
+    },
+    {
+      "arm": "efficient_fast",
+      "family": "corridors",
+      "seed": 107,
+      "starts": [
+        100000049,
+        100000073,
+        100000081
+      ],
+      "observed_recipes": 4,
+      "complete_menu": false,
+      "zero": 4,
+      "passing_recipes": 0,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 0
+      },
+      "best": 0,
+      "median_request_ms": 451.16629198309965,
+      "maximum_request_ms": 459.9077079910785,
+      "hard_run_limit_exceeded": 0
+    }
+  ],
+  "outcomes_verified": false,
+  "scope": "Observed finite cases; partial menus do not certify classroom default/grade guarantees."
+}

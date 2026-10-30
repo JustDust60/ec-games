@@ -54,7 +54,7 @@ pub(crate) fn qualify(
     course.target_arrivals = 30;
     let geometry = engine::geometry_summary(&course);
     if geometry["connected"] != true
-        || geometry["shortest"].as_u64().unwrap_or(u64::MAX) > engine::HORIZON as u64 * 3
+        || geometry["shortest"].as_u64().unwrap_or(u64::MAX) > engine::HORIZON as u64
         || course.qualification["dead_ends"].as_u64().unwrap_or(0) < 3
     {
         return Some(Audit {
@@ -70,6 +70,7 @@ pub(crate) fn qualify(
     let mut passing = [0usize; 3];
     let mut stable = 0usize;
     let mut weak = 0usize;
+    let mut slow_feasible = false;
     for (index, recipe) in recipes().into_iter().enumerate() {
         let mut medians = [0u64; 3];
         let mut repeats = vec![];
@@ -78,6 +79,15 @@ pub(crate) fn qualify(
                 return None;
             }
             let result = engine::calculate(recipe, *seeds, &course, kind).result;
+            if recipe.pace == 1
+                && result["repeats"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|r| r["arrivals"].as_u64().unwrap() > 0)
+            {
+                slow_feasible = true;
+            }
             medians[start] = result["median_arrivals"].as_u64().unwrap();
             if medians[start] >= 30 {
                 passing[start] += 1;
@@ -95,21 +105,23 @@ pub(crate) fn qualify(
         stable += usize::from(successes >= 2);
         weak += usize::from(successes < 3);
         entries.push(json!({"recipe":recipe,"medians":medians,"repeats":repeats}));
-        if !complete_menu && passing.iter().all(|&n| n >= 3) {
+        if !complete_menu && slow_feasible && passing.iter().all(|&n| n >= 3) {
             break;
         }
     }
     if !progress(entries.len() * 3) {
         return None;
     }
-    let accepted = passing.iter().all(|&n| n >= 3);
+    let accepted = slow_feasible && passing.iter().all(|&n| n >= 3);
     let reason = if accepted {
         "Карта проверена."
+    } else if !slow_feasible {
+        "Не найден путь для медленной мыши."
     } else {
         "Недостаточно разных удачных настроек."
     }
     .to_string();
-    course.qualification = json!({"generator_profile":course.qualification["generator_profile"],"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","required_passing":3,"audited_recipes":entries.len(),"budgets":engine::SearchConfig::default().budgets(),"passing_recipes":passing.iter().min(),"stable_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
+    course.qualification = json!({"generator_profile":course.qualification["generator_profile"],"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","required_passing":3,"slow_feasible":slow_feasible,"audited_recipes":entries.len(),"budgets":engine::SearchConfig::default().budgets(),"passing_recipes":passing.iter().min(),"stable_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
     let evidence =
         json!({"development_starts":DEVELOPMENT_STARTS,"geometry":geometry,"recipes":entries});
     Some(Audit {
@@ -131,6 +143,10 @@ pub(crate) fn certified(course: &CourseSpec) -> bool {
         && q["starts"] == json!(DEVELOPMENT_STARTS)
         && q["budgets"] == engine::SearchConfig::default().budgets()
         && q["required_passing"] == 3
+        && q["slow_feasible"] == true
+        && q["physical_shortest"]
+            .as_u64()
+            .is_some_and(|n| n <= engine::HORIZON as u64)
         && q["passing_per_start"]
             .as_array()
             .is_some_and(|n| n.len() == 3 && n.iter().all(|v| v.as_u64().is_some_and(|v| v >= 3)))
@@ -182,6 +198,7 @@ pub(crate) fn bundled() -> Vec<QualifiedMap> {
             let mut counts = [0usize; 3];
             let mut stable = 0;
             let mut weak = 0;
+            let mut slow_feasible = false;
             for record in records {
                 let recipe = serde_json::from_value::<Recipe>(record["recipe"].clone()).ok()?;
                 if !recipe.valid()
@@ -204,6 +221,7 @@ pub(crate) fn bundled() -> Vec<QualifiedMap> {
                     if values.len() != 3 || values.iter().any(|&n| n > 80) {
                         return None;
                     }
+                    slow_feasible |= recipe.pace == 1 && values.iter().any(|&n| n > 0);
                     values.sort_unstable();
                     if n.as_u64()? != values[1] {
                         return None;
@@ -218,6 +236,8 @@ pub(crate) fn bundled() -> Vec<QualifiedMap> {
             }
             let q = &item.course.qualification;
             if records.len() > 81
+                || !slow_feasible
+                || q["slow_feasible"] != json!(slow_feasible)
                 || counts.iter().any(|&n| n < 3)
                 || q["passing_recipes"] != json!(counts.iter().min())
                 || q["stable_recipes"] != json!(stable)

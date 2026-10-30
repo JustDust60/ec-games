@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 64;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot3";
+pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot4";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -23,6 +23,7 @@ pub(crate) enum GeneratorProfile {
     LongForaging,
     PassageRunes,
     DeepCastle,
+    BalancedCastle,
 }
 pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::Classic;
 impl Default for GeneratorProfile {
@@ -294,7 +295,15 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             .next_back()
             .unwrap_or(&exits[0])
     } else if family == "branches" {
-        exits[0]
+        if profile == GeneratorProfile::BalancedCastle {
+            exits
+                .iter()
+                .copied()
+                .find(|&room| distance[room] > distance[exits[0]])
+                .unwrap_or(exits[0])
+        } else {
+            exits[0]
+        }
     } else {
         // Consume the same draw so changing the exit does not replace the maze.
         let classic = exits[random.index(exits.len())];
@@ -443,7 +452,9 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
     if family == "foraging"
         && matches!(
             profile,
-            GeneratorProfile::PassageRunes | GeneratorProfile::DeepCastle
+            GeneratorProfile::PassageRunes
+                | GeneratorProfile::DeepCastle
+                | GeneratorProfile::BalancedCastle
         )
     {
         runes = passage_runes;

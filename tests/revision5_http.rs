@@ -432,7 +432,18 @@ async fn generated_map_evidence_contains_three_actual_solutions_for_every_allowe
     }
     let audit=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true})).await;
     assert_eq!(audit["accepted"], true);
+    assert_eq!(
+        audit["course"]["qualification"]["slow_feasible"], true,
+        "a presented level needs an actual slow resource-feasibility witness"
+    );
     let records = audit["evidence"]["recipes"].as_array().unwrap();
+    assert!(records.iter().any(|r| r["recipe"]["pace"] == 1
+        && r["repeats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|counts| counts.as_array().unwrap())
+            .any(|count| count.as_u64().unwrap() > 0)));
     let starts = audit["evidence"]["development_starts"].as_array().unwrap();
     for (index, seeds) in starts.iter().enumerate() {
         let passing = records
@@ -714,4 +725,31 @@ async fn a_deeper_seeded_castle_keeps_a_slow_recovery_budget() {
         courses[0], courses[1],
         "seeded topology and exits must reproduce"
     );
+}
+
+#[tokio::test]
+async fn branching_exit_depth_extends_the_same_seeded_castle_for_both_original_maps() {
+    let app = router(AppState::memory());
+    for seed in [2, 5] {
+        let mut courses = vec![];
+        for generator in ["passage_runes", "balanced_castle"] {
+            let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":seed,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":generator,"inspect_only":true}).to_string())).unwrap()).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
+            let body: Value = serde_json::from_slice(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap();
+            courses.push(body["course"].clone());
+        }
+        for field in ["walls", "start"] {
+            assert_eq!(courses[0][field], courses[1][field]);
+        }
+        assert_ne!(courses[0]["target"], courses[1]["target"]);
+        assert!(
+            courses[1]["qualification"]["room_route"].as_u64().unwrap()
+                > courses[0]["qualification"]["room_route"].as_u64().unwrap()
+        );
+    }
 }
