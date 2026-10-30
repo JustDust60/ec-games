@@ -1,0 +1,87 @@
+{
+  "phase": "development",
+  "candidate": null,
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ]
+  ],
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_calculations": 8
+  },
+  "outcomes_verified": false,
+  "purpose": "Eight bounded M2/M3 B-only numeric-invariance proof controls; no outcome-selection use.",
+  "arms": [
+    {
+      "id": "standard",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192,
+          "breeding": "standard",
+          "breeding_proof": true
+        }
+      }
+    },
+    {
+      "id": "late_m1_gentle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192,
+          "breeding": "late_m1_gentle",
+          "breeding_proof": true
+        }
+      }
+    }
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 900001
+      },
+      {
+        "family": "foraging",
+        "seed": 900004
+      }
+    ],
+    "recipes": [
+      [
+        2,
+        2,
+        3,
+        2
+      ],
+      [
+        3,
+        2,
+        3,
+        2
+      ]
+    ]
+  },
+  "required": "All full progress/repeats, prefix and final genotype/RNG hashes and numeric schedule values equal; preserve source identity for historical comparisons only."
+}

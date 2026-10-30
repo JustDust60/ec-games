@@ -1,0 +1,20 @@
+# Late-only inheritance and mutation-frequency factorial
+
+Preregistered before mechanics edits. Coordinator approves the fixed 144-case factorial plus bounded M2/M3 proof controls. No selection/default change, new freeze or acceptance is authorized. The reviewed `.local/releases/revision5` scanner trial, running user process, existing installed assets and all frozen/staged executables remain untouched.
+
+[Main plan](stage-a-plan.json): six original second-study corridor/forage maps × recipes 1121/1232 × all three consumed 200xx triplets × four profiles = 144 actual calculations. Fixed G128/H192, regular-food rule, finite hunger 180, 80 individuals/three real repeats, parent pools 40/20/8, current mutation amplitudes/floors and selection pressure remain unchanged. No early stop or favorable-case selection.
+
+- `standard`: original behavior.
+- `late_parent_a`: factor A applies globally to every printed mutation choice, but only after generation 96 is evaluated. Every nonelite child then copies the uniformly sampled OLD parentA, never the better of two. Still consume old parentB and crossover-cut draws. Early real crossover remains intact.
+- `late_m1_gentle`: factor B affects M1 only. Keep the exact original probability through breeding generation 96, then linearly interpolate toward .03 at breeding 127 (which creates final population 128). Sigma/clipping/early search and every M2/M3 probability stay unchanged. Always consume the original-probability-gated signed delta even when its application is skipped.
+- `late_parent_a_gentle`: both independently specified interventions.
+
+Original probabilities and random draws are authoritative. Each gene gets the old chance roll; signed delta is drawn exactly when the original gate passes; the candidate can only decline to apply that delta. No new RNG draws, helper noise, fitter-parent substitution, injected genomes/routes or clipped arrival counts are allowed.
+
+Proofs cover all first 96 population/RNG states with rolling genotype/RNG hashes and every 96-generation progress prefix; final RNG fingerprints must match across all profiles. Standard full progress/repeat results must literally match preserved original-source records, keeping their fingerprints intact. Prefix hashing is requested experimentally; ordinary default computation pays no proof cost.
+
+[Eight M2/M3 controls](m2-m3-controls-plan.json): mutation 2/3 with O2/E3/P2 on corridor 900001/forage 900004, first declared triplet, standard/B-only profiles. Full numeric progress/repeats/schedules and final genotype/RNG hashes must match. These controls do not estimate the A effect for M2/M3; full 81 menus would be mandatory later.
+
+Actual late-copy origin is `single_parent`, with ONE used parent. Expose drawn-unused parentB/cut separately; never show two ancestors or a crossover that was not performed. Early crossover and its teaching example remain genuine. The original v1 crossed-stage diagnostic is restricted to `standard`, so it cannot mislabel copy events.
+
+All 144 and all eight controls are retained at max 4 concurrent HTTP calls on owned ephemeral servers, stopped afterward. Work/timing is developmental, not quiet release latency. If promising, full NEW 81-recipe menus across the complete nine-map consumed study cohort and initial-six band development are mandatory before selecting/finalizing a source, followed by a new ACK, fresh certificates and disjoint independent evaluation. No old-operator rows can be relabeled as the changed operator.
