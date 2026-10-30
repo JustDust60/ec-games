@@ -31,3 +31,11 @@ One independent81-menu audit on each unchanged original map found all three requ
 The independent pilot six-request concurrent smoke preserved all literal outcomes with183–399ms request times. This is encouraging development evidence, not final optimized run-to-playback latency or a post-freeze qualification/held-out result. All six maps and declared starts were retained without substitutions.
 
 The coherent candidate is now the normal source default, with truthful57-connection genotype labels/layout and an explicit three-solutions-per-triplet certificate contract. Existing bundled certificates still fail closed. Fresh initial evidence and independent final evaluation require coordinator freeze acknowledgement.
+
+## Source freeze and additional runtime checks
+
+The coordinator independently checked and acknowledged source freeze at engine fingerprint `452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027` (source69f87e8). The critical engine/maps source and HTTP/certificate schema are frozen for fresh qualification. Ten focused optimized HTTP tests pass; the separately invoked expensive full native audit test also passes with81 recipes on all three triplets. Strict all-target Clippy passes, nine prior engine/resource/replay/preparation regressions pass, and the genuine separate bats teaching demo succeeds.
+
+A separate real HTTP overload check occupied all six worker permits with genuine full audits, then queued a demo. Its completed count stayed0, no result was fabricated, and it failed explicitly with `calculation_timeout` at the10second deadline.50ms polling observed the state transition between9985.5 and10038.2ms. The load audits were deliberately aborted and the owned temporary server stopped; those incomplete load requests are not qualification evidence. Runtime paths and raw run identities remain local.
+
+Fresh initial audits, additional-map certification, held-out evaluation and integrated classroom checks remain pending. Source status is not outcome verification.
