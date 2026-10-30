@@ -44,7 +44,6 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-CALIB | Preserve native certificates and both failed frozen studies under answered Q46 A — #26 | done | /root/revision5_calibration | R5-IMPLEMENT |
 | R5-REVIEW-FIXES | Initial fixes/61 browser cases retained; D1 historical trial/source references corrected with manual docs checks — #29/#27 | done | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
-
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | planned | Teacher | R4-FINAL |
 
 ## Outcome criteria
