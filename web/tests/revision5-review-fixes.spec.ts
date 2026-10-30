@@ -1,6 +1,18 @@
 import { test, expect } from './support/isolated-runtime';
 import { resolve } from 'node:path';
 
+test('a fresh bats editor keeps certified defaults after opening the app in Life', async ({ page, request }) => {
+    const certificate = await (await request.get('/api/bats/benchmarks')).json();
+    expect(certificate.ready).toBe(true);
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Летучие мыши', exact: true }).click();
+    const team = page.getByTestId('runner').first();
+    await expect(team.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
+    for (const key of ['mutation', 'selection', 'echo', 'pace'] as const) {
+        await expect(team.locator(`[data-option="${key}"][aria-pressed="true"]`)).toHaveAttribute('data-value', String(certificate.teams[0].default_recipe[key]));
+    }
+});
+
 test('moving a corrected Life scan preserves its cells and explicit review through Start', async ({ page, request }) => {
     await request.post('/api/display', { data: { view: 'teams', game: 'life', focus_team: null } });
     await page.goto('/');

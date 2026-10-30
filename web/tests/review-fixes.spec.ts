@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/isolated-runtime';
 import { resolve } from 'node:path';
 
 test.beforeEach(async ({ request }) => {
@@ -12,6 +12,7 @@ test('a pending sheet can switch games in either direction and Start confirms th
     await page.getByRole('button', { name: 'Показать', exact: true }).click();
     await expect(third.getByRole('button', { name: 'C4', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await page.getByRole('button', { name: 'Летучие мыши', exact: true }).click();
+    await expect(third.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
     let response = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().method() === 'POST');
     await third.getByRole('button', { name: 'Старт', exact: true }).click();
     expect((await response).status()).toBe(202);
@@ -51,6 +52,7 @@ test('bats stay finite after an endless Life selection and show results on teach
     const first = page.getByTestId('runner').first();
     await first.getByRole('combobox', { name: 'Режим Жизни команды 1' }).selectOption('endless');
     await page.getByRole('button', { name: 'Летучие мыши', exact: true }).click();
+    await expect(first.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
     const started = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().method() === 'POST');
     await first.getByRole('button', { name: 'Старт', exact: true }).click();
     const { run_id: id } = await (await started).json();
