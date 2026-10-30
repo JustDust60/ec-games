@@ -1,0 +1,66 @@
+{
+  "phase": "development",
+  "scope": "Complete consumed-cohort comparison, not independent acceptance; every current row newly calculated. Historical source identities retained as controls only. No conditional initial486 or source selection while Q46 pending.",
+  "family": {
+    "corridors": {
+      "records": 729,
+      "passing_new": 173,
+      "passing_standard_reference": 165,
+      "zero_new": 304,
+      "zero_standard_reference": 300,
+      "M1_cases": 243,
+      "M1_improved": 73,
+      "M1_worse": 9,
+      "M1_equal": 161,
+      "M1_mean_median_delta": 4.818930041152264,
+      "M1_passing_new": 73,
+      "M1_passing_reference": 65
+    },
+    "branches": {
+      "records": 729,
+      "passing_new": 695,
+      "passing_standard_reference": 693,
+      "zero_new": 6,
+      "zero_standard_reference": 6,
+      "M1_cases": 243,
+      "M1_improved": 143,
+      "M1_worse": 30,
+      "M1_equal": 70,
+      "M1_mean_median_delta": 3.4238683127572016,
+      "M1_passing_new": 232,
+      "M1_passing_reference": 230
+    },
+    "foraging": {
+      "records": 729,
+      "passing_new": 227,
+      "passing_standard_reference": 225,
+      "zero_new": 365,
+      "zero_standard_reference": 364,
+      "M1_cases": 243,
+      "M1_improved": 73,
+      "M1_worse": 5,
+      "M1_equal": 165,
+      "M1_mean_median_delta": 3.54320987654321,
+      "M1_passing_new": 72,
+      "M1_passing_reference": 70
+    }
+  },
+  "raw_repeat_threshold_disagreement": 478,
+  "minimum_passing_per_case": 6,
+  "supported_cross_family_pairs": 11,
+  "universal_near_best_complete_recipes": [],
+  "case_best_learning_envelopes_disclosure_only": {
+    "mutation": [
+      1
+    ],
+    "selection": []
+  },
+  "diagnostic_four_concurrent_request_ms": {
+    "median": 579.9201250192709,
+    "p95_observed_order_statistic": 1351.288374979049,
+    "maximum": 1545.5154579831287,
+    "above_10s": 0,
+    "scope": "This development campaign only; no quiet production or six-concurrent acceptance claim."
+  },
+  "outcomes_verified": false
+}

@@ -1,0 +1,1359 @@
+{
+  "phase": "development",
+  "scope": "Fixed two-recipe factorial only; no full-menu near-best, grade, final-default or acceptance claim.",
+  "actual_calculations": 144,
+  "m2_m3_controls": 8,
+  "literal_standard_historical_matches": 40,
+  "all_prefix96_progress_genotype_and_rng_checks": true,
+  "prefix_and_final_rng_comparisons": 324,
+  "m2_m3_B_only_full_numeric_result_and_final_genotype_rng_equal": true,
+  "historical_source_identities_preserved": {
+    "corridors": {
+      "journal_sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+      "native_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000"
+    },
+    "foraging": {
+      "journal_sha256": "6fca85fc2fc92f181204acd20e1af3761a82cfe0dccb7415819f4a50761799ad",
+      "native_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e"
+    }
+  },
+  "case_table_arm_filter_validated": true,
+  "analysis_correction_note": "Initial uncommitted case-table view pooled all four arms; arm filter corrected before reporting. Aggregate/proof calculations and all raw records were unaffected.",
+  "arms": {
+    "standard": {
+      "cases": 36,
+      "passing_cases": 20,
+      "zero_medians": 15,
+      "raw_repeat_disagreement": 19,
+      "mean_median_change_vs_standard": 0,
+      "improved_cases": 0,
+      "worse_cases": 0
+    },
+    "late_parent_a": {
+      "cases": 36,
+      "passing_cases": 21,
+      "zero_medians": 14,
+      "raw_repeat_disagreement": 18,
+      "mean_median_change_vs_standard": 2.611111111111111,
+      "improved_cases": 14,
+      "worse_cases": 6
+    },
+    "late_m1_gentle": {
+      "cases": 36,
+      "passing_cases": 19,
+      "zero_medians": 16,
+      "raw_repeat_disagreement": 20,
+      "mean_median_change_vs_standard": 4.388888888888889,
+      "improved_cases": 19,
+      "worse_cases": 2
+    },
+    "late_parent_a_gentle": {
+      "cases": 36,
+      "passing_cases": 21,
+      "zero_medians": 15,
+      "raw_repeat_disagreement": 19,
+      "mean_median_change_vs_standard": 9.555555555555555,
+      "improved_cases": 21,
+      "worse_cases": 0
+    }
+  },
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              48
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              77,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              53
+            ],
+            [
+              0,
+              0,
+              15
+            ],
+            [
+              59,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              71
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              76,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              74
+            ],
+            [
+              0,
+              0,
+              30
+            ],
+            [
+              75,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            57,
+            45,
+            73
+          ],
+          "raw_repeats": [
+            [
+              57,
+              57,
+              67
+            ],
+            [
+              45,
+              52,
+              0
+            ],
+            [
+              73,
+              74,
+              52
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            67,
+            41,
+            75
+          ],
+          "raw_repeats": [
+            [
+              63,
+              67,
+              71
+            ],
+            [
+              41,
+              58,
+              0
+            ],
+            [
+              75,
+              76,
+              53
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            78,
+            64,
+            76
+          ],
+          "raw_repeats": [
+            [
+              80,
+              73,
+              78
+            ],
+            [
+              64,
+              76,
+              0
+            ],
+            [
+              76,
+              77,
+              71
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            78,
+            75,
+            75
+          ],
+          "raw_repeats": [
+            [
+              78,
+              74,
+              79
+            ],
+            [
+              79,
+              75,
+              0
+            ],
+            [
+              75,
+              80,
+              71
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            0,
+            52,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              56
+            ],
+            [
+              63,
+              52,
+              1
+            ],
+            [
+              48,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            1,
+            60,
+            0
+          ],
+          "raw_repeats": [
+            [
+              1,
+              0,
+              59
+            ],
+            [
+              63,
+              60,
+              59
+            ],
+            [
+              71,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            64,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              73
+            ],
+            [
+              74,
+              64,
+              1
+            ],
+            [
+              70,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            0,
+            74,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              74
+            ],
+            [
+              77,
+              71,
+              74
+            ],
+            [
+              72,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            72,
+            76,
+            67
+          ],
+          "raw_repeats": [
+            [
+              72,
+              0,
+              73
+            ],
+            [
+              74,
+              76,
+              79
+            ],
+            [
+              75,
+              67,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            53,
+            76,
+            64
+          ],
+          "raw_repeats": [
+            [
+              53,
+              0,
+              79
+            ],
+            [
+              76,
+              71,
+              80
+            ],
+            [
+              66,
+              64,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            79,
+            78,
+            69
+          ],
+          "raw_repeats": [
+            [
+              80,
+              0,
+              79
+            ],
+            [
+              75,
+              78,
+              80
+            ],
+            [
+              76,
+              69,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            74,
+            79,
+            75
+          ],
+          "raw_repeats": [
+            [
+              74,
+              0,
+              80
+            ],
+            [
+              79,
+              76,
+              80
+            ],
+            [
+              75,
+              80,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              67,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              55,
+              0
+            ],
+            [
+              70,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              77,
+              0
+            ],
+            [
+              75,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              74,
+              0
+            ],
+            [
+              80,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            38,
+            53,
+            46
+          ],
+          "raw_repeats": [
+            [
+              35,
+              65,
+              38
+            ],
+            [
+              57,
+              53,
+              0
+            ],
+            [
+              60,
+              0,
+              46
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            63,
+            34,
+            57
+          ],
+          "raw_repeats": [
+            [
+              66,
+              63,
+              46
+            ],
+            [
+              47,
+              34,
+              0
+            ],
+            [
+              61,
+              0,
+              57
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            76,
+            56,
+            70
+          ],
+          "raw_repeats": [
+            [
+              77,
+              76,
+              57
+            ],
+            [
+              56,
+              71,
+              0
+            ],
+            [
+              72,
+              0,
+              70
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            76,
+            75,
+            72
+          ],
+          "raw_repeats": [
+            [
+              77,
+              76,
+              67
+            ],
+            [
+              75,
+              78,
+              0
+            ],
+            [
+              72,
+              0,
+              78
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            1,
+            50,
+            63
+          ],
+          "raw_repeats": [
+            [
+              72,
+              0,
+              1
+            ],
+            [
+              50,
+              0,
+              54
+            ],
+            [
+              63,
+              64,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            47,
+            48,
+            52
+          ],
+          "raw_repeats": [
+            [
+              71,
+              0,
+              47
+            ],
+            [
+              48,
+              0,
+              65
+            ],
+            [
+              52,
+              60,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            72,
+            5
+          ],
+          "raw_repeats": [
+            [
+              79,
+              0,
+              0
+            ],
+            [
+              72,
+              0,
+              73
+            ],
+            [
+              5,
+              74,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            73,
+            67,
+            65
+          ],
+          "raw_repeats": [
+            [
+              77,
+              0,
+              73
+            ],
+            [
+              67,
+              0,
+              71
+            ],
+            [
+              73,
+              65,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            68,
+            69,
+            77
+          ],
+          "raw_repeats": [
+            [
+              76,
+              68,
+              0
+            ],
+            [
+              74,
+              67,
+              69
+            ],
+            [
+              64,
+              80,
+              77
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            75,
+            77,
+            80
+          ],
+          "raw_repeats": [
+            [
+              75,
+              77,
+              0
+            ],
+            [
+              78,
+              77,
+              71
+            ],
+            [
+              68,
+              80,
+              80
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            76,
+            77,
+            78
+          ],
+          "raw_repeats": [
+            [
+              76,
+              78,
+              0
+            ],
+            [
+              80,
+              73,
+              77
+            ],
+            [
+              78,
+              79,
+              64
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            76,
+            79,
+            80
+          ],
+          "raw_repeats": [
+            [
+              80,
+              76,
+              0
+            ],
+            [
+              80,
+              79,
+              74
+            ],
+            [
+              69,
+              80,
+              80
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            48,
+            0,
+            62
+          ],
+          "raw_repeats": [
+            [
+              47,
+              77,
+              48
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              62,
+              64,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            64,
+            0,
+            70
+          ],
+          "raw_repeats": [
+            [
+              64,
+              76,
+              52
+            ],
+            [
+              0,
+              65,
+              0
+            ],
+            [
+              70,
+              70,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            78,
+            0,
+            69
+          ],
+          "raw_repeats": [
+            [
+              79,
+              78,
+              73
+            ],
+            [
+              0,
+              66,
+              0
+            ],
+            [
+              69,
+              74,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            78,
+            0,
+            72
+          ],
+          "raw_repeats": [
+            [
+              78,
+              78,
+              79
+            ],
+            [
+              0,
+              79,
+              0
+            ],
+            [
+              80,
+              72,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            72,
+            73,
+            77
+          ],
+          "raw_repeats": [
+            [
+              78,
+              72,
+              72
+            ],
+            [
+              76,
+              61,
+              73
+            ],
+            [
+              80,
+              77,
+              76
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            78,
+            74,
+            77
+          ],
+          "raw_repeats": [
+            [
+              79,
+              78,
+              71
+            ],
+            [
+              74,
+              69,
+              78
+            ],
+            [
+              80,
+              74,
+              77
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            77,
+            76,
+            79
+          ],
+          "raw_repeats": [
+            [
+              80,
+              75,
+              77
+            ],
+            [
+              79,
+              70,
+              76
+            ],
+            [
+              80,
+              79,
+              75
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            80,
+            80,
+            80
+          ],
+          "raw_repeats": [
+            [
+              78,
+              80,
+              80
+            ],
+            [
+              80,
+              80,
+              80
+            ],
+            [
+              80,
+              80,
+              80
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": [
+        1,
+        2,
+        3,
+        2
+      ],
+      "arms": {
+        "standard": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              76,
+              0
+            ]
+          ]
+        },
+        "late_parent_a": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              72,
+              0
+            ]
+          ]
+        },
+        "late_m1_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              64,
+              0
+            ],
+            [
+              0,
+              77,
+              0
+            ]
+          ]
+        },
+        "late_parent_a_gentle": {
+          "medians": [
+            0,
+            0,
+            0
+          ],
+          "raw_repeats": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              79,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "outcomes_verified": false
+}
