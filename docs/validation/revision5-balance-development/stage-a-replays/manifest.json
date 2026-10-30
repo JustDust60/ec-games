@@ -1,0 +1,122 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T19:26:10.796309+00:00",
+  "plan": {
+    "phase": "development",
+    "purpose": "Retain real final flights distinguishing hunger/horizon/cycles and abundant resources; no trace is fed into a controller",
+    "candidate": {
+      "source_commit": "69f87e84497a4b2f547b6d5d0d87cf23411d8dd1",
+      "engine_fingerprint": "452fda2c3e99738a66879dc24abd6593e45ca2b39329aedae0a58bbc22f9d027",
+      "binary_sha256": "0c22abd3d2ad47709e6d397e64f9863dcb6a049e105dedef35bba52a315dd245"
+    },
+    "cases": [
+      {
+        "id": "recurrent-corridors-700001-1111",
+        "request": {
+          "controller": "recurrent",
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "seeds": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "recurrent-corridors-700001-1132",
+        "request": {
+          "controller": "recurrent",
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          75,
+          0,
+          70
+        ]
+      },
+      {
+        "id": "recurrent-foraging-700003-1132",
+        "request": {
+          "controller": "recurrent",
+          "family": "foraging",
+          "seed": 700003,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          79,
+          78,
+          79
+        ]
+      },
+      {
+        "id": "memory-corridors-700001-1121",
+        "request": {
+          "controller": "memory",
+          "family": "corridors",
+          "seed": 700001,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 2,
+            "pace": 1
+          },
+          "seeds": [
+            100000007,
+            100000037,
+            100000039
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          0,
+          5,
+          59
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "1e408daec9bb82a2fdd8cead2c477ee80f5d76abb8ab6eb666b87f544c14d13b",
+  "binary_sha256": "0c22abd3d2ad47709e6d397e64f9863dcb6a049e105dedef35bba52a315dd245",
+  "client_sha256": "3dc6df6c32e2f4ec219ed02f5ec00dd52df82ba94000ec130b3a3f29925c0be6",
+  "complete": true,
+  "completed_records": 4,
+  "outcomes_verified": false,
+  "owned_server_stopped": true
+}

@@ -109,7 +109,7 @@ pub(crate) fn qualify(
         "Недостаточно разных удачных настроек."
     }
     .to_string();
-    course.qualification = json!({"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","required_passing":3,"audited_recipes":entries.len(),"budgets":engine::SearchConfig::default().budgets(),"passing_recipes":passing.iter().min(),"stable_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
+    course.qualification = json!({"generator_profile":course.qualification["generator_profile"],"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","required_passing":3,"audited_recipes":entries.len(),"budgets":engine::SearchConfig::default().budgets(),"passing_recipes":passing.iter().min(),"stable_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
     let evidence =
         json!({"development_starts":DEVELOPMENT_STARTS,"geometry":geometry,"recipes":entries});
     Some(Audit {
@@ -127,6 +127,7 @@ pub(crate) fn certified(course: &CourseSpec) -> bool {
         && q["target"] == 30
         && q["hunger"] == "normal"
         && q["controller"] == json!(engine::SELECTED)
+        && q["generator_profile"] == json!(engine::SELECTED_GENERATOR)
         && q["starts"] == json!(DEVELOPMENT_STARTS)
         && q["budgets"] == engine::SearchConfig::default().budgets()
         && q["required_passing"] == 3

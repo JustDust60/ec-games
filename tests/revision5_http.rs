@@ -589,3 +589,59 @@ async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed
         .iter()
         .all(|t| t["profile_matches_current"] == false));
 }
+
+#[tokio::test]
+async fn a_long_foraging_profile_uses_a_farther_generated_exit_without_replacing_its_maze() {
+    let app = router(AppState::memory());
+    let mut courses = vec![];
+    for generator in ["classic", "long_foraging"] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"foraging","seed":700003,"recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},"generator":generator,"inspect_only":true}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert_eq!(
+            body["course"]["qualification"]["generator_profile"],
+            generator
+        );
+        courses.push(body["course"].clone());
+    }
+    assert_eq!(courses[0]["walls"], courses[1]["walls"]);
+    assert_eq!(courses[0]["start"], courses[1]["start"]);
+    assert_ne!(courses[0]["target"], courses[1]["target"]);
+    assert!(
+        courses[1]["qualification"]["room_route"].as_u64().unwrap()
+            > courses[0]["qualification"]["room_route"].as_u64().unwrap()
+    );
+}
+
+#[tokio::test]
+async fn generated_passage_runes_charge_real_flights_without_replacing_the_long_maze() {
+    let app = router(AppState::memory());
+    let mut bodies = vec![];
+    for generator in ["long_foraging", "passage_runes"] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"foraging","seed":700003,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"generator":generator,"search":{"generations":16},"generation":1}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        bodies.push(
+            serde_json::from_slice::<Value>(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+        );
+    }
+    let plain = &bodies[0]["result"]["course"];
+    let runes = &bodies[1]["result"]["course"];
+    for field in ["walls", "start", "target", "food"] {
+        assert_eq!(plain[field], runes[field]);
+    }
+    assert_ne!(plain["runes"], runes["runes"]);
+    assert!(bodies[1]["replay"]["individuals"].as_array().unwrap().iter().any(|bat| {
+        let hunger=bat["hunger"].as_array().unwrap();
+        hunger.windows(2).any(|pair|pair[1].as_f64().unwrap()-pair[0].as_f64().unwrap()>2.0)
+    }),"visible passage runes must actually consume hunger beyond the1.9 ordinary two-cell decision");
+}

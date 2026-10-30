@@ -1,0 +1,117 @@
+{
+  "phase": "development",
+  "purpose": "Declared causal forage geometry/resource ablation after24-case capacity comparison; fixed consumed maps/starts, not heldout",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "classic",
+      "request": {
+        "controller": "recurrent",
+        "generator": "classic"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "classic"
+      }
+    },
+    {
+      "id": "long_foraging",
+      "request": {
+        "controller": "recurrent",
+        "generator": "long_foraging"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "long_foraging"
+      }
+    },
+    {
+      "id": "passage_runes",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes"
+      },
+      "expect": {
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "passage_runes"
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "foraging",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700002
+      },
+      {
+        "family": "foraging",
+        "seed": 700003
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        3,
+        1,
+        3,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 36
+  },
+  "outcomes_verified": false
+}

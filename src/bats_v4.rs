@@ -14,8 +14,21 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 64;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5";
+pub(crate) const VERSION: &str = "db2-reactive-v5-balance-pilot1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum GeneratorProfile {
+    Classic,
+    LongForaging,
+    PassageRunes,
+}
+pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::Classic;
+impl Default for GeneratorProfile {
+    fn default() -> Self {
+        SELECTED_GENERATOR
+    }
+}
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct SearchConfig {
@@ -168,6 +181,9 @@ impl CourseSpec {
 }
 
 pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
+    generate_profile(seed, family, SELECTED_GENERATOR)
+}
+pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfile) -> CourseSpec {
     let salt = match family {
         "corridors" => 0x91,
         "branches" => 0x237,
@@ -277,7 +293,16 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
     } else if family == "branches" {
         exits[0]
     } else {
-        exits[random.index(exits.len())]
+        // Consume the same draw so changing the exit does not replace the maze.
+        let classic = exits[random.index(exits.len())];
+        if profile == GeneratorProfile::Classic {
+            classic
+        } else {
+            (0..rooms)
+                .filter(|&room| room % cols >= 2 && distance[room] <= 12)
+                .max_by_key(|&room| (distance[room], room))
+                .unwrap_or(classic)
+        }
     };
     let mut path = vec![exit];
     while *path.last().unwrap() != start_room {
@@ -293,6 +318,7 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
     let connected = |a: usize, b: usize| graph[a].contains(&b);
     let door_half = if family == "branches" { 3 } else { 4 };
     let mut walls = vec![];
+    let mut passage_runes = vec![];
     for row in 0..rows {
         for col in 0..cols {
             let at = row * cols + col;
@@ -301,6 +327,11 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
                 let y = row as i32 * 20;
                 if connected(at, at + 1) {
                     let door = 7 + random.index(7) as i32;
+                    if path.windows(2).any(|edge| {
+                        (edge[0] == at && edge[1] == at + 1) || (edge[1] == at && edge[0] == at + 1)
+                    }) {
+                        passage_runes.push([x - 1, y + door - door_half + 1, 4, 2 * door_half - 2]);
+                    }
                     walls.push([x, y, 2, door - door_half]);
                     walls.push([x, y + door + door_half, 2, 20 - door - door_half]);
                 } else {
@@ -312,6 +343,12 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
                 let y = row as i32 * 20 + 19;
                 if connected(at, at + cols) {
                     let door = 7 + random.index(7) as i32;
+                    if path.windows(2).any(|edge| {
+                        (edge[0] == at && edge[1] == at + cols)
+                            || (edge[1] == at && edge[0] == at + cols)
+                    }) {
+                        passage_runes.push([x + door - door_half + 1, y - 1, 2 * door_half - 2, 4]);
+                    }
                     walls.push([x, y, door - door_half, 2]);
                     walls.push([x + door + door_half, y, 20 - door - door_half, 2]);
                 } else {
@@ -370,6 +407,9 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
             }
         }
     }
+    if family == "foraging" && profile == GeneratorProfile::PassageRunes {
+        runes = passage_runes;
+    }
     food.sort_by_key(|f| f.position);
     food.dedup_by_key(|f| f.position);
     let dead_ends = graph
@@ -382,7 +422,7 @@ pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
         id: format!("{family}-{seed}"),
         family: family.into(),
         seed,
-        qualification: json!({"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
+        qualification: json!({"generator_profile":profile,"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
         width: 100,
         height: 80,
         start: center(start_room),
