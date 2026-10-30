@@ -35,6 +35,10 @@ def main():
     assert plan['evaluation_protocol_sha256'] == hashlib.sha256(args.protocol.read_bytes()).hexdigest()
     assert plan['admission_manifest_sha256'] == hashlib.sha256((args.admission / 'manifest.json').read_bytes()).hexdigest()
     assert admission['complete'] and admission['owned_server_stopped']
+    assert admission['plan']['cohort_role'] == 'independent'
+    assert admission['plan']['original_protocol_sha256'] == plan['evaluation_protocol_sha256']
+    for field in ('families', 'first_seed', 'last_seed', 'required_per_family'):
+        assert admission['plan']['admission'][field] == protocol['heldout_admission'][field]
     assert manifest['binary_sha256'] == admission['binary_sha256'] == protocol['binary_sha256']
     assert manifest['freeze'] == admission['freeze']
     assert manifest['freeze'].get('freeze_generation') == 2
