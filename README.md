@@ -36,8 +36,12 @@ Manual examples:
 ```text
 3 L C4 D5 E3 E4 E5
 3 L P6
-3 E 2 1
+3 E 3 3 3 2
 ```
+
+For bats, the four option numbers are Изменения / Родители / Эхо / Темп, each 1–3. [Reproducible teacher-trial cases](docs/trials/bats-prototype.md) show successful choices and useful one-choice comparisons. Each team has a different qualified generated castle; raw results and awards remain under teacher control.
+
+The [new A4 bats sheet](output/pdf/bats-form-v4.pdf) is ready to print, but its camera layout is not integrated yet: enter its four choices manually. Legacy two-choice bats scans leave echo and pace explicitly unselected until corrected.
 
 The printed QR identifies the form template only. It does not identify the team and never starts a simulation by itself. Recognition requires a teacher-confirmed preview; uncertain or conflicting marks must remain correctable.
 
@@ -58,6 +62,6 @@ cargo +1.88.0 fmt --all --check
 npm --prefix web test
 ```
 
-Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See [current acceptance](docs/validation/revision3-integration.md) for measured results and physical checks still outstanding. Earlier development and revision reports remain historical evidence.
+Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See [current prototype validation](docs/validation/revision4-integration.md) for measured results and physical checks still outstanding. Earlier development and revision reports remain historical evidence.
 
-The current revision is defined by the [branching-castle/classic-demo specification](docs/specs/branching-castle-and-classic-demos.md), building on the [revision-2 baseline](docs/specs/classroom-revision-2.md), with a [shared HTTP contract](docs/specs/http-interface.md) and [implementation task graph](docs/specs/revision-3-plan.md). The [original specification](docs/specs/db2-system.md) is retained as historical context; revision 2 supersedes its attempt, group, persistence, display, and demo rules. Repository skill configuration lives in `docs/agents/` and can be edited directly.
+The current revision is defined by the [procedural-bats prototype specification](docs/specs/procedural-bats-prototype.md), [coordinated HTTP contract](docs/specs/revision4-http-interface.md) and [maintained task graph](docs/resume-checkpoint.md#tasks). The compact evolved controller was chosen through a measured comparison with a recurrent network; its [frozen independent evaluation](docs/validation/revision4-calibration.md) is separate from the actual teacher trial and future scanner adaptation. Revision 3 and the [revision-2 baseline](docs/specs/classroom-revision-2.md) remain historical context. The [original specification](docs/specs/db2-system.md) is retained as historical context; revision 2 supersedes its attempt, group, persistence, display, and demo rules. Repository skill configuration lives in `docs/agents/` and can be edited directly.

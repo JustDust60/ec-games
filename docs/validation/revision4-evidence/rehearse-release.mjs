@@ -62,7 +62,10 @@ try {
     const wall = await context.newPage(); await wall.goto(base + '/wall');
     await expect(wall.getByTestId('wall-pane')).toHaveCount(6);
     const phone = await context.newPage(); await phone.setViewportSize({ width: 390, height: 844 }); await phone.goto(base + '/capture');
-    const recipes = process.env.DB2_ACCEPTANCE_RECIPES ? JSON.parse(process.env.DB2_ACCEPTANCE_RECIPES) : Array.from({ length: 6 }, () => ({ mutation: 2, selection: 2, echo: 2, pace: 2 }));
+    const recipes = process.env.DB2_ACCEPTANCE_RECIPES ? JSON.parse(process.env.DB2_ACCEPTANCE_RECIPES) : ['1112', '3221', '3332', '3322', '1112', '3222'].map(value => {
+        const [mutation, selection, echo, pace] = [...value].map(Number);
+        return { mutation, selection, echo, pace };
+    });
     expect(recipes).toHaveLength(6);
     const previews = await Promise.all(recipes.map((recipe, i) => call('/api/preview', { input: `${i + 1} E ${recipe.mutation} ${recipe.selection} ${recipe.echo} ${recipe.pace}` })));
     const started = performance.now();
@@ -85,7 +88,9 @@ try {
         expect(run.result.recipe).toEqual(recipes[i]);
         expect(run.result.seeds).toEqual(initial.settings.seeds);
         expect(run.result.budgets.population).toBe(80);
+        expect(run.result.engine_fingerprint).toBe('cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9');
     });
+    if (!process.env.DB2_ACCEPTANCE_RECIPES) expect(runs.map(({ run }) => run.result.median_arrivals)).toEqual([79, 77, 80, 79, 80, 80]);
     const after = await call('/api/state');
     expect(after.teams[3].run.id).toBe(runs[3].run.id);
     expect(after.teams[3].draft.echo).toBeNull();

@@ -1,6 +1,6 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children fill in the supplied paper forms. You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The four-choice bats prototype is ready for a hands-on teacher trial once the release checks in the linked validation report pass. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 
@@ -67,10 +67,11 @@ The clean wall is for viewing. Inputs, uploads, settings, and playback controls 
 
 ### Prepare the sheet
 
-Use the unchanged whole portrait A4 DB-2 forms at their intended 100% print size:
+Use whole portrait A4 sheets at **100% / Actual Size**, one sheet per page:
 
-- **01 — Life:** mark one team and 1–12 cells in the 8×8 grid.
-- **02 — Bats:** mark one team, one changes option, and one parents option.
+- **Life:** the original DB-2 sheet; mark one team and 1–12 cells in the 8×8 grid.
+- **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. **Use manual entry for this new layout for now. Its camera recognition is not integrated yet.**
+- **Legacy bats sheet:** camera-preview support remains available for the old two-choice layout. It cannot encode Эхо or Темп. The old printed mutation percentages describe the previous game model; review choices against the current controls.
 
 Ignore the old printed attempt boxes. Blank, marked, or conflicting attempt boxes do not affect recognition. You track scored runs yourself.
 
@@ -93,11 +94,11 @@ To import an image already on the Mac, use **Загрузить бланк** on 
 
 ### Review and correct on the Mac
 
-Check the team, game, and selected cells or both bats choices. Compare warnings with the actual sheet. Confidence is not proof that every mark is correct.
+Check the team, game, and selected cells or all four bats choices. Compare warnings with the actual sheet. Confidence is not proof that every mark is correct.
 
 For Life, click a cell to fill or clear it. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
 
-For bats, choose one option for **Изменения** and one for **Родители**. If the team is wrong, move the preview to the correct team before making further edits. If no team was read, use the unassigned-sheet area to choose a destination.
+For bats, choose one option each for **Изменения**, **Родители**, **Эхо**, and **Темп**. An old scan leaves the last two unselected; Start stays unavailable until you choose both explicitly. If the team is wrong, move the preview to the correct team before making further edits. If no team was read, use the unassigned-sheet area to choose a destination.
 
 A move into a team with another pending sheet is refused so both previews remain available. Review the existing sheet first, or deliberately replace an incorrect preview with a new upload/manual preview. Do not Start incorrect input just to clear it.
 
@@ -107,7 +108,7 @@ A fresh preview and Start can repeat exactly the same input as often as wanted. 
 
 ### Unreadable QR or uncertain marks
 
-On the phone, expand **Если код не читается**, choose the form type and clockwise rotation (0°, 90°, 180°, or 270°), and retry the selected image. The Mac upload offers equivalent fallback controls. A decoded unknown form/version is rejected; use the DB-2 sheets.
+On the phone, expand **Если код не читается**, choose the form type and clockwise rotation (0°, 90°, 180°, or 270°), and retry the selected image. The Mac upload offers equivalent fallback controls. A decoded unknown form/version is rejected. The new four-choice bats sheet has a distinct QR and currently requires manual entry; do not force it through the old-template fallback.
 
 Retake cropped/blurred pages with all targets visible, or use manual input. Correct uncertain cells/options on the teacher page before Start. Obsolete attempt markings need no correction.
 
@@ -121,9 +122,10 @@ Choose a team and game on the teacher page, edit the Life seed or bats choices, 
 | --- | --- |
 | `3 L C4 D5 E3 E4 E5` | Team 3, Life, those five cells. |
 | `3 L P6` | Team 3, Life, the glider preset. |
-| `3 E 2 1` | Team 3, bats, changes option 2 and parents option 1. |
+| `3 E 3 3 3 2` | Team 3, bats, changes 3, parents 3, echo 3, pace 2. |
+| `3 E 2 1` | Legacy incomplete bats preview; explicitly choose echo and pace before Start. |
 
-The order is **team → L/E → cells/preset or two option numbers**. There is no attempt number. Case/extra spaces do not matter. Coordinates use Latin A–H. Children do not need to write coordinates on their paper forms.
+The order is **team → L/E → cells/preset or four option numbers**. Bats option order is **Изменения / Родители / Эхо / Темп**, numbered left to right as 1/2/3. There is no attempt number. Case/extra spaces do not matter. Coordinates use Latin A–H. Children do not need to write coordinates on their paper forms.
 
 ## Life: scored runs and endless exploration
 
@@ -144,51 +146,56 @@ In the free editor, click the scene to toggle a cell. **Shift-drag** pans; the m
 
 Teacher controls pause/resume, reset to the original seed, or stop endless evolution. The app retains a bounded recent frame buffer rather than an accumulating history. A resource safety pause is explicit; it never silently deletes off-screen cells. If a safety pause appears, reset or simplify the seed.
 
-## Bats: castle maze and shared starts
+## Bats: four choices and individual castles
 
 ![Expanded castle labyrinth with a genuine evolved path](images/user-guide-castle.png)
 
-All teams use the same current branching castle and three shared starting populations. There are wrong branches and dead ends, plus a longer safe route and a shorter route with an extra cost when hunger is enabled. Each run evaluates 80 bats over 60 generations, with 120 inherited movements per individual. Improvement occurs between generations; a bat does not learn a new movement plan during its flight.
+Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Initial problems have checked regions of successful choices and useful failures; this does not mean every choice succeeds. The [teacher trial](trials/bats-prototype.md) gives exact reproducible comparisons.
 
-| Option | **Изменения** | **Родители** |
-| --- | --- | --- |
-| 1 | **Редкие**: 1% per movement | **Из 40 лучших** |
-| 2 | **Средние**: 5% | **Из 20 лучших** |
-| 3 | **Частые**: 20% | **Из 8 лучших** |
+Each run evolves **80 bats over 32 generations**, with up to **96 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Inherited priorities change between generations; no prepared winning route is supplied. The selected compact rule controller was faster than the small recurrent-network alternative in the measured pilot; the paper-recognition neural model is a separate system.
 
-The final score is the median arrival count of three repeats, out of 80. Counts 10, 20, 15 therefore give 15. Playback follows a real repeat and real evolved trajectories through the visible castle walls.
+| Choice | Left: 1 | Middle: 2 | Right: 3 |
+| --- | --- | --- | --- |
+| **Изменения** | **Мягкие** | **Средние** | **Смелые** |
+| **Родители** | **Много**: best 40 | **Средне**: best 20 | **Мало**: best 8 |
+| **Эхо** | **Близко**: range 4 | **Средне**: range 10 | **Далеко**: range 20 |
+| **Темп** | **Медленно**: 1 unit/decision | **Обычно**: 2 | **Быстро**: 3 |
 
-Repeating identical settings on the same maze with unchanged shared starts gives the same result. Press **Новые старты** for a new comparison set. **Новый лабиринт** changes the shared course for future runs. Keep one setup for all runs you want to compare fairly. A run already started retains its original course and seeds, so its replay does not change afterward.
+Changes control early exploration strength. Every profile settles toward gentle late changes; fresh random immigrants taper away before scoring. Parents controls how many of the best bats can breed. Farther echo costs more hunger. Faster flight costs more per distance and gives fewer opportunities to turn per distance. Bigger values are not universally better. A team's **Карта** disclosure shows its family, seed, qualification and actual setting explanations.
 
-### Hunger and food
+The large result is the **raw median of three final arrival counts, out of 80**. Counts 10, 20, 15 give 15. Zero is failure, a positive result below the target is amber, and a result at/above target is green. There is no automatic normalized leaderboard across different maps. You choose awards and record the three scored runs manually; practice is unlimited.
 
-The teacher's **Голод** selector chooses **Без голода** or **С голодом** for future team runs. Children still fill in only the original mutation and parents choices on paper; there is no extra form field or collection score.
+### Maps, preparation and starts
 
-With hunger enabled:
+- Open a team's **Карта**, then **Новая карта**, to replace only its future problem from checked inventory. Existing results/replays keep their original problem.
+- Open shared **Карты**, then **Новые карты всем**, to assign six different qualified problems. This does not generate or qualify new ones.
+- **Подготовить карты** starts a bounded background job requesting six additional qualified maps. It reports actual progress and rejected candidates. **Отменить подготовку** cancels it. Preparation grows transient inventory and does not assign maps; explicitly replace one or all afterward.
+- Qualification evaluates all 81 choices over three declared start sets. It can take tens of seconds per accepted map and longer when candidates fail; ordinary team runs remain separate. A measured one-map preparation took about 25 seconds after one rejection. A six-map request can take much longer. Cancellation or failure keeps current assignments; accepted partial inventory remains usable.
+- **Новые старты** cycles the three disclosed, audited random-start triplets. It does not select arbitrary unchecked starts or inject prepared genomes. Keep the same map, hunger, target and starts for a one-choice comparison.
 
-- Flying increases hunger. A larger value means the bat is hungrier.
-- Red rune areas increase hunger faster; their markings are actual game rules.
-- Food reduces hunger, once per item per bat per flight. All 80 bats get their own chance to eat; one bat cannot take the others' food.
-- If the next movement cannot be paid for, the bat stops before moving. Its exhaustion mark differs from a wall collision.
-- The small **Голод** meter follows the highlighted leading bat; it is not the sum for the flock.
+Initial assignments, run slots and additionally prepared inventory reset on a server restart. Browser refresh reconnects to the running server. A missing/stale qualified pool blocks Start instead of silently offering an unchecked problem. Rebuild the current source/assets if that diagnostic appears.
 
-The standard profile starts at 20 hunger, with a limit of 120. An ordinary move costs 1; a move onto a red rune costs 3 in total. Each food item reduces hunger by 15, down to a minimum of zero. Food is collected after a legal affordable move, so it cannot rescue a bat that cannot pay for that move. These are shared environment rules; the teacher interface deliberately has no separate sliders for them.
+A fresh server uses normal hunger and target **30**. Repeating a recipe on the same map and unchanged starts gives the same score. Different maps have different useful recipes and difficulty; a qualification certificate states what was actually tested, not that all maps are equally difficult or that every future random evolution wins.
+
+### Hunger, food and costs
+
+The shared **Голод** selector chooses **Без голода** or **С голодом** for future runs. Hunger-off is free practice: resource costs, food and danger are inactive and the normal-profile balance claim does not apply. Decorative torches never hurt bats.
+
+With hunger enabled, larger numbers mean hungrier bats. Hunger starts at **10** and is limited to **120**. Each decision pays for sensing: **0.1 / 0.4 / 1.0** for echo levels 1/2/3. Movement costs **0.5 / 0.75 / 1.1 per crossed unit** for pace levels 1/2/3. One diagonal unit counts the same as one straight unit. Red runes add **2 per crossed unit**. A wall aborts the whole stride, leaves the bat in place and costs sensing plus **1.5**. It may recover on a later decision.
+
+A food item reduces hunger by **24**, once per item per bat per flight, down to zero. Each bat has its own pickup opportunity. The complete proposed movement must be affordable before moving or collecting food. Food cannot rescue an unaffordable stride. A clear pace-3/echo-2 decision costs `0.4 + 3 × 1.1 = 3.7`; one rune unit makes it 5.7 before food.
 
 ![Six active castles, with one hunger meter per team](images/user-guide-active-castles.png)
 
-With hunger disabled, the resource objects/meter are inactive and hidden. Torches remain harmless decoration in both modes. A dead end defeats a movement plan; bats do not suddenly gain sensors or change their inherited plan during a flight. Later generations can evolve a route that avoids it.
+The small **Голод** meter follows the highlighted leading bat, not the sum for the flock. A bump flash differs from a hunger stop. Sensors and memory describe actual local observations; bats cannot see a hidden global route.
 
 ### Choosing a target
 
-The initial setup uses **С голодом** and a target of **30**. Calibration found both failures and attainable flocks across all six castles and four starting-population sets. This does not mean every paper choice reaches 30; some choices or starts can produce no arrivals.
+Open **Цель**, enter **У выхода**, and press **Задать**. Targets are 1–80. You can lower the target for practice while retaining the actual raw median. Qualification metadata still describes the target/profile that was checked; changing the goal does not recertify the map.
 
-Open **Цель**, enter the desired number under **У выхода**, and press **Задать**. Allowed targets are 1–80. You can lower the target for practice, including to 1 for a first escape, while retaining the actual median score.
+Map, four choices, hunger, target and starts are captured when Start is confirmed. Changing future settings does not rewrite an existing result or replay. The large result remains hidden until playback finishes or you press **Результат**.
 
-The large result remains the median of three starts. Zero is shown as failure; a positive result below the run's target is partial progress; reaching its target is shown as success. This display does not choose the three scored attempts for you or change the raw number.
-
-Hunger, target, maze, objects, and starts are captured when Start is confirmed. Changing the shared controls affects future runs and does not recolor or rewrite an older run. For fair comparisons, keep the same environment and starts. Optional practice can explore a different shared preset under teacher control.
-
-The castle textures, sprites, wing animation, and torches are bundled locally. Decoration does not add invisible collision obstacles.
+The castle textures, sprites, wing animation and torches are bundled locally. Decoration adds no invisible collision obstacles.
 
 ## Playback and results
 
@@ -226,7 +233,7 @@ The teacher controls the explanation stage; the loop does not advance the whole 
 
 Click **Показ мышей** for the original five teaching stages: initial flights, selected parents, crossover/mutation, later generations, and a successful route. The inheritance diagram uses actual engine data.
 
-This lesson uses a fixed simple single-wall castle course with hunger off and separate demonstration starts. Team maze, hunger, target, or seed changes do not alter it. **Повторять** animates the selected flight at the original readable pace (roughly eight seconds per repeating scene); it does not cycle the whole lesson. The inheritance diagram is static, so the flight loop is disabled there. Paused outcome stages show the completed real route. The example is not a guaranteed winning team setting or evolution beyond generation 60.
+This lesson uses a fixed simple single-wall castle course with hunger off and separate demonstration starts. Team maze, hunger, target, or seed changes do not alter it. **Повторять** animates the selected flight at the original readable pace (roughly eight seconds per repeating scene); it does not cycle the whole lesson. The inheritance diagram is static, so the flight loop is disabled there. Paused outcome stages show the completed real route. The example is independent of team maps and is not a guaranteed winning team recipe. Actual generations and flight limits come from the current engine metadata. The sensing stages show real observations and bounded memory; the inheritance diagram shows actual parent/child values and mutations. At a terminal step with no new observation, stale sensor rays are hidden and the completed route remains visible.
 
 ## Troubleshooting
 
@@ -238,7 +245,7 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 | Wall differs from teacher | Use the same server/port; keep the connection active. Reopen `/wall` after a server restart. |
 | Phone URL will not open | Check Tailscale on both devices, the Mac server, and the Mac's sleep state. Use the rehearsed LAN/hotspot fallback if needed. |
 | Uploaded sheet is missing | Check all team previews and the unassigned-sheet area. No group selector is needed. |
-| Start is unavailable | Check finite Life's 1–12-cell/paper rules, or both bats choices. Resolve team warnings and wait for current work if necessary. |
+| Start is unavailable | Check finite Life's 1–12-cell/paper rules, or all four bats choices. If a legacy preview is missing echo/pace, select them explicitly; also wait for a conflicting map/settings confirmation to finish. Resolve team warnings and wait for current work if necessary. |
 | Stale/used preview message | Create a fresh preview or reupload; identical intentional runs are allowed. |
 | Photo rejected | Use a supported image below 15 MB, keep all page targets visible, or try JPEG/PNG. |
 | Lost connection | Keep the page open to reconnect. A server restart clears transient runs; review inputs again. |
@@ -255,4 +262,4 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 5. Keep the Mac awake, the server terminal open, and manual score notes ready.
 6. Start a fresh server if you want empty slots, then open the desired game/demo.
 
-Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the [current integration report](validation/revision3-integration.md); physical rehearsal remains necessary with your real examples.
+Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the [current integration report](validation/revision4-integration.md); physical rehearsal remains necessary with your real examples.
