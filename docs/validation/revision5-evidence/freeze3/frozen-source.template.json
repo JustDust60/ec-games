@@ -1,0 +1,14 @@
+{
+  "freeze_generation": 3,
+  "template_only": true,
+  "new_root_freeze_ack_required": true,
+  "coordinator_freeze_reference": null,
+  "source_commit": null,
+  "critical_source_commit": null,
+  "binary_sha256": null,
+  "controller": null,
+  "selected_generator_profile": null,
+  "metadata": null,
+  "signature_hash": null,
+  "outcomes_verified": false
+}
