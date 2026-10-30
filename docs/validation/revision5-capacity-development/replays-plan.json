@@ -1,7 +1,12 @@
 {
   "phase": "development",
   "purpose": "Exactly4 fixed repeat0 trajectories: recipe1232, corridors900001/900004, first declared triplet, bothG. Literal expected repeats will be copied from the SAME predeclared calculations after completion; no case/repeat selection.",
-  "candidate": null,
+  "candidate": {
+    "source_commit": "f3323257bf5c5bf38c8902b5cfad86e558901ff3",
+    "engine_fingerprint": "68cc1ebe9c5b48eda0f550524a3c94202116ee255602838465bbf23b7c5df0cf",
+    "binary_sha256": "123503b56a6d7a87a9797e5e2b41b0d8a25432bbc577eb991c441f6b803df6b8",
+    "version": "db2-reactive-v5-capacity-pilot1"
+  },
   "cases": [
     {
       "id": "corridors-900001-1232-g128",
