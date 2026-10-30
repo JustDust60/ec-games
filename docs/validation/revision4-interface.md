@@ -40,7 +40,11 @@ The inheritance diagram was visually inspected at 390×844 and 900×600; minimum
 
 The raw-score/color regression also passes with a measured real corridor run: recipe 1/1/1/2 under normal hunger produced repeats 79/77/80 and median 79. It remained amber for target 80 and became green for target 1 without changing that raw score. This is UI scoring evidence, not a certificate for the development map.
 
-The packaged runtime with the current-engine inventory passed genuine per-team replacement and audited shared-start cases. Only the selected future assignment changed; all other team maps and the existing result/replay were preserved. A delayed accepted response kept the previous course details until completion and disabled Start without erasing local choices. Shared starts changed only to one of the three published audited sets, retaining all course geometry and the existing run snapshot. Full-suite and clean-handoff results follow after the final pass.
+The packaged runtime with the current-engine inventory passed genuine per-team replacement and audited shared-start cases. Only the selected future assignment changed; all other team maps and the existing result/replay were preserved. A delayed accepted response kept the previous course details until completion and disabled Start without erasing local choices. Shared starts changed only to one of the three published audited sets, retaining all course geometry and the existing run snapshot. The final packaged-runtime full browser batch passed 45 of 46 cases. The remaining historical free-Life case inherited a bats draft; its setup now submits an explicit Life preview, and the corrected case passes even with a genuine bats preview already pending. All 46 browser behaviors have therefore been exercised successfully against the packaged runtime; the root final integrated batch is separate. No application change was needed for these fixture corrections.
+
+Six actual paused bats runs on the qualified assignments were visually inspected together. The projected wall retains the full six-pane castle area and readable hunger HUD. The teacher page shows 24 choice groups, fits approximately 902 px vertically at 1440×900 with disclosures closed, and keeps course/qualification/parameter details behind **Карта**.
+
+The owned temporary server was stopped and the borrowed dependency symlink removed. The branch is committed and clean; no user-facing server was started.
 
 ## Limits
 

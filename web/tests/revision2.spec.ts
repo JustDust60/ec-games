@@ -6,6 +6,7 @@ test.beforeEach(async ({ request }) => {
 });
 
 test('free Life paints beyond the paper and keeps a travelling pattern readable with camera controls', async ({ page, context }) => {
+    await page.request.post('/api/preview', { data: { input: '2 L P6' } });
     await page.goto('/');
     const second = page.getByTestId('runner').nth(1);
     await page.waitForTimeout(500);
