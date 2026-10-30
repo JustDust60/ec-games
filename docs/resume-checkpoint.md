@@ -10,7 +10,7 @@ Bats can proceed under the agreed `reliable-bats-defaults.md` specification. Sca
 
 ## Current handoff
 
-- Current integration branch: `integration/classroom-revision-5`, based on preserved revision 4 branch at `e437c54`. The new bats specification is published as [#23](https://github.com/JustDust60/ec-games/issues/23). Historical revision 4 is based on revision 3 `6bd0e9f`. Approved prototype specification `4778a04`; runtime merge `2490afb6`, calibration merge `e19a46ba`, print design `87def82`, interface merge `d9795690`, reviewed fix merge `55cf81fe`, final release evidence `9175812`.
+- Current integration branch: `integration/classroom-revision-5`, based on preserved revision 4 branch at `e437c54`. The new bats specification is published as [#23](https://github.com/JustDust60/ec-games/issues/23), with native children 24–27 and blockers 25/26←24,27←24/25/26. The runtime implementer is active; independent calibration prepares its harness while awaiting an approved engine freeze. Historical revision 4 is based on revision 3 `6bd0e9f`. Approved prototype specification `4778a04`; runtime merge `2490afb6`, calibration merge `e19a46ba`, print design `87def82`, interface merge `d9795690`, reviewed fix merge `55cf81fe`, final release evidence `9175812`.
 - Prototype GitHub issues [#18](https://github.com/JustDust60/ec-games/issues/18), [#19](https://github.com/JustDust60/ec-games/issues/19), [#20](https://github.com/JustDust60/ec-games/issues/20), [#21](https://github.com/JustDust60/ec-games/issues/21), [#22](https://github.com/JustDust60/ec-games/issues/22) are closed with evidence. Original #1/#6 retain physical classroom/photo/phone/projector work. No PR was requested.
 - [The ready trial record](trials/bats-prototype.md) has three one-choice pairs, additional parent/echo checks and six-pane recipes with actual expected scores. Its observation/acceptance fields remain blank. The user can launch with `./scripts/run.sh`; full instructions are in [the guide](user-guide.md).
 - The user explicitly advanced the four-choice paper design for a printshop deadline. [The delivered A4 PDF](../output/pdf/bats-form-v4.pdf), generator and future geometry are saved separately; original supplied forms are preserved. Use manual entry for the new layout. Runtime scanner geometry, synthetic labels and model weights remain unchanged until the actual trial.
@@ -51,9 +51,10 @@ This table is the maintained local projection of the current goal's GitHub workf
 | R5-RESEARCH | Diagnose defaults, grade distribution and physical/controller limits | done | /root/revision 5_fact_finding | R4-CHECKS |
 | R5-DESIGN | Agree revised defaults, grade guarantees, budget and flock variation in Round 6 | done | main | R5-RESEARCH |
 | R5-SPEC | Publish the revised bats specification and issue graph — #23 | done | main | R5-DESIGN |
-| R5-IMPLEMENT | Pilot and implement the agreed stronger bats system | planned | main | R5-SPEC |
-| R5-CALIB | Freeze and freshly validate exact defaults, grade bands and held-out levels | planned | main | R5-IMPLEMENT |
-| R5-CHECKS | Review, fix and verify the revised offline teacher-trial handoff | planned | main | R5-CALIB |
+| R5-IMPLEMENT | Pilot and implement stronger bats runtime — #24 | active | /root/revision5_runtime | R5-SPEC |
+| R5-UI | Implement verified fresh defaults, teacher benchmarks and truthful progress/replays — #25 | planned | main | R5-IMPLEMENT |
+| R5-CALIB | Prepare independent measurement; freeze and validate defaults/bands/held-out levels — #26 | active | /root/revision5_calibration | R5-IMPLEMENT |
+| R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | planned | main | R5-CALIB, R5-UI |
 
 ## Outcome criteria
 
