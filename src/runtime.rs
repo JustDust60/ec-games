@@ -11,7 +11,10 @@ use serde_json::{json, Value};
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::Path,
-    sync::{Arc, Mutex},
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc, Mutex,
+    },
     time::{SystemTime, UNIX_EPOCH},
 };
 use tokio::sync::Semaphore;
@@ -20,6 +23,7 @@ use tokio::sync::Semaphore;
 pub struct AppState {
     inner: Arc<Mutex<Store>>,
     workers: Arc<Semaphore>,
+    preparation_workers: Arc<Semaphore>,
 }
 #[derive(Default)]
 struct Store {
@@ -33,6 +37,10 @@ struct Store {
     team_runs: BTreeMap<u8, String>,
     display: Display,
     settings: Settings,
+    pool: Vec<crate::bats_v4::CourseSpec>,
+    preparation: Option<MapJob>,
+    preparation_cancel: Option<Arc<AtomicBool>>,
+    generation_cursor: u32,
 }
 #[derive(Clone, Serialize)]
 struct RunRecord {
@@ -46,7 +54,9 @@ struct RunRecord {
     #[serde(skip)]
     stream: Option<LifeStream>,
     seeds: [u64; 3],
-    course: crate::bats::CourseSpec,
+    course: crate::bats_v4::CourseSpec,
+    #[serde(skip)]
+    calculation: Option<Arc<crate::bats_v4::Calculation>>,
 }
 fn now_ms() -> u64 {
     SystemTime::now()
@@ -69,12 +79,18 @@ impl AppState {
                 .unwrap_or_default()
                 .as_nanos()
         );
+        let pool = crate::bats_maps::bundled();
+        let settings = Settings::from_pool(&pool);
         Self {
             inner: Arc::new(Mutex::new(Store {
                 boot_id,
+                pool,
+                settings,
+                generation_cursor: 1000,
                 ..Store::default()
             })),
-            workers: Arc::new(Semaphore::new(2)),
+            workers: Arc::new(Semaphore::new(6)),
+            preparation_workers: Arc::new(Semaphore::new(1)),
         }
     }
     /// Legacy callers may still pass a directory; classroom state is now exclusively transient.
@@ -108,16 +124,38 @@ impl AppState {
             let seeds = run.seeds;
             let course = run.course.clone();
             let result = tokio::task::spawn_blocking(move || match submission.game {
-                Game::Life => crate::life::calculate(&submission.cells),
-                Game::Bats => crate::bats::calculate(
-                    submission.mutation.unwrap(),
-                    submission.selection.unwrap(),
-                    seeds,
-                    &course,
-                ),
+                Game::Life => (crate::life::calculate(&submission.cells), None),
+                Game::Bats => {
+                    let calculation = Arc::new(crate::bats_v4::calculate(
+                        crate::bats_v4::Recipe {
+                            mutation: submission.mutation.unwrap(),
+                            selection: submission.selection.unwrap(),
+                            echo: submission.echo.unwrap(),
+                            pace: submission.pace.unwrap(),
+                        },
+                        seeds,
+                        &course,
+                        crate::bats_v4::SELECTED,
+                    ));
+                    (calculation.result.clone(), Some(calculation))
+                }
             })
             .await;
-            let _=state.change(|store|{if let Some(record)=store.runs.get_mut(&run.id){match result{Ok(result)=>{record.status="complete".into();record.playback=Playback::new(if record.submission.game==Game::Life{7200}else{6000});record.playback.paused=false;record.result=Some(result)},Err(_)=>{record.status="failed".into();record.error=Some(json!({"code":"calculation_failed","message":"Расчёт прерван. Попробуйте ещё раз."}))}}}Ok(())});
+            let _ = state.change(|store| {
+                if let Some(record) = store.runs.get_mut(&run.id) {
+                    match result {
+                        Ok((result, calculation)) => {
+                            record.status = "complete".into();
+                            record.playback = Playback::new(if record.submission.game == Game::Life {7200} else {6000});
+                            record.playback.paused = false;
+                            record.result = Some(result);
+                            record.calculation = calculation;
+                        }
+                        Err(_) => { record.status="failed".into();record.error=Some(json!({"code":"calculation_failed","message":"Расчёт прерван. Попробуйте ещё раз."})); }
+                    }
+                }
+                Ok(())
+            });
         });
     }
     pub fn publish_draft(&self, mut draft: Draft) -> Result<Draft, AppError> {
@@ -184,9 +222,15 @@ pub fn routes() -> Router<AppState> {
             get(|| async { Json(json!({"status":"ok"})) }),
         )
         .route("/api/state", get(current_state))
+        .route("/api/bats/experiment", post(bats_experiment))
         .route("/api/display", post(update_display))
         .route("/api/settings/shuffle", post(shuffle))
         .route("/api/settings/maze", post(new_maze))
+        .route(
+            "/api/settings/maps/prepare",
+            get(preparation_status).post(prepare_maps),
+        )
+        .route("/api/settings/maps/cancel", post(cancel_maps))
         .route("/api/settings/bats", post(bats_settings))
         .route("/api/runs/{id}/control", post(control_run))
         .route("/api/preview", post(preview))
@@ -227,7 +271,7 @@ async fn preview(
     let s = match (request.input, request.submission) {
         (Some(input), None) => parse_input(&input)?,
         (None, Some(s)) => {
-            validate_submission(&s)?;
+            validate_choices(&s, false)?;
             s
         }
         _ => {
@@ -245,6 +289,8 @@ async fn preview(
         cells: s.cells,
         mutation: s.mutation,
         selection: s.selection,
+        echo: s.echo,
+        pace: s.pace,
         warnings: vec![],
         source: "manual".into(),
     })?;
@@ -282,6 +328,8 @@ fn parse_input(input: &str) -> Result<Submission, AppError> {
         cells: vec![],
         mutation: None,
         selection: None,
+        echo: None,
+        pace: None,
     };
     match game {
         Game::Life => {
@@ -305,17 +353,21 @@ fn parse_input(input: &str) -> Result<Submission, AppError> {
             }
         }
         Game::Bats => {
-            if tokens.len() != 4 {
+            if tokens.len() != 4 && tokens.len() != 6 {
                 return Err(AppError::bad("invalid_input", "Пример для мышей: 3 E 2 1."));
             }
             s.mutation = Some(number(&tokens[2])?);
             s.selection = Some(number(&tokens[3])?);
+            if tokens.len() == 6 {
+                s.echo = Some(number(&tokens[4])?);
+                s.pace = Some(number(&tokens[5])?);
+            }
         }
     }
-    validate_submission(&s)?;
+    validate_choices(&s, false)?;
     Ok(s)
 }
-fn validate_submission(s: &Submission) -> Result<(), AppError> {
+fn validate_choices(s: &Submission, complete: bool) -> Result<(), AppError> {
     if !(1..=6).contains(&s.team) {
         return Err(AppError::bad("invalid_team", "Выберите команду от 1 до 6."));
     }
@@ -345,7 +397,8 @@ fn validate_submission(s: &Submission) -> Result<(), AppError> {
                     "Проверьте клетки и границы начального поля.",
                 ));
             }
-            if s.mutation.is_some() || s.selection.is_some() {
+            if s.mutation.is_some() || s.selection.is_some() || s.echo.is_some() || s.pace.is_some()
+            {
                 return Err(AppError::bad(
                     "conflicting_input",
                     "Для Жизни нужны только клетки.",
@@ -353,6 +406,20 @@ fn validate_submission(s: &Submission) -> Result<(), AppError> {
             }
         }
         Game::Bats => {
+            if complete && (s.echo.is_none() || s.pace.is_none()) {
+                return Err(AppError::bad(
+                    "missing_traits",
+                    "Выберите эхо и темп перед стартом.",
+                ));
+            }
+            if s.echo.is_some_and(|n| !(1..=3).contains(&n))
+                || s.pace.is_some_and(|n| !(1..=3).contains(&n))
+            {
+                return Err(AppError::bad(
+                    "invalid_traits",
+                    "Эхо и темп: варианты от 1 до 3.",
+                ));
+            }
             if !s.cells.is_empty()
                 || !s.mutation.is_some_and(|n| (1..=3).contains(&n))
                 || !s.selection.is_some_and(|n| (1..=3).contains(&n))
@@ -377,7 +444,7 @@ async fn start_run(
 ) -> Result<(StatusCode, Json<Value>), AppError> {
     let Json(request) =
         request.map_err(|_| AppError::bad("invalid_json", "Проверьте введённые данные."))?;
-    validate_submission(&request.submission)?;
+    validate_choices(&request.submission, true)?;
     let record = state.change(|store| {
         let draft = store.drafts.get(&request.draft_id).ok_or_else(|| {
             AppError::new(
@@ -408,6 +475,7 @@ async fn start_run(
         }
         store.next_id += 1;
         let id = format!("{}-run-{}", store.boot_id, store.next_id);
+        let team = request.submission.team;
         let record = RunRecord {
             id: id.clone(),
             submission: request.submission,
@@ -418,7 +486,8 @@ async fn start_run(
             playback: Playback::new(7200),
             stream: None,
             seeds: store.settings.seeds,
-            course: store.settings.course.clone(),
+            course: store.settings.courses[team as usize - 1].clone(),
+            calculation: None,
         };
         if let Some(old) = store.team_runs.insert(record.submission.team, id.clone()) {
             store.runs.remove(&old);
@@ -523,37 +592,36 @@ async fn life_demo(
 struct ReplayQuery {
     #[serde(default)]
     repeat: usize,
-    #[serde(default = "last_generation")]
-    generation: usize,
-}
-fn last_generation() -> usize {
-    60
+    generation: Option<usize>,
 }
 async fn bats_replay(
     State(state): State<AppState>,
     RoutePath(id): RoutePath<String>,
     Query(query): Query<ReplayQuery>,
 ) -> Result<Json<Value>, AppError> {
-    if query.repeat > 2 || !(1..=60).contains(&query.generation) {
-        return Err(AppError::bad(
-            "invalid_replay",
-            "Выберите старт 1–3 и поколение 1–60.",
-        ));
+    if query.repeat > 2 {
+        return Err(AppError::bad("invalid_replay", "Выберите старт 1–3."));
     }
-    let record = state
-        .inner
-        .lock()
-        .map_err(|_| AppError::internal())?
-        .runs
-        .get(&id)
-        .cloned()
-        .ok_or_else(|| {
+    let calculation = {
+        let store = state.inner.lock().map_err(|_| AppError::internal())?;
+        let record = store.runs.get(&id).ok_or_else(|| {
             AppError::new(StatusCode::NOT_FOUND, "run_not_found", "Запуск не найден.")
         })?;
-    if record.submission.game != Game::Bats {
+        if record.submission.game != Game::Bats {
+            return Err(AppError::bad(
+                "wrong_game",
+                "Этот повтор доступен только для мышей.",
+            ));
+        }
+        record.calculation.clone().ok_or_else(|| {
+            AppError::new(StatusCode::CONFLICT, "run_not_ready", "Дождитесь расчёта.")
+        })?
+    };
+    let generation = query.generation.unwrap_or(crate::bats_v4::GENERATIONS);
+    if !(1..=crate::bats_v4::GENERATIONS).contains(&generation) {
         return Err(AppError::bad(
-            "wrong_game",
-            "Этот повтор доступен только для мышей.",
+            "invalid_replay",
+            "Проверьте номер поколения.",
         ));
     }
     let _permit = state
@@ -562,20 +630,12 @@ async fn bats_replay(
         .acquire_owned()
         .await
         .map_err(|_| AppError::internal())?;
-    let value = tokio::task::spawn_blocking(move || {
-        crate::bats::replay(
-            record.submission.mutation.unwrap(),
-            record.submission.selection.unwrap(),
-            record.seeds,
-            &record.course,
-            query.repeat,
-            query.generation,
-        )
-    })
-    .await
-    .map_err(|_| AppError::internal())?;
+    let value = tokio::task::spawn_blocking(move || calculation.replay(query.repeat, generation))
+        .await
+        .map_err(|_| AppError::internal())?;
     Ok(Json(value))
 }
+
 async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Value>), AppError> {
     let (record, created) = state.change(|store| {
         if let Some(run) = store.runs.values().find(|r| r.demo) {
@@ -592,6 +652,8 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
                 cells: vec![],
                 mutation: Some(2),
                 selection: Some(3),
+                echo: Some(2),
+                pace: Some(2),
             },
             status: "running".into(),
             result: None,
@@ -599,8 +661,9 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
             demo: true,
             playback: Playback::new(6000),
             stream: None,
-            seeds: crate::bats::DEMO_SEEDS,
-            course: crate::bats::CourseSpec::teaching(),
+            seeds: crate::bats_v4::DEMO_SEEDS,
+            course: crate::bats_v4::CourseSpec::teaching(),
+            calculation: None,
         };
         store.runs.insert(id, run.clone());
         Ok((run, true))
@@ -1029,40 +1092,137 @@ impl AppState {
 #[derive(Clone, Serialize)]
 struct Settings {
     seeds: [u64; 3],
-    course: crate::bats::CourseSpec,
+    course: crate::bats_v4::CourseSpec,
     maze_seed: u64,
     hunger: String,
     target: u8,
+    courses: Vec<crate::bats_v4::CourseSpec>,
+    levels: Value,
+    qualified_start_sets: [[u64; 3]; 3],
 }
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            seeds: crate::bats::SEEDS,
-            course: crate::bats::CourseSpec::for_seed(0),
+            seeds: crate::bats_v4::SEEDS,
+            course: crate::bats_v4::generate(100, "corridors"),
             maze_seed: 0,
             hunger: "normal".into(),
             target: 30,
+            courses: (0..6)
+                .map(|team| {
+                    crate::bats_v4::generate(
+                        100 + team as u32,
+                        ["corridors", "branches", "foraging"][team % 3],
+                    )
+                })
+                .collect(),
+            levels: crate::bats_v4::levels(),
+            qualified_start_sets: crate::bats_maps::DEVELOPMENT_STARTS,
         }
     }
 }
+impl Settings {
+    fn from_pool(pool: &[crate::bats_v4::CourseSpec]) -> Self {
+        let mut settings = Self::default();
+        let mut assigned = vec![];
+        for i in 0..6 {
+            let family = ["corridors", "branches", "foraging"][i % 3];
+            if let Some(course) = pool.iter().filter(|c| c.family == family).nth(i / 3) {
+                assigned.push(course.clone());
+            }
+        }
+        if assigned.len() == 6 {
+            settings.courses = assigned;
+            settings.course = settings.courses[0].clone();
+        }
+        settings
+    }
+}
+
 async fn shuffle(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
     let settings = state.change(|store| {
-        for seed in &mut store.settings.seeds {
-            *seed = seed.wrapping_mul(1664525).wrapping_add(1013904223) % 4_294_967_291;
+        // These are disclosed audited random-start sets, not prepared genomes.
+        if store.settings.courses.iter().any(|course| {
+            course.qualification["status"] != "qualified"
+                || course.qualification["fingerprint"] != crate::bats_v4::fingerprint()
+        }) {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "starts_not_ready",
+                "Сначала подготовьте проверенные карты.",
+            ));
         }
+        let current = crate::bats_maps::DEVELOPMENT_STARTS
+            .iter()
+            .position(|s| *s == store.settings.seeds)
+            .unwrap_or(0);
+        store.settings.seeds = crate::bats_maps::DEVELOPMENT_STARTS
+            [(current + 1) % crate::bats_maps::DEVELOPMENT_STARTS.len()];
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({ "settings": settings })))
+    Ok(Json(json!({"settings":settings})))
 }
-async fn new_maze(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
+
+#[derive(Deserialize, Default)]
+#[serde(deny_unknown_fields)]
+struct MazeRequest {
+    team: Option<u8>,
+}
+async fn new_maze(
+    State(state): State<AppState>,
+    request: Result<Json<MazeRequest>, JsonRejection>,
+) -> Result<Json<Value>, AppError> {
+    let Json(request) = request.map_err(|_| AppError::bad("invalid_team", "Проверьте команду."))?;
+    if request.team.is_some_and(|n| !(1..=6).contains(&n)) {
+        return Err(AppError::bad("invalid_team", "Выберите команду от 1 до 6."));
+    }
     let settings = state.change(|store| {
-        store.settings.maze_seed = (store.settings.maze_seed + 1) % 6;
-        store.settings.course = crate::bats::CourseSpec::for_seed(store.settings.maze_seed);
-        store.settings.course.hunger.enabled = store.settings.hunger == "normal";
-        store.settings.course.target_arrivals = store.settings.target;
+        let used = store
+            .settings
+            .courses
+            .iter()
+            .map(|c| c.id.as_str())
+            .collect::<BTreeSet<_>>();
+        let mut available = store
+            .pool
+            .iter()
+            .rev()
+            .filter(|c| !used.contains(c.id.as_str()))
+            .cloned()
+            .collect::<Vec<_>>();
+        let needed = if request.team.is_some() { 1 } else { 6 };
+        if available.len() < needed {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "maps_not_ready",
+                "Сначала подготовьте новые карты.",
+            ));
+        }
+        if let Some(team) = request.team {
+            let mut course = available.remove(0);
+            course.hunger.enabled = store.settings.hunger == "normal";
+            course.target_arrivals = store.settings.target;
+            store.settings.courses[team as usize - 1] = course;
+        } else {
+            let mut next = vec![];
+            for i in 0..6 {
+                let family = ["corridors", "branches", "foraging"][i % 3];
+                let position = available
+                    .iter()
+                    .position(|c| c.family == family)
+                    .unwrap_or(0);
+                let mut course = available.remove(position);
+                course.hunger.enabled = store.settings.hunger == "normal";
+                course.target_arrivals = store.settings.target;
+                next.push(course);
+            }
+            store.settings.courses = next;
+        }
+        store.settings.course = store.settings.courses[0].clone();
+        store.settings.maze_seed = store.settings.maze_seed.wrapping_add(1);
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({ "settings": settings })))
+    Ok(Json(json!({"settings":settings})))
 }
 
 #[derive(Deserialize)]
@@ -1094,9 +1254,303 @@ async fn bats_settings(
         if let Some(target) = patch.target {
             store.settings.target = target;
         }
+        for course in &mut store.settings.courses {
+            course.hunger.enabled = store.settings.hunger == "normal";
+            course.target_arrivals = store.settings.target;
+        }
+        store.settings.course = store.settings.courses[0].clone();
         store.settings.course.hunger.enabled = store.settings.hunger == "normal";
         store.settings.course.target_arrivals = store.settings.target;
         Ok(store.settings.clone())
     })?;
     Ok(Json(json!({ "settings": settings })))
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ExperimentRequest {
+    controller: crate::bats_v4::ControllerKind,
+    family: String,
+    seed: u32,
+    recipe: crate::bats_v4::Recipe,
+    #[serde(default = "experiment_seeds")]
+    seeds: [u64; 3],
+    #[serde(default = "experiment_generation")]
+    generation: usize,
+    #[serde(default)]
+    inspect_only: bool,
+    #[serde(default)]
+    hunger: Option<String>,
+    #[serde(default = "experiment_replay")]
+    replay: bool,
+    #[serde(default)]
+    qualify: bool,
+}
+fn experiment_replay() -> bool {
+    true
+}
+fn experiment_seeds() -> [u64; 3] {
+    crate::bats_v4::SEEDS
+}
+fn experiment_generation() -> usize {
+    crate::bats_v4::GENERATIONS
+}
+async fn bats_experiment(
+    State(state): State<AppState>,
+    request: Result<Json<ExperimentRequest>, JsonRejection>,
+) -> Result<Json<Value>, AppError> {
+    let Json(request) =
+        request.map_err(|_| AppError::bad("invalid_experiment", "Проверьте параметры опыта."))?;
+    if request
+        .hunger
+        .as_deref()
+        .is_some_and(|v| !["normal", "off"].contains(&v))
+        || !request.recipe.valid()
+        || !["corridors", "branches", "foraging"].contains(&request.family.as_str())
+        || !(1..=crate::bats_v4::GENERATIONS).contains(&request.generation)
+    {
+        return Err(AppError::bad(
+            "invalid_experiment",
+            "Проверьте параметры опыта.",
+        ));
+    }
+    let _permit = state
+        .workers
+        .clone()
+        .acquire_owned()
+        .await
+        .map_err(|_| AppError::internal())?;
+    let output=tokio::task::spawn_blocking(move || {
+        let mut course=crate::bats_v4::generate(request.seed,&request.family);
+        course.hunger.enabled=request.hunger.as_deref()!=Some("off");
+        if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"evidence":audit.map.evidence});}
+        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels(),"budgets":crate::bats_v4::budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
+        let calculated=crate::bats_v4::calculate(request.recipe,request.seeds,&course,request.controller);
+        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation)})}else{json!({"result":calculated.result})}
+    }).await.map_err(|_|AppError::internal())?;
+    Ok(Json(output))
+}
+
+#[derive(Clone, Serialize)]
+struct MapJob {
+    id: String,
+    status: String,
+    completed: usize,
+    total: usize,
+    accepted: usize,
+    rejected: usize,
+    message: String,
+}
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct PrepareRequest {
+    #[serde(default = "prepare_count")]
+    count: usize,
+}
+fn prepare_count() -> usize {
+    6
+}
+fn pool_summary(store: &Store) -> Value {
+    let used = store
+        .settings
+        .courses
+        .iter()
+        .map(|c| c.id.as_str())
+        .collect::<BTreeSet<_>>();
+    let available = store
+        .pool
+        .iter()
+        .filter(|c| !used.contains(c.id.as_str()))
+        .collect::<Vec<_>>();
+    json!({"total":store.pool.len(),"available":available.len(),"by_family":{"corridors":available.iter().filter(|c|c.family=="corridors").count(),"branches":available.iter().filter(|c|c.family=="branches").count(),"foraging":available.iter().filter(|c|c.family=="foraging").count()}})
+}
+async fn preparation_status(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
+    let store = state.inner.lock().map_err(|_| AppError::internal())?;
+    Ok(Json(
+        json!({"job":store.preparation,"pool":pool_summary(&store)}),
+    ))
+}
+async fn cancel_maps(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
+    let job = state.change(|store| {
+        if let Some(cancel) = &store.preparation_cancel {
+            cancel.store(true, Ordering::Relaxed);
+        }
+        if let Some(job) = &mut store.preparation {
+            if ["queued", "running"].contains(&job.status.as_str()) {
+                job.status = "cancelled".into();
+                job.message = "Подготовка остановлена. Карты команд прежние.".into();
+            }
+        }
+        Ok(store.preparation.clone())
+    })?;
+    Ok(Json(json!({"job":job})))
+}
+async fn prepare_maps(
+    State(state): State<AppState>,
+    request: Result<Json<PrepareRequest>, JsonRejection>,
+) -> Result<(StatusCode, Json<Value>), AppError> {
+    let Json(request) =
+        request.map_err(|_| AppError::bad("invalid_preparation", "Проверьте число карт."))?;
+    if !(1..=12).contains(&request.count) {
+        return Err(AppError::bad(
+            "invalid_preparation",
+            "За один раз: от 1 до 12 карт.",
+        ));
+    }
+    let cancel = Arc::new(AtomicBool::new(false));
+    let job = state.change(|store| {
+        if store
+            .preparation
+            .as_ref()
+            .is_some_and(|j| ["queued", "running"].contains(&j.status.as_str()))
+        {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "preparation_busy",
+                "Карты уже готовятся.",
+            ));
+        }
+        store.next_id += 1;
+        let job = MapJob {
+            id: format!("{}-maps-{}", store.boot_id, store.next_id),
+            status: "queued".into(),
+            completed: 0,
+            total: request.count,
+            accepted: 0,
+            rejected: 0,
+            message: "Готовим карты. Карты команд пока прежние.".into(),
+        };
+        store.preparation = Some(job.clone());
+        store.preparation_cancel = Some(cancel.clone());
+        Ok(job)
+    })?;
+    let worker = state.clone();
+    let id = job.id.clone();
+    tokio::spawn(async move {
+        let Ok(_permit) = worker.preparation_workers.clone().acquire_owned().await else {
+            return;
+        };
+        let blocking = worker.clone();
+        let panic_worker = worker.clone();
+        let panic_id = id.clone();
+        let result = tokio::task::spawn_blocking(move || {
+            let mut accepted = 0;
+            for attempt in 0..request.count * 12 {
+                if cancel.load(Ordering::Relaxed) {
+                    return;
+                }
+                let seed = match blocking.change(|store| {
+                    store.generation_cursor = store
+                        .generation_cursor
+                        .wrapping_mul(1664525)
+                        .wrapping_add(1013904223);
+                    Ok(store.generation_cursor)
+                }) {
+                    Ok(seed) => seed,
+                    Err(_) => return,
+                };
+                let family = ["corridors", "branches", "foraging"][attempt % 3];
+                let course = crate::bats_v4::generate(seed, family);
+                let audit = crate::bats_maps::qualify(course, crate::bats_v4::SELECTED, |done| {
+                    if cancel.load(Ordering::Relaxed) {
+                        return false;
+                    }
+                    // Qualification yields between complete recipe evaluations; active team runs win.
+                    while blocking.workers.available_permits() < 6 {
+                        if cancel.load(Ordering::Relaxed) {
+                            return false;
+                        }
+                        std::thread::sleep(std::time::Duration::from_millis(20));
+                    }
+                    let _ = blocking.change(|store| {
+                        if let Some(job) = &mut store.preparation {
+                            if job.id == id && job.status != "cancelled" {
+                                job.status = "running".into();
+                                job.message =
+                                    format!("Проверяем карту: {done}/243. Карты команд прежние.");
+                            }
+                        }
+                        Ok(())
+                    });
+                    true
+                });
+                let Some(audit) = audit else { return };
+                let _ = blocking.change(|store| {
+                    if !store
+                        .preparation
+                        .as_ref()
+                        .is_some_and(|j| j.id == id && j.status != "cancelled")
+                    {
+                        return Ok(());
+                    }
+                    if audit.accepted {
+                        if !store.pool.iter().any(|c| c.id == audit.map.course.id) {
+                            while store.pool.len() >= crate::bats_maps::MAX_POOL {
+                                let used = store
+                                    .settings
+                                    .courses
+                                    .iter()
+                                    .map(|c| c.id.as_str())
+                                    .collect::<BTreeSet<_>>();
+                                if let Some(index) = store
+                                    .pool
+                                    .iter()
+                                    .position(|c| !used.contains(c.id.as_str()))
+                                {
+                                    store.pool.remove(index);
+                                } else {
+                                    break;
+                                }
+                            }
+                            store.pool.push(audit.map.course.clone());
+                            accepted += 1;
+                        }
+                        if let Some(job) = &mut store.preparation {
+                            job.accepted = accepted;
+                            job.completed = accepted;
+                        }
+                    } else if let Some(job) = &mut store.preparation {
+                        job.rejected += 1;
+                        job.message = audit.reason.clone();
+                    }
+                    Ok(())
+                });
+                if accepted == request.count {
+                    break;
+                }
+            }
+            let _ = blocking.change(|store| {
+                if let Some(job) = &mut store.preparation {
+                    if job.id == id && job.status != "cancelled" {
+                        job.status = if accepted == request.count {
+                            "complete"
+                        } else {
+                            "failed"
+                        }
+                        .into();
+                        job.message = if accepted == request.count {
+                            "Новые карты готовы. Выберите команду и замените карту."
+                        } else {
+                            "Не все карты прошли проверку. Карты команд прежние."
+                        }
+                        .into();
+                    }
+                }
+                Ok(())
+            });
+        })
+        .await;
+        if result.is_err() {
+            let _ = panic_worker.change(|store| {
+                if let Some(job) = &mut store.preparation {
+                    if job.id == panic_id && job.status != "cancelled" {
+                        job.status = "failed".into();
+                        job.message = "Не получилось подготовить карты. Попробуйте ещё раз.".into();
+                    }
+                }
+                Ok(())
+            });
+        }
+    });
+    Ok((StatusCode::ACCEPTED, Json(json!({"job":job}))))
 }

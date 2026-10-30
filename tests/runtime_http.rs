@@ -111,6 +111,8 @@ async fn an_unassigned_scan_stays_in_the_inbox_until_the_teacher_assigns_it() {
             cells: vec![[3, 3]],
             mutation: None,
             selection: None,
+            echo: None,
+            pace: None,
             warnings: vec![
                 Warning {
                     code: "team_ambiguous".into(),

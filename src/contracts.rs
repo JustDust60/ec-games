@@ -27,6 +27,10 @@ pub struct Submission {
     pub mutation: Option<u8>,
     #[serde(default)]
     pub selection: Option<u8>,
+    #[serde(default)]
+    pub echo: Option<u8>,
+    #[serde(default)]
+    pub pace: Option<u8>,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -42,6 +46,10 @@ pub struct Draft {
     pub mutation: Option<u8>,
     #[serde(default)]
     pub selection: Option<u8>,
+    #[serde(default)]
+    pub echo: Option<u8>,
+    #[serde(default)]
+    pub pace: Option<u8>,
     #[serde(default)]
     pub warnings: Vec<Warning>,
     pub source: String,
