@@ -1,0 +1,399 @@
+{
+  "records": [
+    {
+      "family": "corridors",
+      "seed": 40001,
+      "accepted": false,
+      "request_seconds": 17.023195250018034,
+      "geometry_hash": "61b5ec9032b79ff07ebc0227f9b294d2aa49fb1fa34cf9884c32bb9462e2150d",
+      "stable": 0,
+      "passing_per_triplet": [
+        0,
+        0,
+        0
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40002,
+      "accepted": false,
+      "request_seconds": 15.759842500032391,
+      "geometry_hash": "da9678d5bb1422636a68549a75aee9d4fff0fc12857a14953bf1bb30d3863ac2",
+      "stable": 0,
+      "passing_per_triplet": [
+        0,
+        0,
+        0
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40003,
+      "accepted": false,
+      "request_seconds": 15.608521416026633,
+      "geometry_hash": "4814aff8a09e68c2760ca8bcda27b3af81d3a4696f2cc6d54415222359159125",
+      "stable": 0,
+      "passing_per_triplet": [
+        0,
+        0,
+        0
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40004,
+      "accepted": false,
+      "request_seconds": 18.05516724998597,
+      "geometry_hash": "497684b1b0de3825a16095be04c4acdbe433719a6b40c5e0f9fabfa5219f5eaf",
+      "stable": 0,
+      "passing_per_triplet": [
+        0,
+        1,
+        0
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40005,
+      "accepted": true,
+      "request_seconds": 15.785876082954928,
+      "geometry_hash": "3fbfeb661a59836493eb9c2848e3238c0dd19fde5b822f2d1976ab62281d7f93",
+      "stable": 33,
+      "passing_per_triplet": [
+        37,
+        32,
+        30
+      ],
+      "weak": 55
+    },
+    {
+      "family": "corridors",
+      "seed": 40006,
+      "accepted": false,
+      "request_seconds": 15.337032667011954,
+      "geometry_hash": "10d6d8c2646b2a70deb2cbaaa2668cf83a7f2cf6a2fd5ef30d4a572a3459929a",
+      "stable": 0,
+      "passing_per_triplet": [
+        0,
+        0,
+        0
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40007,
+      "accepted": false,
+      "request_seconds": 17.034999249968678,
+      "geometry_hash": "8456583c90efd8736fae947a3f9d9f166c027ff6e775da9f4d9c28664af039e5",
+      "stable": 10,
+      "passing_per_triplet": [
+        9,
+        10,
+        12
+      ],
+      "weak": 74
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "accepted": true,
+      "request_seconds": 14.098347291001119,
+      "geometry_hash": "4cddebb14b45d2adca359c9fb7f5cdf6d805ba4034b7969a502610c116e5fc1a",
+      "stable": 27,
+      "passing_per_triplet": [
+        30,
+        23,
+        30
+      ],
+      "weak": 63
+    },
+    {
+      "family": "corridors",
+      "seed": 40009,
+      "accepted": false,
+      "request_seconds": 16.199179958028253,
+      "geometry_hash": "6bf8d3c02c0b02d900a4946b4f5bb1af8ace2cf66622fdca65af921659baddc0",
+      "stable": 2,
+      "passing_per_triplet": [
+        2,
+        2,
+        1
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40010,
+      "accepted": false,
+      "request_seconds": 15.04312495799968,
+      "geometry_hash": "ce684da3d7e059e2671c9b3d9e70a22d3178c539bae9dd3e4421850fca3f19bb",
+      "stable": 3,
+      "passing_per_triplet": [
+        4,
+        1,
+        4
+      ],
+      "weak": 81
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "accepted": true,
+      "request_seconds": 15.04387874994427,
+      "geometry_hash": "17a7465bdbc95babd75eec7798fa4c09084aa425c30edcf3a962889d3bdc2803",
+      "stable": 31,
+      "passing_per_triplet": [
+        35,
+        29,
+        34
+      ],
+      "weak": 55
+    },
+    {
+      "family": "corridors",
+      "seed": 40012,
+      "accepted": false,
+      "request_seconds": 16.547667042003013,
+      "geometry_hash": "fa9d837aba46c6db9cc6e3c6f7f5becfaa26d10cb87e206f601977cf34852cd3",
+      "stable": 8,
+      "passing_per_triplet": [
+        12,
+        8,
+        8
+      ],
+      "weak": 73
+    },
+    {
+      "family": "branches",
+      "seed": 40001,
+      "accepted": false,
+      "request_seconds": 5.487345916975755,
+      "geometry_hash": "58ab41c7207addb89b519936c7170f31e4a1443d43d524c820519d9c993ed402",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        81,
+        81
+      ],
+      "weak": 0
+    },
+    {
+      "family": "branches",
+      "seed": 40002,
+      "accepted": false,
+      "request_seconds": 5.505326459009666,
+      "geometry_hash": "659c894ebe5dd92eee873d2d161e4c220e9b1a80bd0ab448b35da5ed2fda1de2",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        81,
+        81
+      ],
+      "weak": 0
+    },
+    {
+      "family": "branches",
+      "seed": 40003,
+      "accepted": false,
+      "request_seconds": 5.097802790987771,
+      "geometry_hash": "d2939e641f45b7a47d67196041a4da56a4a5f56ed2f8c6e6b172e501f5865454",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        81,
+        81
+      ],
+      "weak": 0
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "accepted": true,
+      "request_seconds": 8.317115374957211,
+      "geometry_hash": "930fe71bb7505e830de7f8ba0b97f50e6729ae0ff976c9eaab6f1755bac22c39",
+      "stable": 71,
+      "passing_per_triplet": [
+        75,
+        69,
+        69
+      ],
+      "weak": 16
+    },
+    {
+      "family": "branches",
+      "seed": 40005,
+      "accepted": false,
+      "request_seconds": 6.724604708957486,
+      "geometry_hash": "1f53d41b82b93aa4b393c19892b6258cd4d90a70510115be319e2afa50e2a49b",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        80,
+        80
+      ],
+      "weak": 2
+    },
+    {
+      "family": "branches",
+      "seed": 40006,
+      "accepted": false,
+      "request_seconds": 5.398046791029628,
+      "geometry_hash": "9677771b9e50631afebc6926419cb32422c2dd9b1e69e1f7f5c5864c0558acbc",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        81,
+        81
+      ],
+      "weak": 0
+    },
+    {
+      "family": "branches",
+      "seed": 40007,
+      "accepted": false,
+      "request_seconds": 5.342548790969886,
+      "geometry_hash": "7acf0ce9190ced3d1caccd36258777a1ac14922efdbfee18a3e3279901344e20",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        81,
+        81
+      ],
+      "weak": 0
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "accepted": true,
+      "request_seconds": 6.508754124981351,
+      "geometry_hash": "eb3f1628cb235ee9a3ccf6062f3c3e9946f018b7df1d3e64462f6eb6b886ea10",
+      "stable": 80,
+      "passing_per_triplet": [
+        81,
+        78,
+        77
+      ],
+      "weak": 6
+    },
+    {
+      "family": "branches",
+      "seed": 40009,
+      "accepted": true,
+      "request_seconds": 9.062414749991149,
+      "geometry_hash": "c7006d09f149255964851dda94542f973105305a0784f51e2929f82920b0b20d",
+      "stable": 57,
+      "passing_per_triplet": [
+        58,
+        54,
+        59
+      ],
+      "weak": 30
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "accepted": true,
+      "request_seconds": 17.583410542050842,
+      "geometry_hash": "4575ddec54025a8b8895d1b09bf61485c030d45d171beddcf44e987cfdcae62b",
+      "stable": 81,
+      "passing_per_triplet": [
+        81,
+        75,
+        80
+      ],
+      "weak": 7
+    },
+    {
+      "family": "foraging",
+      "seed": 40002,
+      "accepted": false,
+      "request_seconds": 12.850195083010476,
+      "geometry_hash": "91e9e3de064369e8f28f180a7d79b95872f56e0f5644124facfcd3201728fa9d",
+      "stable": 80,
+      "passing_per_triplet": [
+        81,
+        80,
+        78
+      ],
+      "weak": 3
+    },
+    {
+      "family": "foraging",
+      "seed": 40003,
+      "accepted": true,
+      "request_seconds": 18.013765625015367,
+      "geometry_hash": "ce22d63b51b57e43513fa51cd49d9043ab46513a7cfc500515bf06337040dc43",
+      "stable": 58,
+      "passing_per_triplet": [
+        57,
+        51,
+        54
+      ],
+      "weak": 42
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "accepted": true,
+      "request_seconds": 15.31757266598288,
+      "geometry_hash": "d86856cab47ebbdbfc8070747b7f5d3673dc926dc2b7cf2f852af07c6d519b83",
+      "stable": 52,
+      "passing_per_triplet": [
+        52,
+        54,
+        50
+      ],
+      "weak": 40
+    },
+    {
+      "family": "foraging",
+      "seed": 40005,
+      "accepted": true,
+      "request_seconds": 8.762700417020824,
+      "geometry_hash": "172c07c963074ed33acfb6664edf90136f58615ae9306e206e0c5087fd5a84b2",
+      "stable": 54,
+      "passing_per_triplet": [
+        64,
+        56,
+        49
+      ],
+      "weak": 35
+    },
+    {
+      "family": "foraging",
+      "seed": 40006,
+      "accepted": true,
+      "request_seconds": 11.636543417000212,
+      "geometry_hash": "648081ecb981c7fd7a1fde15a503146cc2c466e554edc2841aef489e20d71df3",
+      "stable": 42,
+      "passing_per_triplet": [
+        45,
+        32,
+        45
+      ],
+      "weak": 54
+    }
+  ],
+  "selected": {
+    "corridors": [
+      40005,
+      40008,
+      40011
+    ],
+    "branches": [
+      40004,
+      40008,
+      40009
+    ],
+    "foraging": [
+      40001,
+      40003,
+      40004
+    ]
+  }
+}

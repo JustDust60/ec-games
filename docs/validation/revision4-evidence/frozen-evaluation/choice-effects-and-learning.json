@@ -1,0 +1,1358 @@
+{
+  "choice_effects": {
+    "mutation": {
+      "matched_advantages_at_least5": {
+        "1": 86,
+        "2": 211,
+        "3": 337
+      },
+      "near_top_examples_by_level": {
+        "1": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "winner": 78,
+          "other_recipe": [
+            2,
+            3,
+            2,
+            2
+          ],
+          "other": 73,
+          "case_best": 80
+        },
+        "2": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            2,
+            1,
+            3,
+            2
+          ],
+          "winner": 78,
+          "other_recipe": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "other": 70,
+          "case_best": 80
+        },
+        "3": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            3,
+            1,
+            3,
+            2
+          ],
+          "winner": 80,
+          "other_recipe": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "other": 70,
+          "case_best": 80
+        }
+      }
+    },
+    "selection": {
+      "matched_advantages_at_least5": {
+        "1": 176,
+        "2": 244,
+        "3": 200
+      },
+      "near_top_examples_by_level": {
+        "2": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "winner": 79,
+          "other_recipe": [
+            1,
+            1,
+            3,
+            2
+          ],
+          "other": 70,
+          "case_best": 80
+        },
+        "3": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "winner": 78,
+          "other_recipe": [
+            1,
+            1,
+            2,
+            2
+          ],
+          "other": 13,
+          "case_best": 80
+        },
+        "1": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            3,
+            1,
+            3,
+            3
+          ],
+          "winner": 76,
+          "other_recipe": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "other": 68,
+          "case_best": 80
+        }
+      }
+    },
+    "echo": {
+      "matched_advantages_at_least5": {
+        "1": 65,
+        "2": 413,
+        "3": 564
+      },
+      "near_top_examples_by_level": {
+        "3": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "winner": 79,
+          "other_recipe": [
+            1,
+            2,
+            1,
+            2
+          ],
+          "other": 0,
+          "case_best": 80
+        },
+        "2": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "winner": 78,
+          "other_recipe": [
+            1,
+            3,
+            1,
+            2
+          ],
+          "other": 0,
+          "case_best": 80
+        },
+        "1": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            104729,
+            1299709,
+            15485863
+          ],
+          "winner_recipe": [
+            1,
+            3,
+            1,
+            2
+          ],
+          "winner": 75,
+          "other_recipe": [
+            1,
+            3,
+            2,
+            2
+          ],
+          "other": 0,
+          "case_best": 80
+        }
+      }
+    },
+    "pace": {
+      "matched_advantages_at_least5": {
+        "1": 124,
+        "2": 545,
+        "3": 279
+      },
+      "near_top_examples_by_level": {
+        "2": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            2,
+            3,
+            2
+          ],
+          "winner": 79,
+          "other_recipe": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "other": 0,
+          "case_best": 80
+        },
+        "3": {
+          "family": "corridors",
+          "seed": 40005,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            2,
+            3,
+            3
+          ],
+          "winner": 79,
+          "other_recipe": [
+            1,
+            2,
+            3,
+            1
+          ],
+          "other": 0,
+          "case_best": 80
+        },
+        "1": {
+          "family": "branches",
+          "seed": 40004,
+          "starts": [
+            8191,
+            131071,
+            524287
+          ],
+          "winner_recipe": [
+            1,
+            1,
+            3,
+            1
+          ],
+          "winner": 80,
+          "other_recipe": [
+            1,
+            1,
+            3,
+            3
+          ],
+          "other": 65,
+          "case_best": 80
+        }
+      }
+    }
+  },
+  "reversal_scores": [
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 79,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 0,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 79,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 78,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "favored": 0,
+      "opponent_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 79,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 56,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 78,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 72,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 74,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 79,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 73,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 72,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 79,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 80,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "favored_recipe": [
+        1,
+        1,
+        3,
+        1
+      ],
+      "favored": 79,
+      "opponent_recipe": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "opponent": 0,
+      "case_best": 80
+    }
+  ],
+  "learning_examples": [
+    {
+      "family": "corridors",
+      "seed": 40005,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 3,
+        "echo": 3,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 79,
+        "16": 80,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40005,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 4,
+        "16": 77,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40005,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 1,
+        "16": 8,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 7,
+        "16": 74,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 4,
+        "16": 75,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40008,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 2,
+        "selection": 3,
+        "echo": 2,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 0,
+        "16": 74,
+        "24": 76,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 58,
+        "16": 78,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 2,
+        "16": 43,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 40011,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 20,
+        "16": 77,
+        "24": 77,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 4,
+        "16": 35,
+        "24": 75,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 0,
+        "16": 77,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40004,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 61,
+        "16": 76,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 13,
+        "16": 72,
+        "24": 78,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 1,
+        "16": 77,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40008,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 18,
+        "16": 77,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40009,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 34,
+        "16": 76,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40009,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 2,
+        "16": 18,
+        "24": 71,
+        "32": 80
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 40009,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 23,
+        "16": 73,
+        "24": 78,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 7,
+        "16": 71,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 8,
+        "16": 79,
+        "24": 80,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40001,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 7,
+        "16": 74,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40003,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 1,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 0,
+        "16": 6,
+        "24": 76,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40003,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 3,
+        "16": 59,
+        "24": 79,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40003,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 3
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 0,
+        "16": 7,
+        "24": 77,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        8191,
+        131071,
+        524287
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 4,
+        "16": 71,
+        "24": 78,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        104729,
+        1299709,
+        15485863
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 1
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 5,
+        "16": 71,
+        "24": 75,
+        "32": 80
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 40004,
+      "starts": [
+        6700417,
+        2147483647,
+        982451653
+      ],
+      "recipe": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 2,
+        "pace": 2
+      },
+      "median_by_generation": {
+        "1": 0,
+        "8": 2,
+        "16": 65,
+        "24": 75,
+        "32": 80
+      }
+    }
+  ]
+}

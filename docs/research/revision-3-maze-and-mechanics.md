@@ -4,7 +4,7 @@ Research date: 2026-10-30. Source snapshot: `a89fb1a`. This is research and a se
 
 ## What the existing game is doing
 
-The current [`src/bats.rs`](../../src/bats.rs) has a 100×80 course, start `[10,40]`, exit `[88,40]`, and exactly two alternating rectangular gates. Nine variants change a gate's height and the gates' horizontal positions. This creates a slalom, rather than a branching maze with meaningful cul-de-sacs. The existing [calibration](../validation/revision2-runtime.md) establishes those nine courses' performance, not that more complex layouts will work.
+The current [`archived bats-v3.rs`](revision4-evidence/bats-v3.rs) has a 100×80 course, start `[10,40]`, exit `[88,40]`, and exactly two alternating rectangular gates. Nine variants change a gate's height and the gates' horizontal positions. This creates a slalom, rather than a branching maze with meaningful cul-de-sacs. The existing [calibration](../validation/revision2-runtime.md) establishes those nine courses' performance, not that more complex layouts will work.
 
 The unchanged baseline is **80 bats × 60 evaluated generations × at most 120 movement genes × three shared repeated starts**. The paper supplies the mutation and parent-selection choices. Each bat follows a fixed sequence of eight-direction movements. It has no sensors, memory, within-flight learning, or neural policy. A collision immediately ends that flight. A dead end therefore defeats an unsuitable plan; the bat does not deliberately turn around unless its inherited sequence already contains that turn. The scanner's neural model is independent of this simulation.
 
@@ -98,3 +98,5 @@ If children should choose an additional trait, settle what it means and how the 
 5. **Meaning of success:** raw median only, or raw median plus a shared target/band that makes one escaped bat insufficient? Recommend a visible optional target with the raw score retained. Exact target/ranges depend on calibrated proposed courses and can be settled after that fact-finding.
 
 Detailed fitness and collision-policy questions depend on the selected controller/challenge and therefore belong to the next design frontier where necessary. This note does not silently authorize changing the numerical budgets, adding a controller NN, or publishing an implementation spec.
+
+Historical source note: fixed-plan engine citations refer to the uncompiled [revision-3 source archive](revision4-evidence/bats-v3.rs), byte-identical to `git show 6bd0e9f:src/bats.rs`. Runtime line references in these historical findings describe that baseline; inspect `git show 6bd0e9f:src/runtime.rs` for its original wiring. The active revision-4 engine is `src/bats_v4.rs`.

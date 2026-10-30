@@ -1,0 +1,506 @@
+[
+  {
+    "family": "corridors",
+    "seed": 100,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 7,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 54,
+      "passing_per_start": [
+        54,
+        54,
+        54
+      ],
+      "passing_recipes": 54,
+      "physical_shortest": 106,
+      "room_edges": 19,
+      "room_route": 6,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 27
+    }
+  },
+  {
+    "family": "corridors",
+    "seed": 107,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 4,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 12,
+      "passing_per_start": [
+        12,
+        14,
+        12
+      ],
+      "passing_recipes": 13,
+      "physical_shortest": 146,
+      "room_edges": 19,
+      "room_route": 9,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 74
+    }
+  },
+  {
+    "family": "corridors",
+    "seed": 111,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 5,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 12,
+      "passing_per_start": [
+        16,
+        14,
+        12
+      ],
+      "passing_recipes": 12,
+      "physical_shortest": 117,
+      "room_edges": 19,
+      "room_route": 9,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 72
+    }
+  },
+  {
+    "family": "corridors",
+    "seed": 113,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 6,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 47,
+      "passing_per_start": [
+        47,
+        47,
+        48
+      ],
+      "passing_recipes": 47,
+      "physical_shortest": 104,
+      "room_edges": 19,
+      "room_route": 7,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 37
+    }
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 4,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 16,
+      "passing_per_start": [
+        17,
+        17,
+        16
+      ],
+      "passing_recipes": 16,
+      "physical_shortest": 86,
+      "room_edges": 21,
+      "room_route": 6,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 71
+    }
+  },
+  {
+    "family": "foraging",
+    "seed": 103,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 3,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 36,
+      "passing_per_start": [
+        41,
+        41,
+        36
+      ],
+      "passing_recipes": 41,
+      "physical_shortest": 111,
+      "room_edges": 19,
+      "room_route": 7,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 50
+    }
+  },
+  {
+    "family": "foraging",
+    "seed": 104,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 4,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 11,
+      "passing_per_start": [
+        14,
+        11,
+        19
+      ],
+      "passing_recipes": 13,
+      "physical_shortest": 93,
+      "room_edges": 21,
+      "room_route": 6,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 73
+    }
+  },
+  {
+    "family": "foraging",
+    "seed": 105,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 4,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 18,
+      "passing_per_start": [
+        18,
+        18,
+        19
+      ],
+      "passing_recipes": 18,
+      "physical_shortest": 64,
+      "room_edges": 21,
+      "room_route": 5,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 70
+    }
+  },
+  {
+    "family": "branches",
+    "seed": 17,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 6,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 58,
+      "passing_per_start": [
+        58,
+        58,
+        60
+      ],
+      "passing_recipes": 61,
+      "physical_shortest": 68,
+      "room_edges": 19,
+      "room_route": 4,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 29
+    }
+  },
+  {
+    "family": "branches",
+    "seed": 2,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 5,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 14,
+      "passing_per_start": [
+        14,
+        16,
+        22
+      ],
+      "passing_recipes": 18,
+      "physical_shortest": 88,
+      "room_edges": 19,
+      "room_route": 5,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 72
+    }
+  },
+  {
+    "family": "branches",
+    "seed": 5,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 6,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 60,
+      "passing_per_start": [
+        64,
+        60,
+        63
+      ],
+      "passing_recipes": 62,
+      "physical_shortest": 62,
+      "room_edges": 19,
+      "room_route": 4,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 22
+    }
+  },
+  {
+    "family": "branches",
+    "seed": 6,
+    "qualification": {
+      "controller": "rules",
+      "dead_ends": 4,
+      "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+      "hunger": "normal",
+      "minimum_passing": 18,
+      "passing_per_start": [
+        23,
+        18,
+        20
+      ],
+      "passing_recipes": 21,
+      "physical_shortest": 63,
+      "room_edges": 19,
+      "room_route": 5,
+      "starts": [
+        [
+          314159,
+          271828,
+          161803
+        ],
+        [
+          4248371487,
+          2506840368,
+          4051070756
+        ],
+        [
+          386300352,
+          1287833218,
+          598781722
+        ]
+      ],
+      "starts_tested": 3,
+      "status": "qualified",
+      "target": 30,
+      "version": "db2-reactive-v4-1",
+      "weak_recipes": 69
+    }
+  }
+]

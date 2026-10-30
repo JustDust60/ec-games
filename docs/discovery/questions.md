@@ -587,3 +587,7 @@ The trial handoff must include reproducible attainable cases, useful weak choice
 [Zoetrope task/outcome tracking](../resume-checkpoint.md#tasks) follows this same plan. All six proposed outcomes remain unverified until actual evidence supports them; a task's status cannot verify an outcome.
 
 The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) requires: “Do not act on it until the user confirms you have reached a shared understanding.” Your Round 4 choices are accepted; the different per-team maps and mixed abilities make these remaining behavior/scoring choices necessary before application implementation.
+
+### Subsequent printshop request, 2026-10-30
+
+The user explicitly requested a new bats blank immediately because their printshop closes in 30 minutes. This advances the paper design ahead of the previously agreed trial-first ordering. It does not reopen the answered four-choice decisions or authorize claims about scanner readiness. The delivered one-page A4 design uses the approved labels, parent pools 40/20/8, six teams, four three-level settings and no attempts/groups/history. Its versioned QR and exact geometry are retained for subsequent scanner work. Use manual entry until that work is validated. Original supplied forms and model weights are preserved.

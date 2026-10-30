@@ -1,5 +1,7 @@
 # Reactive bats and qualified procedural problems — teacher-trial prototype
 
+Subsequent user steering, 2026-10-30: an urgent printshop deadline explicitly authorizes the new four-choice bats paper design now. `output/pdf/bats-form-v4.pdf` and its companion geometry deliver that narrow change ahead of the trial. Earlier paper-deferral statements below are superseded for the print design only. Runtime scanner integration, synthetic-data adaptation and any justified model retraining remain after the actual teacher trial. No trial acceptance is implied.
+
 ## Problem Statement
 
 The current bats activity can offer no parameter combination that reaches its goal after changing starts. Its rarest mutation choice dominates the tested problems, and six related fixed layouts do not give children enough meaningful decisions. The teacher wants more capable bats, four understandable choices and different generated problems for each team. They must be able to try the working game before paper forms or recognition change.

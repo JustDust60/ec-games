@@ -1,4 +1,5 @@
-mod bats;
+mod bats_maps;
+mod bats_v4;
 pub mod contracts;
 mod life;
 pub mod runtime;
