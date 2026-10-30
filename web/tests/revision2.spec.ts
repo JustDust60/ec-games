@@ -29,18 +29,76 @@ test('free Life paints beyond the paper and keeps a travelling pattern readable 
     await second.getByRole('button', { name: 'Пауза', exact: true }).click();
     await wall.waitForTimeout(500);
     const canvas = projected.locator('canvas');
-    const greenPixels = await canvas.evaluate(node=>{
-        const image=(node as HTMLCanvasElement).getContext('2d')!.getImageData(0,0,(node as HTMLCanvasElement).width,(node as HTMLCanvasElement).height).data;
-        let count=0;for(let i=0;i<image.length;i+=4)if(image[i]===169&&image[i+1]===242&&image[i+2]===189)count++;
-        return count;
+    const paintedCells = () => canvas.evaluate(node => {
+        const canvas = node as HTMLCanvasElement;
+        const image = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+        const mask = new Uint8Array(canvas.width * canvas.height);
+        for (let index = 0; index < mask.length; index++) {
+            const offset = index * 4;
+            if (image.data[offset] === 169 && image.data[offset + 1] === 242 && image.data[offset + 2] === 189) mask[index] = 1;
+        }
+        const ratio = canvas.width / canvas.clientWidth;
+        const cells = [];
+        for (let index = 0; index < mask.length; index++) {
+            if (!mask[index]) continue;
+            let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
+            const pending = [index];
+            mask[index] = 0;
+            while (pending.length) {
+                const pixel = pending.pop()!, x = pixel % canvas.width, y = Math.floor(pixel / canvas.width);
+                left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
+                for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]]) {
+                    const next = ny * canvas.width + nx;
+                    if (nx >= 0 && nx < canvas.width && ny >= 0 && ny < canvas.height && mask[next]) {
+                        mask[next] = 0; pending.push(next);
+                    }
+                }
+            }
+            cells.push({ left: left / ratio, top: top / ratio, width: (right - left + 1) / ratio, height: (bottom - top + 1) / ratio });
+        }
+        return cells;
     });
-    expect(greenPixels).toBeGreaterThan(1000);
-    const before=await canvas.evaluate(node=>(node as HTMLCanvasElement).toDataURL());
-    await canvas.hover();await wall.mouse.wheel(0,-200);
-    await wall.waitForTimeout(100);
-    const zoomed=await canvas.evaluate(node=>(node as HTMLCanvasElement).toDataURL());
-    expect(zoomed).not.toBe(before);
+    // A travelling glider may be partly visible before the camera follows it.
+    // Fit and zoom establish a measurable scale; panning every cell off-screen
+    // must recover the five-cell glider at that same user-selected scale.
+    await expect(projected.locator('.scene-status')).toContainText('Клеток 5');
     await projected.getByRole('button', { name: 'Вместить', exact: true }).click();
+    await expect.poll(async () => (await paintedCells()).length).toBe(5);
+    const fitted = await paintedCells();
+    const fittedWidth = Math.min(...fitted.map(cell => cell.width));
+    expect(fittedWidth).toBeGreaterThanOrEqual(24);
+    await canvas.hover();
+    await wall.mouse.wheel(0, -200);
+    await expect.poll(async () => Math.min(...(await paintedCells()).map(cell => cell.width))).toBeGreaterThan(fittedWidth + 8);
+    const zoomed = await paintedCells();
+    expect(zoomed).toHaveLength(5);
+    const zoomedWidth = Math.min(...zoomed.map(cell => cell.width));
+    const wallBox = (await canvas.boundingBox())!;
+    const zoomedCenter = zoomed.reduce((sum, cell) => sum + cell.left + cell.width / 2, 0) / zoomed.length;
+    await wall.mouse.move(wallBox.x + 30, wallBox.y + wallBox.height / 2);
+    await wall.mouse.down();
+    await wall.mouse.move(wallBox.x + 90, wallBox.y + wallBox.height / 2);
+    await wall.mouse.up();
+    const panned = await paintedCells();
+    expect(panned).toHaveLength(5);
+    expect(panned.reduce((sum, cell) => sum + cell.left + cell.width / 2, 0) / panned.length - zoomedCenter).toBeGreaterThan(50);
+    await wall.mouse.move(wallBox.x + 30, wallBox.y + wallBox.height / 2);
+    await wall.mouse.down();
+    await wall.mouse.move(wallBox.x + wallBox.width + 160, wallBox.y + wallBox.height / 2);
+    await wall.mouse.up();
+    await expect.poll(async () => (await paintedCells()).length).toBe(5);
+    const followed = await paintedCells();
+    expect(Math.abs(Math.min(...followed.map(cell => cell.width)) - zoomedWidth)).toBeLessThanOrEqual(1);
+    for (const cell of followed) {
+        expect(cell.left).toBeGreaterThan(0);
+        expect(cell.top).toBeGreaterThan(0);
+        expect(cell.left + cell.width).toBeLessThan(wallBox.width);
+        expect(cell.top + cell.height).toBeLessThan(wallBox.height);
+    }
+    const centerX = followed.reduce((sum, cell) => sum + cell.left + cell.width / 2, 0) / followed.length;
+    const centerY = followed.reduce((sum, cell) => sum + cell.top + cell.height / 2, 0) / followed.length;
+    expect(Math.abs(centerX - wallBox.width / 2)).toBeLessThan(wallBox.width * .15);
+    expect(Math.abs(centerY - wallBox.height / 2)).toBeLessThan(wallBox.height * .15);
     await second.getByRole('button', { name: 'Стоп', exact: true }).click();
 });
 
