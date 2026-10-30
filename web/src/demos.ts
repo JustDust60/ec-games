@@ -416,7 +416,7 @@ export class Demos {
             const label = escape(child.labels[changed] || `правило ${changed + 1}`);
             const from = batsNumber(before), to = batsNumber(after);
             const change = from === to ? before === after ? 'Без изменения' : 'Немного изменилось' : `${from} → ${to}`;
-            svg += compact ? `<text x="12" y="296" fill="#f0d37c" font-size="18">Случайное изменение:</text><text x="12" y="322" fill="#d6e5c9" font-size="18">${label}</text><text x="210" y="322" fill="#d6e5c9" font-size="18">${escape(change)}</text>` : `<text x="32" y="307" fill="#f0d37c" font-size="13">Случайное изменение: ${label}</text><text x="360" y="307" fill="#d6e5c9" font-size="14">${escape(change)}</text>`;
+            svg += compact ? `<text x="12" y="296" fill="#f0d37c" font-size="18">Случайное изменение:</text><text x="12" y="322" fill="#d6e5c9" font-size="18">${label}</text><text x="200" y="322" fill="#d6e5c9" font-size="18">${escape(change)}</text>` : `<text x="32" y="307" fill="#f0d37c" font-size="13">Случайное изменение: ${label}</text><text x="360" y="307" fill="#d6e5c9" font-size="14">${escape(change)}</text>`;
         } else svg += `<text x="${labelX}" y="307" fill="#c5d6ba" font-size="${compact ? 18 : 13}">Без случайных изменений в этом примере.</text>`;
         return svg + '</svg>';
     }

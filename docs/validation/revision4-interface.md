@@ -36,7 +36,7 @@ The optimized pilot runtime passed 28 of 29 focused browser checks in one batch.
 
 All 13 additional preserved-flow checks passed: offline bundled art, manual edits across game changes, uncertain-team assignment, oversized-photo rejection, delayed genuine state responses, unbounded Life/camera behavior, period captions, viewport-filling/focused wall, advanced cards, divider resizing, native phone photo to preview, endless Life and shared Start/playback/results.
 
-The inheritance diagram was visually inspected at 390×844 and 900×600; minimum measured text sizes were 14.1 px and 13.6 px respectively (19.6 px at 1440×900). Captions and manual controls fit.
+The inheritance diagram was visually inspected at 390×844 and 900×600; minimum measured text sizes were 14.1 px and 13.6 px respectively (19.6 px at 1440×900). Captions and manual controls fit. The small-mutation caption was measured in the actual compact diagram font: 181.1 SVG units inside an available 188-unit text region, without altering an engine example.
 
 The raw-score/color regression also passes with a measured real corridor run: recipe 1/1/1/2 under normal hunger produced repeats 79/77/80 and median 79. It remained amber for target 80 and became green for target 1 without changing that raw score. This is UI scoring evidence, not a certificate for the development map.
 
