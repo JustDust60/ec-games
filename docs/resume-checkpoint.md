@@ -59,9 +59,9 @@ This table is the maintained local projection of the current goal's GitHub workf
 
 ## Outcome criteria
 
-Local tracking is now goal revision 3, preserving the six outcome IDs and prior evidence history. All revised outcomes are **unverified**: earlier release measurements remain valid for their old scope but do not establish the new default/grade guarantees.
+Local tracking is now goal revision 3, preserving the six outcome IDs and prior evidence history. The design outcome is verified from the answered discovery and actually published specifications. Implementation, tradeoff, check, teacher-trial and scanner outcomes remain **unverified**: earlier release measurements remain valid for their old scope but do not establish the new guarantees.
 
-- **design:** Agree/publish revised defaults, genuine score bands/scope, search/flight/controller budgets and six-team level rules.
+- **design — verified:** Answered Rounds 6–7 and published #23/#28 agree revised defaults, genuine score bands/scope, budgets, six-team level rules and scanner quality/validation behavior. Published bodies were independently compared to committed specifications.
 - **prototype:** Deliver the revised offline prototype with reliable displayed defaults, four meaningful choices, unique levels and truthful immutable replays.
 - **tradeoffs:** Demonstrate the agreed good/middle/passing benchmarks, usable defaults and problem-dependent choices with fresh frozen calibration/held-out cases and measured compute.
 - **checks:** Pass updated public HTTP/browser/model-data regressions, independent review/fixes, offline six-run/upload rehearsal and documented clean handoff.
