@@ -57,11 +57,13 @@ The native photo/file picker is the fallback on local HTTP. A custom live browse
 
 ## Transient state and fallback
 
-- Each server launch starts empty. A browser reload reconnects to the current server; a server restart clears all runners, previews, shared maze/starts, and demo controls.
+- Each server launch starts empty. A browser reload reconnects to the current server; a server restart clears all runners, previews, map assignments/starts/prepared-map inventory, and demo controls.
 - There is no database, attempt history, group selector, or restart recovery. Existing legacy state files are not read or removed. No `--data-dir` is required.
 - Intentional identical runs are allowed indefinitely. Preview and Start again; accidental reuse of a consumed draft is rejected.
 - If capture or recognition fails, enter the concise command or edit cells/choices directly on the Mac.
-- The printed attempt boxes are ignored. Team identification and editable preview confirmation remain required.
+- Legacy printed attempt boxes are ignored. Team identification and editable preview confirmation remain required. Legacy bats scans leave echo/pace unresolved. The new four-choice A4 bats PDF currently uses manual entry; its versioned QR/layout must not be forced through the old-template fallback.
+- The bundled twelve-map qualified pool needs no network. Background map preparation evaluates genuine candidates, can take tens of seconds per accepted map, and does not assign them. Explicitly replace one/all maps after preparation; inventory is transient.
+- **Новые старты** cycles three disclosed audited triplets. Keep map, starts, hunger and target fixed for a one-choice comparison. Different team maps have raw scores; no normalized cross-map ranking is generated.
 - Keep teacher PDFs, the full source JSON, photos, generated data, and model weights out of public issue attachments and static web assets.
 - Reopening the wall does not restart a run. Teacher playback and demo commands are shared through the current server.
 
@@ -82,8 +84,8 @@ This rebuild is explicitly offline and expects the setup dependencies already in
 5. Use teacher pause/reset/result controls and confirm the projected wall follows them.
 6. Run endless Life past step 40; test pan/zoom, Fit, reset, and stop. Try the glider gun.
 7. Open **Паттерны**, select an advanced example, and test fast motion/looping and manual explanation steps.
-8. Try **Голод** and **Цель**, shuffle shared bats starts, and change the shared maze; previous replays must keep their original setup. Confirm the simple teaching demo is unaffected.
+8. Try **Голод** and **Цель**, shuffle shared bats starts, and replace one team's map or all maps; prepare/cancel additional maps; previous replays must keep their original setup. Confirm the simple teaching demo is unaffected.
 9. Stop and restart the server; current slots must be empty. Keep any needed score notes first.
 10. Rehearse real phone transfer, pencil/pen/erasures, room lighting, and the classroom projector. Synthetic checks do not establish physical-photo accuracy.
 
-Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. The [revision 3 integration report](validation/revision3-integration.md) records current acceptance; earlier revision reports remain historical evidence.
+Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. The [revision 4 integration report](validation/revision4-integration.md) records current prototype validation; earlier revision reports remain historical evidence.
