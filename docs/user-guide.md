@@ -15,13 +15,6 @@ After switching releases, reload every open teacher, wall and phone tab to load 
 
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 
-For the previously installed release, the original launch command remains:
-
-```sh
-cd /Users/melikhov/Repos/ec-games
-./scripts/run.sh
-```
-
 Leave that terminal open. The Rust server serves the whole app and runs simulations and local recognition. Normal operation needs no Node server, Python process, model download, or cloud service.
 
 | Purpose | URL on the Mac |
@@ -101,7 +94,7 @@ Keep the whole page, four corner targets, and QR visible. The player reference i
 5. Wait for the success message. If no team was confidently read, choose it on the Mac.
 6. Use **Следующий бланк** for another sheet.
 
-Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The revised reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically.
+Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The revised reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically. Fresh real-phone/night/daylight validation follows [the limited-sheet checklist](trials/scanner-revision5.md); synthetic checks and the development photograph do not establish that readiness.
 
 To import an image already on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow.
 
@@ -109,9 +102,9 @@ To import an image already on the Mac, use **Загрузить бланк** on 
 
 Check the team, game, and selected cells or all four bats choices. Compare any highlighted uncertain fields with the actual sheet. Locally uncertain marks stay unselected; Start remains blocked until you review them. Clear empty cells do not require individual confirmation. Confidence is not proof that every mark is correct.
 
-For Life, click a cell to fill or clear it. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
+For Life, click a cell to fill or clear it. A highlighted uncertain cell starts empty: click it if it should be filled, or use **Оставить пустыми** after checking that the remaining highlighted cells are empty. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
 
-For bats, choose one option each for **Изменения**, **Родители**, **Эхо**, and **Темп**. An old scan leaves the last two unselected; Start stays unavailable until you choose both explicitly. If the team is wrong, move the preview to the correct team before making further edits. If no team was read, use the unassigned-sheet area to choose a destination.
+For bats, choose one option each for **Изменения**, **Родители**, **Эхо**, and **Темп**. An old scan leaves the last two unselected; Start stays unavailable until you choose both explicitly. If the team is wrong, move the preview to the correct team. Your current corrections and completed review move with it; fields you have not reviewed still require attention. If no team was read, use the unassigned-sheet area to choose a destination.
 
 A move into a team with another pending sheet is refused so both previews remain available. Review the existing sheet first, or deliberately replace an incorrect preview with a new upload/manual preview. Do not Start incorrect input just to clear it.
 
@@ -182,7 +175,7 @@ The large result is the **raw median of three final arrival counts, out of 80**.
 
 - Open a team's **Карта**, then **Новая карта**, to replace only its future problem from checked inventory. Existing results/replays keep their original problem.
 - Open shared **Карты**, then **Новые карты всем**, to assign six different qualified problems. This does not generate or qualify new ones.
-- **Подготовить карты** starts a bounded background job requesting six additional qualified maps. It reports actual progress and rejected candidates. **Отменить подготовку** cancels it. Preparation grows transient inventory and does not assign maps; explicitly replace one or all afterward.
+- **Подготовить карты** starts a bounded background job requesting six additional qualified maps. It reports actual progress and rejected candidates. **Отменить подготовку** cancels it. The page shows cancellation in progress and enables another preparation only when the worker has stopped. Preparation grows transient inventory and does not assign maps; explicitly replace one or all afterward.
 - Initial qualification evaluates all 81 complete recipes over three declared start triplets. Additional-map preparation may stop when it has actually found three distinct passing recipes on every triplet. Preparation is separate from ordinary runs and can take much longer; progress and rejected candidates remain visible. Cancellation/failure keeps current assignments and accepted partial inventory.
 - **Новые старты** cycles the three disclosed, audited random-start triplets. It does not select arbitrary unchecked starts or inject prepared genomes. Keep the same map, hunger, target and starts for a one-choice comparison.
 
