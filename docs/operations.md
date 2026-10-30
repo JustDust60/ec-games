@@ -22,7 +22,7 @@ If a different Node installation is needed, set `EC_GAMES_NODE_BIN` to its `bin`
 ./.local/releases/revision5/run.sh
 ```
 
-Use this separately staged candidate only after its validation/handoff is ready; see the current status in [the guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The checkout's `scripts/run.sh` still launches its separately built version and does not select the staged candidate.
+This is the selected reviewed classroom package; see the [handoff evidence](validation/classroom-revision5-handoff.md) and [guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The checkout's `scripts/run.sh` still launches its separately built version and does not select the staged candidate.
 
 Open `http://127.0.0.1:3000` on the Mac. The package serves its built assets itself; no Node server, cloud inference, or internet connection is required. Keep the terminal running. Stop with Control-C.
 
@@ -90,4 +90,4 @@ This rebuild is explicitly offline and expects the setup dependencies already in
 9. Stop and restart the server; current slots must be empty. Keep any needed score notes first.
 10. Rehearse real phone transfer, dark filled pen/marker squares, room lighting, and the classroom projector. Use the [limited-sheet scanner checklist](trials/scanner-revision5.md); pencil/ticks/erasures are not primary supported marks. Synthetic checks do not establish physical-photo accuracy.
 
-Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. The [revision 5 integrated checkpoint](validation/revision5-integrated-checkpoint.md) records current software/performance evidence and its remaining balance failure. Revision 4 and earlier reports remain historical evidence.
+Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. The [classroom handoff report](validation/classroom-revision5-handoff.md) records selected-source software/performance evidence, the explicitly waived ranking research gate and pending physical trials. Revision 4 and earlier reports remain historical evidence.

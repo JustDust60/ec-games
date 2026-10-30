@@ -6,20 +6,20 @@ Conversation, code, and technical documentation are English. Every game-facing m
 
 For launch instructions and a complete walkthrough of the controls, phone scanning, both games, demos, free play, and troubleshooting, read the **[Teacher's user guide](docs/user-guide.md)**.
 
-## Reviewed provisional trial on this Mac
+## Launch the classroom build on this Mac
 
-After stopping any previous server yourself, launch the retained scanner candidate:
+After stopping any previous server yourself, launch the selected classroom package:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
 ./.local/releases/revision5/run.sh
 ```
 
-Reload teacher, wall and phone tabs. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh real-photo readiness remains unverified. Bats defaults/bands have checked-profile evidence, but robust cross-family balance is still being developed. This package stays unchanged while later builds use different directories.
+Reload teacher, wall and phone tabs. The [three quick bats runs](docs/trials/bats-revision5-2.md) reproduce passing, middle and strong scores. Every offered map/audited start profile has three certified passing recipes. Q46 A selects this classroom build and parks stricter ranking research; its failed studies remain recorded. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh physical recognition remains unverified. This package stays unchanged. See the [handoff evidence](docs/validation/classroom-revision5-handoff.md).
 
 ## Development setup
 
-The working checkout contains unselected experiments and stale bats certificates. Its source build is not the reviewed trial package. The following commands install/build the checkout; fresh qualification is required before a new classroom handoff.
+The selected application source matches the reviewed package and its certificates. Later controller experiments are archived in Git history. The commands below build/install the source checkout; they replace its separate installed files. For this Mac, use the staged launch command above to select the reviewed binary, interface and model together.
 
 Run once while online:
 
@@ -52,15 +52,15 @@ Manual examples:
 3 E 3 3 3 2
 ```
 
-For bats, the four option numbers are Изменения / Родители / Эхо / Темп, each 1–3. The [historical revision 4 teacher-trial cases](docs/trials/bats-prototype.md) retain that old engine's scores and comparisons; they do not describe the current checkout or staged candidate. See [the guide](docs/user-guide.md) for pending-candidate status. Each team has a different qualified generated castle; raw results and awards remain under teacher control.
+For bats, the four option numbers are Изменения / Родители / Эхо / Темп, each 1–3. The [historical revision 4 teacher-trial cases](docs/trials/bats-prototype.md) retain that old engine's scores and comparisons; they do not describe the current checkout or staged candidate. Use the [current revision 5 examples](docs/trials/bats-revision5-2.md) for this build. Each team has a different qualified generated castle; raw results and awards remain under teacher control.
 
-The [new A4 bats sheet](output/pdf/bats-form-v4.pdf) is ready to print, but its camera layout is not integrated yet: enter its four choices manually. Legacy two-choice bats scans leave echo and pace explicitly unselected until corrected.
+The [four-choice A4 bats sheet](output/pdf/bats-form-v4.pdf) is integrated into the revised scanner. Keep the already printed sheets; no reprint is needed. Legacy two-choice bats scans leave echo and pace explicitly unselected until corrected.
 
 The printed QR identifies the form template only. It does not identify the team and never starts a simulation by itself. Recognition requires a teacher-confirmed preview; uncertain or conflicting marks must remain correctable.
 
 ## Scanning, synthetic data, and training
 
-The scanner uses the unchanged DB-2 form geometry and a small pretrained checkbox model with native local inference. The model's exact artifact and output semantics were independently inspected; see [evaluation](docs/research/model-evaluation.md). Pretrained confidence alone is insufficient for faint pencil and erasures, so scanner quality checks and manual correction remain part of the flow.
+The scanner uses the fixed DB-2 form geometry, corrected optical processing and a small checkbox network with native inference. Its weights were adapted using synthetic data; the supplied real photo was used to develop optical rules and now reads exactly. Corrected optics and the hybrid tied on whole-sheet evaluation, so no extra neural benefit is claimed. See the [scanner measurements](docs/validation/revision5-scanner.md). Global quality rejection, local unresolved fields and teacher review remain part of the flow; fresh real-photo readiness is provisional.
 
 Synthetic-data and optional model-adaptation tools are under `tools/`. Generated data and downloaded weights/runtime libraries stay local and are ignored by Git. Classroom runners live only in memory; legacy state files are left untouched. Follow their command-line help and the scanner's tooling documentation for reproducible generation, split isolation, and export/evaluation. Synthetic results do not establish real-photo accuracy.
 
@@ -75,6 +75,6 @@ cargo +1.88.0 fmt --all --check
 npm --prefix web test
 ```
 
-Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See [current prototype validation](docs/validation/revision4-integration.md) for measured results and physical checks still outstanding. Earlier development and revision reports remain historical evidence.
+Tests exercise the agreed public application HTTP interface, public data/model tools, and real-browser user flows. See the [current classroom handoff](docs/validation/classroom-revision5-handoff.md) for measured results and physical checks still outstanding. Earlier development and revision reports remain historical evidence.
 
-The current revision is defined by the [procedural-bats prototype specification](docs/specs/procedural-bats-prototype.md), [coordinated HTTP contract](docs/specs/revision4-http-interface.md) and [maintained task graph](docs/resume-checkpoint.md#tasks). The compact evolved controller was chosen through a measured comparison with a recurrent network; its [frozen independent evaluation](docs/validation/revision4-calibration.md) is separate from the actual teacher trial and future scanner adaptation. Revision 3 and the [revision-2 baseline](docs/specs/classroom-revision-2.md) remain historical context. The [original specification](docs/specs/db2-system.md) is retained as historical context; revision 2 supersedes its attempt, group, persistence, display, and demo rules. Repository skill configuration lives in `docs/agents/` and can be edited directly.
+The current classroom revision follows the [reliable bats specification and Q46 amendment](docs/specs/reliable-bats-defaults.md), [scanner specification](docs/specs/robust-local-form-recognition.md) and [maintained task graph](docs/resume-checkpoint.md#tasks). The [research archive](docs/validation/revision5-research-archive.md) preserves unselected experiments and failed ranking studies. Earlier specifications/reports are historical context; revision 2 supersedes original attempt, group, persistence, display and demo rules. Repository skill configuration lives in `docs/agents/`.

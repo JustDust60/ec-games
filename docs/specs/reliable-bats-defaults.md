@@ -1,6 +1,19 @@
 # Reliable bats solutions and graded teacher benchmarks
 
-Status: bats Round 6 is answered; published as GitHub issue #23. Scanner Round 7 is answered and its parallel repair is specified separately in `robust-local-form-recognition.md`. Preserve the existing printed blank system.
+Status: classroom scope finalized by answered Q46 A on 2026-10-31; published as GitHub issue #23. Scanner Round 7 is answered and specified separately in `robust-local-form-recognition.md`. Preserve the existing printed blank system.
+
+## Classroom handoff amendment — 2026-10-31
+
+This amendment supersedes conflicting release conditions in the original Round 6 specification below. Q46 A and the user's explicit instruction to finish select the already reviewed second-freeze classroom build.
+
+- Require at least **one complete recipe with actual median ≥30/80 per offered map and audited start triplet**. Retain the implemented stronger minimum of three certified recipes and the six initial maps' passing 30–44 / middle 45–64 / strong 65–80 examples. Do not loosen the runtime qualifier or discard existing certificates.
+- Keep six unique initial levels, all four printed choices and their real costs, genuine evolution, raw three-repeat medians, offline operation and the existing Mac time limits. Arbitrary unchecked recipes/starts are not guaranteed.
+- Strict repeated near-best cross-family ranking is **research, not a release blocker**. Both frozen studies failed that test; retain their raw results and failed conclusions. Later developmental improvements do not turn those studies into passes or held-out evidence.
+- Select the reviewed `db2-reactive-v5-2` runtime: 80 bats, 128 generations, 192 decisions, recurrent four-state controllers, normal hunger 180, zero pose spread and balanced-castle generation. Restore its exact source and matching certificates; park later controller/resource experiments in committed history.
+- Complete the existing HTTP/real-Chrome/model-data checks, independent review, source/package identity checks and documented manual-launch handoff. Use existing unchanged-package evidence where applicable; source status is never verification.
+- Scanner software is delivered provisionally under the answered real-photo policy. Fresh physical phone/daylight recognition and the teacher's own run observations remain unverified until actually recorded. Do not launch or restart the user-owned app.
+
+The following sections retain the original implementation brief and its research requirements as history; apply this amendment when judging the classroom release.
 
 ## Problem Statement
 
