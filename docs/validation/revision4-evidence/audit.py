@@ -38,6 +38,11 @@ def main():
     freeze = json.loads(args.freeze.read_text()) if args.freeze else None
     if args.phase != 'development' and not freeze:
         parser.error('Frozen admission requires the recorded freeze manifest')
+    binary_hash = hashlib.sha256(args.binary.read_bytes()).hexdigest()
+    if freeze and (freeze['controller'] != args.controller
+                   or freeze['engine_fingerprint'] != args.fingerprint
+                   or freeze['binary_sha256'] != binary_hash):
+        parser.error('Controller, fingerprint or executable differ from the frozen artifact')
     if bool(args.maps) == bool(args.family):
         parser.error('Declare either explicit maps or a bounded family/seed stream')
     if args.family and (args.seed_begin is None or args.seed_end is None or not args.accept_per_family
@@ -54,7 +59,7 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     manifest = {'phase': args.phase, 'controller': args.controller,
-                'binary_sha256': hashlib.sha256(args.binary.read_bytes()).hexdigest(),
+                'binary_sha256': binary_hash,
                 'client_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 'engine_fingerprint': args.fingerprint, 'workers': args.workers,
                 'timing': 'Contended preparation requests; not standalone run latency.',

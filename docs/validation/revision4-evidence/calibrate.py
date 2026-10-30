@@ -160,7 +160,7 @@ def assess(records, phase):
     adequate_evaluation = all(families[family] >= 3 for family in FAMILIES)
     passed = bool(maps) and all(row['passed'] for row in maps)
     if phase == 'evaluation':
-        passed = passed and adequate_evaluation and bool(reverse) and not universal and len(controllers) == 1
+        passed = passed and adequate_evaluation and bool(reverse) and not universal_near and len(controllers) == 1
     return {'phase': phase, 'passed': passed, 'maps': maps, 'maps_by_family': families,
             'top_region_reversals': reverse, 'universal_best_recipes': universal,
             'universal_near_best_recipes': universal_near,
@@ -212,12 +212,27 @@ def main():
         if maps != declared:
             parser.error('Evaluation maps differ from the preregistered selection')
         prior_starts = {tuple(values) for values in freeze['qualification_starts']}
-        if set(starts) & prior_starts:
+        prior_seeds = {seed for values in prior_starts for seed in values}
+        if {seed for values in starts for seed in values} & prior_seeds:
             parser.error('Evaluation starts overlap qualification starts')
+        qualified = {(item['family'], item['seed']): item for item in freeze['qualified_maps']}
+        if any(item not in qualified for item in maps):
+            parser.error('An evaluation map lacks frozen admission evidence')
+        for item in maps:
+            certificate = qualified[item]['qualification']
+            if (certificate['fingerprint'] != freeze['engine_fingerprint']
+                    or certificate['controller'] != freeze['controller']
+                    or certificate['starts'] != freeze['qualification_starts']
+                    or certificate['passing_recipes'] < 12
+                    or min(certificate['passing_per_start']) < 8
+                    or certificate['weak_recipes'] < 6):
+                parser.error('A frozen admission certificate does not satisfy the declared criteria')
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     binary = args.binary.resolve()
     binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest()
+    if freeze and freeze['binary_sha256'] != binary_hash:
+        parser.error('Executable SHA-256 differs from the frozen artifact')
     manifest = {
         'phase': args.phase, 'created_at': datetime.now(timezone.utc).isoformat(),
         'binary_sha256': binary_hash, 'controllers': controllers,
