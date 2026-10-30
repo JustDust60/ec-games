@@ -1,6 +1,6 @@
-# Revision 4 controller calibration — development measurements
+# Revision 4 controller calibration and frozen evaluation
 
-This is development evidence, not final qualification or held-out acceptance. The selected controller, generator, trait levels and budgets have not been frozen. No completion outcome is verified by this report or by a task status. The user-facing app remains stopped; every experiment command starts and stops its own temporary loopback server.
+The frozen compact rules controller passed the preregistered nine-map independent evaluation. This report retains the preceding failed development cases, full admission history and the frozen acceptance evidence. It does not establish teacher-trial acceptance, physical photo/projector readiness or six-run latency; those require separate checks. The user-facing app remains stopped, and every owned experiment server has been stopped.
 
 ## Public measurement method
 
@@ -13,7 +13,7 @@ Commands use an explicitly supplied optimized binary and the repository root as 
 ```sh
 python3 docs/validation/revision4-evidence/calibrate.py \
   --binary target/release/ec-games --app-root . \
-  --output /tmp/db2-development-batch --phase development
+  --output output/calibration-development --phase development
 ```
 
 Use `--controller rules` for one candidate and `--omit-replay` when the installed experiment route supports result-only responses. A new output directory is required, so an earlier measurement is not overwritten. Each manifest records the tested binary SHA-256, public metadata signature, maps, starts and phase. Runtime executable paths/session identities are not stored in the evidence.
@@ -72,7 +72,7 @@ Evidence: [manifest](revision4-evidence/development-pilot3/manifest.json), [summ
 
 ## Broader development admission and rankings
 
-The next bounded search retained **33 candidate audits: 13 accepted, 19 rejected after complete recipe matrices, and one rejected by geometry before evolution**. Each complete matrix has 81 recipes × three declared development triplets × three repeats. The initial sweep used seeds 100–102 in each family; the subsequent search used ascending bounded seed streams and stopped after enough accepted candidates. Two independent requests could be in flight, so one extra accepted corridor map is retained. These qualification timings are contended preparation measurements, separate from the standalone calculation table above.
+The next bounded search retained **33 candidate audits: 13 accepted, 19 rejected after complete recipe matrices, and one rejected by geometry before evolution**. Each complete matrix has 81 recipes × three declared development triplets × three repeats. The initial sweep used seeds 100–102 in each family; the subsequent search used ascending bounded seed streams and stopped after enough accepted candidates. Two independent requests could be in flight, so one extra accepted corridor map is retained. These qualification timings are contended preparation measurements, separate from the single-client development calculation measurements above.
 
 | Family | First four accepted seeds | Stable passing recipes | Minimum passing on any triplet |
 | --- | --- | --- | --- |
@@ -96,17 +96,62 @@ Frozen rules: population 80, generations 32, horizon 96, memory 20 recent coarse
 
 | Choice | Level 1 | Level 2 | Level 3 |
 | --- | --- | --- | --- |
-| Mutation | Initial sigma .18, 0 immigrants | Initial sigma .55, 4 immigrants | Initial sigma 1.1, 8 immigrants |
+| Mutation | Exploration scale .18, 0 immigrants | Exploration scale .55, 4 immigrants | Exploration scale 1.1, 8 immigrants |
 | Parent pool | Best 40 | Best 20 | Best 8 |
 | Echo | Range 4, cost .1/decision | Range 10, cost .4/decision | Range 20, cost 1/decision |
 | Pace | Stride 1, cost .5/unit | Stride 2, cost .75/unit | Stride 3, cost 1.1/unit |
 
-All mutation profiles anneal to sigma .025, per-weight probability .25 and zero immigrants at the end. Early search behavior differs; a late immigrant ceiling no longer penalizes stronger profiles. Hunger-off practice intentionally removes these resource costs and does not carry the same balance claim.
+At reproduction generation `g`, let `d=(1-g/32)^3`. Per-weight mutation probability is `.25 + (p-.25)*d`, with profile probabilities `p=.22/.35/.5`; uniform perturbation half-width is `.025 + scale*d`. Immigrants taper from 0/4/8 toward zero by 70% of the generations. Profiles approach the same gentle late phase; a forced final immigrant ceiling no longer penalizes stronger profiles. Hunger-off practice intentionally removes these resource costs and does not carry the same balance claim.
 
 Evidence: [canonical pool manifest](revision4-evidence/frozen-initial-pool/manifest.json), [all twelve certificates](revision4-evidence/frozen-initial-pool/summary.json), [full fresh audits, gzip JSONL](revision4-evidence/frozen-initial-pool/audits.jsonl.gz). The eight corridor/foraging preparation requests took approximately 10–17 seconds each with two client workers; these are contended admission times, not per-run latency.
 
-## Independent evaluation in progress
+The runtime's real HTTP suite passed against the packaged frozen engine. `actual_replays_obey_swept_walls_upfront_affordability_and_single_use_food` reconstructs movement and resource arithmetic from published geometry across 240 initial individual traces on three generated cases, requiring actual bump, rune and food witnesses. Local observation and recurrent-state cases verify bounded sensing, real state changes and reset. `fixed_problem_and_rng_starts_reproduce_actual_learning_and_leader_replay` makes two separate calculations and compares progress, repeats, genotype, inheritance, all 80 trajectories and leader observations after removing only elapsed time; a changed RNG triplet changes the genotype. These tests use public HTTP and independently worked geometry/cost rules, rather than private engine helper calls. The runtime owner reports 54 passing normal Rust cases; final integration checks and performance measurements remain the coordinator's separate evidence.
 
-The committed [evaluation plan](revision4-evidence/evaluation-plan.json) preregisters the independent admission stream: ascending seeds 40001–40064 separately for each family, selecting the first three passing maps before evaluating any independent starts. Every rejection and any simultaneous extra candidate remain visible. Evaluation uses all nine selected maps, all 81 recipes and triplets `[8191,131071,524287]`, `[104729,1299709,15485863]`, `[6700417,2147483647,982451653]`. The map stream and all nine search seeds are disjoint from recorded development data. Failed evaluation maps must not be exchanged for better replacements. Final counts, near-top reversals, universal recipes and choice effects remain unverified until this complete batch finishes. Actual trajectory/resource audits and six-run/scan latency remain separate measurements.
+## Independent evaluation
+
+The committed [evaluation plan](revision4-evidence/evaluation-plan.json) preregisters the independent admission stream: ascending seeds 40001–40064 separately for each family, selecting the first three passing maps before evaluating any independent starts. All **27 complete admission audits** are retained: 11 accepted candidates and 16 rejected candidates. Two additional foraging maps completed concurrently; they were retained as extras and were not substituted into the selected cohort. The nine selected maps and their frozen certificates were committed in `e09a20d` before evaluation.
+
+Evaluation then used all nine maps × 81 recipes × three independent triplets: **2,187 real runs / 6,561 repeat evolutions**. Triplets are `[8191,131071,524287]`, `[104729,1299709,15485863]`, `[6700417,2147483647,982451653]`. All nine seeds, selected map identities and actual geometries are disjoint from development data. No map, recipe or failed evaluation case was replaced. Every reported median was recomputed from the actual three repeat counts; the executable, signature, controller and course geometry were checked throughout.
+
+| Family / seed | Passing recipes on triplets 1 / 2 / 3 | Recipes passing on at least 2 triplets |
+| --- | --- | ---: |
+| Corridors / 40005 | 32 / 32 / 24 | 28 |
+| Corridors / 40008 | 32 / 25 / 30 | 29 |
+| Corridors / 40011 | 28 / 37 / 32 | 34 |
+| Branches / 40004 | 63 / 67 / 64 | 67 |
+| Branches / 40008 | 81 / 76 / 79 | 80 |
+| Branches / 40009 | 55 / 57 / 57 | 56 |
+| Foraging / 40001 | 73 / 79 / 73 | 76 |
+| Foraging / 40003 | 51 / 48 / 44 | 47 |
+| Foraging / 40004 | 50 / 43 / 50 | 45 |
+
+All nine maps exceed the required four passing recipes on every triplet and eight stable recipes. Across the full matrix, 1,382/2,187 recipes reached 30; 751 produced zero. The overall median score was 75, median initial score zero and median improvement 75. One genuine curve on corridor 40005 / triplet 1, recipe `{mutation:1,selection:3,echo:3,pace:3}`, has median arrivals `0 → 79 → 80 → 80 → 80` at generations `1,8,16,24,32`. No path or winning genome was supplied.
+
+Near-top reversals also pass. In the table, A is `{mutation:2,selection:3,echo:1,pace:2}` and B is `{mutation:1,selection:2,echo:3,pace:3}`. Each array includes all three evaluation triplets, including the failures. Every case's best score is 80.
+
+| Map | A medians | B medians | Favored near-top direction |
+| --- | --- | --- | --- |
+| Corridors / 40008 | 79 / 0 / 79 | 0 / 0 / 0 | A on 2 triplets |
+| Corridors / 40011 | 80 / 78 / 0 | 0 / 0 / 0 | A on 2 triplets |
+| Branches / 40004 | 0 / 56 / 0 | 80 / 79 / 78 | B on 3 triplets |
+| Branches / 40008 | 72 / 0 / 74 | 80 / 80 / 80 | B on 3 triplets |
+
+Thus each direction has at least two of three maps and two of three triplets, a margin of at least five, and a preferred recipe within five of best. A second qualifying reversal uses A against `{mutation:1,selection:1,echo:3,pace:1}` in the foraging family. The complete finite search excludes a pair if a third recipe is never worse than both across the compared families. There is no universally exact-best or within-five recipe across the 27 cases.
+
+**Learning-level caveat:** selection level 3 (best eight parents) contains a case-best recipe in every evaluation case. Mutation has no such universal envelope level. This selection envelope is not pointwise dominance: with other choices fixed, levels 1/2/3 respectively have 176/244/200 pairwise advantages of at least five arrivals. On corridor 40005 / triplet 1, `{mutation:3,selection:1,echo:3,pace:3}` scores 76 while changing selection to 3 scores 68; `{mutation:1,selection:3,echo:2,pace:2}` scores 78 while changing selection to 1 scores 13. Every level of every choice has a near-top matched-setting advantage somewhere. These are finite observed counterexamples and tradeoffs, not a guarantee for arbitrary future generated maps.
+
+The single-client evaluation measured median calculation 46.83 ms; [timing details](revision4-evidence/frozen-evaluation/timing.json) include tails and family differences. These are calculation measurements during evaluation, not an isolated classroom throughput claim. Six-run/native-upload contention, animation, memory and physical rehearsal remain the coordinator's separate evidence.
+
+Evidence: [frozen selection and signature](revision4-evidence/frozen-evaluation-manifest.json), [all admission decisions](revision4-evidence/frozen-admission/summary.json), [admission raw responses, gzip JSONL](revision4-evidence/frozen-admission/audits.jsonl.gz), [evaluation manifest](revision4-evidence/frozen-evaluation/manifest.json), [full assessment and recipe summaries](revision4-evidence/frozen-evaluation/summary.json), [all actual run records, gzip JSONL](revision4-evidence/frozen-evaluation/records.jsonl.gz), [matched choice effects and learning curves](revision4-evidence/frozen-evaluation/choice-effects-and-learning.json). The assessment's outcome-verification field remains false because global product/trial outcomes are owned by the coordinator; its acceptance predicates are computed from these actual observations.
+
+The [one-choice manual cases](revision4-evidence/frozen-initial-pool/manual-one-knob-cases.json) contain eight unconfounded pairs on initial-pool branch 2 and foraging 100: exact recipes, raw default three-repeat counts and all three audited triplet medians. Their ranges are finite observed seed ranges, not confidence intervals or guarantees. For example, changing only mutation on foraging 100 from `{mutation:3,selection:3,echo:3,pace:2}` to mutation 1 changes default counts from `[80,80,72]` (median 80) to `[74,0,0]` (median zero); the audited median ranges are 78–80 and zero respectively. The actual teacher trial remains pending.
+
+Recompute the registered admission ordering, certificate identity, raw medians, disjoint geometry, complete 2,187-run matrix and hard acceptance predicates without launching a server:
+
+```sh
+python3 docs/validation/revision4-evidence/verify.py
+```
+
+This check passed against the committed raw evidence. Evidence manifests contain hashes and relative artifact references, with no opaque session identities or ephemeral executable/server paths.
 
 The teacher trial still follows a validated prototype handoff; paper layout, template/QR changes, synthetic-data adaptation and any scanner retraining remain deferred.

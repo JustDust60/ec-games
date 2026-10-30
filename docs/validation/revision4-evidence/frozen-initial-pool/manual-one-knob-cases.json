@@ -1,0 +1,298 @@
+[
+  {
+    "family": "branches",
+    "seed": 2,
+    "changed_field": "mutation",
+    "a": [
+      1,
+      3,
+      2,
+      1
+    ],
+    "a_repeats_default": [
+      78,
+      0,
+      77
+    ],
+    "a_medians": [
+      77,
+      80,
+      66
+    ],
+    "b": [
+      3,
+      3,
+      2,
+      1
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      79
+    ],
+    "b_medians": [
+      0,
+      75,
+      63
+    ]
+  },
+  {
+    "family": "branches",
+    "seed": 2,
+    "changed_field": "selection",
+    "a": [
+      3,
+      2,
+      2,
+      1
+    ],
+    "a_repeats_default": [
+      77,
+      76,
+      77
+    ],
+    "a_medians": [
+      77,
+      77,
+      70
+    ],
+    "b": [
+      3,
+      3,
+      2,
+      1
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      79
+    ],
+    "b_medians": [
+      0,
+      75,
+      63
+    ]
+  },
+  {
+    "family": "branches",
+    "seed": 2,
+    "changed_field": "echo",
+    "a": [
+      3,
+      2,
+      1,
+      1
+    ],
+    "a_repeats_default": [
+      75,
+      66,
+      80
+    ],
+    "a_medians": [
+      75,
+      80,
+      74
+    ],
+    "b": [
+      3,
+      2,
+      3,
+      1
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      0
+    ],
+    "b_medians": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "family": "branches",
+    "seed": 2,
+    "changed_field": "pace",
+    "a": [
+      3,
+      2,
+      1,
+      1
+    ],
+    "a_repeats_default": [
+      75,
+      66,
+      80
+    ],
+    "a_medians": [
+      75,
+      80,
+      74
+    ],
+    "b": [
+      3,
+      2,
+      1,
+      2
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      0
+    ],
+    "b_medians": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "changed_field": "mutation",
+    "a": [
+      3,
+      3,
+      3,
+      2
+    ],
+    "a_repeats_default": [
+      80,
+      80,
+      72
+    ],
+    "a_medians": [
+      80,
+      78,
+      80
+    ],
+    "b": [
+      1,
+      3,
+      3,
+      2
+    ],
+    "b_repeats_default": [
+      74,
+      0,
+      0
+    ],
+    "b_medians": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "changed_field": "selection",
+    "a": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "a_repeats_default": [
+      75,
+      78,
+      79
+    ],
+    "a_medians": [
+      78,
+      74,
+      80
+    ],
+    "b": [
+      2,
+      3,
+      2,
+      1
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      76
+    ],
+    "b_medians": [
+      0,
+      72,
+      74
+    ]
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "changed_field": "echo",
+    "a": [
+      3,
+      3,
+      3,
+      2
+    ],
+    "a_repeats_default": [
+      80,
+      80,
+      72
+    ],
+    "a_medians": [
+      80,
+      78,
+      80
+    ],
+    "b": [
+      3,
+      3,
+      1,
+      2
+    ],
+    "b_repeats_default": [
+      0,
+      0,
+      80
+    ],
+    "b_medians": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "changed_field": "pace",
+    "a": [
+      3,
+      3,
+      3,
+      2
+    ],
+    "a_repeats_default": [
+      80,
+      80,
+      72
+    ],
+    "a_medians": [
+      80,
+      78,
+      80
+    ],
+    "b": [
+      3,
+      3,
+      3,
+      1
+    ],
+    "b_repeats_default": [
+      0,
+      78,
+      0
+    ],
+    "b_medians": [
+      0,
+      0,
+      0
+    ]
+  }
+]
