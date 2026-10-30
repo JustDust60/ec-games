@@ -1,0 +1,44 @@
+
+> db2-interface@0.1.0 test:ui
+> playwright test --output=/private/tmp/ec-games-revision3-browser-final-results
+
+
+Running 35 tests using 1 worker
+
+  ✓   1 tests/bats-challenge.spec.ts:3:1 › bats setup keeps one shared hunger preset and an optional target off the projected wall (724ms)
+  ✓   2 tests/bats-challenge.spec.ts:18:1 › shared hunger and target changes affect future bats runs without rewriting the displayed result (1.5s)
+  ✓   3 tests/bats-challenge.spec.ts:48:1 › one projected hunger meter follows the real leading bat and disappears when results are revealed (1.6s)
+  ✓   4 tests/bats-challenge.spec.ts:83:1 › shared setup saves are serialized while the actual server response is pending (366ms)
+  ✓   5 tests/bats-challenge.spec.ts:112:1 › active food and dangerous tiles match course geometry and disappear for the plain maze (752ms)
+  ✓   6 tests/bats-challenge.spec.ts:146:1 › a genuine partial flock turns green only when it reaches the run target (1.0s)
+  ✓   7 tests/castle.spec.ts:3:1 › castle art is locally available to an offline browser (233ms)
+  ✓   8 tests/classic-demos.spec.ts:3:1 › classic teaching cards expose every pattern with one shared motion-loop control (1.7s)
+  ✓   9 tests/classic-demos.spec.ts:31:1 › bats repeat the selected teaching flight at a readable pace without advancing the lesson (3.7s)
+  ✓  10 tests/classic-demos.spec.ts:53:1 › Space activates a focused loop button while clicker arrows still advance manual explanations (622ms)
+  ✓  11 tests/classic-demos.spec.ts:67:1 › phone-sized teacher demo keeps captions and manual controls within the viewport (1.3s)
+  ✓  12 tests/classic-demos.spec.ts:90:1 › the paused successful bats scene shows the completed flight rather than the starting flock (1.2s)
+  ✓  13 tests/classroom.spec.ts:8:1 › local paper edits survive polling and game switching (1.8s)
+  ✓  14 tests/classroom.spec.ts:22:1 › an uncertain uploaded team is explicitly assigned without starting a run (1.2s)
+  ✓  15 tests/classroom.spec.ts:35:1 › an oversized photo is rejected before upload (1.4s)
+  ✓  16 tests/classroom.spec.ts:44:1 › a delayed real state snapshot cannot erase a new preview or its local corrections (1.8s)
+  ✓  17 tests/review-fixes.spec.ts:8:1 › a pending sheet can switch games in either direction and Start confirms the active editor (815ms)
+  ✓  18 tests/review-fixes.spec.ts:29:69 › uncertain scanned bats choices stay unresolved until the teacher explicitly corrects both (bats-missing.png) (637ms)
+  ✓  19 tests/review-fixes.spec.ts:29:69 › uncertain scanned bats choices stay unresolved until the teacher explicitly corrects both (bats-conflicting.png) (643ms)
+  ✓  20 tests/review-fixes.spec.ts:44:1 › bats stay finite after an endless Life selection and show results on teacher and wall (861ms)
+  ✓  21 tests/review-fixes.spec.ts:64:1 › a late real pattern catalogue cannot replace the projected bats demonstration (2.7s)
+  ✓  22 tests/review-fixes.spec.ts:85:1 › a real resource-limit pause explains itself on teacher and wall and clears after reset (2.4s)
+  ✓  23 tests/review-fixes.spec.ts:115:1 › Life demo cells and transition highlights remain above readable captions at different viewport sizes (590ms)
+  ✓  24 tests/review-fixes.spec.ts:148:1 › fast Life motion keeps a stable caption area instead of restoring transition overlays (1.2s)
+  ✓  25 tests/revision2.spec.ts:8:1 › free Life paints beyond the paper and keeps a travelling pattern readable with camera controls (3.8s)
+  ✓  26 tests/revision2.spec.ts:105:1 › stable blocks never claim a longer period after switching from a later demo stage (1.0s)
+  ✓  27 tests/revision2.spec.ts:113:1 › bats use the shared castle setup and the genuine demo explains inherited plans (2.5s)
+  ✓  28 tests/revision2.spec.ts:144:1 › teacher controls are separate from a viewport-filling expandable projection wall (527ms)
+  ✓  29 tests/revision2.spec.ts:167:1 › all advanced patterns are obvious and fast demo motion is shared with the wall (2.6s)
+  ✓  30 tests/revision2.spec.ts:193:1 › the wall can redistribute space with a divider and restore focus without changing runs (381ms)
+  ✓  31 tests/revision2.spec.ts:210:1 › a native phone photo reaches the teacher preview without attempts or automatic start (702ms)
+  ✓  32 tests/revision2.spec.ts:230:1 › paper limits stay finite while free Life continues past step forty and accepts large patterns (3.8s)
+  ✓  33 tests/revision2.spec.ts:261:1 › one teacher Start drives the wall, shares pause, and reveals scores only at playback end (3.2s)
+  ✓  34 tests/revision3-review-fixes.spec.ts:3:1 › all active hunger meters remain readable beside wall controls in grid, focused and resized views (1.3s)
+  ✓  35 tests/wall-reset.spec.ts:3:1 › equal-pane reset restores both divider axes and six-up focus without changing the current run or draft (615ms)
+
+  35 passed (53.0s)
