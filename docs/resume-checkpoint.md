@@ -4,10 +4,11 @@ Latest user request: the new castles are liked, but no available parameter choic
 
 ## Repository and current work
 
-- Current branch: `discovery/bats-revision-4`, based on completed revision 3 (`6bd0e9f`). Only discovery/instructions/research and a diagnostic reproduction/evidence changed. No application implementation, paper edit or model-weight change.
+- Integration branch: `integration/classroom-revision-4`, approved specification commit `4778a04`, based on completed revision 3 (`6bd0e9f`). Isolated runtime/interface implementation is active. Paper/scanner/weight changes remain gated by the teacher trial.
 - [Round 4 answers](discovery/questions.md#round-4): Q29 A (flock target/median), Q30 B (learning settings plus abilities with costs), Q31 A (four three-level choices), Q32 B (different generated problems per team), Q33 A (measured budget flexibility/comparable compute, roughly one-second target). Blank follow-up answers are not approval.
 - [Round 5](discovery/questions.md#round-5), Q34–Q38, is answered all A; the user explicitly says to proceed. Controller choice/numeric tuning is delegated to measured engineering. No required prototype design decision remains open. Paper/scanner changes still wait for the actual teacher trial.
-- Follow [the approved specification](specs/procedural-bats-prototype.md) and [coordinated HTTP contract](specs/revision4-http-interface.md). Publishing and isolated implementation follow next; no user-facing process is started.
+- Follow [the approved specification](specs/procedural-bats-prototype.md) and [coordinated HTTP contract](specs/revision4-http-interface.md). Published parent [#18](https://github.com/JustDust60/ec-games/issues/18), runtime [#19](https://github.com/JustDust60/ec-games/issues/19), interface [#20](https://github.com/JustDust60/ec-games/issues/20), calibration [#21](https://github.com/JustDust60/ec-games/issues/21), integration [#22](https://github.com/JustDust60/ec-games/issues/22). No user-facing process is started.
+- Runtime worker `/root/revision4_runtime`: `/private/tmp/ec-games-revision4-runtime`, branch `revision4/runtime`, all Rust/tests/derived pool/pilot/contract. Interface worker `/root/revision4_interface`: `/private/tmp/ec-games-revision4-interface`, branch `revision4/interface`, all TypeScript/CSS/browser checks. Root owns this projection, guide/trial and final acceptance. Keep tracking runtime identity outside the repository.
 - [Controller/procedural research](research/revision-4-controller-and-procedural-challenges.md) records primary sources, alternatives and proposed validation, not measured new-model performance.
 - [Current-engine diagnosis](research/revision-4-current-engine-diagnosis.md) and [retained evidence](research/revision4-evidence/) establish the current failure. Existing approved public HTTP/browser/model-CLI boundaries carry forward.
 
@@ -33,9 +34,9 @@ This table is the current revision's local working projection of the GitHub work
 | --- | --- | --- | --- | --- |
 | R4-RESEARCH | Diagnose current failures and research controllers/procedural maps | done | main | None |
 | R4-DESIGN | Agree controller, traits, per-team grading, map qualification and demo decisions | done | main | R4-RESEARCH |
-| R4-SPEC | Publish the agreed prototype specification and GitHub task graph | active | main | R4-DESIGN |
-| R4-ENGINE | Implement and pilot reactive controllers, generated maps and qualification/runtime behavior | planned | main | R4-SPEC |
-| R4-UI | Implement four-choice input, per-team preparation and truthful classic demos | planned | main | R4-SPEC |
+| R4-SPEC | Publish the agreed prototype specification and GitHub task graph — #18 | done | main | R4-DESIGN |
+| R4-ENGINE | Implement and pilot reactive controllers, generated maps and qualification/runtime behavior — #19 | active | /root/revision4_runtime | R4-SPEC |
+| R4-UI | Implement four-choice input, per-team preparation and truthful classic demos — #20 | active | /root/revision4_interface | R4-SPEC |
 | R4-CALIB | Freeze settings and evaluate disjoint maps/starts with a public HTTP calibration harness | planned | main | R4-ENGINE |
 | R4-PROTOTYPE | Integrate the offline four-choice prototype through a separate merger | planned | main | R4-ENGINE, R4-UI |
 | R4-CHECKS | Independently review/fix and verify the launchable trial build | planned | main | R4-PROTOTYPE, R4-CALIB |
@@ -59,4 +60,4 @@ These concise criteria are editable as the remaining design is agreed. Every cri
 
 Grilling is complete for the prototype. Follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
 
-All investigation servers are stopped. The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. One root worktree remains; revision-3 implementation branches/commits are preserved. No new implementation GitHub issue was published before agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
+The user-facing app remains stopped and is launched manually with `./scripts/run.sh`. Isolated worker servers are allowed and must be stopped by their owners. Root plus the two revision-4 implementation worktrees exist; revision-3 branches/commits are preserved. The prototype issues were published after agreement. Existing #1/#6 physical rehearsal stays open; completed #13–#17 remains historical.
