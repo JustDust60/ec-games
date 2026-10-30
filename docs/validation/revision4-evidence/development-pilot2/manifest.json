@@ -1,0 +1,130 @@
+{
+  "phase": "development",
+  "created_at": "2026-10-30T15:56:16.848568+00:00",
+  "binary_sha256": "dff6db5d93701fec16ae52ea456a014581bb6e7adbafad0426dcc099d811b6ee",
+  "controllers": [
+    "rules"
+  ],
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 11
+    },
+    {
+      "family": "branches",
+      "seed": 17
+    },
+    {
+      "family": "foraging",
+      "seed": 23
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "recipe_levels": [
+    1,
+    2,
+    3
+  ],
+  "target": 30,
+  "freeze": null,
+  "verified_outcomes": [],
+  "signature": {
+    "version": "db2-reactive-v4-pilot2",
+    "fingerprint": "6537301918669df3f2ee25b5689e4406fe83490108ef207b9626f32c0107e6b7",
+    "budgets": {
+      "generations": 40,
+      "horizon": 96,
+      "memory_limit": 20,
+      "population": 80
+    },
+    "levels": {
+      "echo": [
+        {
+          "cost": 0.1,
+          "description": "4 клетки; голод +0,1 за решение",
+          "label": "Близко",
+          "level": 1,
+          "range": 4
+        },
+        {
+          "cost": 0.4,
+          "description": "10 клеток; голод +0,4 за решение",
+          "label": "Средне",
+          "level": 2,
+          "range": 10
+        },
+        {
+          "cost": 1.0,
+          "description": "20 клеток; голод +1 за решение",
+          "label": "Далеко",
+          "level": 3,
+          "range": 20
+        }
+      ],
+      "mutation": [
+        {
+          "description": "Малые изменения; 0 новых мышей в поколении",
+          "label": "Мягкие",
+          "level": 1
+        },
+        {
+          "description": "Средние изменения; 4 новые мыши в поколении",
+          "label": "Средние",
+          "level": 2
+        },
+        {
+          "description": "Большие изменения; 8 новых мышей в поколении",
+          "label": "Смелые",
+          "level": 3
+        }
+      ],
+      "pace": [
+        {
+          "cost": 0.5,
+          "description": "1 клетка; голод +0,5 за клетку",
+          "distance": 1,
+          "label": "Медленно",
+          "level": 1
+        },
+        {
+          "cost": 0.75,
+          "description": "2 клетки; голод +0,75 за клетку",
+          "distance": 2,
+          "label": "Обычно",
+          "level": 2
+        },
+        {
+          "cost": 1.1,
+          "description": "3 клетки; голод +1,1 за клетку",
+          "distance": 3,
+          "label": "Быстро",
+          "level": 3
+        }
+      ],
+      "selection": [
+        {
+          "description": "Из 40 лучших",
+          "label": "Много",
+          "level": 1
+        },
+        {
+          "description": "Из 20 лучших",
+          "label": "Средне",
+          "level": 2
+        },
+        {
+          "description": "Из 8 лучших",
+          "label": "Мало",
+          "level": 3
+        }
+      ]
+    }
+  },
+  "signature_hash": "8ba5f818fcf2c390b54f5ba2073c08883225a4713ba49bdf827515973d0be947"
+}

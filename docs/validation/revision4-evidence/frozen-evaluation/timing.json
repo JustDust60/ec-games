@@ -1,0 +1,26 @@
+{
+  "all": {
+    "runs": 2187,
+    "median_ms": 46.832417,
+    "p95_nearest_rank_ms": 84.706667,
+    "maximum_ms": 146.133083
+  },
+  "corridors": {
+    "runs": 729,
+    "median_ms": 57.145458000000005,
+    "p95_nearest_rank_ms": 82.201042,
+    "maximum_ms": 144.809292
+  },
+  "branches": {
+    "runs": 729,
+    "median_ms": 29.21075,
+    "p95_nearest_rank_ms": 57.806416999999996,
+    "maximum_ms": 100.135583
+  },
+  "foraging": {
+    "runs": 729,
+    "median_ms": 55.214208,
+    "p95_nearest_rank_ms": 89.943959,
+    "maximum_ms": 146.133083
+  }
+}

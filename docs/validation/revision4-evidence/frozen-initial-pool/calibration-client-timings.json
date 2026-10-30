@@ -1,0 +1,117 @@
+{
+  "records": [
+    {
+      "family": "corridors",
+      "seed": 100,
+      "accepted": true,
+      "request_seconds": 14.26123187498888,
+      "geometry_hash": "73f6864314ed49e28a397e1a3f6683e6e21c4cc376a5887d47c3ef06eb18b2b2",
+      "stable": 54,
+      "passing_per_triplet": [
+        54,
+        54,
+        54
+      ],
+      "weak": 27
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "accepted": true,
+      "request_seconds": 15.584000832983293,
+      "geometry_hash": "ccbfa3160227240cf250c0384df03154feb1af8e66e1ae85ceac73d2db32de2b",
+      "stable": 13,
+      "passing_per_triplet": [
+        12,
+        14,
+        12
+      ],
+      "weak": 74
+    },
+    {
+      "family": "corridors",
+      "seed": 111,
+      "accepted": true,
+      "request_seconds": 16.145207041001413,
+      "geometry_hash": "48e895d18cfff5c9e1b83eea290048854ae58c6598c1aa75a1a1f96be23b150f",
+      "stable": 12,
+      "passing_per_triplet": [
+        16,
+        14,
+        12
+      ],
+      "weak": 72
+    },
+    {
+      "family": "corridors",
+      "seed": 113,
+      "accepted": true,
+      "request_seconds": 13.829148624965455,
+      "geometry_hash": "101452ef8abea914628f544bc9f88f29d9b7ac125658eadfe9f3523a0bd88a12",
+      "stable": 47,
+      "passing_per_triplet": [
+        47,
+        47,
+        48
+      ],
+      "weak": 37
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "accepted": true,
+      "request_seconds": 10.283088665979449,
+      "geometry_hash": "3f5922f594965fe5b2dd0106e4fc124b3bd09cc1d1a71038ef79dc9fe196cd32",
+      "stable": 16,
+      "passing_per_triplet": [
+        17,
+        17,
+        16
+      ],
+      "weak": 71
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "accepted": true,
+      "request_seconds": 16.589241709036287,
+      "geometry_hash": "1e5679da69e6416fcc893c9b3846dbc4fe7b6a499b37000033b3a2add9147d47",
+      "stable": 41,
+      "passing_per_triplet": [
+        41,
+        41,
+        36
+      ],
+      "weak": 50
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "accepted": true,
+      "request_seconds": 14.639201125013642,
+      "geometry_hash": "21bc11c6b15a3a4b852239c379d70fcd72a1f5e02e1f1117dff193ac33d9a40e",
+      "stable": 13,
+      "passing_per_triplet": [
+        14,
+        11,
+        19
+      ],
+      "weak": 73
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "accepted": true,
+      "request_seconds": 12.96229558403138,
+      "geometry_hash": "d73856c0c8e7fe62e6057fe2f306fbf47d233a4ff01e7692268d2012dc580f6a",
+      "stable": 18,
+      "passing_per_triplet": [
+        18,
+        18,
+        19
+      ],
+      "weak": 70
+    }
+  ],
+  "selected": {}
+}

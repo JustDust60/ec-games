@@ -1,0 +1,397 @@
+[
+  {
+    "family": "branches",
+    "seed": 0,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      81,
+      81
+    ],
+    "weak": 0
+  },
+  {
+    "family": "branches",
+    "seed": 1,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      81,
+      80
+    ],
+    "weak": 1
+  },
+  {
+    "family": "branches",
+    "seed": 2,
+    "accepted": true,
+    "stable": 18,
+    "passing_per_triplet": [
+      14,
+      16,
+      22
+    ],
+    "weak": 72
+  },
+  {
+    "family": "branches",
+    "seed": 3,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      81,
+      81
+    ],
+    "weak": 0
+  },
+  {
+    "family": "branches",
+    "seed": 4,
+    "accepted": false,
+    "stable": 80,
+    "passing_per_triplet": [
+      80,
+      81,
+      76
+    ],
+    "weak": 5
+  },
+  {
+    "family": "branches",
+    "seed": 5,
+    "accepted": true,
+    "stable": 62,
+    "passing_per_triplet": [
+      64,
+      60,
+      63
+    ],
+    "weak": 22
+  },
+  {
+    "family": "branches",
+    "seed": 6,
+    "accepted": true,
+    "stable": 21,
+    "passing_per_triplet": [
+      23,
+      18,
+      20
+    ],
+    "weak": 69
+  },
+  {
+    "family": "branches",
+    "seed": 17,
+    "accepted": true,
+    "stable": 61,
+    "passing_per_triplet": [
+      58,
+      58,
+      60
+    ],
+    "weak": 29
+  },
+  {
+    "family": "branches",
+    "seed": 100,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      81,
+      81
+    ],
+    "weak": 0
+  },
+  {
+    "family": "branches",
+    "seed": 101,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      81,
+      79
+    ],
+    "weak": 2
+  },
+  {
+    "family": "branches",
+    "seed": 102,
+    "accepted": false,
+    "stable": 81,
+    "passing_per_triplet": [
+      81,
+      79,
+      81
+    ],
+    "weak": 2
+  },
+  {
+    "family": "corridors",
+    "seed": 100,
+    "accepted": true,
+    "stable": 54,
+    "passing_per_triplet": [
+      54,
+      54,
+      54
+    ],
+    "weak": 27
+  },
+  {
+    "family": "corridors",
+    "seed": 101,
+    "accepted": false,
+    "stable": 1,
+    "passing_per_triplet": [
+      1,
+      1,
+      1
+    ],
+    "weak": 81
+  },
+  {
+    "family": "corridors",
+    "seed": 102,
+    "accepted": false,
+    "stable": 0,
+    "passing_per_triplet": [
+      0,
+      0,
+      0
+    ],
+    "weak": 81
+  },
+  {
+    "family": "corridors",
+    "seed": 103,
+    "accepted": false,
+    "stable": 8,
+    "passing_per_triplet": [
+      11,
+      8,
+      9
+    ],
+    "weak": 75
+  },
+  {
+    "family": "corridors",
+    "seed": 104,
+    "accepted": false,
+    "stable": 10,
+    "passing_per_triplet": [
+      12,
+      11,
+      9
+    ],
+    "weak": 75
+  },
+  {
+    "family": "corridors",
+    "seed": 105,
+    "accepted": false,
+    "stable": 5,
+    "passing_per_triplet": [
+      5,
+      5,
+      4
+    ],
+    "weak": 78
+  },
+  {
+    "family": "corridors",
+    "seed": 106,
+    "accepted": false,
+    "stable": 7,
+    "passing_per_triplet": [
+      5,
+      6,
+      13
+    ],
+    "weak": 78
+  },
+  {
+    "family": "corridors",
+    "seed": 107,
+    "accepted": true,
+    "stable": 13,
+    "passing_per_triplet": [
+      12,
+      14,
+      12
+    ],
+    "weak": 74
+  },
+  {
+    "family": "corridors",
+    "seed": 108,
+    "accepted": false,
+    "rejection_stage": "geometry",
+    "reason": "\u041d\u0435\u0442 \u043f\u043e\u0434\u0445\u043e\u0434\u044f\u0449\u0438\u0445 \u043f\u0440\u043e\u0445\u043e\u0434\u043e\u0432 \u0438 \u0442\u0443\u043f\u0438\u043a\u043e\u0432.",
+    "geometry": {
+      "connected": true,
+      "shortest": 157
+    }
+  },
+  {
+    "family": "corridors",
+    "seed": 109,
+    "accepted": false,
+    "stable": 0,
+    "passing_per_triplet": [
+      0,
+      2,
+      0
+    ],
+    "weak": 81
+  },
+  {
+    "family": "corridors",
+    "seed": 110,
+    "accepted": false,
+    "stable": 7,
+    "passing_per_triplet": [
+      10,
+      8,
+      10
+    ],
+    "weak": 76
+  },
+  {
+    "family": "corridors",
+    "seed": 111,
+    "accepted": true,
+    "stable": 12,
+    "passing_per_triplet": [
+      16,
+      14,
+      12
+    ],
+    "weak": 72
+  },
+  {
+    "family": "corridors",
+    "seed": 112,
+    "accepted": false,
+    "stable": 7,
+    "passing_per_triplet": [
+      10,
+      9,
+      8
+    ],
+    "weak": 76
+  },
+  {
+    "family": "corridors",
+    "seed": 113,
+    "accepted": true,
+    "stable": 47,
+    "passing_per_triplet": [
+      47,
+      47,
+      48
+    ],
+    "weak": 37
+  },
+  {
+    "family": "corridors",
+    "seed": 114,
+    "accepted": true,
+    "stable": 15,
+    "passing_per_triplet": [
+      14,
+      15,
+      17
+    ],
+    "weak": 71
+  },
+  {
+    "family": "foraging",
+    "seed": 100,
+    "accepted": true,
+    "stable": 16,
+    "passing_per_triplet": [
+      17,
+      17,
+      16
+    ],
+    "weak": 71
+  },
+  {
+    "family": "foraging",
+    "seed": 101,
+    "accepted": false,
+    "stable": 0,
+    "passing_per_triplet": [
+      0,
+      0,
+      0
+    ],
+    "weak": 81
+  },
+  {
+    "family": "foraging",
+    "seed": 102,
+    "accepted": false,
+    "stable": 1,
+    "passing_per_triplet": [
+      1,
+      0,
+      3
+    ],
+    "weak": 81
+  },
+  {
+    "family": "foraging",
+    "seed": 103,
+    "accepted": true,
+    "stable": 41,
+    "passing_per_triplet": [
+      41,
+      41,
+      36
+    ],
+    "weak": 50
+  },
+  {
+    "family": "foraging",
+    "seed": 104,
+    "accepted": true,
+    "stable": 13,
+    "passing_per_triplet": [
+      14,
+      11,
+      19
+    ],
+    "weak": 73
+  },
+  {
+    "family": "foraging",
+    "seed": 105,
+    "accepted": true,
+    "stable": 18,
+    "passing_per_triplet": [
+      18,
+      18,
+      19
+    ],
+    "weak": 70
+  },
+  {
+    "family": "foraging",
+    "seed": 106,
+    "accepted": false,
+    "stable": 0,
+    "passing_per_triplet": [
+      0,
+      0,
+      0
+    ],
+    "weak": 81
+  }
+]
