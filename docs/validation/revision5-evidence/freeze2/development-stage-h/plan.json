@@ -1,0 +1,93 @@
+{
+  "phase": "development",
+  "purpose": "Single coherent128-generation capacitycandidate after36causal cases; SAME fixed4maps, all81\u00d73consumedtriplets; unchanged originalrankingclauses; DEVELOPMENTnotheldout",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "passage_runes_g128",
+      "request": {
+        "controller": "recurrent",
+        "generator": "passage_runes",
+        "search": {
+          "generations": 128
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "36762298aab16505503602e36cb62011f6323670e294ff5ac574bdbc0ab19af8",
+        "engine_version": "db2-reactive-v5-balance-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ],
+    [
+      100000049,
+      100000073,
+      100000081
+    ],
+    [
+      100000123,
+      100000127,
+      100000193
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 700001
+      },
+      {
+        "family": "corridors",
+        "seed": 700002
+      },
+      {
+        "family": "foraging",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700002
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 2,
+    "actual_calculations": 972
+  },
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "minimum_passing_per_case": 3,
+  "original_protocol_sha256": "d6b44321acfe4e1319596bd0046c4d57ae94e4b2a8fadc5ba632bcf2587b4b6e",
+  "outcomes_verified": false
+}
