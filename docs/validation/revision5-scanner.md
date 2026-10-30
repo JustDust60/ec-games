@@ -34,8 +34,29 @@ Torch/export maximum absolute logit error is 3.82e-6. ONNX/native maximum absolu
 
 Large HEIC preparation now uses a local ImageIO preview before encoding PNG. The same original HEIC remains exact with no corrections. A single release diagnostic changed from 2.19 s to 0.88 s; these two observations are not percentiles, network latency or concurrent-game acceptance.
 
+## Frozen whole-sheet ablation and independent holdout
+
+The runtime policy/model were frozen at commit `30ba9ad` before scoring the reserved test split. No weights or decision rules changed after holdout scoring. `tools/scanner_ablation.py` reads the public native crop/evidence export to score a corrected optical-only arm offline; the hybrid arm is the actual native CLI on the identical photographs. Both arms retain identical registration/QR quality gates and the declared thresholds. This is an evaluation tool, not a runtime opt-out. It checks that the exported model identity matches the frozen manifest.
+
+| Same frozen inputs | Corrected optical-only | Selected hybrid |
+| --- | ---: | ---: |
+| Validation clear sheets read exactly | 41 / 44 | 41 / 44 |
+| Validation clear retakes | 3 | 3 |
+| Holdout clear sheets read exactly | 19 / 22 | 19 / 22 |
+| Holdout clear retakes | 3 | 3 |
+| False/missed cells, wrong choices or teams on accepted clear sheets | 0 | 0 |
+| Unexpected unresolved fields on accepted clear sheets | 0 | 0 |
+| Weak fields selected (validation and holdout) | 0 | 0 |
+| Weak-case unresolved fields (validation / holdout) | 24 / 8 | 24 / 8 |
+
+All 72 paired per-sheet records are identical. **The NN adds no measured whole-sheet benefit over corrected optics in this cohort. Corrected optics supply the demonstrated whole-sheet improvement.** The frozen tiny hybrid is retained under the agreed preference for an existing lightweight model; this result does not establish hypothetical extra safety, broader accuracy or standalone real-photo accuracy for its NN. Raw-model field improvement is reported separately above and must not be credited for the optical repair.
+
+The independent holdout contains 12 reserved base sheets/two views each with held-out whole mark patterns and lighting/rotation families. Its 22 clear views have three explicit retakes and no accepted incorrect previews. Both weak four-choice bats views remain unselected with four unresolved choices each. The holdout raw NN has 0 / 698 nonambiguous crop errors, and native/export maximum absolute probability difference is 6.42e-8. A separate 30-view corpus of unusable framing/severe blur is rejected completely (21 train-labeled/6 validation-labeled/3 held-out examples); no unusable example publishes a draft. These are synthetic results.
+
+`revision5-scanner-evidence.json` retains aggregate identities, all failed/retaken/unclear rows, paired comparison counts, artifact hashes and parity. No private photograph, printed teacher-guide content or raw training crop is included. The existing native attempt-noise tool regression was updated to evaluate the selected artifact: intentionally forcing the old reference NN now leaves a real filled E3 unresolved, demonstrating its known false negative rather than a failure to ignore attempts. Current/historical manifests and blank/multiple attempt nuisance variants still require exact glider reconstruction with the selected artifact.
+
 ## Remaining acceptance and operational scope
 
-Independent synthetic holdout and unusable-photo checks are scored only after this candidate freeze; their complete results are recorded below when available. Fresh real phone/night/daylight readiness remains unverified. No image/crop is committed, and no synthetic accuracy is described as real-photo accuracy. The limited-sheet trial is documented separately by the coordinator.
+Fresh real phone/night/daylight readiness remains unverified. Synthetic accuracy is not described as real-photo accuracy. The limited-sheet trial is documented separately by the coordinator. Final integrated code review and quiet concurrent-game/upload timing remain coordinator checks.
 
 The user-owned server, root served assets, installed reference weights, teams and scans were untouched. Owned temporary browser-test servers are stopped after checks. Staging copies the selected model, manifest/report/license, reference artifact and native runtime/notices into a separate models directory; it exports explicit model/hash/runtime paths. The policy is compiled into the binary, so the staged package needs no source assets directory. The current user session must be stopped/replaced only when the user chooses to launch the staged candidate.

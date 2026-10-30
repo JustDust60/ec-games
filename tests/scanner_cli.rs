@@ -42,13 +42,15 @@ fn an_invalid_selected_model_cannot_fall_back_to_an_unreliable_draft() {
     let directory = tempfile::tempdir().unwrap();
     let invalid = directory.path().join("invalid.onnx");
     std::fs::write(&invalid, b"not the selected artifact").unwrap();
-    let output = Command::new(env!("CARGO_BIN_EXE_ec-games-scan"))
-        .env("EC_GAMES_MODEL", invalid)
-        .args(["--image", "tests/fixtures/life-glider.png"])
-        .output()
-        .unwrap();
-    assert!(!output.status.success());
-    let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(result["error"]["code"], "recognizer_unavailable");
-    assert!(result.get("draft").is_none());
+    for path in [invalid, directory.path().join("missing.onnx")] {
+        let output = Command::new(env!("CARGO_BIN_EXE_ec-games-scan"))
+            .env("EC_GAMES_MODEL", path)
+            .args(["--image", "tests/fixtures/life-glider.png"])
+            .output()
+            .unwrap();
+        assert!(!output.status.success());
+        let result: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(result["error"]["code"], "recognizer_unavailable");
+        assert!(result.get("draft").is_none());
+    }
 }

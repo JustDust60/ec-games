@@ -162,13 +162,13 @@ class TrainingExport(unittest.TestCase):
 
 class NativeEvaluation(unittest.TestCase):
     def test_native_scanner_ignores_attempt_noise_in_current_and_historical_datasets(self):
-        source = Path(os.environ.get("DB2_TEST_BASE_MODEL", str(ROOT / "models/omr_model.onnx")))
+        source = Path(os.environ.get("DB2_TEST_NATIVE_MODEL", str(ROOT / "assets/scanner/omr-v3.onnx")))
         binary = Path(os.environ.get("DB2_TEST_NATIVE_BINARY", str(ROOT / "target/release/ec-games-scan")))
         if not source.is_file() or not binary.is_file() or importlib.util.find_spec("onnxruntime") is None:
             self.skipTest("Set DB2_TEST_BASE_MODEL and DB2_TEST_NATIVE_BINARY after building the native scanner")
         environment = os.environ.copy()
         environment["EC_GAMES_MODEL"] = str(source)
-        environment.setdefault("ORT_DYLIB_PATH", str(source.parent / "libonnxruntime.dylib"))
+        environment.setdefault("ORT_DYLIB_PATH", str(ROOT / "models/libonnxruntime.dylib"))
         with tempfile.TemporaryDirectory() as folder:
             subprocess.run([sys.executable, str(ROOT / "tools/synthetic_data.py"), "generate",
                             "--output", folder, "--count", "1", "--seed", "7",
@@ -255,6 +255,24 @@ class NativeCameraDataset(unittest.TestCase):
             report = json.loads((root/'report.json').read_text())
             self.assertEqual(report['expected_retakes'],1)
             self.assertEqual(report['accepted_unusable'],0)
+
+    def test_optical_ablation_and_real_hybrid_share_one_known_whole_sheet(self):
+        scanner = os.environ.get('DB2_TEST_SCANNER')
+        if not scanner: self.skipTest('Set DB2_TEST_SCANNER')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            subprocess.run([sys.executable,str(ROOT/'tools/synthetic_data.py'),'generate','--output',folder,
+                '--count','1','--seed','7','--fixture','life-glider','--style','fill','--no-augment'],check=True,capture_output=True)
+            command = subprocess.run([sys.executable,str(ROOT/'tools/scanner_ablation.py'),'--manifest',str(root/'manifest.json'),
+                '--scanner',scanner,'--split','train','--output',str(root/'comparison.json')],text=True,capture_output=True)
+            self.assertEqual(command.returncode,0,command.stderr)
+            result=json.loads((root/'comparison.json').read_text())
+            for key in ['optical_only','hybrid']:
+                self.assertEqual(result[key]['sheets'],1)
+                self.assertEqual(result[key]['exact_clear_sheets'],1)
+                self.assertEqual(result[key]['false_cells_clear'],0)
+                self.assertEqual(result[key]['unexpected_unresolved_fields_clear'],0)
+            self.assertEqual(result['optical_only']['rows'][0]['id'],result['hybrid']['rows'][0]['id'])
 
 
 class NativeTensorTraining(unittest.TestCase):
