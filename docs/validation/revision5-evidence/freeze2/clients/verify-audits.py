@@ -174,6 +174,8 @@ def main():
         peak = max(peak, active)
     assert active == 0 and 1 <= peak <= plan['maximum_concurrency'] <= 6
     result = {'phase': plan['phase'], 'artifact_integrity_verified': True, 'outcomes_verified': False,
+        'verifier_source_sha256': {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+            for name in ('verify-audits.py', 'geometry.py')},
         'audits': len(rows), 'actual_three_repeat_calculations': calculations,
         'actual_repeat_evolutions': calculations * 3, 'cases': summaries,
         'maximum_concurrent_audits': peak,
