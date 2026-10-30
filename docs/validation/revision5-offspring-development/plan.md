@@ -1,0 +1,13 @@
+# Actual offspring diagnostic
+
+Preregistered before observational source changes. Coordinator approves 36 paired public experiment calls, 648 actual child events and 26,568 extra diagnostic flight evaluations. This is diagnosis, not a reproduction ablation or release acceptance. Current food, G128 operators/floors, 80 individuals, H192/resource180, parent counts and staged/frozen artifacts remain unchanged.
+
+The [fixed roster](plan.json) uses corridor 900001/corridor 900004/forage 900004 × recipes 1221/1232 × all three consumed 200xx triplets, paired plain/diagnostic. Capture ALL three repeats at existing checkpoints 32/64/96 and child slots 1/20/40/79. Self-matings, identical-genome parents, unmodified/clamped genes and failures are retained. No favorable event/parent/repeat selection is permitted.
+
+Post-calculation, copy each retained checkpoint's population/RNG locally and run the ORIGINAL breeding draws with an observational capture. Evaluate all 80 parents, all 80 actual next offspring and four actual crossed-before-mutation genomes: 164 extra flights/checkpoint × nine checkpoints = 1,476 per diagnostic call. Current AND next aggregate arrivals and best-distance must exactly match saved normal g/g+1 progress. The normal result exists before diagnosis; its RNG, populations, scores and elapsed work remain unmodified. Report diagnostic timing/evaluations separately from the production budget.
+
+Primary report: every event and stop cause; crossover arrival loss explicitly within BOTH-parents-arrive subset; mutation arrival loss conditional on the crossed intermediate arriving; gains in the corresponding failed-input subsets. Also show all-events and self/same-genome denominators, actual changed coefficients and fitness comparisons. A better-of-two-parent comparator is reported as selection-biased when only one parent arrives. These finite, dependent events do not establish a universal operator ranking.
+
+The best-generation-to-final gap is not evidence of breeding damage by itself: max over 256 versus max over 128 has a different observation window. M1 mutation probability rises from about .22 toward .25 while its sigma decays; actual crossover and mutation effects must be separated before changing either. The [primary research memo](../../research/revision-5-neural-reproduction.md) describes why neither naive crossover nor mutation should be assumed harmless/harmful here.
+
+No clone policy, alignment, new mutation distribution/frequency, food/cost/flight retuning or selected default is authorized by this plan. Any fitted operator arm needs separate preregistration and review.
