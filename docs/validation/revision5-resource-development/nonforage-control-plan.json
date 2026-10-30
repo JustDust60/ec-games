@@ -1,0 +1,68 @@
+{
+  "phase": "development",
+  "scope": "Consumed failed cohorts and permanently declared new development maps; not held-out acceptance or native certification.",
+  "target": 30,
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ]
+  ],
+  "recipes": [
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2
+    ]
+  ],
+  "arms": [
+    {
+      "id": "balanced_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "balanced_castle",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    },
+    {
+      "id": "regular_foraging",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    }
+  ],
+  "execution": {
+    "maximum_concurrency": 2,
+    "maximum_calculations": 12
+  },
+  "candidate": null,
+  "outcomes_verified": false,
+  "purpose": "Twelve actual ordinary experimental controls: both nonforage families remain literal unchanged physics/progress/repeats under both profiles.",
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 900001
+    },
+    {
+      "family": "branches",
+      "seed": 900003
+    }
+  ],
+  "capture_replay": true
+}

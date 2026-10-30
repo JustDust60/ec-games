@@ -1,0 +1,21 @@
+# Regular-foraging development pilot
+
+Recorded before implementation/scoring. Coordinator approval: regular-foraging bounded pilot after the failed second freeze. The staged/frozen d77410dc executable, package and all historical evidence remain intact. The failed second study is now consumed development; no thresholds, sampled maps or failures are replaced. New seeds 1100001/1100002 in every family are permanently development, never future holdout.
+
+The second study has real average trait effects: corridor mean scores for echo 1/2/3 are 2.2/16.0/25.3, foraging 22.1/30.8/22.7. Yet exact-recipe near-top support is not repeated on two maps in both families. Raw three-repeat pass/fail disagreement occurs in 223/729 corridor, 174/729 forage and 96/729 branch calculations. Foraging 900001/2/4 have 6/4/9 foods and median scores 0/0/56; this is evidence of heterogeneous problems, not proof of a causal food effect. Mutation 1 retains a universal case-best envelope; breeding/search hypotheses remain separate from this pilot.
+
+## One structural arm
+
+Add nonselected public experimental profile `regular_foraging`; ordinary selection remains `balanced_castle`. In foraging only, retain walls/start/target/passage runes and replace the food lottery with food at interior authoring-route indices 2,4,6… plus two seeded distinct off-route dead ends (or every available one if fewer than two; necessary geometry failures stay explicit). Authoring routes never enter controller observations or genomes. Every other numeric controller, search, cost, hunger and phenotype setting stays unchanged: recurrent 4, G128/H192/resource180, floors[.05,.5,1], zero spread, 80 bats, three raw-repeat median, target 30. Corridors and branches retain the balanced branch-exit rule and all physics literally.
+
+## Declared boundaries
+
+- [Geometry roster](geometry-plan.json): exactly 31 canonical consumed identities from original/resident inventory and both failed cohorts, plus six fixed new development identities. Retain every failure; report unit shortest, H192 slack, extra deadends, rune/food crossings and diagnostic legal pace 1/E1 witness peak hunger. A witness path is analysis only.
+- [Stage A](stage-a-plan.json): 36 actual calculations, forage 900002/900004 × recipes 1211/1221/1232 × all three consumed second-study triplets × frozen-control/new-food profiles. Capture every genuine raw repeat and actual repeat0 full flight, including food pickups, hunger, bumps and stop causes. No favorable-repeat selection.
+- Advance only after reviewing physical fairness/actual positive pace 1 arrivals and whether observed resource use explains or refutes the expected hard/rich contrast. A lower score alone does not support the mechanism. No narrow-menu grade or ranking acceptance is possible here.
+- [Conditional Stage B](stage-b-plan.json): remaining 180 calculations, same settings and rule; total 216 across all ten consumed forage IDs plus two declared new forage IDs. No map substitutions or source retuning between stages.
+- [Nonforage controls](nonforage-control-plan.json): 12 actual paired calculations on corridor 900001/branch 900003 and recipes 1211/1232, first consumed triplet. Physics and literal repeats/progress must remain equal across profiles, and control raw counts must match the frozen study.
+
+Existing approved public `/api/bats/experiment` seam only; maximum two concurrent HTTP calculations on owned ephemeral servers, stopped afterward. Runtime ports/paths stay in local state. Record source/binary/client/plan hashes and all partial failures before requests. Timings are developmental diagnostics while other browser checks may run, not quiet release acceptance.
+
+If this single rule supports a genuine family mechanism, a separately declared complete 81-menu development comparison on a balanced consumed cohort must follow before any selected source freeze. Initial grade/qualification promises and fresh independent evaluation remain mandatory. Crossover, annealing, longer generations and other physics are excluded from this comparison and need separate preregistration.

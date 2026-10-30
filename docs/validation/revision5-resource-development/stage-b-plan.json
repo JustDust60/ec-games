@@ -1,0 +1,117 @@
+{
+  "phase": "development",
+  "scope": "Consumed failed cohorts and permanently declared new development maps; not held-out acceptance or native certification.",
+  "target": 30,
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "recipes": [
+    [
+      1,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      3,
+      2
+    ]
+  ],
+  "arms": [
+    {
+      "id": "balanced_castle",
+      "request": {
+        "controller": "recurrent",
+        "generator": "balanced_castle",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    },
+    {
+      "id": "regular_foraging",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      }
+    }
+  ],
+  "execution": {
+    "maximum_concurrency": 2,
+    "maximum_calculations": 180
+  },
+  "candidate": null,
+  "outcomes_verified": false,
+  "purpose": "Conditional unchanged-rule Stage B remaining180 calculations; Stage A+B216 across all10 consumed forage IDs plus2 new declared development IDs.",
+  "maps": [
+    {
+      "family": "foraging",
+      "seed": 100
+    },
+    {
+      "family": "foraging",
+      "seed": 103
+    },
+    {
+      "family": "foraging",
+      "seed": 104
+    },
+    {
+      "family": "foraging",
+      "seed": 105
+    },
+    {
+      "family": "foraging",
+      "seed": 700001
+    },
+    {
+      "family": "foraging",
+      "seed": 700002
+    },
+    {
+      "family": "foraging",
+      "seed": 700003
+    },
+    {
+      "family": "foraging",
+      "seed": 900001
+    },
+    {
+      "family": "foraging",
+      "seed": 1100001
+    },
+    {
+      "family": "foraging",
+      "seed": 1100002
+    }
+  ],
+  "capture_replay": true,
+  "requires": "Root review of Stage A resource mechanism and fair physical/actual slow feasibility; no source retuning between stages."
+}
