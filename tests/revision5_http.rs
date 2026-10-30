@@ -485,3 +485,107 @@ async fn initial_certificate_can_retain_the_complete_menu_on_all_declared_triple
         64
     );
 }
+
+#[tokio::test]
+async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed_triplet() {
+    let app = router(AppState::memory());
+    async fn call(app: &axum::Router, method: &str, path: &str, body: Value) -> Value {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method(method)
+                    .uri(path)
+                    .header("content-type", "application/json")
+                    .body(if body.is_null() {
+                        Body::empty()
+                    } else {
+                        Body::from(body.to_string())
+                    })
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert!(response.status().is_success(), "{}", response.status());
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    for triplet in 0..3 {
+        let benchmarks = call(&app, "GET", "/api/bats/benchmarks", Value::Null).await;
+        assert_eq!(
+            benchmarks["ready"], true,
+            "initial certificates must match the frozen engine"
+        );
+        let mut runs = vec![];
+        for team in benchmarks["teams"].as_array().unwrap() {
+            assert_eq!(team["certified"], true);
+            assert_eq!(team["profile_matches_current"], true);
+            let passing = team["passing_recipes"].as_array().unwrap();
+            assert!(passing.len() >= 3);
+            if triplet == 0 {
+                assert_eq!(team["benchmarks"].as_array().unwrap().len(), 3);
+            }
+            let recipe = &team["default_recipe"];
+            let expected = passing
+                .iter()
+                .find(|p| p["recipe"] == *recipe)
+                .unwrap()
+                .clone();
+            let input = format!(
+                "{} E {} {} {} {}",
+                team["team"],
+                recipe["mutation"],
+                recipe["selection"],
+                recipe["echo"],
+                recipe["pace"]
+            );
+            let preview = call(&app, "POST", "/api/preview", json!({"input":input})).await;
+            let started = call(
+                &app,
+                "POST",
+                "/api/run",
+                json!({"draft_id":preview["draft"]["id"],"submission":preview["draft"]}),
+            )
+            .await;
+            runs.push((started["run_id"].as_str().unwrap().to_owned(), expected));
+        }
+        for (id, expected) in runs {
+            let begun = std::time::Instant::now();
+            loop {
+                let run = call(&app, "GET", &format!("/api/runs/{id}"), Value::Null).await;
+                assert_ne!(run["status"], "failed", "{run}");
+                if run["status"] == "complete" {
+                    assert_eq!(
+                        run["result"]["median_arrivals"],
+                        expected["median_arrivals"]
+                    );
+                    assert_eq!(run["result"]["repeats"], expected["repeats"]);
+                    assert_eq!(run["result"]["seeds"], benchmarks["starts"]);
+                    assert!(run["result"]["median_arrivals"].as_u64().unwrap() >= 30);
+                    break;
+                }
+                assert!(begun.elapsed().as_secs_f64() < 10.5, "run deadline missing");
+                tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+            }
+        }
+        call(&app, "POST", "/api/settings/shuffle", json!({})).await;
+    }
+    call(
+        &app,
+        "POST",
+        "/api/settings/bats",
+        json!({"hunger":"off","target":80}),
+    )
+    .await;
+    let practice = call(&app, "GET", "/api/bats/benchmarks", Value::Null).await;
+    assert_eq!(practice["checked_target"], 30);
+    assert!(practice["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|t| t["profile_matches_current"] == false));
+}
