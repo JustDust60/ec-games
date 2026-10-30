@@ -1,0 +1,21 @@
+{
+  "phase": "development",
+  "purpose": "Bounded prior-failure and baseline sample; not qualification or held-out acceptance",
+  "target": 30,
+  "bands": {"passing": [30, 44], "middle": [45, 64], "very_good": [65, 80]},
+  "arms": [{"id": "baseline_rules", "request": {"controller": "rules"}, "expect": {"budgets.population": 80, "budgets.generations": 32, "budgets.horizon": 96}}],
+  "starts": [[314159, 271828, 161803]],
+  "cases": [
+    {"id": "initial_team1_default", "family": "corridors", "seed": 100, "recipe": [2,2,2,2], "expected_median": 80},
+    {"id": "initial_team2_default", "family": "branches", "seed": 2, "recipe": [2,2,2,2], "expected_median": 0},
+    {"id": "initial_team3_default", "family": "foraging", "seed": 100, "recipe": [2,2,2,2], "expected_median": 77},
+    {"id": "initial_team4_default", "family": "corridors", "seed": 107, "recipe": [2,2,2,2], "expected_median": 75},
+    {"id": "initial_team5_default", "family": "branches", "seed": 5, "recipe": [2,2,2,2], "expected_median": 76},
+    {"id": "initial_team6_default", "family": "foraging", "seed": 103, "recipe": [2,2,2,2], "expected_median": 76},
+    {"id": "observed_team2_failure", "family": "branches", "seed": 2, "recipe": [3,3,3,2], "expected_repeats": [0,0,0], "expected_median": 0},
+    {"id": "observed_team3_failure", "family": "foraging", "seed": 100, "recipe": [1,2,2,2], "expected_repeats": [0,0,78], "expected_median": 0},
+    {"id": "slow_corridor_horizon_failure", "family": "corridors", "seed": 100, "recipe": [1,1,1,1], "expected_repeats": [0,0,0], "expected_median": 0},
+    {"id": "known_corridor_attainable", "family": "corridors", "seed": 100, "recipe": [1,1,1,2], "expected_repeats": [79,77,80], "expected_median": 79}
+  ],
+  "outcomes_verified": false
+}
