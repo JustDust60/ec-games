@@ -56,6 +56,8 @@ try {
     const initial = await call('/api/state');
     expect(initial.settings.courses).toHaveLength(6);
     expect(new Set(initial.settings.courses.map(course => course.id)).size).toBe(6);
+    expect(new Set(initial.settings.courses.map(course => course.family)).size).toBe(3);
+    expect(initial.settings.courses.every(course => course.qualification.status === 'qualified')).toBe(true);
     const teacher = await context.newPage(); await teacher.goto(base);
     const wall = await context.newPage(); await wall.goto(base + '/wall');
     await expect(wall.getByTestId('wall-pane')).toHaveCount(6);
@@ -78,6 +80,12 @@ try {
     await expect(incoming.locator('.draft-team')).toBeVisible();
     const photoToPreview = Math.round(performance.now() - started);
     const runs = await Promise.all(measurements);
+    runs.forEach(({ run }, i) => {
+        expect(run.result.course.id).toBe(initial.settings.courses[i].id);
+        expect(run.result.recipe).toEqual(recipes[i]);
+        expect(run.result.seeds).toEqual(initial.settings.seeds);
+        expect(run.result.budgets.population).toBe(80);
+    });
     const after = await call('/api/state');
     expect(after.teams[3].run.id).toBe(runs[3].run.id);
     expect(after.teams[3].draft.echo).toBeNull();

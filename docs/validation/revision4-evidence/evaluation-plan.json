@@ -1,0 +1,69 @@
+{
+  "stage": "preregistered_frozen_evaluation",
+  "registered_at_utc": "2026-10-30T16:22:38.105175+00:00",
+  "engine_version": "db2-reactive-v4-1",
+  "semantic_source_fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+  "executable_sha256": "9609a7b1e6441e130de11cf95ede8bc4ce7012ff5d0e4690d96d2fb251a71e78",
+  "controller": "rules",
+  "budgets": {
+    "population": 80,
+    "generations": 32,
+    "horizon": 96,
+    "memory_limit": 20,
+    "hunger_limit": 120,
+    "repeats": 3
+  },
+  "target_arrivals": 30,
+  "families": [
+    "corridors",
+    "branches",
+    "foraging"
+  ],
+  "admission": {
+    "first_seed": 40001,
+    "last_seed": 40064,
+    "order": "ascending per family",
+    "accept": "first three qualifying distinct maps per family before independent evaluation",
+    "retain_all_rejections": true
+  },
+  "evaluation_start_triplets": [
+    [
+      8191,
+      131071,
+      524287
+    ],
+    [
+      104729,
+      1299709,
+      15485863
+    ],
+    [
+      6700417,
+      2147483647,
+      982451653
+    ]
+  ],
+  "evaluate": "Every accepted map, all 81 recipes, all three independent start triplets; no post-evaluation map substitution.",
+  "qualification_thresholds": {
+    "stable_passing_recipes": 12,
+    "stable_required_of_three_triplets": 2,
+    "min_passing_per_triplet": 8,
+    "min_recipes_weak_on_some_triplet": 6
+  },
+  "evaluation_thresholds": {
+    "min_passing_per_triplet": 4,
+    "stable_passing_recipes": 8,
+    "stable_required_of_three_triplets": 2
+  },
+  "ranking": {
+    "minimum_advantage_arrivals": 5,
+    "support_maps_per_family": 2,
+    "support_triplets": 2,
+    "preferred_recipe_max_gap_from_case_best": 5,
+    "exclude_third_recipe_pair_dominators": true,
+    "exclude_universal_near_best_recipe": true
+  },
+  "invalidation": "Any numeric/controller/generator change invalidates this freeze; retain the old cohort/history and preregister fresh independent data before a new acceptance claim.",
+  "metadata_signature": "Calibrator records the frozen public version/fingerprint/budgets/levels/qualification-start signature before evaluation; it cannot change the preregistered map/start selection.",
+  "outcome_status": "unverified; this plan is not evaluation evidence"
+}
