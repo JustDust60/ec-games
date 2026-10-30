@@ -17,6 +17,7 @@ pub(crate) struct QualifiedMap {
 #[derive(Serialize, Deserialize)]
 struct Pool {
     fingerprint: String,
+    initial_ids: Vec<String>,
     maps: Vec<QualifiedMap>,
 }
 pub(crate) struct Audit {
@@ -46,6 +47,7 @@ pub(crate) fn recipes() -> Vec<Recipe> {
 pub(crate) fn qualify(
     mut course: CourseSpec,
     kind: ControllerKind,
+    complete_menu: bool,
     mut progress: impl FnMut(usize) -> bool,
 ) -> Option<Audit> {
     course.hunger.enabled = true;
@@ -93,18 +95,21 @@ pub(crate) fn qualify(
         stable += usize::from(successes >= 2);
         weak += usize::from(successes < 3);
         entries.push(json!({"recipe":recipe,"medians":medians,"repeats":repeats}));
+        if !complete_menu && passing.iter().all(|&n| n >= 3) {
+            break;
+        }
     }
-    if !progress(243) {
+    if !progress(entries.len() * 3) {
         return None;
     }
-    let accepted = stable >= 12 && passing.iter().all(|&n| n >= 8) && weak >= 6;
+    let accepted = passing.iter().all(|&n| n >= 3);
     let reason = if accepted {
         "Карта проверена."
     } else {
         "Недостаточно разных удачных настроек."
     }
     .to_string();
-    course.qualification = json!({"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","passing_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
+    course.qualification = json!({"status":if accepted{"qualified"}else{"experimental"},"target":30,"hunger":"normal","required_passing":3,"audited_recipes":entries.len(),"budgets":engine::SearchConfig::default().budgets(),"passing_recipes":passing.iter().min(),"stable_recipes":stable,"minimum_passing":passing.iter().min(),"passing_per_start":passing,"weak_recipes":weak,"starts_tested":3,"starts":DEVELOPMENT_STARTS,"version":engine::VERSION,"fingerprint":engine::fingerprint(),"controller":kind,"physical_shortest":geometry["shortest"],"dead_ends":course.qualification["dead_ends"],"room_edges":course.qualification["room_edges"],"room_route":course.qualification["room_route"]});
     let evidence =
         json!({"development_starts":DEVELOPMENT_STARTS,"geometry":geometry,"recipes":entries});
     Some(Audit {
@@ -123,17 +128,30 @@ pub(crate) fn certified(course: &CourseSpec) -> bool {
         && q["hunger"] == "normal"
         && q["controller"] == json!(engine::SELECTED)
         && q["starts"] == json!(DEVELOPMENT_STARTS)
+        && q["budgets"] == engine::SearchConfig::default().budgets()
+        && q["required_passing"] == 3
+        && q["passing_per_start"]
+            .as_array()
+            .is_some_and(|n| n.len() == 3 && n.iter().all(|v| v.as_u64().is_some_and(|v| v >= 3)))
 }
 
-pub(crate) fn bundled() -> Vec<CourseSpec> {
+pub(crate) fn bundled() -> Vec<QualifiedMap> {
     let Ok(pool) = serde_json::from_str::<Pool>(include_str!("../assets/bats/qualified-pool.json"))
     else {
         return vec![];
     };
-    if pool.fingerprint != engine::fingerprint() {
+    let initial_unique = pool
+        .initial_ids
+        .iter()
+        .collect::<std::collections::BTreeSet<_>>();
+    if pool.fingerprint != engine::fingerprint()
+        || pool.maps.len() > MAX_POOL
+        || pool.initial_ids.len() != 6
+        || initial_unique.len() != 6
+    {
         return vec![];
     }
-    let maps = pool
+    let mut maps = pool
         .maps
         .into_iter()
         .filter_map(|item| {
@@ -143,6 +161,17 @@ pub(crate) fn bundled() -> Vec<CourseSpec> {
                 return None;
             }
             let mut expected = engine::generate(item.course.seed, &item.course.family);
+            for key in ["dead_ends", "room_edges", "room_route"] {
+                if expected.qualification[key] != item.course.qualification[key] {
+                    return None;
+                }
+            }
+            let geometry = engine::geometry_summary(&expected);
+            if item.evidence["geometry"] != geometry
+                || item.course.qualification["physical_shortest"] != geometry["shortest"]
+            {
+                return None;
+            }
             expected.qualification = item.course.qualification.clone();
             if expected != item.course {
                 return None;
@@ -187,30 +216,90 @@ pub(crate) fn bundled() -> Vec<CourseSpec> {
                 weak += usize::from(wins < 3);
             }
             let q = &item.course.qualification;
-            if records.len() != 81
-                || stable < 12
-                || counts.iter().any(|&n| n < 8)
-                || weak < 6
-                || q["passing_recipes"] != json!(stable)
+            if records.len() > 81
+                || counts.iter().any(|&n| n < 3)
+                || q["passing_recipes"] != json!(counts.iter().min())
+                || q["stable_recipes"] != json!(stable)
+                || q["audited_recipes"] != json!(records.len())
                 || q["passing_per_start"] != json!(counts)
                 || q["weak_recipes"] != json!(weak)
             {
                 return None;
             }
-            Some(item.course)
+            Some(item)
         })
         .collect::<Vec<_>>();
     let unique = maps
         .iter()
-        .map(|c| &c.id)
+        .map(|c| &c.course.id)
         .collect::<std::collections::BTreeSet<_>>();
     if unique.len() != maps.len()
         || ["corridors", "branches", "foraging"]
             .iter()
-            .any(|family| maps.iter().filter(|c| c.family == *family).count() < 4)
+            .any(|family| maps.iter().filter(|c| c.course.family == *family).count() < 2)
     {
         vec![]
     } else {
+        for id in &pool.initial_ids {
+            let Some(item) = maps.iter().find(|m| m.course.id == *id) else {
+                return vec![];
+            };
+            if item.evidence["recipes"]
+                .as_array()
+                .is_none_or(|r| r.len() != 81)
+                || teacher_summary(&item.evidence, 0)["benchmarks"]
+                    .as_array()
+                    .is_none_or(|r| r.len() != 3)
+            {
+                return vec![];
+            }
+        }
+        maps.sort_by_key(|m| {
+            pool.initial_ids
+                .iter()
+                .position(|id| *id == m.course.id)
+                .unwrap_or(6)
+        });
         maps
     }
+}
+
+/// Select only retained actual measurements; this lookup never evolves a controller.
+pub(crate) fn teacher_summary(evidence: &Value, start: usize) -> Value {
+    let mut passing = evidence["recipes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|record| {
+            let median = record["medians"][start].as_u64()?;
+            if median < 30 {
+                return None;
+            }
+            let values = record["repeats"][start].as_array()?;
+            let repeats = DEVELOPMENT_STARTS[start]
+                .iter()
+                .zip(values)
+                .map(|(seed, arrivals)| json!({"seed":seed,"arrivals":arrivals}))
+                .collect::<Vec<_>>();
+            Some(json!({"recipe":record["recipe"],"median_arrivals":median,"repeats":repeats}))
+        })
+        .collect::<Vec<_>>();
+    passing.sort_by_key(|record| std::cmp::Reverse(record["median_arrivals"].as_u64().unwrap()));
+    let mut benchmarks = vec![];
+    for (band, low, high, center) in [
+        ("passing", 30, 44, 37),
+        ("middle", 45, 64, 54),
+        ("strong", 65, 80, 73),
+    ] {
+        if let Some(record) = passing
+            .iter()
+            .filter(|r| (low..=high).contains(&r["median_arrivals"].as_i64().unwrap()))
+            .min_by_key(|r| (r["median_arrivals"].as_i64().unwrap() - center).abs())
+        {
+            let mut entry = record.clone();
+            entry["band"] = json!(band);
+            benchmarks.push(entry);
+        }
+    }
+    json!({"default_recipe":passing.first().map(|r|r["recipe"].clone()),"available_bands":benchmarks.iter().map(|r|r["band"].clone()).collect::<Vec<_>>(),"benchmarks":benchmarks,"passing_recipes":passing})
 }

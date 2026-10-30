@@ -1,0 +1,404 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T18:55:15.907134+00:00",
+  "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+  "client_sha256": "7f9e9d6d7d800bca9da86afa7eeeb3d587348669bd7f6fbeb72a211e612b753e",
+  "plan_sha256": "a2244eeaeb5c7df047f9b3f3c959909e5c97daff742eb2089d970f46015c8509",
+  "plan": {
+    "phase": "development",
+    "purpose": "Sequential24-case stronger mutation-floor discriminator after36-case stageC: actual perturbation schedule only; no scorecaps, injectedpaths, startnoise, or forcedbadindividuals",
+    "candidate": {
+      "source_commit": "e8db1da463ecf5b753627f41eed5959cc557787c",
+      "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+      "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94"
+    },
+    "target": 30,
+    "bands": {
+      "passing": [
+        30,
+        44
+      ],
+      "middle": [
+        45,
+        64
+      ],
+      "very_good": [
+        65,
+        80
+      ]
+    },
+    "arms": [
+      {
+        "id": "moderate_strong",
+        "request": {
+          "controller": "recurrent",
+          "search": {
+            "generations": 64,
+            "horizon": 192,
+            "hunger_limit": 180,
+            "start_spread": 0,
+            "mutation_floor": [
+              0.05,
+              0.3,
+              0.8
+            ]
+          }
+        },
+        "expect": {
+          "engine_version": "db2-reactive-v5-pilot2",
+          "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+          "budgets.population": 80,
+          "budgets.generations": 64,
+          "budgets.horizon": 192,
+          "budgets.hunger_limit": 180,
+          "budgets.start_spread": 0,
+          "course.hunger.limit": 180
+        }
+      },
+      {
+        "id": "strong",
+        "request": {
+          "controller": "recurrent",
+          "search": {
+            "generations": 64,
+            "horizon": 192,
+            "hunger_limit": 180,
+            "start_spread": 0,
+            "mutation_floor": [
+              0.05,
+              0.5,
+              1.0
+            ]
+          }
+        },
+        "expect": {
+          "engine_version": "db2-reactive-v5-pilot2",
+          "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+          "budgets.population": 80,
+          "budgets.generations": 64,
+          "budgets.horizon": 192,
+          "budgets.hunger_limit": 180,
+          "budgets.start_spread": 0,
+          "course.hunger.limit": 180
+        }
+      }
+    ],
+    "starts": [
+      [
+        314159,
+        271828,
+        161803
+      ]
+    ],
+    "matrix": {
+      "maps": [
+        {
+          "family": "corridors",
+          "seed": 100
+        },
+        {
+          "family": "branches",
+          "seed": 2
+        },
+        {
+          "family": "foraging",
+          "seed": 100
+        },
+        {
+          "family": "corridors",
+          "seed": 107
+        },
+        {
+          "family": "branches",
+          "seed": 5
+        },
+        {
+          "family": "foraging",
+          "seed": 103
+        }
+      ],
+      "recipes": [
+        [
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          2,
+          2
+        ]
+      ]
+    },
+    "outcomes_verified": false
+  },
+  "freeze": null,
+  "expected_records": 24,
+  "completed_records": 24,
+  "complete": true,
+  "outcomes_verified": false,
+  "server_log_local_only": true,
+  "signatures": {
+    "moderate_strong": {
+      "metadata": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180.0,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.30000001192092896,
+            0.800000011920929
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "levels": {
+          "echo": [
+            {
+              "cost": 0.1,
+              "description": "4 клетки; голод +0,1 за решение",
+              "label": "Близко",
+              "level": 1,
+              "range": 4
+            },
+            {
+              "cost": 0.4,
+              "description": "10 клеток; голод +0,4 за решение",
+              "label": "Средне",
+              "level": 2,
+              "range": 10
+            },
+            {
+              "cost": 1.0,
+              "description": "20 клеток; голод +1 за решение",
+              "label": "Далеко",
+              "level": 3,
+              "range": 20
+            }
+          ],
+          "mutation": [
+            {
+              "description": "Малые изменения; к концу — мягкая настройка",
+              "initial_immigrants": 0,
+              "initial_sigma": 0.18,
+              "label": "Мягкие",
+              "late_sigma": 0.05000000074505806,
+              "level": 1
+            },
+            {
+              "description": "Средние изменения и новые мыши вначале; к концу — мягкая настройка",
+              "initial_immigrants": 4,
+              "initial_sigma": 0.55,
+              "label": "Средние",
+              "late_sigma": 0.30000001192092896,
+              "level": 2
+            },
+            {
+              "description": "Смелый поиск и новые мыши вначале; к концу — мягкая настройка",
+              "initial_immigrants": 8,
+              "initial_sigma": 1.1,
+              "label": "Смелые",
+              "late_sigma": 0.800000011920929,
+              "level": 3
+            }
+          ],
+          "pace": [
+            {
+              "cost": 0.5,
+              "description": "1 клетка; голод +0,5 за клетку",
+              "distance": 1,
+              "label": "Медленно",
+              "level": 1
+            },
+            {
+              "cost": 0.75,
+              "description": "2 клетки; голод +0,75 за клетку",
+              "distance": 2,
+              "label": "Обычно",
+              "level": 2
+            },
+            {
+              "cost": 1.1,
+              "description": "3 клетки; голод +1,1 за клетку",
+              "distance": 3,
+              "label": "Быстро",
+              "level": 3
+            }
+          ],
+          "selection": [
+            {
+              "description": "Из 40 лучших",
+              "label": "Много",
+              "level": 1
+            },
+            {
+              "description": "Из 20 лучших",
+              "label": "Средне",
+              "level": 2
+            },
+            {
+              "description": "Из 8 лучших",
+              "label": "Мало",
+              "level": 3
+            }
+          ]
+        },
+        "qualification_starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "search": null
+      },
+      "sha256": "43e33cd87d070c93c9efa2e1302d1048fcb80b319a0cf5d7d255b6548023f0f5"
+    },
+    "strong": {
+      "metadata": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180.0,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.5,
+            1.0
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "levels": {
+          "echo": [
+            {
+              "cost": 0.1,
+              "description": "4 клетки; голод +0,1 за решение",
+              "label": "Близко",
+              "level": 1,
+              "range": 4
+            },
+            {
+              "cost": 0.4,
+              "description": "10 клеток; голод +0,4 за решение",
+              "label": "Средне",
+              "level": 2,
+              "range": 10
+            },
+            {
+              "cost": 1.0,
+              "description": "20 клеток; голод +1 за решение",
+              "label": "Далеко",
+              "level": 3,
+              "range": 20
+            }
+          ],
+          "mutation": [
+            {
+              "description": "Малые изменения; к концу — мягкая настройка",
+              "initial_immigrants": 0,
+              "initial_sigma": 0.18,
+              "label": "Мягкие",
+              "late_sigma": 0.05000000074505806,
+              "level": 1
+            },
+            {
+              "description": "Средние изменения и новые мыши вначале; к концу — мягкая настройка",
+              "initial_immigrants": 4,
+              "initial_sigma": 0.55,
+              "label": "Средние",
+              "late_sigma": 0.5,
+              "level": 2
+            },
+            {
+              "description": "Смелый поиск и новые мыши вначале; к концу — мягкая настройка",
+              "initial_immigrants": 8,
+              "initial_sigma": 1.1,
+              "label": "Смелые",
+              "late_sigma": 1.0,
+              "level": 3
+            }
+          ],
+          "pace": [
+            {
+              "cost": 0.5,
+              "description": "1 клетка; голод +0,5 за клетку",
+              "distance": 1,
+              "label": "Медленно",
+              "level": 1
+            },
+            {
+              "cost": 0.75,
+              "description": "2 клетки; голод +0,75 за клетку",
+              "distance": 2,
+              "label": "Обычно",
+              "level": 2
+            },
+            {
+              "cost": 1.1,
+              "description": "3 клетки; голод +1,1 за клетку",
+              "distance": 3,
+              "label": "Быстро",
+              "level": 3
+            }
+          ],
+          "selection": [
+            {
+              "description": "Из 40 лучших",
+              "label": "Много",
+              "level": 1
+            },
+            {
+              "description": "Из 20 лучших",
+              "label": "Средне",
+              "level": 2
+            },
+            {
+              "description": "Из 8 лучших",
+              "label": "Мало",
+              "level": 3
+            }
+          ]
+        },
+        "qualification_starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "search": null
+      },
+      "sha256": "cf6ff037c3e282fb60abf95834de2e8dd277f55665909ca5f4d02727fac63f4e"
+    }
+  },
+  "owned_server_stopped": true
+}

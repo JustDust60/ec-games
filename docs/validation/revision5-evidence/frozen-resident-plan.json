@@ -1,0 +1,62 @@
+{
+  "phase": "qualification",
+  "purpose": "Fresh frozen native resident qualification; preserve literalmatrices and allfailures; no oldcertificates relabeled",
+  "controller": "recurrent",
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ],
+    [
+      4248371487,
+      2506840368,
+      4051070756
+    ],
+    [
+      386300352,
+      1287833218,
+      598781722
+    ]
+  ],
+  "maximum_concurrency": 6,
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 111,
+      "full_menu": false,
+      "requires_default_bands": false
+    },
+    {
+      "family": "corridors",
+      "seed": 113,
+      "full_menu": false,
+      "requires_default_bands": false
+    },
+    {
+      "family": "branches",
+      "seed": 6,
+      "full_menu": false,
+      "requires_default_bands": false
+    },
+    {
+      "family": "branches",
+      "seed": 17,
+      "full_menu": false,
+      "requires_default_bands": false
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "full_menu": false,
+      "requires_default_bands": false
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "full_menu": false,
+      "requires_default_bands": false
+    }
+  ],
+  "outcomes_verified": false
+}

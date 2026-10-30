@@ -1,0 +1,163 @@
+{
+  "phase": "development",
+  "purpose": "Six-concurrent CLIENT smoke only: reproduce previouslydeclared literal three-repeatcounts on originalsix2222, not finalrelease latency",
+  "candidate": {
+    "source_commit": "e8db1da463ecf5b753627f41eed5959cc557787c",
+    "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+    "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "strong",
+      "request": {
+        "controller": "recurrent",
+        "search": {
+          "generations": 64,
+          "horizon": 192,
+          "hunger_limit": 180,
+          "start_spread": 0,
+          "mutation_floor": [
+            0.05,
+            0.5,
+            1.0
+          ]
+        }
+      },
+      "expect": {
+        "engine_version": "db2-reactive-v5-pilot2",
+        "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192,
+        "budgets.hunger_limit": 180,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "outcomes_verified": false,
+  "cases": [
+    {
+      "id": "corridors-100-2222",
+      "family": "corridors",
+      "seed": 100,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        60,
+        65,
+        57
+      ]
+    },
+    {
+      "id": "branches-2-2222",
+      "family": "branches",
+      "seed": 2,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        70,
+        60,
+        59
+      ]
+    },
+    {
+      "id": "foraging-100-2222",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        65,
+        35,
+        51
+      ]
+    },
+    {
+      "id": "corridors-107-2222",
+      "family": "corridors",
+      "seed": 107,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        70,
+        61,
+        51
+      ]
+    },
+    {
+      "id": "branches-5-2222",
+      "family": "branches",
+      "seed": 5,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        72,
+        74,
+        62
+      ]
+    },
+    {
+      "id": "foraging-103-2222",
+      "family": "foraging",
+      "seed": 103,
+      "recipe": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected_repeats": [
+        54,
+        67,
+        41
+      ]
+    }
+  ],
+  "execution": {
+    "maximum_concurrency": 6,
+    "actual_calculations": 6
+  }
+}

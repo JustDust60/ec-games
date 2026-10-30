@@ -1,0 +1,165 @@
+{
+  "phase": "development",
+  "purpose": "Bounded capacity comparison requested by runtime owner; full matrices and qualification are not claimed",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "rules32h96",
+      "request": {
+        "controller": "rules",
+        "search": {
+          "generations": 32,
+          "horizon": 96
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "5e12204f4a1c70ecdcc97f9c4ab3066f55c9658a0ea0de6e112d9caa1cb6ec9c",
+        "budgets.population": 80,
+        "budgets.generations": 32,
+        "budgets.horizon": 96
+      }
+    },
+    {
+      "id": "rules64h192",
+      "request": {
+        "controller": "rules",
+        "search": {
+          "generations": 64,
+          "horizon": 192
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "5e12204f4a1c70ecdcc97f9c4ab3066f55c9658a0ea0de6e112d9caa1cb6ec9c",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192
+      }
+    },
+    {
+      "id": "rules128h256",
+      "request": {
+        "controller": "rules",
+        "search": {
+          "generations": 128,
+          "horizon": 256
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "5e12204f4a1c70ecdcc97f9c4ab3066f55c9658a0ea0de6e112d9caa1cb6ec9c",
+        "budgets.population": 80,
+        "budgets.generations": 128,
+        "budgets.horizon": 256
+      }
+    },
+    {
+      "id": "recurrent64h192",
+      "request": {
+        "controller": "recurrent",
+        "search": {
+          "generations": 64,
+          "horizon": 192
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "5e12204f4a1c70ecdcc97f9c4ab3066f55c9658a0ea0de6e112d9caa1cb6ec9c",
+        "budgets.population": 80,
+        "budgets.generations": 64,
+        "budgets.horizon": 192
+      }
+    }
+  ],
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 100
+      },
+      {
+        "family": "branches",
+        "seed": 2
+      },
+      {
+        "family": "foraging",
+        "seed": 100
+      },
+      {
+        "family": "corridors",
+        "seed": 107
+      },
+      {
+        "family": "branches",
+        "seed": 5
+      },
+      {
+        "family": "foraging",
+        "seed": 103
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        3,
+        3,
+        3,
+        3
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "id": "observed_team2_failure",
+      "family": "branches",
+      "seed": 2,
+      "recipe": [
+        3,
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "id": "observed_team3_failure",
+      "family": "foraging",
+      "seed": 100,
+      "recipe": [
+        1,
+        2,
+        2,
+        2
+      ]
+    }
+  ],
+  "outcomes_verified": false
+}
