@@ -1,10 +1,10 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. This revision 5 guide is being updated alongside the candidate; final release checks and the renewed trial record are still pending. The user-owned running server remains the previous release until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The reviewed provisional scanner build is available for the [limited-sheet real-photo trial](trials/scanner-revision5.md). Bats defaults and score bands work on their checked profiles, but its robust cross-family balance test still fails; bats engineering and the final renewed trial remain in progress. The previous server stays in place until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 
-The revision 5 candidate is staged separately to avoid changing the running app. When its validation is complete, stop the old server with **Control-C in its own Terminal**, then run:
+The reviewed provisional build is staged separately. To test it, stop the old server with **Control-C in its own Terminal**, then run:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
@@ -12,6 +12,8 @@ cd /Users/melikhov/Repos/ec-games
 ```
 
 After switching releases, reload every open teacher, wall and phone tab to load the revised interface. On the Mac, use **Command-R**.
+
+This path currently identifies the retained second-freeze build (`11c0073`, G128, game fingerprint `d77410dc…`). Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Ongoing bats experiments do not change this package. A later bats build will use a different directory and a new source-bound trial.
 
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 

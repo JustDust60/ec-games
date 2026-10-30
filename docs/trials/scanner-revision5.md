@@ -1,6 +1,19 @@
 # Revision 5 scanner trial
 
-Status: candidate implementation and independent checks are in progress. This checklist does not establish real-camera readiness. Use it after the separately staged release is verified and launched manually; leave the current server untouched until then.
+Status: the provisional scanner build has passed software checks and independent review and is available for this real-photo trial. Fresh phone/night/daylight readiness remains unverified. Bats balance work continues separately; it does not prevent testing this reader.
+
+## Launch this reviewed provisional build
+
+Stop any previous server yourself with Control-C in its terminal, then run:
+
+```sh
+cd /Users/melikhov/Repos/ec-games
+./.local/releases/revision5/run.sh
+```
+
+Reload the Mac teacher page and the phone capture page after switching. The phone URL remains [https://macos.tail5ba253.ts.net/capture](https://macos.tail5ba253.ts.net/capture), with Tailscale connected on both devices. Review and Start remain on the Mac at [http://127.0.0.1:3000/](http://127.0.0.1:3000/).
+
+This package is frozen at source `11c0073`, game fingerprint `d77410dc…`, selected model `f2c7608a…`. Its 22 payload hashes, 61 Chrome cases, 13 model/data CLI checks and isolated offline six-run/upload rehearsal passed. [The integrated checkpoint](../validation/revision5-integrated-checkpoint.md) and [independent review](../validation/revision5-integrated-review.md) record the evidence. Its bats defaults/bands have native checked-profile evidence, but the robust cross-family ranking test still fails; a future bats candidate will be staged in a different directory. This current package will be retained for your scanner trial. No server is started automatically.
 
 ## What has and has not been demonstrated
 
