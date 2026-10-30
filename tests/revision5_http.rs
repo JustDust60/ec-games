@@ -1,0 +1,591 @@
+use axum::{
+    body::{to_bytes, Body},
+    http::{Request, StatusCode},
+};
+use ec_games::{router, AppState};
+use serde_json::{json, Value};
+use tower::ServiceExt;
+
+#[tokio::test]
+async fn a_capacity_experiment_uses_the_requested_flight_and_evolution_limits_without_changing_teams(
+) {
+    let app = router(AppState::memory());
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/bats/experiment")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({"controller":"rules","family":"corridors","seed":100,
+            "recipe":{"mutation":1,"selection":1,"echo":1,"pace":1},
+            "search":{"generations":64,"horizon":192},"generation":1})
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let bytes = to_bytes(response.into_body(), 64 * 1024 * 1024)
+        .await
+        .unwrap();
+    let body: Value = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!(body["result"]["budgets"]["generations"], 64);
+    assert_eq!(body["result"]["budgets"]["horizon"], 192);
+    assert_eq!(body["result"]["progress"].as_array().unwrap().len(), 64 * 3);
+    assert_eq!(body["replay"]["horizon"], 192);
+    assert!(body["replay"]["individuals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|bat| bat["points"].as_array().unwrap().len() > 97));
+    let state = app
+        .oneshot(
+            Request::builder()
+                .uri("/api/state")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    let bytes = to_bytes(state.into_body(), 16 * 1024 * 1024).await.unwrap();
+    let state: Value = serde_json::from_slice(&bytes).unwrap();
+    assert!(state["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|team| team["run"].is_null() && team["draft"].is_null()));
+}
+
+#[tokio::test]
+async fn bounded_experiments_reject_invalid_work_without_computing_a_team_run() {
+    let app = router(AppState::memory());
+    for search in [
+        json!({"generations":0,"horizon":192}),
+        json!({"generations":64,"horizon":100000}),
+    ] {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(
+                        json!({"controller":"rules","family":"branches","seed":2,
+            "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"search":search})
+                        .to_string(),
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+        let body: Value =
+            serde_json::from_slice(&to_bytes(response.into_body(), 1024 * 1024).await.unwrap())
+                .unwrap();
+        assert_eq!(body["error"]["code"], "invalid_experiment");
+    }
+}
+
+#[tokio::test]
+async fn a_larger_recurrent_candidate_evolves_actual_inherited_values_and_reset_bounded_state() {
+    let app = router(AppState::memory());
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/bats/experiment")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({"controller":"memory","family":"branches","seed":2,
+            "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+            "search":{"generations":16,"horizon":192},"generation":1})
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let units = body["result"]["controller"]["hidden_units"]
+        .as_u64()
+        .unwrap();
+    assert!(units > 4);
+    let replay = &body["replay"];
+    assert_eq!(replay["best_genome"]["kind"], "memory");
+    assert!(replay["best_genome"]["values"].as_array().unwrap().len() > 57);
+    let observations = replay["leader_trace"]["observations"].as_array().unwrap();
+    assert!(observations[0]["controller_state"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|x| x.as_f64() == Some(0.0)));
+    assert!(observations.iter().skip(1).any(|o| o["controller_state"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|x| x.as_f64().unwrap().abs() > 0.001)));
+    assert!(observations
+        .iter()
+        .all(|o| o["controller_state"].as_array().unwrap().len() == units as usize));
+    assert!(!replay["breeding_example"]["parent_genomes"][0]["values"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+}
+
+#[tokio::test]
+async fn a_schedule_pilot_changes_real_offspring_while_keeping_the_same_random_initial_parents() {
+    let app = router(AppState::memory());
+    let mut outcomes = vec![];
+    for floor in [0.0, 0.12] {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment")
+            .header("content-type","application/json")
+            .body(Body::from(json!({"controller":"rules","family":"branches","seed":2,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+                "search":{"generations":16,"horizon":96,"mutation_floor":[floor,floor,floor]},"generation":1}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        let body: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        assert!(
+            (body["result"]["budgets"]["mutation_floor"][1]
+                .as_f64()
+                .unwrap()
+                - floor)
+                .abs()
+                < 0.00001
+        );
+        outcomes.push(body);
+    }
+    assert_eq!(
+        outcomes[0]["replay"]["breeding_example"]["parent_genomes"],
+        outcomes[1]["replay"]["breeding_example"]["parent_genomes"]
+    );
+    assert_ne!(
+        outcomes[0]["replay"]["breeding_example"]["child_genome"]["values"],
+        outcomes[1]["replay"]["breeding_example"]["child_genome"]["values"]
+    );
+}
+
+#[tokio::test]
+async fn a_resource_pilot_reports_the_actual_resource_budget_used_by_every_trace() {
+    let app = router(AppState::memory());
+    let response = app
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/bats/experiment")
+                .header("content-type", "application/json")
+                .body(Body::from(
+                    json!({"controller":"rules","family":"branches","seed":2,
+            "recipe":{"mutation":3,"selection":3,"echo":3,"pace":2},
+            "search":{"generations":16,"horizon":192,"hunger_limit":180.0}})
+                    .to_string(),
+                ))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(body["result"]["course"]["hunger"]["limit"], 180.0);
+    assert_eq!(body["replay"]["course"], body["result"]["course"]);
+    assert!(body["replay"]["individuals"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|bat| bat["hunger"].as_array().unwrap())
+        .all(|n| n.as_f64().unwrap() <= 180.0));
+}
+
+#[tokio::test]
+async fn conditional_start_variation_is_seeded_local_and_exactly_replayed() {
+    let app = router(AppState::memory());
+    let mut bodies = vec![];
+    for _ in 0..2 {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(
+                        json!({"controller":"rules","family":"branches","seed":2,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},
+                "search":{"generations":16,"horizon":96,"start_spread":2},"generation":1})
+                        .to_string(),
+                    ))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        bodies.push(
+            serde_json::from_slice::<Value>(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap(),
+        );
+    }
+    let flights = bodies[0]["replay"]["individuals"].as_array().unwrap();
+    let start = &bodies[0]["result"]["course"]["start"];
+    let positions = flights
+        .iter()
+        .map(|b| b["points"][0].to_string())
+        .collect::<std::collections::BTreeSet<_>>();
+    assert!(positions.len() > 1);
+    for bat in flights {
+        for axis in 0..2 {
+            assert!(
+                (bat["points"][0][axis].as_i64().unwrap() - start[axis].as_i64().unwrap()).abs()
+                    <= 2
+            );
+        }
+    }
+    assert_eq!(
+        bodies[0]["replay"]["individuals"],
+        bodies[1]["replay"]["individuals"]
+    );
+    assert_eq!(
+        bodies[0]["result"]["progress"],
+        bodies[1]["result"]["progress"]
+    );
+}
+
+#[tokio::test]
+async fn classroom_calculation_progress_tracks_real_completed_generations() {
+    let app = router(AppState::memory());
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/demos/bats")
+                .body(Body::empty())
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::ACCEPTED);
+    let started: Value =
+        serde_json::from_slice(&to_bytes(response.into_body(), 1024 * 1024).await.unwrap())
+            .unwrap();
+    let path = format!("/api/runs/{}", started["run_id"].as_str().unwrap());
+    let mut previous = 0;
+    let mut observed_incomplete = false;
+    for _ in 0..1000 {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(&path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        let run: Value = serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap();
+        let progress = &run["calculation_progress"];
+        let completed = progress["completed"]
+            .as_u64()
+            .expect("actual calculation progress");
+        let total = progress["total"].as_u64().unwrap();
+        assert!(completed >= previous && completed <= total);
+        previous = completed;
+        if run["status"] == "complete" {
+            assert_eq!(completed, total);
+            assert_eq!(
+                total,
+                run["result"]["progress"].as_array().unwrap().len() as u64
+            );
+            assert!(observed_incomplete);
+            return;
+        }
+        observed_incomplete = true;
+        tokio::time::sleep(std::time::Duration::from_millis(5)).await;
+    }
+    panic!("bounded demo calculation did not complete");
+}
+
+#[tokio::test]
+async fn teacher_benchmarks_are_cached_scoped_metadata_without_solutions_in_wall_state() {
+    let app = router(AppState::memory());
+    async fn get(app: &axum::Router, path: &str) -> Value {
+        let response = app
+            .clone()
+            .oneshot(Request::builder().uri(path).body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    let before = get(&app, "/api/state").await;
+    let benchmarks = get(&app, "/api/bats/benchmarks").await;
+    assert_eq!(benchmarks["teams"].as_array().unwrap().len(), 6);
+    assert_eq!(benchmarks["starts"], before["settings"]["seeds"]);
+    assert_eq!(benchmarks["checked_target"], 30);
+    assert!(benchmarks["engine_fingerprint"].as_str().unwrap().len() == 64);
+    for (index, team) in benchmarks["teams"].as_array().unwrap().iter().enumerate() {
+        assert_eq!(team["team"], index + 1);
+        assert_eq!(
+            team["course_id"],
+            before["settings"]["courses"][index]["id"]
+        );
+        let serialized = before["settings"]["courses"][index]["qualification"].to_string();
+        assert!(!serialized.contains("\"recipe\":"));
+        assert!(!serialized.contains("default_recipe"));
+    }
+    let after = get(&app, "/api/state").await;
+    for field in ["revision", "teams", "settings", "display", "unassigned"] {
+        assert_eq!(
+            before[field], after[field],
+            "a teacher lookup must not evolve or alter {field}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn recurrent_teaching_metadata_describes_every_actual_inherited_value() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":2,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"search":{"generations":16,"horizon":96},"generation":1}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let actual = body["replay"]["best_genome"]["values"].as_array().unwrap();
+    let controller = &body["replay"]["controller"];
+    let labels = controller["full_labels"]
+        .as_array()
+        .expect("actual inherited value labels");
+    assert_eq!(labels.len(), actual.len());
+    assert_eq!(
+        body["replay"]["best_genome"]["labels"],
+        controller["full_labels"]
+    );
+    assert!(labels.len() > controller["labels"].as_array().unwrap().len());
+    assert!(labels
+        .iter()
+        .all(|label| label.as_str().is_some_and(|s| !s.is_empty())));
+    let mut covered = controller["layout"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|group| group["indices"].as_array().unwrap())
+        .map(|i| i.as_u64().unwrap())
+        .collect::<Vec<_>>();
+    covered.sort_unstable();
+    assert_eq!(covered, (0..actual.len() as u64).collect::<Vec<_>>());
+}
+
+#[tokio::test]
+async fn generated_map_evidence_contains_three_actual_solutions_for_every_allowed_start() {
+    let app = router(AppState::memory());
+    async fn experiment(app: &axum::Router, request: Value) -> Value {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(request.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    let audit=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true})).await;
+    assert_eq!(audit["accepted"], true);
+    let records = audit["evidence"]["recipes"].as_array().unwrap();
+    let starts = audit["evidence"]["development_starts"].as_array().unwrap();
+    for (index, seeds) in starts.iter().enumerate() {
+        let passing = records
+            .iter()
+            .filter(|r| r["medians"][index].as_u64().unwrap() >= 30)
+            .collect::<Vec<_>>();
+        assert!(passing.len() >= 3);
+        let record = passing[0];
+        let result=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":record["recipe"],"seeds":seeds,"replay":false})).await;
+        assert_eq!(
+            result["result"]["median_arrivals"],
+            record["medians"][index]
+        );
+        let actual = result["result"]["repeats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|r| r["arrivals"].clone())
+            .collect::<Vec<_>>();
+        assert_eq!(json!(actual), record["repeats"][index]);
+    }
+}
+
+#[tokio::test]
+#[ignore = "expensive full native certificate audit; run before source freeze"]
+async fn initial_certificate_can_retain_the_complete_menu_on_all_declared_triplets() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true,"full_menu":true}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let audit: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(audit["accepted"], true);
+    assert_eq!(audit["evidence"]["recipes"].as_array().unwrap().len(), 81);
+    assert_eq!(
+        audit["evidence"]["development_starts"]
+            .as_array()
+            .unwrap()
+            .len(),
+        3
+    );
+    assert_eq!(
+        audit["course"]["qualification"]["fingerprint"]
+            .as_str()
+            .unwrap()
+            .len(),
+        64
+    );
+}
+
+#[tokio::test]
+async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed_triplet() {
+    let app = router(AppState::memory());
+    async fn call(app: &axum::Router, method: &str, path: &str, body: Value) -> Value {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method(method)
+                    .uri(path)
+                    .header("content-type", "application/json")
+                    .body(if body.is_null() {
+                        Body::empty()
+                    } else {
+                        Body::from(body.to_string())
+                    })
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert!(response.status().is_success(), "{}", response.status());
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    for triplet in 0..3 {
+        let benchmarks = call(&app, "GET", "/api/bats/benchmarks", Value::Null).await;
+        assert_eq!(
+            benchmarks["ready"], true,
+            "initial certificates must match the frozen engine"
+        );
+        let mut runs = vec![];
+        for team in benchmarks["teams"].as_array().unwrap() {
+            assert_eq!(team["certified"], true);
+            assert_eq!(team["profile_matches_current"], true);
+            let passing = team["passing_recipes"].as_array().unwrap();
+            assert!(passing.len() >= 3);
+            if triplet == 0 {
+                assert_eq!(team["benchmarks"].as_array().unwrap().len(), 3);
+            }
+            let recipe = &team["default_recipe"];
+            let expected = passing
+                .iter()
+                .find(|p| p["recipe"] == *recipe)
+                .unwrap()
+                .clone();
+            let input = format!(
+                "{} E {} {} {} {}",
+                team["team"],
+                recipe["mutation"],
+                recipe["selection"],
+                recipe["echo"],
+                recipe["pace"]
+            );
+            let preview = call(&app, "POST", "/api/preview", json!({"input":input})).await;
+            let started = call(
+                &app,
+                "POST",
+                "/api/run",
+                json!({"draft_id":preview["draft"]["id"],"submission":preview["draft"]}),
+            )
+            .await;
+            runs.push((started["run_id"].as_str().unwrap().to_owned(), expected));
+        }
+        for (id, expected) in runs {
+            let begun = std::time::Instant::now();
+            loop {
+                let run = call(&app, "GET", &format!("/api/runs/{id}"), Value::Null).await;
+                assert_ne!(run["status"], "failed", "{run}");
+                if run["status"] == "complete" {
+                    assert_eq!(
+                        run["result"]["median_arrivals"],
+                        expected["median_arrivals"]
+                    );
+                    assert_eq!(run["result"]["repeats"], expected["repeats"]);
+                    assert_eq!(run["result"]["seeds"], benchmarks["starts"]);
+                    assert!(run["result"]["median_arrivals"].as_u64().unwrap() >= 30);
+                    break;
+                }
+                assert!(begun.elapsed().as_secs_f64() < 10.5, "run deadline missing");
+                tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+            }
+        }
+        call(&app, "POST", "/api/settings/shuffle", json!({})).await;
+    }
+    call(
+        &app,
+        "POST",
+        "/api/settings/bats",
+        json!({"hunger":"off","target":80}),
+    )
+    .await;
+    let practice = call(&app, "GET", "/api/bats/benchmarks", Value::Null).await;
+    assert_eq!(practice["checked_target"], 30);
+    assert!(practice["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|t| t["profile_matches_current"] == false));
+}

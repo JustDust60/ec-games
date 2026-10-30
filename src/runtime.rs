@@ -15,7 +15,7 @@ use std::{
         atomic::{AtomicBool, Ordering},
         Arc, Mutex,
     },
-    time::{SystemTime, UNIX_EPOCH},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 use tokio::sync::Semaphore;
 
@@ -38,6 +38,7 @@ struct Store {
     display: Display,
     settings: Settings,
     pool: Vec<crate::bats_v4::CourseSpec>,
+    certificates: BTreeMap<String, Value>,
     preparation: Option<MapJob>,
     preparation_cancel: Option<Arc<AtomicBool>>,
     generation_cursor: u32,
@@ -49,6 +50,7 @@ struct RunRecord {
     status: String,
     result: Option<Value>,
     error: Option<Value>,
+    calculation_progress: Option<Value>,
     demo: bool,
     playback: Playback,
     #[serde(skip)]
@@ -57,6 +59,9 @@ struct RunRecord {
     course: crate::bats_v4::CourseSpec,
     #[serde(skip)]
     calculation: Option<Arc<crate::bats_v4::Calculation>>,
+}
+fn initial_calculation_progress(game: Game) -> Option<Value> {
+    (game == Game::Bats).then(|| json!({"completed":0,"total":3*crate::bats_v4::GENERATIONS,"repeat":null,"generation":0,"elapsed_ms":0.}))
 }
 fn now_ms() -> u64 {
     SystemTime::now()
@@ -79,12 +84,21 @@ impl AppState {
                 .unwrap_or_default()
                 .as_nanos()
         );
-        let pool = crate::bats_maps::bundled();
+        let certified_maps = crate::bats_maps::bundled();
+        let certificates = certified_maps
+            .iter()
+            .map(|m| (m.course.id.clone(), m.evidence.clone()))
+            .collect();
+        let pool = certified_maps
+            .into_iter()
+            .map(|m| m.course)
+            .collect::<Vec<_>>();
         let settings = Settings::from_pool(&pool);
         Self {
             inner: Arc::new(Mutex::new(Store {
                 boot_id,
                 pool,
+                certificates,
                 settings,
                 generation_cursor: 1000,
                 ..Store::default()
@@ -109,8 +123,19 @@ impl AppState {
             return;
         }
         let state = self.clone();
+        let deadline = Instant::now() + Duration::from_secs(10);
         tokio::spawn(async move {
-            let Ok(_permit) = state.workers.clone().acquire_owned().await else {
+            let permit =
+                tokio::time::timeout_at(deadline.into(), state.workers.clone().acquire_owned())
+                    .await;
+            let Ok(Ok(_permit)) = permit else {
+                let _ = state.change(|store| {
+                    if let Some(record) = store.runs.get_mut(&run.id) {
+                        record.status = "failed".into();
+                        record.error = Some(json!({"code":"calculation_timeout","message":"Расчёт занял слишком много времени. Попробуйте ещё раз."}));
+                    }
+                    Ok(())
+                });
                 return;
             };
             if !state
@@ -123,10 +148,12 @@ impl AppState {
             let submission = run.submission.clone();
             let seeds = run.seeds;
             let course = run.course.clone();
+            let progress_state = state.clone();
+            let progress_id = run.id.clone();
             let result = tokio::task::spawn_blocking(move || match submission.game {
-                Game::Life => (crate::life::calculate(&submission.cells), None),
+                Game::Life => Some((crate::life::calculate(&submission.cells), None)),
                 Game::Bats => {
-                    let calculation = Arc::new(crate::bats_v4::calculate(
+                    let calculation = Arc::new(crate::bats_v4::calculate_controlled(
                         crate::bats_v4::Recipe {
                             mutation: submission.mutation.unwrap(),
                             selection: submission.selection.unwrap(),
@@ -136,21 +163,35 @@ impl AppState {
                         seeds,
                         &course,
                         crate::bats_v4::SELECTED,
-                    ));
-                    (calculation.result.clone(), Some(calculation))
+                        crate::bats_v4::SearchConfig::default(),
+                        Some(deadline),
+                        |progress| {
+                            progress_state
+                                .change(|store| {
+                                    let Some(record) = store.runs.get_mut(&progress_id) else {
+                                        return Ok(false);
+                                    };
+                                    record.calculation_progress = Some(progress);
+                                    Ok(true)
+                                })
+                                .unwrap_or(false)
+                        },
+                    )?);
+                    Some((calculation.result.clone(), Some(calculation)))
                 }
             })
             .await;
             let _ = state.change(|store| {
                 if let Some(record) = store.runs.get_mut(&run.id) {
                     match result {
-                        Ok((result, calculation)) => {
+                        Ok(Some((result, calculation))) => {
                             record.status = "complete".into();
                             record.playback = Playback::new(if record.submission.game == Game::Life {7200} else {6000});
                             record.playback.paused = false;
                             record.result = Some(result);
                             record.calculation = calculation;
                         }
+                        Ok(None) => { record.status="failed".into();record.error=Some(json!({"code":"calculation_timeout","message":"Расчёт занял слишком много времени. Попробуйте ещё раз."})); }
                         Err(_) => { record.status="failed".into();record.error=Some(json!({"code":"calculation_failed","message":"Расчёт прерван. Попробуйте ещё раз."})); }
                     }
                 }
@@ -223,6 +264,7 @@ pub fn routes() -> Router<AppState> {
         )
         .route("/api/state", get(current_state))
         .route("/api/bats/experiment", post(bats_experiment))
+        .route("/api/bats/benchmarks", get(bats_benchmarks))
         .route("/api/display", post(update_display))
         .route("/api/settings/shuffle", post(shuffle))
         .route("/api/settings/maze", post(new_maze))
@@ -247,7 +289,7 @@ pub fn routes() -> Router<AppState> {
 }
 async fn current_state(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
     let store = state.inner.lock().map_err(|_| AppError::internal())?;
-    let teams=(1..=6).map(|team|{let draft=store.slots.get(&team).and_then(|id|store.drafts.get(id));let run=store.team_runs.get(&team).and_then(|id|store.runs.get(id)).map(|r|json!({"id":r.id,"game":r.submission.game,"status":r.status,"error":r.error,"playback":r.playback.snapshot(),"generation":r.stream.as_ref().map(|s|s.generation)}));json!({"team":team,"draft":draft,"run":run})}).collect::<Vec<_>>();
+    let teams=(1..=6).map(|team|{let draft=store.slots.get(&team).and_then(|id|store.drafts.get(id));let run=store.team_runs.get(&team).and_then(|id|store.runs.get(id)).map(|r|json!({"id":r.id,"game":r.submission.game,"status":r.status,"error":r.error,"calculation_progress":r.calculation_progress,"playback":r.playback.snapshot(),"generation":r.stream.as_ref().map(|s|s.generation)}));json!({"team":team,"draft":draft,"run":run})}).collect::<Vec<_>>();
     let unassigned = store
         .unassigned
         .iter()
@@ -493,6 +535,7 @@ async fn start_run(
             status: "running".into(),
             result: None,
             error: None,
+            calculation_progress: initial_calculation_progress(draft.game),
             demo: false,
             playback: Playback::new(7200),
             stream: None,
@@ -669,6 +712,7 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
             status: "running".into(),
             result: None,
             error: None,
+            calculation_progress: initial_calculation_progress(Game::Bats),
             demo: true,
             playback: Playback::new(6000),
             stream: None,
@@ -1288,8 +1332,10 @@ struct ExperimentRequest {
     recipe: crate::bats_v4::Recipe,
     #[serde(default = "experiment_seeds")]
     seeds: [u64; 3],
-    #[serde(default = "experiment_generation")]
-    generation: usize,
+    #[serde(default)]
+    generation: Option<usize>,
+    #[serde(default)]
+    search: crate::bats_v4::SearchConfig,
     #[serde(default)]
     inspect_only: bool,
     #[serde(default)]
@@ -1298,15 +1344,14 @@ struct ExperimentRequest {
     replay: bool,
     #[serde(default)]
     qualify: bool,
+    #[serde(default)]
+    full_menu: bool,
 }
 fn experiment_replay() -> bool {
     true
 }
 fn experiment_seeds() -> [u64; 3] {
     crate::bats_v4::SEEDS
-}
-fn experiment_generation() -> usize {
-    crate::bats_v4::GENERATIONS
 }
 async fn bats_experiment(
     State(state): State<AppState>,
@@ -1320,7 +1365,15 @@ async fn bats_experiment(
         .is_some_and(|v| !["normal", "off"].contains(&v))
         || !request.recipe.valid()
         || !["corridors", "branches", "foraging"].contains(&request.family.as_str())
-        || !(1..=crate::bats_v4::GENERATIONS).contains(&request.generation)
+        || !request.search.valid()
+        || request
+            .generation
+            .is_some_and(|g| !(1..=request.search.generations).contains(&g))
+        || (request.full_menu && !request.qualify)
+        || (request.qualify
+            && (request.search != crate::bats_v4::SearchConfig::default()
+                || request.hunger.as_deref() == Some("off")
+                || request.inspect_only))
     {
         return Err(AppError::bad(
             "invalid_experiment",
@@ -1336,12 +1389,31 @@ async fn bats_experiment(
     let output=tokio::task::spawn_blocking(move || {
         let mut course=crate::bats_v4::generate(request.seed,&request.family);
         course.hunger.enabled=request.hunger.as_deref()!=Some("off");
-        if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"evidence":audit.map.evidence});}
-        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels(),"budgets":crate::bats_v4::budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
-        let calculated=crate::bats_v4::calculate(request.recipe,request.seeds,&course,request.controller);
-        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation)})}else{json!({"result":calculated.result})}
+        course=crate::bats_v4::configured_course(&course,request.search);
+        if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,request.full_menu,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"initial_bands_complete":crate::bats_maps::teacher_summary(&audit.map.evidence,0)["benchmarks"].as_array().is_some_and(|r|r.len()==3),"evidence":audit.map.evidence,"controller":crate::bats_v4::controller(request.controller),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION});}
+        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels_for(request.search),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
+        let calculated=crate::bats_v4::calculate_config(request.recipe,request.seeds,&course,request.controller,request.search);
+        if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})}
     }).await.map_err(|_|AppError::internal())?;
     Ok(Json(output))
+}
+
+async fn bats_benchmarks(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
+    let store = state.inner.lock().map_err(|_| AppError::internal())?;
+    let start_index = crate::bats_maps::DEVELOPMENT_STARTS
+        .iter()
+        .position(|s| *s == store.settings.seeds);
+    let teams = store.settings.courses.iter().enumerate().map(|(index,course)| {
+        let mut details = start_index.and_then(|start| store.certificates.get(&course.id).map(|e|crate::bats_maps::teacher_summary(e,start))).unwrap_or_else(||json!({"default_recipe":null,"benchmarks":[],"passing_recipes":[],"available_bands":[]}));
+        details["team"]=json!(index+1);
+        details["course_id"]=json!(course.id);
+        details["certified"]=json!(crate::bats_maps::certified(course) && details["passing_recipes"].as_array().is_some_and(|r|r.len()>=3));
+        details["profile_matches_current"]=json!(store.settings.hunger=="normal" && store.settings.target==30);
+        details
+    }).collect::<Vec<_>>();
+    Ok(Json(
+        json!({"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"controller":crate::bats_v4::controller(crate::bats_v4::SELECTED),"budgets":crate::bats_v4::SearchConfig::default().budgets(),"checked_target":30,"checked_hunger":crate::bats_v4::normal_hunger(),"starts":store.settings.seeds,"qualified_start_sets":crate::bats_maps::DEVELOPMENT_STARTS,"ready":teams.iter().all(|t|t["certified"]==true),"teams":teams}),
+    ))
 }
 
 #[derive(Clone, Serialize)]
@@ -1473,29 +1545,31 @@ async fn prepare_maps(
                 };
                 let family = ["corridors", "branches", "foraging"][attempt % 3];
                 let course = crate::bats_v4::generate(seed, family);
-                let audit = crate::bats_maps::qualify(course, crate::bats_v4::SELECTED, |done| {
-                    if cancel.load(Ordering::Relaxed) {
-                        return false;
-                    }
-                    // Qualification yields between complete recipe evaluations; active team runs win.
-                    while blocking.workers.available_permits() < 6 {
+                let audit =
+                    crate::bats_maps::qualify(course, crate::bats_v4::SELECTED, false, |done| {
                         if cancel.load(Ordering::Relaxed) {
                             return false;
                         }
-                        std::thread::sleep(std::time::Duration::from_millis(20));
-                    }
-                    let _ = blocking.change(|store| {
-                        if let Some(job) = &mut store.preparation {
-                            if job.id == id && job.status != "cancelled" {
-                                job.status = "running".into();
-                                job.message =
-                                    format!("Проверяем карту: {done}/243. Карты команд прежние.");
+                        // Qualification yields between complete recipe evaluations; active team runs win.
+                        while blocking.workers.available_permits() < 6 {
+                            if cancel.load(Ordering::Relaxed) {
+                                return false;
                             }
+                            std::thread::sleep(std::time::Duration::from_millis(20));
                         }
-                        Ok(())
+                        let _ = blocking.change(|store| {
+                            if let Some(job) = &mut store.preparation {
+                                if job.id == id && job.status != "cancelled" {
+                                    job.status = "running".into();
+                                    job.message = format!(
+                                        "Проверяем карту: {done} проб. Карты команд прежние."
+                                    );
+                                }
+                            }
+                            Ok(())
+                        });
+                        true
                     });
-                    true
-                });
                 let Some(audit) = audit else { return };
                 let _ = blocking.change(|store| {
                     if !store
@@ -1519,11 +1593,15 @@ async fn prepare_maps(
                                     .iter()
                                     .position(|c| !used.contains(c.id.as_str()))
                                 {
-                                    store.pool.remove(index);
+                                    let removed = store.pool.remove(index);
+                                    store.certificates.remove(&removed.id);
                                 } else {
                                     break;
                                 }
                             }
+                            store
+                                .certificates
+                                .insert(audit.map.course.id.clone(), audit.map.evidence.clone());
                             store.pool.push(audit.map.course.clone());
                             accepted += 1;
                         }
