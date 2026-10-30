@@ -3,7 +3,7 @@ use serde::{ser::SerializeStruct, Deserialize, Serialize, Serializer};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::VecDeque,
+    collections::{BTreeMap, VecDeque},
     sync::{Arc, Mutex, OnceLock},
     time::Instant,
 };
@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-offspring-diagnostic1";
+pub(crate) const VERSION: &str = "db2-reactive-v5-tail-pilot1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -32,6 +32,23 @@ impl Default for GeneratorProfile {
         SELECTED_GENERATOR
     }
 }
+#[derive(Clone, Copy, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum BreedingProfile {
+    #[default]
+    Standard,
+    LateParentA,
+    LateM1Gentle,
+    LateParentAGentle,
+}
+impl BreedingProfile {
+    fn copy_late(self) -> bool {
+        matches!(self, Self::LateParentA | Self::LateParentAGentle)
+    }
+    fn gentle_m1(self) -> bool {
+        matches!(self, Self::LateM1Gentle | Self::LateParentAGentle)
+    }
+}
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct SearchConfig {
@@ -40,6 +57,8 @@ pub(crate) struct SearchConfig {
     pub mutation_floor: [f32; 3],
     pub hunger_limit: Option<f64>,
     pub start_spread: u8,
+    pub breeding: BreedingProfile,
+    pub breeding_proof: bool,
 }
 impl Default for SearchConfig {
     fn default() -> Self {
@@ -49,6 +68,8 @@ impl Default for SearchConfig {
             mutation_floor: [0.05, 0.5, 1.0],
             hunger_limit: None,
             start_spread: 0,
+            breeding: BreedingProfile::Standard,
+            breeding_proof: false,
         }
     }
 }
@@ -76,6 +97,16 @@ impl SearchConfig {
     }
     pub fn budgets(self) -> Value {
         json!({"population":POPULATION,"generations":self.generations,"horizon":self.horizon,"memory_limit":MEMORY,"mutation_floor":self.mutation_floor,"hunger_limit":self.hunger_limit,"start_spread":self.start_spread})
+    }
+    pub fn breeding_metadata(self, recipe: Recipe) -> Value {
+        let start = self.generations * 3 / 4;
+        let last = self.generations - 1;
+        let pool = [40, 20, 8][recipe.selection as usize - 1];
+        let schedule = [1, start, last].map(|generation| {
+            let settings = reproduction_settings(recipe, self, generation);
+            json!({"generation":generation,"original_chance":settings.original_chance,"effective_chance":settings.chance,"sigma":settings.sigma,"single_parent":settings.single_parent})
+        });
+        json!({"profile":self.breeding,"late_start_generation":start,"final_breeding_generation":last,"parent_pool_size":pool,"late_parent_a_enabled":self.breeding.copy_late(),"late_gentle_m1_enabled":self.breeding.gentle_m1(),"gentle_effective_for_this_choice":self.breeding.gentle_m1()&&recipe.mutation==1,"parent_a_scope":"all_mutation_choices","gentle_scope":"mutation_1_only","schedule":schedule,"rng_policy":"consume_original_parent_b_cut_and_original_gated_deltas"})
     }
 }
 
@@ -619,6 +650,7 @@ enum Origin {
     Elite,
     Crossover,
     Immigrant,
+    SingleParent,
 }
 #[derive(Clone)]
 struct Genotype {
@@ -1072,6 +1104,79 @@ enum ReproductionCapture<'a> {
     Example,
     Children(&'a mut Vec<CapturedChild>),
 }
+fn origin_name(origin: Origin) -> &'static str {
+    match origin {
+        Origin::Initial => "initial",
+        Origin::Elite => "elite",
+        Origin::Crossover => "crossover",
+        Origin::Immigrant => "immigrant",
+        Origin::SingleParent => "single_parent",
+    }
+}
+fn update_population_hash(hasher: &mut Sha256, population: &[Genotype]) {
+    hasher.update((population.len() as u64).to_le_bytes());
+    for genome in population {
+        hasher.update([hidden_units(genome.kind) as u8]);
+        hasher.update(origin_name(genome.origin).as_bytes());
+        hasher.update((genome.values.len() as u64).to_le_bytes());
+        for value in &genome.values {
+            hasher.update(value.to_bits().to_le_bytes());
+        }
+    }
+}
+fn finish_hash(hasher: Sha256) -> String {
+    hasher
+        .finalize()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect()
+}
+fn population_hash(population: &[Genotype]) -> String {
+    let mut hash = Sha256::new();
+    update_population_hash(&mut hash, population);
+    finish_hash(hash)
+}
+fn rng_hash(random: &Random) -> String {
+    let mut hash = Sha256::new();
+    hash.update(random.0.to_le_bytes());
+    finish_hash(hash)
+}
+struct ReproductionSettings {
+    original_chance: f32,
+    chance: f32,
+    sigma: f32,
+    immigrants: usize,
+    single_parent: bool,
+}
+fn reproduction_settings(
+    recipe: Recipe,
+    config: SearchConfig,
+    generation: usize,
+) -> ReproductionSettings {
+    let profile = recipe.mutation as usize - 1;
+    let progress = generation as f32 / config.generations as f32;
+    let decay = (1. - progress).powi(3);
+    let original_chance = 0.25 + ([0.22, 0.35, 0.5][profile] - 0.25) * decay;
+    let start = config.generations * 3 / 4;
+    let last = config.generations - 1;
+    let chance = if config.breeding.gentle_m1() && profile == 0 && generation > start {
+        if generation >= last {
+            0.03
+        } else {
+            let fraction = (generation - start) as f32 / (last - start) as f32;
+            original_chance + (0.03 - original_chance) * fraction
+        }
+    } else {
+        original_chance
+    };
+    ReproductionSettings {
+        original_chance,
+        chance,
+        sigma: config.mutation_floor[profile] + [0.18, 0.55, 1.1][profile] * decay,
+        immigrants: ([0., 4., 8.][profile] * (1. - progress / 0.7).max(0.)).round() as usize,
+        single_parent: config.breeding.copy_late() && generation >= start,
+    }
+}
 fn reproduce(
     pop: &[Genotype],
     order: &[usize],
@@ -1082,18 +1187,13 @@ fn reproduce(
     mut capture: ReproductionCapture<'_>,
 ) -> (Vec<Genotype>, Value) {
     let pool = [40, 20, 8][recipe.selection as usize - 1];
-    let profile = recipe.mutation as usize - 1;
-    let progress = generation as f32 / config.generations as f32;
-    let decay = (1. - progress).powi(3);
-    let chance = 0.25 + ([0.22, 0.35, 0.5][profile] - 0.25) * decay;
-    let sigma = config.mutation_floor[profile] + [0.18, 0.55, 1.1][profile] * decay;
-    let immigrants = ([0., 4., 8.][profile] * (1. - progress / 0.7).max(0.)).round() as usize;
+    let settings = reproduction_settings(recipe, config, generation);
     let mut elite = pop[order[0]].clone();
     elite.origin = Origin::Elite;
     let mut next = vec![elite];
     let mut example = Value::Null;
     for child_index in 1..POPULATION {
-        if child_index >= POPULATION - immigrants {
+        if child_index >= POPULATION - settings.immigrants {
             let mut immigrant = genotype(pop[0].kind, random);
             immigrant.origin = Origin::Immigrant;
             next.push(immigrant);
@@ -1103,8 +1203,14 @@ fn reproduce(
         let b = order[random.index(pool)];
         let split = 1 + random.index(pop[a].values.len() - 1);
         let mut child = pop[a].clone();
-        child.origin = Origin::Crossover;
-        child.values[split..].copy_from_slice(&pop[b].values[split..]);
+        child.origin = if settings.single_parent {
+            Origin::SingleParent
+        } else {
+            Origin::Crossover
+        };
+        if !settings.single_parent {
+            child.values[split..].copy_from_slice(&pop[b].values[split..]);
+        }
         let crossed = if matches!(&capture, ReproductionCapture::Children(_))
             && DIAGNOSTIC_CHILDREN.contains(&child_index)
         {
@@ -1114,11 +1220,16 @@ fn reproduce(
         };
         let mut mutated = vec![];
         for (i, w) in child.values.iter_mut().enumerate() {
-            if random.unit() < chance {
-                let old = *w;
-                *w = (*w + random.signed() * sigma).clamp(-5., 5.);
-                if *w != old {
-                    mutated.push(i);
+            let roll = random.unit();
+            if roll < settings.original_chance {
+                // Keep the original stream aligned even when declining this delta.
+                let delta = random.signed() * settings.sigma;
+                if roll < settings.chance {
+                    let old = *w;
+                    *w = (*w + delta).clamp(-5., 5.);
+                    if *w != old {
+                        mutated.push(i);
+                    }
                 }
             }
         }
@@ -1129,7 +1240,17 @@ fn reproduce(
                         .as_array()
                         .is_some_and(Vec::is_empty)))
         {
-            example = json!({"child_index":child_index,"parent_indices":[a,b],"crossover_at":split,"parent_genomes":[pop[a],pop[b]],"child_genome":child,"mutated_indices":mutated});
+            let parents = if settings.single_parent {
+                vec![a]
+            } else {
+                vec![a, b]
+            };
+            let unused_parents = if settings.single_parent {
+                vec![b]
+            } else {
+                vec![]
+            };
+            example = json!({"child_index":child_index,"inheritance_kind":if settings.single_parent{"single_parent"}else{"crossover"},"parent_indices":parents,"drawn_parent_indices":[a,b],"unused_drawn_parent_indices":unused_parents,"crossover_at":if settings.single_parent{None}else{Some(split)},"consumed_crossover_at":split,"unused_crossover_at":if settings.single_parent{Some(split)}else{None},"parent_genomes":parents.iter().map(|&index|&pop[index]).collect::<Vec<_>>(),"child_genome":child,"mutated_indices":mutated,"mutation_chance":settings.chance,"mutation_sigma":settings.sigma});
         }
         if let (Some(crossed), ReproductionCapture::Children(out)) = (crossed, &mut capture) {
             out.push(CapturedChild {
@@ -1138,8 +1259,8 @@ fn reproduce(
                 crossover_at: split,
                 crossed,
                 changed: mutated,
-                chance,
-                sigma,
+                chance: settings.chance,
+                sigma: settings.sigma,
             });
         }
         next.push(child);
@@ -1261,6 +1382,8 @@ pub(crate) fn calculate_controlled(
     let mut repeats = vec![];
     let mut progress = vec![];
     let mut checkpoints = vec![];
+    let mut proof_rows = vec![];
+    let mut final_origins = vec![];
     let starts = seeds
         .iter()
         .map(|&seed| starting_positions(&world, seed, config.start_spread))
@@ -1271,7 +1394,19 @@ pub(crate) fn calculate_controlled(
             .map(|_| genotype(kind, &mut random))
             .collect::<Vec<_>>();
         let mut arrivals = 0;
+        let mut prefix_population = config.breeding_proof.then(Sha256::new);
+        let mut prefix_rng = config.breeding_proof.then(Sha256::new);
         for generation in 1..=config.generations {
+            if generation <= config.generations * 3 / 4 {
+                if let Some(hash) = prefix_population.as_mut() {
+                    hash.update((generation as u64).to_le_bytes());
+                    update_population_hash(hash, &population);
+                }
+                if let Some(hash) = prefix_rng.as_mut() {
+                    hash.update((generation as u64).to_le_bytes());
+                    hash.update(random.0.to_le_bytes());
+                }
+            }
             if config.replay_generations().contains(&generation) {
                 checkpoints.push(Checkpoint {
                     repeat,
@@ -1309,6 +1444,14 @@ pub(crate) fn calculate_controlled(
             }
         }
         repeats.push(json!({"seed":seed,"arrivals":arrivals}));
+        let mut counts = BTreeMap::new();
+        for genome in &population {
+            *counts.entry(origin_name(genome.origin)).or_insert(0usize) += 1;
+        }
+        final_origins.push(json!({"repeat":repeat,"counts":counts}));
+        if let (Some(population_digest), Some(rng_digest)) = (prefix_population, prefix_rng) {
+            proof_rows.push(json!({"repeat":repeat,"prefix_population_hash":finish_hash(population_digest),"prefix_rng_hash":finish_hash(rng_digest),"final_population_hash":population_hash(&population),"final_rng_hash":rng_hash(&random)}));
+        }
     }
     let mut counts = repeats
         .iter()
@@ -1320,7 +1463,11 @@ pub(crate) fn calculate_controlled(
         .iter()
         .position(|r| r["arrivals"] == median)
         .unwrap();
-    let result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":config.budgets(),"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":config.replay_generations(),"demo_generations":[1,1,1,config.generations/2,config.generations],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
+    let mut result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":config.budgets(),"breeding":config.breeding_metadata(recipe),"final_origins":final_origins,"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":config.replay_generations(),"demo_generations":[1,1,1,config.generations/2,config.generations],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
+    if config.breeding_proof {
+        result["breeding_proof"] =
+            json!({"prefix_generations":config.generations*3/4,"repeats":proof_rows});
+    }
     Some(Calculation {
         result,
         world,
@@ -1508,7 +1655,7 @@ impl Calculation {
         } else {
             Value::Null
         };
-        let value = json!({"repeat":repeat,"generation":generation,"course":self.world.spec,"budgets":self.config.budgets(),"horizon":self.config.horizon,"engine_fingerprint":fingerprint(),"controller":controller(pop[0].kind),"traits":traits(self.recipe),"recipe":self.recipe,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":false,"rank":ranks[i],"hunger":f.hunger,"pickups":f.pickups,"exhausted":f.exhausted,"stop_reason":f.stop_reason,"bumps":f.bumps,"origin":pop[i].origin})).collect::<Vec<_>>(),"best_genome":pop[order[0]],"parent_pool_size":([40,20,8][self.recipe.selection as usize-1]),"eligible_parent_indices":order[..[40,20,8][self.recipe.selection as usize-1]].to_vec(),"breeding_example":example,"leader_trace":{"individual_index":order[0],"memory_initial":0,"observations":leader.observations}});
+        let value = json!({"repeat":repeat,"generation":generation,"course":self.world.spec,"budgets":self.config.budgets(),"breeding":self.config.breeding_metadata(self.recipe),"horizon":self.config.horizon,"engine_fingerprint":fingerprint(),"controller":controller(pop[0].kind),"traits":traits(self.recipe),"recipe":self.recipe,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":false,"rank":ranks[i],"hunger":f.hunger,"pickups":f.pickups,"exhausted":f.exhausted,"stop_reason":f.stop_reason,"bumps":f.bumps,"origin":pop[i].origin})).collect::<Vec<_>>(),"best_genome":pop[order[0]],"parent_pool_size":([40,20,8][self.recipe.selection as usize-1]),"eligible_parent_indices":order[..[40,20,8][self.recipe.selection as usize-1]].to_vec(),"breeding_example":example,"leader_trace":{"individual_index":order[0],"memory_initial":0,"observations":leader.observations}});
         if let Ok(mut cache) = self.cache.lock() {
             cache.push_back(((repeat, generation), value.clone()));
             while cache.len() > 2 {

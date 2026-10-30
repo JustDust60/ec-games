@@ -1048,3 +1048,108 @@ async fn actual_breeding_diagnostics_observe_local_checkpoint_copies_without_cha
         assert_eq!(sample["same_genome_parents"], a == b);
     }
 }
+
+#[tokio::test]
+async fn tail_profiles_share_the_entire_early_population_and_rng_and_describe_one_real_parent() {
+    let app = router(AppState::memory());
+    async fn request(app: &axum::Router, profile: &str, generation: Option<usize>) -> Value {
+        let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","generator":"regular_foraging","family":"corridors","seed":100,"recipe":{"mutation":1,"selection":2,"echo":3,"pace":2},"search":{"generations":16,"horizon":96,"breeding":profile,"breeding_proof":true},"replay":generation.is_some(),"generation":generation}).to_string())).unwrap()).await.unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    let profiles = [
+        "standard",
+        "late_parent_a",
+        "late_m1_gentle",
+        "late_parent_a_gentle",
+    ];
+    let mut values = vec![];
+    for profile in profiles {
+        let value = request(&app, profile, None).await;
+        assert_eq!(value["result"]["breeding"]["profile"], profile);
+        assert_eq!(value["result"]["breeding"]["late_start_generation"], 12);
+        assert_eq!(value["result"]["breeding_proof"]["prefix_generations"], 12);
+        let late = value["result"]["breeding"]["schedule"]
+            .as_array()
+            .unwrap()
+            .last()
+            .unwrap();
+        if profile.contains("gentle") {
+            assert!((late["effective_chance"].as_f64().unwrap() - 0.03).abs() < 1e-6);
+        }
+        for origins in value["result"]["final_origins"].as_array().unwrap() {
+            assert_eq!(origins["counts"]["elite"], 1);
+            assert_eq!(
+                origins["counts"][if profile.contains("parent_a") {
+                    "single_parent"
+                } else {
+                    "crossover"
+                }],
+                79
+            );
+        }
+        values.push(value);
+    }
+    for value in &values[1..] {
+        let a = values[0]["result"]["progress"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|p| p["generation"].as_u64().unwrap() <= 12)
+            .collect::<Vec<_>>();
+        let b = value["result"]["progress"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|p| p["generation"].as_u64().unwrap() <= 12)
+            .collect::<Vec<_>>();
+        assert_eq!(a, b);
+        for repeat in 0..3 {
+            for field in [
+                "prefix_population_hash",
+                "prefix_rng_hash",
+                "final_rng_hash",
+            ] {
+                assert_eq!(
+                    values[0]["result"]["breeding_proof"]["repeats"][repeat][field],
+                    value["result"]["breeding_proof"]["repeats"][repeat][field]
+                );
+            }
+        }
+    }
+    assert_ne!(
+        values[0]["result"]["breeding_proof"]["repeats"][0]["final_population_hash"],
+        values[2]["result"]["breeding_proof"]["repeats"][0]["final_population_hash"]
+    );
+    for (generation, kind, parents) in [(1, "crossover", 2), (13, "single_parent", 1)] {
+        let value = request(&app, "late_parent_a", Some(generation)).await;
+        let example = &value["replay"]["breeding_example"];
+        assert_eq!(example["inheritance_kind"], kind);
+        assert_eq!(example["parent_indices"].as_array().unwrap().len(), parents);
+        assert_eq!(example["parent_genomes"].as_array().unwrap().len(), parents);
+        assert_eq!(example["drawn_parent_indices"].as_array().unwrap().len(), 2);
+        if kind == "single_parent" {
+            assert!(example["crossover_at"].is_null());
+            assert_eq!(
+                example["parent_indices"][0],
+                example["drawn_parent_indices"][0]
+            );
+            assert!(example["consumed_crossover_at"].as_u64().unwrap() > 0);
+            let parent = example["parent_genomes"][0]["values"].as_array().unwrap();
+            let child = example["child_genome"]["values"].as_array().unwrap();
+            let changed = example["mutated_indices"].as_array().unwrap();
+            for (index, (a, b)) in parent.iter().zip(child).enumerate() {
+                if !changed.contains(&json!(index)) {
+                    assert_eq!(a, b);
+                }
+            }
+        } else {
+            assert!(example["crossover_at"].as_u64().unwrap() > 0);
+        }
+    }
+}

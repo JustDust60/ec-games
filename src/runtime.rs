@@ -1430,7 +1430,8 @@ async fn bats_experiment(
             && (request.inspect_only
                 || request.qualify
                 || request.recipe.mutation != 1
-                || request.search.start_spread != 0))
+                || request.search.start_spread != 0
+                || request.search.breeding != crate::bats_v4::BreedingProfile::Standard))
         || (request.qualify
             && (request.generator != crate::bats_v4::SELECTED_GENERATOR
                 || request.search != crate::bats_v4::SearchConfig::default()
@@ -1453,7 +1454,7 @@ async fn bats_experiment(
         course.hunger.enabled=request.hunger.as_deref()!=Some("off");
         course=crate::bats_v4::configured_course(&course,request.search);
         if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,request.full_menu,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"initial_bands_complete":crate::bats_maps::teacher_summary(&audit.map.evidence,0)["benchmarks"].as_array().is_some_and(|r|r.len()==3),"evidence":audit.map.evidence,"controller":crate::bats_v4::controller(request.controller),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION});}
-        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels_for(request.search),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
+        if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels_for(request.search),"budgets":request.search.budgets(),"breeding":request.search.breeding_metadata(request.recipe),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
         let calculated=crate::bats_v4::calculate_config(request.recipe,request.seeds,&course,request.controller,request.search);
         let diagnostics=request.breeding_diagnostics.then(||calculated.breeding_diagnostics());
         let mut output=if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})};
