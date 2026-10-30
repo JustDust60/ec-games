@@ -1,0 +1,162 @@
+{
+  "scope": "Unscored necessary geometry checks; offset door apertures included. Not controller/resource certification.",
+  "cases": [
+    {
+      "family": "branches",
+      "seed": 17,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 76,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "branches",
+      "seed": 2,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "branches",
+      "seed": 5,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 62,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "branches",
+      "seed": 6,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 147,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "corridors",
+      "seed": 100,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 146,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "corridors",
+      "seed": 111,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 117,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "corridors",
+      "seed": 113,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 104,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 93,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 89,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "necessary_geometry_pass": true
+    }
+  ],
+  "outcomes_verified": false
+}

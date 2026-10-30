@@ -78,11 +78,21 @@ def main():
         assert digest({key: inspected[key] for key in PHYSICAL}) == digest({key: course[key] for key in PHYSICAL})
         geometry_hash = digest({key: course[key] for key in GEOMETRY})
         actual_geometry = inspect_geometry(course)
+        geometry_predicate = (actual_geometry['connected']
+            and actual_geometry['physical_shortest'] <= freeze['metadata']['budgets']['horizon']
+            and actual_geometry['dead_ends'] >= 3)
         if plan['phase'] == 'qualification':
             assert geometry_hash not in physical, 'Duplicate physical problem within fixed cohort'
             physical.add(geometry_hash)
         evidence = response['evidence']
-        assert evidence['development_starts'] == starts
+        unscored_geometry_rejection = 'development_starts' not in evidence
+        if unscored_geometry_rejection:
+            assert not geometry_predicate and not response['accepted'] and evidence['recipes'] == []
+            assert course['qualification']['starts_tested'] == 0
+        else:
+            assert evidence['development_starts'] == starts
+        assert evidence['geometry']['connected'] == actual_geometry['connected']
+        assert evidence['geometry']['shortest'] == actual_geometry['physical_shortest']
         observed = set()
         profiles = [dict() for _ in starts]
         for entry in evidence['recipes']:
@@ -94,14 +104,11 @@ def main():
                 assert len(counts) == 3 and all(type(count) is int and 0 <= count <= 80 for count in counts)
                 assert sorted(counts)[1] == entry['medians'][index]
                 profiles[index][recipe] = sorted(counts)[1]
-        if request['full_menu']:
+        if request['full_menu'] and not unscored_geometry_rejection:
             assert observed == expected_recipes
         counts = [sum(score >= 30 for score in profile.values()) for profile in profiles]
         count_predicate = all(count >= 3 for count in counts)
         slow_proof = slow_arrival_proof(evidence)
-        geometry_predicate = (actual_geometry['connected']
-            and actual_geometry['physical_shortest'] <= freeze['metadata']['budgets']['horizon']
-            and actual_geometry['dead_ends'] >= 3)
         native_predicate = count_predicate and slow_proof['slow_feasible'] and geometry_predicate
         assert response['accepted'] == native_predicate, 'Native acceptance disagrees with independent counts/geometry/slow proof'
         band_counts = [{label: sum(lo <= score <= hi for score in profile.values())
@@ -136,8 +143,11 @@ def main():
         requirements_pass = native_predicate and (default_bands or not requirement.get('requires_default_bands', False))
         calculations += len(observed) * 3
         summaries.append({'family': row['family'], 'seed': row['map_seed'], 'accepted': response['accepted'],
-            'reason': response['reason'], 'recipes_audited': len(observed), 'passing_per_start': counts,
-            'bands_per_start': band_counts, 'default_bands_complete': default_bands,
+            'reason': response['reason'], 'recipes_audited': len(observed),
+            'profiles_evaluated': 0 if unscored_geometry_rejection else 3,
+            'unscored_geometry_rejection': unscored_geometry_rejection,
+            'passing_per_start': [] if unscored_geometry_rejection else counts,
+            'bands_per_start': [] if unscored_geometry_rejection else band_counts, 'default_bands_complete': default_bands,
             'required_predicates_pass': requirements_pass, 'geometry_sha256': geometry_hash,
             'independent_geometry': actual_geometry, 'retained_slow_arrival_proof': slow_proof,
             'preparation_request_ms': row['request_ms']})
@@ -145,12 +155,17 @@ def main():
         assert seen == {(item['family'], item['seed']) for item in plan['maps']}
     else:
         admission = plan['admission']
+        required = admission['required_per_family']
+        targets = ({family: required for family in admission['families']} if type(required) is int else required)
         selected = []
         forbidden = set(plan['forbidden_geometry_hashes'])
         decisions = {(item['family'], item['seed']): item for item in manifest['admission_decisions']}
         assert set(decisions) == seen
         for family in admission['families']:
             candidates = sorted((row for row in summaries if row['family'] == family), key=lambda row: row['seed'])
+            if targets[family] == 0:
+                assert not candidates
+                continue
             assert [row['seed'] for row in candidates] == list(range(admission['first_seed'], max(row['seed'] for row in candidates) + 1))
             accepted = []
             for row in candidates:
@@ -160,7 +175,7 @@ def main():
                 if admitted:
                     forbidden.add(row['geometry_sha256'])
                     accepted.append(row)
-            assert len(accepted) == 3
+            assert len(accepted) == targets[family]
             selected.extend({'family': family, 'seed': row['seed']} for row in accepted)
         assert manifest['selected_maps'] == selected
     active = peak = 0
@@ -169,6 +184,8 @@ def main():
         peak = max(peak, active)
     assert active == 0 and 1 <= peak <= plan['maximum_concurrency'] <= 6
     result = {'phase': plan['phase'], 'artifact_integrity_verified': True, 'outcomes_verified': False,
+        'verifier_source_sha256': {name: hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
+            for name in ('verify-audits.py', 'geometry.py')},
         'audits': len(rows), 'actual_three_repeat_calculations': calculations,
         'actual_repeat_evolutions': calculations * 3, 'cases': summaries,
         'maximum_concurrent_audits': peak,

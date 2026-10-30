@@ -1,0 +1,436 @@
+{
+  "freeze_generation": 2,
+  "phase": "admission",
+  "cohort_role": "supplemental_inventory",
+  "purpose": "Fill exactly the native-rejected historical extra-resident slots, without replacing any original initial or independent evaluated map",
+  "controller": "recurrent",
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ],
+    [
+      4248371487,
+      2506840368,
+      4051070756
+    ],
+    [
+      386300352,
+      1287833218,
+      598781722
+    ]
+  ],
+  "maximum_concurrency": 3,
+  "admission": {
+    "families": [
+      "corridors",
+      "branches",
+      "foraging"
+    ],
+    "first_seed": 1000001,
+    "last_seed": 1000064,
+    "required_per_family": {
+      "corridors": 0,
+      "branches": 1,
+      "foraging": 0
+    },
+    "order": "Separate ascending stream; first qualifying distinct maps until each failed-family inventory slot is filled. No independent-map substitution."
+  },
+  "forbidden_geometry_hashes": [
+    "024237e9ec03ff051121bd5d4b4101641715fc338f5515435886b627602c1dc8",
+    "04404d6a278b4cf361afb48ab4e392449f8e96c5cb26b255d8f4886af5ef91f6",
+    "06a349685dc146424842c40a50a1ed6dc13f85106e65e67d165f51628883f99d",
+    "0767531e20f191a553748d86dec0737717750db1b34af61b652541ff29d1f5f1",
+    "0be3313423b8879f4777105ee2448a77ec40a3f81c5ec8ad03d4825c49c1bed7",
+    "1662f93a70ae9357243399779f38c8ff27c5effc9e5d11a7f7dcae7e80806867",
+    "18bc7343f07550e1f698dcb0cad4c3083647b1c192175bb36995831b2c169930",
+    "1dbd94969315cf3174619fa7d58edb74fe7ea1e95fc1562641b49bb92a315d9a",
+    "1dc0308ab78e2a2ea97c74cee70369c2082a2405940dd04596d3b15e5f16295a",
+    "214a7e16857d66065896e0c4aa3725340565ae716967d2dd48b1213312a887ca",
+    "270682a529e7e7df2a2a06959fcb3106740841384639940414815cf9524a884a",
+    "3470093079f25311ab556ba0dfab9092f4bd492a81fa776d9bb420156b35e3ce",
+    "35a3b97918a4fba603962427c279298926f1d734f46b3df56e500043324c01ba",
+    "3f8381e6ce5a101484da995969c47aea3782e095869285e003ab14fd3acbca14",
+    "40b5f9c3ad7bdf84a5d82d5eb9db0480b8470f4487c4dffe3fbf52ef28181ac4",
+    "40c6386b1c0b87ccaf2bab382e4046652af99ebfd4a17379722b7f85513616f1",
+    "40e343c1e19f630995f20c9659112b8b97d20feb0ba527a79a6ed4bc8d320869",
+    "441c62b848d6837f9e9e35114443ba55e4b4779e2708172a6f04e94adf7ae5c7",
+    "44c2bb73e7f288dfb2d7fe2246563be054396ef316f8688b5e6e5b087c0f0523",
+    "489132da20f5d7bc173cea09164d6d959c8e9dd85fd1bea6325922ba65937180",
+    "493b689b9783ef268f43d390c13abd0f3e4a312b0bd74f3225bfb30d94a06f79",
+    "4b9e329bcbacb040d6121b684c9a8c7b23306f636c5301ad96a930baacd9f5b4",
+    "4c45e0318d1cc3eef01b3f82af4a9ed177ed044810145ea2c579ab4811d7b4a0",
+    "4d486039c71fcf65644bcb57248f670de604e2170ccb803516585897f658bced",
+    "4e181f8cdec87c98ded0555ee9a5e356159d179a1873bc80fa65f8d69bc133dd",
+    "5155d007f007e85229a2d7b166aaef43c13333a9e45a3e1a4508dfbbf8d75532",
+    "54ef9ef05a9e31568705247524bc6f653172f471880a7889bd78dfa65672b576",
+    "5673c552822ec3289bd7909886d56d9d0ced64a34c38ea42a4f64c532a373392",
+    "5708d27aa1c9fcd94fd47edebc81ca697f680344c846eda0a60bb5cf60ec8740",
+    "5b603b1b70ab6c79f4d6aac4020a3a434bc1b69bf55b48f8f13f18113a852c96",
+    "6325c60ae6f59831cc1f255a24ca3e90ae83d1d2abed7e336f8917c00a5f1d11",
+    "649df95383b96099743f81f9f8c62dca36ad0721f304c5056bd2e0e7059ce6f4",
+    "65d056c34048565fd6cdc9577c6c19bf94b3f3e01ab34ede0ab2a82f60fd9236",
+    "65f2c8bddd4815d07b2b981713fb014f63100da3fe7ed89d9e65d9639f4a1352",
+    "662b73a9f8ee8f6944fd173a384eab17cd2f48b186904782aecf7272c09c3276",
+    "674146aa03b52af55336604f8c8bf084e417a4387398b823dcd89eaf3a93603d",
+    "69b27b5306225e8275a8a2c452b2478a40b8263dbcab29159165ce7ac722bebe",
+    "6e7649c44cd0b6fb0e99a03c1c510611302f5dafb74884067ff46ebb236e96ba",
+    "70e95617fa7b762d66ae3f5db1dda93c076a15d39dfc0e39a7edec663b45c8b5",
+    "70fde22282993b9605797f35fb7c496a84da658b1c33626865a9a202ae1731b4",
+    "71cd4eb75991b85e3b459c834137571ca1a668dab1325d69ead157aa822bfd95",
+    "72fecf70bb8b2f7c9d55faf8671ec3b8c5e6dff522de1996062b9e05f4e6249d",
+    "758eddc78a170730a6b8bbaa1ac00da62cd264f24e82e35b8c56d9c0cbb440e8",
+    "79df4568156ec536c83f267fc7df3a468f69aad3289b217c3ed81b2981b60711",
+    "7c8c2be859e44ee448515c768155f2d5ebbbfc11b0099ef54d31dfce18509ca9",
+    "7db83c9949e6ebf6b965e9f59c52a586fae1dfe52214113b963dc8ab27d64d3e",
+    "7e4827f8b3aca10bc5c82340f4df9851a0578a7ab6b6eac64f091d08c62f3dd5",
+    "7f60e5f6eb6284cfa3d41aeba9957a6f90103e1c8e623a9342cf9c50df61f9b8",
+    "81126167d678271aae1c2fca487a00dac945dd8ec731ed5c6c108c1c2c24d1bf",
+    "83d57d7c1751ccf55ecfe27bd4dfc84a3967a264c204b42e85c788732c7d7546",
+    "877cd54c3ff5aad8f63af6f79c8a27b92959f84ab9bac4f0846370aa4488759b",
+    "885fa543bc29c8136439cee74017628ebf325bea9d9fc993358b41d3def54070",
+    "892b0613ae9be529bd4fb29570d0d4a84eeef2e4c30e4f7acc5e21331a5728f4",
+    "895b05c1e7cdb154c80c0223f04602a08b3e974bb2417a63e767b4895f6d551b",
+    "89e849bf8b569850f93bcea0040bd137f85ffd905badfedeaa8ec2e2570b248e",
+    "8c7e0d1a5f5d92d78bf0008f6c6bd3cfdc463271f35153b639a7e21764ba7c7e",
+    "8ff3a3e96467c4b00a2c730ec77c49a1a3377d2107fc11b367a1ef66f0273dc1",
+    "93d64b823829384465989c32fcdce816c99bbe4d802e038acae4f864543afdf3",
+    "9507f79002836b24db6e45fe0370cfbee6721c07effb88a542ed39a2435fb6cd",
+    "a03465914428ff43411aa06854136a798bbd4d56e5d94a414765f4b280b207fe",
+    "a090a91a52b7ca0655bf9d68a2d70b541883903f67c04f06a5f1b6ce37d27aaf",
+    "a28dc45a15b0155236831563de05e6f825dbfcf7a509912c7e7da54cb2bead79",
+    "a2f7c2dd9114f8325072fd0d2fcffa098d162f2247c9669edfdc5e7a50dcb214",
+    "a5848cdd67586edbf43252102b8d5656c0f8b61ed2a041759adec274c5b7412d",
+    "a8b9a732d82d2eaf29719f3139a5a3590763c900ffd73fa84f534165fa5dae72",
+    "ab37e66459aa29ba8cda6596eda9b39ebc9df2e0080993185927bd9d7dc5e895",
+    "ab3b6be2464778fa9012d59580002f2aec11537458cc158bdea6cfe9bad0cce9",
+    "ae421379507002d253f358515c3a1150c1d0bd5a26f5aa078a2925bbabce39ba",
+    "b7fd2a868ae5e72a64aafb2615b66b28d72583be70cafbf7bc8e720d18f7d8e1",
+    "b8a8ad7e7b0e06c1882fbbe1b443849670a8b136775287ac90c32b9a5acf0ddb",
+    "ba2ce68852eb7fedbecf14cdb9e176705f9a3fc3eae57b5e7c88d6737487c747",
+    "ba48f1a7f67c4c6539c911236baaacb52fde03a512dcbc96a9030b7e2720ac23",
+    "bb6399c624fc632f3e1a56c9d51ab8c3b13eaffbb6d1f3e6a1dcde0017b46153",
+    "bd26d8bff619aa98a475742df7d0cf91cf9aa7beefbc496efb244b94b107a3d9",
+    "be1bdea9450fd64e983325bd585b3184d66ebb549886d8f225fee1fe2f01ea91",
+    "bf3b3bd8838e62e27a587c50a5a67c59580a97047f7114c35ee9c431b28326fa",
+    "c071dd813914c3264929627e5bc134129db16242eefe440de8cbbf87cb12b846",
+    "c1c364d2f35b433a1bccc3a9ebba7b8511ca3bed81c4610b9d79555212f237be",
+    "c41416cc68e49982dab63e33dd1a3ba353d8642dae60b2827a266f32f1ba8571",
+    "c6ca6364fe5aec645cfd7f9b94a57f930d264d9c870f9f8e53024e82d8bc378b",
+    "c8a347fe14177a7863465f5144fefe417ef27e5ec1256206f8b938c19fa77422",
+    "c8adab3f6152702cc8ee8164f5efbc14df9388f36e331353fcbec5174a938a99",
+    "c8d7dbfec42889130facf23b77b68c179db61193056430ffb6b7bc54de551d7a",
+    "caec87fefef11a649aff5d3de386d189674ec61664a162932c3cf569a914ae60",
+    "cba446a3425b4512e0efae0ea0a9b8a43f95519565129baa4135e5630e239772",
+    "d0c525dd8f5c628b9a5c6cbb45d6e1b55ea07f5e526966bf80ae984d4ea4295a",
+    "d8c09e81e9d61445c4d0d81cd60d3fed09b9ed9eba4198e80c16214baf9f5d06",
+    "df3fdba2835a8103b4a30904a957c1cbf548cfc5c944f6452ea084989a8a02a7",
+    "e03a8fffdfc5e9d99380f3d44bc216fbcffe9c531a43913776c5237e7aca206e",
+    "e3e9265d033da77bb0312a7b5d35ce3d6d7e0bd17bd3f3a3292af01de6b93f0d",
+    "e5c5f9faf46f348c05f3b00848a4751e58d22ceffad34736da3f713c8561bb18",
+    "e850e4a472893cf4531343477dc3c2db97933c2ba045fda5e4351dcb377319de",
+    "e8b2e1d30b22010511bf5fa482e3c79024e6db9da992f5f4719d15e3c3932ee3",
+    "eada9fc9aeeee720c6b880380c87d37d82be103ee872bb9a79ec26dce0232944",
+    "eb94ab15d86d5ea3478983b8311ab5939ae13190245383770594264b9f2c7c66",
+    "ee95197804f28f7b716143d6b40c70a25f4845c3e6fbf5a9bd7c04123663bf21",
+    "f3d837d52545cd59f68c0f36db2e78fb10c510478d7f3102d8767638098c53e1",
+    "f8e0c1ff8b375c055c76541c05a903bc9071fd49c7c44611589b312e93b10135",
+    "fa8cad8f5b1e7c811aa690ff32fdaa8f5040a0b6af07487a9bc1bbfc3c1baf3d",
+    "fb0edd8d8ab53fbde3687fe8710f408a812d63a30faed39ebe4a4cac3ae499d8",
+    "fd0d2e5ccbea00c893231df9519a5d43daaf79e477700be24406333bfaf9119c"
+  ],
+  "forbidden_map_ids": [
+    {
+      "family": "branches",
+      "seed": 0
+    },
+    {
+      "family": "branches",
+      "seed": 1
+    },
+    {
+      "family": "branches",
+      "seed": 2
+    },
+    {
+      "family": "branches",
+      "seed": 3
+    },
+    {
+      "family": "branches",
+      "seed": 4
+    },
+    {
+      "family": "branches",
+      "seed": 5
+    },
+    {
+      "family": "branches",
+      "seed": 6
+    },
+    {
+      "family": "branches",
+      "seed": 17
+    },
+    {
+      "family": "branches",
+      "seed": 100
+    },
+    {
+      "family": "branches",
+      "seed": 101
+    },
+    {
+      "family": "branches",
+      "seed": 102
+    },
+    {
+      "family": "branches",
+      "seed": 40001
+    },
+    {
+      "family": "branches",
+      "seed": 40002
+    },
+    {
+      "family": "branches",
+      "seed": 40003
+    },
+    {
+      "family": "branches",
+      "seed": 40004
+    },
+    {
+      "family": "branches",
+      "seed": 40005
+    },
+    {
+      "family": "branches",
+      "seed": 40006
+    },
+    {
+      "family": "branches",
+      "seed": 40007
+    },
+    {
+      "family": "branches",
+      "seed": 40008
+    },
+    {
+      "family": "branches",
+      "seed": 40009
+    },
+    {
+      "family": "branches",
+      "seed": 700001
+    },
+    {
+      "family": "branches",
+      "seed": 700002
+    },
+    {
+      "family": "branches",
+      "seed": 700003
+    },
+    {
+      "family": "branches",
+      "seed": 4219084122
+    },
+    {
+      "family": "corridors",
+      "seed": 11
+    },
+    {
+      "family": "corridors",
+      "seed": 100
+    },
+    {
+      "family": "corridors",
+      "seed": 101
+    },
+    {
+      "family": "corridors",
+      "seed": 102
+    },
+    {
+      "family": "corridors",
+      "seed": 103
+    },
+    {
+      "family": "corridors",
+      "seed": 104
+    },
+    {
+      "family": "corridors",
+      "seed": 105
+    },
+    {
+      "family": "corridors",
+      "seed": 106
+    },
+    {
+      "family": "corridors",
+      "seed": 107
+    },
+    {
+      "family": "corridors",
+      "seed": 108
+    },
+    {
+      "family": "corridors",
+      "seed": 109
+    },
+    {
+      "family": "corridors",
+      "seed": 110
+    },
+    {
+      "family": "corridors",
+      "seed": 111
+    },
+    {
+      "family": "corridors",
+      "seed": 112
+    },
+    {
+      "family": "corridors",
+      "seed": 113
+    },
+    {
+      "family": "corridors",
+      "seed": 114
+    },
+    {
+      "family": "corridors",
+      "seed": 40001
+    },
+    {
+      "family": "corridors",
+      "seed": 40002
+    },
+    {
+      "family": "corridors",
+      "seed": 40003
+    },
+    {
+      "family": "corridors",
+      "seed": 40004
+    },
+    {
+      "family": "corridors",
+      "seed": 40005
+    },
+    {
+      "family": "corridors",
+      "seed": 40006
+    },
+    {
+      "family": "corridors",
+      "seed": 40007
+    },
+    {
+      "family": "corridors",
+      "seed": 40008
+    },
+    {
+      "family": "corridors",
+      "seed": 40009
+    },
+    {
+      "family": "corridors",
+      "seed": 40010
+    },
+    {
+      "family": "corridors",
+      "seed": 40011
+    },
+    {
+      "family": "corridors",
+      "seed": 40012
+    },
+    {
+      "family": "corridors",
+      "seed": 700001
+    },
+    {
+      "family": "corridors",
+      "seed": 700002
+    },
+    {
+      "family": "corridors",
+      "seed": 700003
+    },
+    {
+      "family": "foraging",
+      "seed": 23
+    },
+    {
+      "family": "foraging",
+      "seed": 100
+    },
+    {
+      "family": "foraging",
+      "seed": 101
+    },
+    {
+      "family": "foraging",
+      "seed": 102
+    },
+    {
+      "family": "foraging",
+      "seed": 103
+    },
+    {
+      "family": "foraging",
+      "seed": 104
+    },
+    {
+      "family": "foraging",
+      "seed": 105
+    },
+    {
+      "family": "foraging",
+      "seed": 106
+    },
+    {
+      "family": "foraging",
+      "seed": 40001
+    },
+    {
+      "family": "foraging",
+      "seed": 40002
+    },
+    {
+      "family": "foraging",
+      "seed": 40003
+    },
+    {
+      "family": "foraging",
+      "seed": 40004
+    },
+    {
+      "family": "foraging",
+      "seed": 40005
+    },
+    {
+      "family": "foraging",
+      "seed": 40006
+    },
+    {
+      "family": "foraging",
+      "seed": 700001
+    },
+    {
+      "family": "foraging",
+      "seed": 700002
+    },
+    {
+      "family": "foraging",
+      "seed": 700003
+    }
+  ],
+  "exclusions_inventory_sha256": "aa54d39060247811b90eefc62b970b772409c7c3a8255982da5ffe7df9793258",
+  "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+  "outcomes_verified": false
+}

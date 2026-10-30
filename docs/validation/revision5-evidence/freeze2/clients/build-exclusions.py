@@ -21,12 +21,21 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--provisional', action='store_true')
     parser.add_argument('--freeze', type=Path)
+    parser.add_argument('--ignore-unscored-declaration', action='append', default=[], type=Path,
+                        help='Exclude only this freeze\'s unscored protocol declaration; never raw data')
     args = parser.parse_args()
     freeze = json.loads(args.freeze.read_text()) if args.freeze else None
     if not args.provisional:
         assert freeze and freeze.get('freeze_generation') == 2 and freeze.get('coordinator_freeze_reference')
+    ignored = set()
+    for path in args.ignore_unscored_declaration:
+        declaration = json.loads(path.read_text())
+        assert freeze and declaration.get('phase') == 'preregistered_evaluation_protocol'
+        assert declaration.get('freeze_generation') == 2
+        assert declaration.get('coordinator_freeze_reference') == freeze['coordinator_freeze_reference']
+        ignored.add(path.resolve())
     identities, geometries, starts = set(), set(), set()
-    sources, partial = {}, []
+    sources, partial, ignored_sources = {}, [], []
     def visit(value, key=''):
         if isinstance(value, dict):
             if value.get('family') in FAMILIES and type(value.get('seed')) is int:
@@ -47,17 +56,24 @@ def main():
         for path in sorted(root.rglob('*')):
             if not path.is_file() or path.resolve() == args.output.resolve():
                 continue
-            if path.suffix != '.json' and not path.name.endswith('.jsonl.gz'):
+            if path.suffix != '.json' and not path.name.endswith(('.jsonl.gz', '.json.gz')):
                 continue
             name = f'{label}/{path.relative_to(root)}'
             before = hashlib.sha256(path.read_bytes()).hexdigest()
+            if path.resolve() in ignored:
+                sources[name] = before
+                ignored_sources.append(name)
+                continue
             try:
                 if path.suffix == '.json':
                     visit(json.loads(path.read_text()))
-                else:
+                elif path.name.endswith('.jsonl.gz'):
                     with gzip.open(path, 'rt') as stream:
                         for line in stream:
                             visit(json.loads(line))
+                else:
+                    with gzip.open(path, 'rt') as stream:
+                        visit(json.load(stream))
             except (EOFError, json.JSONDecodeError, OSError) as error:
                 partial.append({'source': name, 'reason': type(error).__name__})
             after = hashlib.sha256(path.read_bytes()).hexdigest()
@@ -71,6 +87,7 @@ def main():
         'forbidden_map_ids': [{'family': family, 'seed': seed} for family, seed in sorted(identities)],
         'forbidden_geometry_hashes': sorted(geometries), 'forbidden_start_seeds': sorted(starts),
         'source_sha256': sources, 'partial_or_changing_sources': partial, 'outcomes_verified': False}
+    output['ignored_unscored_declarations'] = ignored_sources
     args.output.write_text(json.dumps(output, indent=2) + '\n')
     print(json.dumps({'prior_map_ids': len(identities), 'prior_geometries': len(geometries),
         'prior_start_seeds': len(starts), 'partial_sources': len(partial),

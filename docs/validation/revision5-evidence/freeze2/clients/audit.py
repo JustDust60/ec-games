@@ -58,7 +58,12 @@ def main():
     else:
         admission = plan['admission']
         assert admission['families'] == list(FAMILIES)
-        assert admission['required_per_family'] == 3
+        required = admission['required_per_family']
+        targets = ({family: required for family in FAMILIES} if type(required) is int else required)
+        assert set(targets) == set(FAMILIES)
+        assert all(type(count) is int and 0 <= count <= 3 for count in targets.values()) and sum(targets.values()) > 0
+        if plan.get('cohort_role') == 'independent':
+            assert all(count == 3 for count in targets.values())
         assert 0 <= admission['first_seed'] <= admission['last_seed'] < 2**32
         assert (admission['last_seed'] - admission['first_seed'] + 1) * 3 <= args.max_audits
     args.output.mkdir(parents=True, exist_ok=False)
@@ -119,7 +124,7 @@ def main():
                     else:
                         batch = []
                         for family in FAMILIES:
-                            remaining = 3 - len(accepted[family])
+                            remaining = targets[family] - len(accepted[family])
                             take = min(remaining, concurrency - len(batch))
                             for _ in range(take):
                                 if next_seed[family] > plan['admission']['last_seed']:
@@ -183,7 +188,7 @@ def main():
                                 selected_geometry.add(geometry)
                         save(args.output / 'manifest.json', manifest)
             if plan['phase'] == 'admission':
-                assert all(len(seeds) == 3 for seeds in accepted.values()), 'Bounded admission stream exhausted'
+                assert all(len(accepted[family]) == targets[family] for family in FAMILIES), 'Bounded admission stream exhausted'
                 manifest['selected_maps'] = [{'family': family, 'seed': seed}
                     for family in FAMILIES for seed in sorted(accepted[family])]
             else:

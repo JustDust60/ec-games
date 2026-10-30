@@ -1,0 +1,99 @@
+{
+  "phase": "admission",
+  "artifact_integrity_verified": true,
+  "outcomes_verified": false,
+  "verifier_source_sha256": {
+    "verify-audits.py": "923a74cfaf3618ee5e51f7f2ad7443aaec958e44be4265c74ca6000a003864cf",
+    "geometry.py": "a038bfc4ffc7ad57830f163ea4dfb020b3307fc97845a3342db7663595e57800"
+  },
+  "audits": 1,
+  "actual_three_repeat_calculations": 9,
+  "actual_repeat_evolutions": 27,
+  "cases": [
+    {
+      "family": "branches",
+      "seed": 1000001,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "5ab57467e70f7873a0980e506d0a1cda367e4bc2e629a133d88f77580eafe15c",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 67,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 9,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 80
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 69
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 75
+          }
+        ]
+      },
+      "preparation_request_ms": 3161.386959021911
+    }
+  ],
+  "maximum_concurrent_audits": 1,
+  "median_preparation_request_ms": 3161.386959021911,
+  "maximum_preparation_request_ms": 3161.386959021911,
+  "fixed_cohort_predicates_pass": null,
+  "native_rejections": 0
+}

@@ -1,0 +1,113 @@
+{
+  "freeze_generation": 2,
+  "phase": "evaluation",
+  "purpose": "Fresh second-freeze nine-map all81\u00d73 independent evaluation; no substitutions or source changes",
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "frozen2_defaults",
+      "request": {
+        "controller": "recurrent"
+      },
+      "expect": {
+        "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+        "engine_version": "db2-reactive-v5-2",
+        "budgets": {
+          "generations": 128,
+          "horizon": 192,
+          "hunger_limit": null,
+          "memory_limit": 20,
+          "mutation_floor": [
+            0.05000000074505806,
+            0.5,
+            1.0
+          ],
+          "population": 80,
+          "start_spread": 0
+        },
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "balanced_castle"
+      }
+    }
+  ],
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 900001
+      },
+      {
+        "family": "corridors",
+        "seed": 900003
+      },
+      {
+        "family": "corridors",
+        "seed": 900004
+      },
+      {
+        "family": "branches",
+        "seed": 900001
+      },
+      {
+        "family": "branches",
+        "seed": 900002
+      },
+      {
+        "family": "branches",
+        "seed": 900003
+      },
+      {
+        "family": "foraging",
+        "seed": 900001
+      },
+      {
+        "family": "foraging",
+        "seed": 900002
+      },
+      {
+        "family": "foraging",
+        "seed": 900004
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 6,
+    "actual_calculations": 2187
+  },
+  "evaluation_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+  "admission_manifest_sha256": "27a845b99a2b78d88112abc91f46d3ab42bff411988836598f8ed3476d973ad0",
+  "admission_defaults_sha256": "e936764b32f5c7c13bd5db78ce652fa775987d2fc6bf13f126af354ab62821e9",
+  "outcomes_verified": false
+}

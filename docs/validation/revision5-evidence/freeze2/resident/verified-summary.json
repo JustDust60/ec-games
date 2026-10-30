@@ -1,0 +1,499 @@
+{
+  "phase": "qualification",
+  "artifact_integrity_verified": true,
+  "outcomes_verified": false,
+  "verifier_source_sha256": {
+    "verify-audits.py": "923a74cfaf3618ee5e51f7f2ad7443aaec958e44be4265c74ca6000a003864cf",
+    "geometry.py": "a038bfc4ffc7ad57830f163ea4dfb020b3307fc97845a3342db7663595e57800"
+  },
+  "audits": 6,
+  "actual_three_repeat_calculations": 324,
+  "actual_repeat_evolutions": 972,
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 113,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 3,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "270682a529e7e7df2a2a06959fcb3106740841384639940414815cf9524a884a",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 104,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 9,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 75
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 73
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 11
+          }
+        ]
+      },
+      "preparation_request_ms": 5823.038542002905
+    },
+    {
+      "family": "branches",
+      "seed": 17,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 5,
+      "passing_per_start": [
+        4,
+        3,
+        4
+      ],
+      "bands_per_start": [
+        {
+          "passing": 1,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 4
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "f3d837d52545cd59f68c0f36db2e78fb10c510478d7f3102d8767638098c53e1",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 76,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 18,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 1
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 74
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 32
+          }
+        ]
+      },
+      "preparation_request_ms": 9316.027334018145
+    },
+    {
+      "family": "corridors",
+      "seed": 111,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 4,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 2
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 2
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "ba48f1a7f67c4c6539c911236baaacb52fde03a512dcbc96a9030b7e2720ac23",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 117,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 14,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 75
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 70
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 1,
+            "repeat": 0,
+            "arrivals": 77
+          }
+        ]
+      },
+      "preparation_request_ms": 11059.299374988768
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 8,
+      "passing_per_start": [
+        3,
+        3,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 1,
+          "middle": 0,
+          "very_good": 2
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 3
+        },
+        {
+          "passing": 0,
+          "middle": 2,
+          "very_good": 1
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "9507f79002836b24db6e45fe0370cfbee6721c07effb88a542ed39a2435fb6cd",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 89,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 10,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 1,
+            "repeat": 1,
+            "arrivals": 48
+          },
+          {
+            "recipe": {
+              "echo": 2,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 71
+          },
+          {
+            "recipe": {
+              "echo": 2,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 74
+          }
+        ]
+      },
+      "preparation_request_ms": 16341.372042021248
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "accepted": true,
+      "reason": "\u041a\u0430\u0440\u0442\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u0435\u043d\u0430.",
+      "recipes_audited": 7,
+      "passing_per_start": [
+        4,
+        4,
+        3
+      ],
+      "bands_per_start": [
+        {
+          "passing": 0,
+          "middle": 2,
+          "very_good": 2
+        },
+        {
+          "passing": 0,
+          "middle": 0,
+          "very_good": 4
+        },
+        {
+          "passing": 0,
+          "middle": 1,
+          "very_good": 2
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": true,
+      "geometry_sha256": "4c45e0318d1cc3eef01b3f82af4a9ed177ed044810145ea2c579ab4811d7b4a0",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 21,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 1,
+            "repeat": 0,
+            "arrivals": 73
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 1,
+            "repeat": 1,
+            "arrivals": 2
+          },
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 2,
+            "repeat": 1,
+            "arrivals": 1
+          }
+        ]
+      },
+      "preparation_request_ms": 16626.66516698664
+    },
+    {
+      "family": "branches",
+      "seed": 6,
+      "accepted": false,
+      "reason": "\u041d\u0435\u0434\u043e\u0441\u0442\u0430\u0442\u043e\u0447\u043d\u043e \u0440\u0430\u0437\u043d\u044b\u0445 \u0443\u0434\u0430\u0447\u043d\u044b\u0445 \u043d\u0430\u0441\u0442\u0440\u043e\u0435\u043a.",
+      "recipes_audited": 81,
+      "passing_per_start": [
+        2,
+        4,
+        2
+      ],
+      "bands_per_start": [
+        {
+          "passing": 1,
+          "middle": 0,
+          "very_good": 1
+        },
+        {
+          "passing": 2,
+          "middle": 1,
+          "very_good": 1
+        },
+        {
+          "passing": 2,
+          "middle": 0,
+          "very_good": 0
+        }
+      ],
+      "default_bands_complete": false,
+      "required_predicates_pass": false,
+      "geometry_sha256": "b8a8ad7e7b0e06c1882fbbe1b443849670a8b136775287ac90c32b9a5acf0ddb",
+      "independent_geometry": {
+        "connected": true,
+        "physical_shortest": 147,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 10,
+        "room_graph_connected": true
+      },
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 82,
+        "examples": [
+          {
+            "recipe": {
+              "echo": 1,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 1,
+            "repeat": 1,
+            "arrivals": 3
+          },
+          {
+            "recipe": {
+              "echo": 2,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 58
+          },
+          {
+            "recipe": {
+              "echo": 2,
+              "mutation": 1,
+              "pace": 1,
+              "selection": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 38
+          }
+        ]
+      },
+      "preparation_request_ms": 156658.96791702835
+    }
+  ],
+  "maximum_concurrent_audits": 6,
+  "median_preparation_request_ms": 13700.335708505008,
+  "maximum_preparation_request_ms": 156658.96791702835,
+  "fixed_cohort_predicates_pass": false,
+  "native_rejections": 1
+}

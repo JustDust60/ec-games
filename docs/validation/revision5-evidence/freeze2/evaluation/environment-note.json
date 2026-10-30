@@ -1,0 +1,5 @@
+{
+  "timing_scope": "Root staged-build work and a one-worker browser suite overlapped part of the study; all loaded durations are diagnostic, not quiet runtime acceptance.",
+  "maximum_request_concurrency": 6,
+  "outcomes_verified": false
+}

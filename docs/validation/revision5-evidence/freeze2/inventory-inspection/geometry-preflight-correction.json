@@ -1,0 +1,210 @@
+{
+  "scope": "Measurement implementation correction: branch doors are offset along room borders; straight center paths miss genuine doors. No engine, criterion, raw count or source freeze changed.",
+  "before": [
+    {
+      "family": "branches",
+      "seed": 17,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 76,
+        "dead_ends": 9,
+        "room_edges": 14,
+        "room_route": null,
+        "room_graph_connected": false
+      },
+      "published_room_graph": {
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 5
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 2,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 97,
+        "dead_ends": 7,
+        "room_edges": 14,
+        "room_route": null,
+        "room_graph_connected": false
+      },
+      "published_room_graph": {
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 6
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 5,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 62,
+        "dead_ends": 7,
+        "room_edges": 13,
+        "room_route": null,
+        "room_graph_connected": false
+      },
+      "published_room_graph": {
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 5
+      }
+    },
+    {
+      "family": "branches",
+      "seed": 6,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 147,
+        "dead_ends": 8,
+        "room_edges": 14,
+        "room_route": null,
+        "room_graph_connected": false
+      },
+      "published_room_graph": {
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 10
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 100,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 6,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 7,
+        "room_edges": 19,
+        "room_route": 6
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 146,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 9
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 111,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 117,
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 5,
+        "room_edges": 19,
+        "room_route": 9
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 113,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 104,
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 6,
+        "room_edges": 19,
+        "room_route": 7
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 93,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 131,
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 3,
+        "room_edges": 19,
+        "room_route": 8
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 113,
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 3,
+        "room_edges": 21,
+        "room_route": 7
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "straight_center_method": {
+        "connected": true,
+        "physical_shortest": 89,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "published_room_graph": {
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9
+      }
+    }
+  ],
+  "outcomes_verified": false
+}

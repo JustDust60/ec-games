@@ -36,9 +36,16 @@ def inspect_geometry(course):
         for other in ((col + 1, row), (col, row + 1)):
             if other not in rooms:
                 continue
-            end_x, end_y = rooms[other]
-            dx, dy = (1 if end_x > x else 0), (1 if end_y > y else 0)
-            if all((x + step * dx, y + step * dy) in walkable for step in range(21)):
+            # Door apertures may be offset; scan the complete shared room border.
+            if other[0] != col:
+                border = 20 * (col + 1)
+                open_door = any(all((border + offset, yy) in walkable for offset in (-1, 0, 1))
+                    for yy in range(20 * row + 1, 20 * row + 20))
+            else:
+                border = 20 * (row + 1)
+                open_door = any(all((xx, border + offset) in walkable for offset in (-1, 0, 1))
+                    for xx in range(20 * col + 1, 20 * col + 20))
+            if open_door:
                 graph[(col, row)].add(other)
                 graph[other].add((col, row))
     start_room = (start[0] // 20, start[1] // 20)

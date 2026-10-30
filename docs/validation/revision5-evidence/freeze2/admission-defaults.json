@@ -1,0 +1,150 @@
+{
+  "scope": "Fixed from admission profile0 BEFORE independent evaluation; never selected using new-start results.",
+  "defaults": [
+    {
+      "family": "corridors",
+      "seed": 900001,
+      "recipe": {
+        "echo": 2,
+        "mutation": 1,
+        "pace": 1,
+        "selection": 2
+      },
+      "admission_default_median": 63,
+      "admission_default_repeats": [
+        63,
+        64,
+        1
+      ]
+    },
+    {
+      "family": "corridors",
+      "seed": 900003,
+      "recipe": {
+        "echo": 2,
+        "mutation": 1,
+        "pace": 2,
+        "selection": 1
+      },
+      "admission_default_median": 72,
+      "admission_default_repeats": [
+        72,
+        0,
+        78
+      ]
+    },
+    {
+      "family": "corridors",
+      "seed": 900004,
+      "recipe": {
+        "echo": 3,
+        "mutation": 1,
+        "pace": 2,
+        "selection": 2
+      },
+      "admission_default_median": 68,
+      "admission_default_repeats": [
+        0,
+        68,
+        70
+      ]
+    },
+    {
+      "family": "branches",
+      "seed": 900001,
+      "recipe": {
+        "echo": 2,
+        "mutation": 1,
+        "pace": 2,
+        "selection": 1
+      },
+      "admission_default_median": 71,
+      "admission_default_repeats": [
+        80,
+        64,
+        71
+      ]
+    },
+    {
+      "family": "branches",
+      "seed": 900002,
+      "recipe": {
+        "echo": 1,
+        "mutation": 1,
+        "pace": 3,
+        "selection": 1
+      },
+      "admission_default_median": 80,
+      "admission_default_repeats": [
+        80,
+        80,
+        80
+      ]
+    },
+    {
+      "family": "branches",
+      "seed": 900003,
+      "recipe": {
+        "echo": 1,
+        "mutation": 1,
+        "pace": 1,
+        "selection": 1
+      },
+      "admission_default_median": 79,
+      "admission_default_repeats": [
+        79,
+        79,
+        74
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 900001,
+      "recipe": {
+        "echo": 2,
+        "mutation": 1,
+        "pace": 1,
+        "selection": 2
+      },
+      "admission_default_median": 66,
+      "admission_default_repeats": [
+        66,
+        49,
+        75
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 900002,
+      "recipe": {
+        "echo": 3,
+        "mutation": 1,
+        "pace": 2,
+        "selection": 1
+      },
+      "admission_default_median": 79,
+      "admission_default_repeats": [
+        79,
+        66,
+        79
+      ]
+    },
+    {
+      "family": "foraging",
+      "seed": 900004,
+      "recipe": {
+        "echo": 2,
+        "mutation": 1,
+        "pace": 1,
+        "selection": 1
+      },
+      "admission_default_median": 77,
+      "admission_default_repeats": [
+        77,
+        79,
+        77
+      ]
+    }
+  ],
+  "outcomes_verified": false
+}

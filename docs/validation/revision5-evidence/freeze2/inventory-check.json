@@ -1,0 +1,79 @@
+{
+  "native_eligible_entries": [
+    {
+      "family": "branches",
+      "seed": 5,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "branches",
+      "seed": 2,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "corridors",
+      "seed": 100,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "journal": "initial/audits.jsonl.gz"
+    },
+    {
+      "family": "corridors",
+      "seed": 113,
+      "journal": "resident/audits.jsonl.gz"
+    },
+    {
+      "family": "branches",
+      "seed": 17,
+      "journal": "resident/audits.jsonl.gz"
+    },
+    {
+      "family": "corridors",
+      "seed": 111,
+      "journal": "resident/audits.jsonl.gz"
+    },
+    {
+      "family": "foraging",
+      "seed": 105,
+      "journal": "resident/audits.jsonl.gz"
+    },
+    {
+      "family": "foraging",
+      "seed": 104,
+      "journal": "resident/audits.jsonl.gz"
+    },
+    {
+      "family": "branches",
+      "seed": 1000001,
+      "journal": "supplemental/audits.jsonl.gz"
+    }
+  ],
+  "retained_rejected_entries": [
+    {
+      "family": "branches",
+      "seed": 6,
+      "journal": "resident/audits.jsonl.gz"
+    }
+  ],
+  "initial_ids_unchanged": true,
+  "eligible_count": 12,
+  "family_counts": {
+    "corridors": 4,
+    "branches": 4,
+    "foraging": 4
+  },
+  "outcomes_verified": false
+}

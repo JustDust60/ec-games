@@ -1,0 +1,63 @@
+{
+  "freeze_generation": 2,
+  "phase": "qualification",
+  "purpose": "Fresh second-freeze native initial qualification; literal raw matrices, no relabeled certificates",
+  "controller": "recurrent",
+  "starts": [
+    [
+      314159,
+      271828,
+      161803
+    ],
+    [
+      4248371487,
+      2506840368,
+      4051070756
+    ],
+    [
+      386300352,
+      1287833218,
+      598781722
+    ]
+  ],
+  "maximum_concurrency": 6,
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 100,
+      "full_menu": true,
+      "requires_default_bands": true
+    },
+    {
+      "family": "branches",
+      "seed": 2,
+      "full_menu": true,
+      "requires_default_bands": true
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "full_menu": true,
+      "requires_default_bands": true
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "full_menu": true,
+      "requires_default_bands": true
+    },
+    {
+      "family": "branches",
+      "seed": 5,
+      "full_menu": true,
+      "requires_default_bands": true
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "full_menu": true,
+      "requires_default_bands": true
+    }
+  ],
+  "outcomes_verified": false
+}
