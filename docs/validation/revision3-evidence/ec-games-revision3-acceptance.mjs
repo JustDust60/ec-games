@@ -59,6 +59,8 @@ try {
  expect(replay.course.food.length).toBeGreaterThan(0);
  expect(replay.individuals.every(v=>v.hunger.length===v.points.length)).toBe(true);
  const intervals=await wall.evaluate(()=>new Promise(resolve=>{const values=[];let last=0;function frame(now){if(last)values.push(now-last);last=now;if(values.length<90)requestAnimationFrame(frame);else resolve(values.sort((a,b)=>a-b));}requestAnimationFrame(frame);}));
+ await wall.screenshot({path:root+'/docs/images/user-guide-active-castles.png'});
+ const activeHud=await wall.locator('.hunger-meter').evaluateAll(meters=>meters.map(meter=>{const r=meter.getBoundingClientRect();return {visible:!meter.hidden,x:r.x,y:r.y,width:r.width,height:r.height};}));
  await teacher.screenshot({path:root+'/docs/images/user-guide-teacher.png'});
  await phone.screenshot({path:root+'/docs/images/user-guide-phone.png'});
  for(const run of runs)await post('/api/runs/'+run.run_id+'/control',{action:'finish'});
@@ -74,7 +76,7 @@ try {
  await wall.screenshot({path:root+'/docs/images/user-guide-bats-demo.png'});
  const rss=Number(execFileSync('ps',['-o','rss=','-p',String(server.pid)],{encoding:'utf8'}).trim())/1024;
  expect(external).toEqual([]);expect(pageErrors).toEqual([]);
- const report={settings:{mutation,selection},hunger_course:replay.course,hunger_replay:{exhausted:replay.individuals.filter(v=>v.exhausted).length,pickups:replay.individuals.reduce((n,v)=>n+v.pickups.length,0),stop_reasons:[...new Set(replay.individuals.map(v=>v.stop_reason))]},targets:complete.map(v=>v.result.target_arrivals),six_bats_results:complete.map(run=>run.result.median_arrivals),six_computation_ms:complete.map(run=>run.result.elapsed_ms),emulated_capture_to_visible_preview_ms:Math.round(photoToVisibleMs),scan:scan.scan,wall_canvas_areas:areas,server_rss_mb:Math.round(rss),headless_animation_frame_median_ms:intervals[Math.floor(intervals.length*.5)],headless_animation_frame_p95_ms:intervals[Math.floor(intervals.length*.95)],external_app_requests:external.length,browser_errors:pageErrors.length,uploaded_draft_never_started:target.draft!==null,work};
+ const report={settings:{mutation,selection},hunger_course:replay.course,hunger_replay:{exhausted:replay.individuals.filter(v=>v.exhausted).length,pickups:replay.individuals.reduce((n,v)=>n+v.pickups.length,0),stop_reasons:[...new Set(replay.individuals.map(v=>v.stop_reason))]},targets:complete.map(v=>v.result.target_arrivals),six_bats_results:complete.map(run=>run.result.median_arrivals),six_computation_ms:complete.map(run=>run.result.elapsed_ms),emulated_capture_to_visible_preview_ms:Math.round(photoToVisibleMs),scan:scan.scan,wall_canvas_areas:areas,active_hunger_hud:activeHud,server_rss_mb:Math.round(rss),headless_animation_frame_median_ms:intervals[Math.floor(intervals.length*.5)],headless_animation_frame_p95_ms:intervals[Math.floor(intervals.length*.95)],external_app_requests:external.length,browser_errors:pageErrors.length,uploaded_draft_never_started:target.draft!==null,work};
  writeFileSync('/private/tmp/ec-games-revision3-report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));
 } finally {
  if(browser)await browser.close();
