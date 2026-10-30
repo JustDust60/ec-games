@@ -12,14 +12,14 @@ After stopping any previous server yourself, launch the selected classroom packa
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
-./.local/releases/revision5/run.sh
+./scripts/run.sh
 ```
 
 Reload teacher, wall and phone tabs. The [three quick bats runs](docs/trials/bats-revision5-2.md) reproduce passing, middle and strong scores. Every offered map/audited start profile has three certified passing recipes. Q46 A selects this classroom build and parks stricter ranking research; its failed studies remain recorded. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh physical recognition remains unverified. This package stays unchanged. See the [handoff evidence](docs/validation/classroom-revision5-handoff.md).
 
 ## Development setup
 
-The selected application source matches the reviewed package and its certificates. Later controller experiments are archived in Git history. The commands below build/install the source checkout; they replace its separate installed files. For this Mac, use the staged launch command above to select the reviewed binary, interface and model together.
+The selected application source matches the reviewed package and its certificates. Later controller experiments are archived in Git history. The commands below build/install the source checkout; they replace its separate installed files. The main `scripts/run.sh` delegates to the unchanged reviewed package at `.local/releases/revision5/run.sh`, selecting its binary, interface and model together. It refuses to launch an older checkout if that package is missing.
 
 Run once while online:
 
@@ -27,10 +27,10 @@ Run once while online:
 ./scripts/setup.sh
 ```
 
-Then start locally, including without internet:
+To deliberately run that newly built source checkout, including without internet:
 
 ```sh
-./scripts/run.sh
+./target/release/ec-games
 ```
 
 Open `http://127.0.0.1:3000` for teacher controls and `http://127.0.0.1:3000/wall` on the projector. Stop with Control-C in the server terminal. Each server launch starts with empty team slots; there are no saved attempts or groups. Node and Python are not application servers; the Rust executable serves the built interface and performs simulation and native model inference. Setup fetches pinned dependencies and local inference artifacts. Normal operation does not download models, scripts, fonts, or other assets.

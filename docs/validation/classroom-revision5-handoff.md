@@ -65,7 +65,11 @@ Stop any previous server yourself in its terminal, then:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
-./.local/releases/revision5/run.sh
+./scripts/run.sh
 ```
 
-Reload teacher, wall and phone tabs. The [full user guide](../user-guide.md) covers routes, six panes/Поровну, scanning/review, bats recipes, Life finite/endless modes and annotated looping demos. [Operations](../operations.md) covers Tailscale and LAN fallback. The old checkout launcher still selects its separately installed binary; use the explicit staged command for this reviewed package. Agents did not launch the user-facing app or change Tailscale configuration.
+Reload teacher, wall and phone tabs. The [full user guide](../user-guide.md) covers routes, six panes/Поровну, scanning/review, bats recipes, Life finite/endless modes and annotated looping demos. [Operations](../operations.md) covers Tailscale and LAN fallback. The main launcher now delegates to the unchanged `.local/releases/revision5/run.sh` package launcher, so this command selects the reviewed binary/interface/model together. A missing package is an explicit error; source builds are deliberately launched with `./target/release/ec-games`. Agents did not launch the user-facing app or change Tailscale configuration.
+
+### Main-launcher follow-up
+
+After the handoff, the user explicitly requested this main-launcher change and authorized stopping their server. No server was listening on port 3000 when checked. Bash syntax checks passed. An owned temporary startup from an unrelated working directory verified argument forwarding, public teacher/wall/capture HTTP 200 responses, the exact selected engine fingerprint and all six certified defaults. It stopped afterward. All 22 package payload hashes still match; this convenience wrapper does not change the selected game/scanner or their certificates. The earlier independent review describes the launchers at its recorded commit; current launch instructions above supersede that old distinction.

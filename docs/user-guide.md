@@ -8,12 +8,12 @@ The selected classroom build is staged separately. To launch it, stop the old se
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
-./.local/releases/revision5/run.sh
+./scripts/run.sh
 ```
 
 After switching releases, reload every open teacher, wall and phone tab to load the revised interface. On the Mac, use **Command-R**.
 
-This path currently identifies the retained second-freeze build (`11c0073`, G128, game fingerprint `d77410dc…`). Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Further controller tuning is parked; archived experiments do not change this package. Any future changed engine needs a different release directory and new source-bound evidence.
+The main launcher delegates to the unchanged `.local/releases/revision5/run.sh` package launcher. It selects the retained second-freeze build (`11c0073`, G128, game fingerprint `d77410dc…`). Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Further controller tuning is parked; archived experiments do not change this package. Any future changed engine needs a different release directory and new source-bound evidence.
 
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 
@@ -31,7 +31,7 @@ The private phone URL needs Tailscale connected on both devices, the Mac awake, 
 
 To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-The selected source checkout matches this package's application code and certificates. Use the staged command above for the complete reviewed installation. Source rebuilds replace the checkout's separate installed files:
+The selected source checkout matches this package's application code and certificates. Use the staged command above for the complete reviewed installation. Source rebuilds replace the checkout's separate installed files; they do not change the package selected by `scripts/run.sh`. To deliberately run a rebuilt checkout, use `./target/release/ec-games` from the repository root:
 
 ```sh
 ./scripts/build.sh

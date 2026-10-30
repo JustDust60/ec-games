@@ -19,10 +19,10 @@ If a different Node installation is needed, set `EC_GAMES_NODE_BIN` to its `bin`
 ## Start locally
 
 ```sh
-./.local/releases/revision5/run.sh
+./scripts/run.sh
 ```
 
-This is the selected reviewed classroom package; see the [handoff evidence](validation/classroom-revision5-handoff.md) and [guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The checkout's `scripts/run.sh` still launches its separately built version and does not select the staged candidate.
+This is the selected reviewed classroom package; see the [handoff evidence](validation/classroom-revision5-handoff.md) and [guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The main `scripts/run.sh` delegates to the unchanged `.local/releases/revision5/run.sh` launcher. It selects that package's matching binary, interface and model; a missing package is an explicit error, with no fallback to an older installed binary.
 
 Open `http://127.0.0.1:3000` on the Mac. The package serves its built assets itself; no Node server, cloud inference, or internet connection is required. Keep the terminal running. Stop with Control-C.
 
@@ -50,7 +50,7 @@ The commands above are an operator procedure. Service configuration is recorded 
 Stop the existing server first, then restart with an explicit LAN listener. A server restart clears the current runners:
 
 ```sh
-./.local/releases/revision5/run.sh --bind 0.0.0.0:3000
+./scripts/run.sh --bind 0.0.0.0:3000
 ```
 
 Find the Mac's address on the shared network, then open `http://MAC_LAN_IP:3000/capture` on the phone. Shared Wi-Fi may isolate clients; a phone hotspot may be easier to rehearse. This mode exposes the teacher controls to reachable devices on that network, so use the classroom/private network.
@@ -75,7 +75,7 @@ The native photo/file picker is the fallback on local HTTP. A custom live browse
 ./scripts/build.sh
 ```
 
-This rebuild is explicitly offline and expects the setup dependencies already in their caches. It replaces the checkout's browser assets and release binary. Use `scripts/run.sh` only when deliberately launching that rebuilt checkout. To preserve a running installation, use `scripts/stage-release.sh NEW_DIRECTORY PREPARED_MODEL_DIRECTORY`; the model directory must contain the selected weights, matching manifest, native runtime and notices as described in `models/README.md`. Re-run setup online only when dependencies or model artifacts actually change.
+This rebuild is explicitly offline and expects the setup dependencies already in their caches. It replaces the checkout's browser assets and release binary. Use `./target/release/ec-games` from the repository root when deliberately launching that rebuilt checkout; `scripts/run.sh` continues selecting the reviewed package. To preserve a running installation, use `scripts/stage-release.sh NEW_DIRECTORY PREPARED_MODEL_DIRECTORY`; the model directory must contain the selected weights, matching manifest, native runtime and notices as described in `models/README.md`. Re-run setup online only when dependencies or model artifacts actually change.
 
 ## Rehearsal checklist
 

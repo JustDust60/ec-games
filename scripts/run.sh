@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ec_games_root="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ec_games_root"
+ec_games_launcher="$ec_games_root/.local/releases/revision5/run.sh"
 
-if [[ ! -x target/release/ec-games || ! -f web/dist/index.html ]]; then
-  echo 'The local application has not been built. Run ./scripts/setup.sh once while online.' >&2
+if [[ ! -x "$ec_games_launcher" ]]; then
+  echo 'The reviewed classroom package is missing: .local/releases/revision5/run.sh' >&2
+  echo 'Restore that package, or launch a deliberately built source checkout with ./target/release/ec-games.' >&2
   exit 1
 fi
-exec "$ec_games_root/target/release/ec-games" "$@"
+exec "$ec_games_launcher" "$@"

@@ -6,7 +6,7 @@ The official minimum is one complete passing recipe (actual median ≥30/80) per
 
 ## Selected build and boundaries
 
-- Launch manually with `./.local/releases/revision5/run.sh`; full instructions are in [the guide](user-guide.md). Keep this existing package unchanged. It contains source `11c0073`, engine `db2-reactive-v5-2`, fingerprint `d77410dc…`, pool `e6510a11…` and scanner weights `f2c7608a…`.
+- Launch manually with `./scripts/run.sh`, which now delegates to the unchanged `.local/releases/revision5/run.sh` package; full instructions are in [the guide](user-guide.md). Keep this existing package unchanged. It contains source `11c0073`, engine `db2-reactive-v5-2`, fingerprint `d77410dc…`, pool `e6510a11…` and scanner weights `f2c7608a…`.
 - Selected budgets: 80 bats, 128 generations, 192 decisions, three repeats, normal hunger 180, genuine recurrent four-state controllers and balanced-castle generation. Six default medians are 80/76/79/78/79/79 on declared default starts.
 - The integration branch is `integration/classroom-revision-5`. Exact reviewed application source was restored through separate merge `33b2412`; independent final review found no issues under Q46 A. Experimental source remains at `revision5/runtime` / `0f336c7`, with all raw studies committed. No third freeze or new cohort is authorized/needed for the selected unchanged runtime.
 - The supplied HEIC now reads team 1 and exactly C3/C6/D2/E2/E6/F2/F3/F4/F5, zero warnings/edits. CNN weights used only synthetic training, but optical rules used this photo for development. Corrected optics and hybrid tie at whole-sheet level; no measured added NN benefit is claimed.
@@ -44,6 +44,7 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-CALIB | Preserve native certificates and both failed frozen studies under answered Q46 A — #26 | done | /root/revision5_calibration | R5-IMPLEMENT |
 | R5-REVIEW-FIXES | Initial fixes/61 browser cases retained; D1 historical trial/source references corrected with manual docs checks — #29/#27 | done | /root/revision5_review_fixes | R4-SCANNER, R5-UI |
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
+| R5-LAUNCH | Make main launcher select reviewed package; verify isolated startup and stopped app | done | main | R4-FINAL |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | planned | Teacher | R4-FINAL |
 
 ## Outcome criteria
@@ -64,3 +65,7 @@ The [integrated checkpoint](validation/revision5-integrated-checkpoint.md) retai
 The separate source-selection merge is `33b2412`; its 16 focused HTTP cases pass, with one existing exhaustive opt-in unchanged. The [independent final review](validation/classroom-revision5-final-review.md) has no findings. All selected functional bytes match `11c0073`; all 22 staged payloads and 16 original installed runtime files remain unchanged. Six clean, fully merged worktrees were removed with branches/commits retained. [The completed handoff report](validation/classroom-revision5-handoff.md) records package identity, checks, limits and manual launch. Software issues #23–#28 are closed under explicit Q46 A/provisional scanner scope; earlier #1/#6 remain open for physical-classroom follow-up.
 
 Then the user launches and follows the [three bats examples](trials/bats-revision5-2.md) and [limited-sheet scanner checklist](trials/scanner-revision5.md). Those observation fields remain blank until actually performed. No outcome is verified merely by a task/issue being done.
+
+## Launcher follow-up — 2026-10-31
+
+The user explicitly authorized replacing the main launcher and stopping the current server. `scripts/run.sh` now delegates to the unchanged reviewed package, forwarding arguments and retaining package-local model/runtime/asset selection. It fails clearly if the package is absent. Source builds remain available through `./target/release/ec-games`; setup/help and current guides explain that distinction. No server was listening on port 3000 at the initial check. The app is left stopped after an owned ephemeral launcher smoke check passed: launch from an unrelated directory, forwarded bind argument, exact engine fingerprint/six certified defaults and HTTP 200 teacher/wall/capture routes. All 22 package hashes remain unchanged; Bash syntax checks pass. Historical review reports describe the old launcher at their recorded commits; current operating instructions supersede that launcher distinction.
