@@ -1,0 +1,82 @@
+{
+  "source_commit": "55b93c454e9ac00e8f335fdbc1820b3054bc2e96",
+  "payload_hashes_verified": 22,
+  "results": [
+    {
+      "team": 1,
+      "median": 80,
+      "repeats": [
+        76,
+        80,
+        80
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 879.1213329999999
+    },
+    {
+      "team": 2,
+      "median": 76,
+      "repeats": [
+        76,
+        61,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 432.937791
+    },
+    {
+      "team": 3,
+      "median": 79,
+      "repeats": [
+        80,
+        79,
+        76
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 308.952167
+    },
+    {
+      "team": 4,
+      "median": 78,
+      "repeats": [
+        80,
+        78,
+        78
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 616.797583
+    },
+    {
+      "team": 5,
+      "median": 79,
+      "repeats": [
+        75,
+        80,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 299.939834
+    },
+    {
+      "team": 6,
+      "median": 79,
+      "repeats": [
+        80,
+        73,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 1075.287041
+    }
+  ],
+  "development_heic": {
+    "team": 1,
+    "exact_cells": true,
+    "warnings": 0,
+    "unresolved_fields": 0
+  },
+  "external_network_denied": true,
+  "physical_validation_verified": false,
+  "model_runtime_payloads_byte_identical_to_original": 10,
+  "original_release_payloads_unchanged": 22
+}

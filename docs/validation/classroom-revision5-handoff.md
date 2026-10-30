@@ -1,5 +1,7 @@
 # Revision 5 classroom handoff — 2026-10-31
 
+This report records the original immutable `revision5` package. The main launcher now selects the [playback-corrected package](smooth-bat-playback.md), with the same game, certificates and scanner and a new playback-only build identity.
+
 Status: software handoff complete under answered Q46 A; independent final review has no findings. The existing reviewed package is selected and remains byte-identical. This report records software evidence; it does not imply physical phone/projector or teacher acceptance.
 
 ## Accepted scope

@@ -15,11 +15,11 @@ cd /Users/melikhov/Repos/ec-games
 ./scripts/run.sh
 ```
 
-Reload teacher, wall and phone tabs. The [three quick bats runs](docs/trials/bats-revision5-2.md) reproduce passing, middle and strong scores. Every offered map/audited start profile has three certified passing recipes. Q46 A selects this classroom build and parks stricter ranking research; its failed studies remain recorded. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh physical recognition remains unverified. This package stays unchanged. See the [handoff evidence](docs/validation/classroom-revision5-handoff.md).
+Reload teacher, wall and phone tabs. The [three quick bats runs](docs/trials/bats-revision5-2.md) reproduce passing, middle and strong scores. Every offered map/audited start profile has three certified passing recipes. Q46 A selects this classroom build and parks stricter ranking research; its failed studies remain recorded. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh physical recognition remains unverified. This package stays unchanged. See the [current playback/package evidence](docs/validation/smooth-bat-playback.md).
 
 ## Development setup
 
-The selected application source matches the reviewed package and its certificates. Later controller experiments are archived in Git history. The commands below build/install the source checkout; they replace its separate installed files. The main `scripts/run.sh` delegates to the unchanged reviewed package at `.local/releases/revision5/run.sh`, selecting its binary, interface and model together. It refuses to launch an older checkout if that package is missing.
+The selected application source includes the reviewed smooth-playback correction; game/scanner code and certificates retain their reviewed identities. Later controller experiments are archived in Git history. The commands below build/install the source checkout; they replace its separate installed files. The main `scripts/run.sh` delegates to the unchanged reviewed package at `.local/releases/revision5-smooth-flight/run.sh`, selecting its binary, interface and model together. It refuses to launch an older checkout if that package is missing.
 
 Run once while online:
 

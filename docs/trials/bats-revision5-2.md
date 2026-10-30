@@ -10,10 +10,10 @@ Stop any previous server yourself, then run:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
-./.local/releases/revision5/run.sh
+./.local/releases/revision5-smooth-flight/run.sh
 ```
 
-Reload teacher and wall tabs. This package remains unchanged at source `11c0073`, engine `db2-reactive-v5-2`, fingerprint `d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000`: 80 bats, 128 generations, 192 decisions, median of three actual repeats. Later bats candidates use another directory.
+Reload teacher and wall tabs. This playback-corrected package is pinned at source `55b93c4`, engine `db2-reactive-v5-2`, fingerprint `d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000`: 80 bats, 128 generations, 192 decisions, median of three actual repeats. At 1×, five displayed flights now take eight seconds each. Calculation and raw scores are unchanged from the original second-freeze `11c0073` engine; all three vectors below were reproduced again through the new main launcher. Later bats candidates use another directory.
 
 Use a fresh server's initial maps, **С голодом**, target **30**, starts `[314159, 271828, 161803]`. Keep team 5 on **branches / 5**; leave maps and starts unchanged during the comparison.
 
@@ -27,7 +27,7 @@ Enter each command in **Быстрый ввод**, press **Показать**, t
 | Middle | `5 E 1 3 1 3` | 54 / 0 / 64 | **54** |
 | Strong | `5 E 1 1 3 2` | 75 / 80 / 79 | **79** |
 
-All three exact vectors were reproduced through ordinary execution as well as native qualification. The middle example deliberately retains its zero repeat; no favorable repeat is selected. Evidence: [literal direct-check plan](../validation/revision5-evidence/freeze2/direct-crosscheck-plan.json), [retained direct experiments](../validation/revision5-evidence/freeze2/direct-crosscheck/manifest.json), and [independent integrated review](../validation/revision5-integrated-review.md).
+All three exact vectors were reproduced through ordinary execution as well as native qualification. The middle example deliberately retains its zero repeat; no favorable repeat is selected. Evidence: [literal direct-check plan](../validation/revision5-evidence/freeze2/direct-crosscheck-plan.json), [retained direct experiments](../validation/revision5-evidence/freeze2/direct-crosscheck/manifest.json), [independent integrated review](../validation/revision5-integrated-review.md), and [actual playback-package example check](../validation/revision5-evidence/smooth-bat-launcher.json).
 
 For a six-pane check, start all six untouched manual defaults on a fresh server. Their checked default-profile medians are **80 / 76 / 79 / 78 / 79 / 79**. Map details and teacher examples stay on the teacher page. Use **Поровну** after dragging dividers; expand one team and restore **Все 6**. Keep the projected wall free of solution details.
 

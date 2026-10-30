@@ -35,4 +35,14 @@ All checks/builds used an isolated worktree/target and owned temporary servers; 
 
 ## Integration and package handoff
 
-The separate merger integrated exact `c080e70` as `58e060b1c4c9bee414192487bc0d85aea6e882b0`. Independent final review and new-package startup/scanner checks are pending. The current user session and original immutable package remain untouched. The new package will use its own release directory and become the main launcher target for the next manual start.
+The separate merger integrated exact `c080e70` as `58e060b1c4c9bee414192487bc0d85aea6e882b0`. The [independent source/package review](smooth-bat-playback-review.md) has no findings. The new package is `.local/releases/revision5-smooth-flight`, built from source `55b93c454e9ac00e8f335fdbc1820b3054bc2e96`, with 22 verified payload hashes. Server SHA-256 is `fa27eacd04d57cc409560a6949280b1bd2639c4a6ffb0352cbf5749afc74747a`; scanner CLI SHA-256 is `6c9fad65d99478681949bc80bb70504dc4d7dba66b5530459d2839a27e9fcc49`. Both native binaries were rebuilt consistently from the changed crate; scanner policy/source did not change.
+
+The [actual package check](revision5-evidence/smooth-bat-package.json) reproduced all six default medians **80/76/79/78/79/79**, with 40,000 ms playback for each. Native calculation took 300–1,075 ms in this functional check; this is not a latency distribution. The rebuilt native scanner read the supplied development HEIC as exactly team 1/nine cells/zero warnings/unresolved fields. The image remains development data, not fresh real validation. All ten model/checksum/runtime payloads are byte-identical to the old package, and every original package/installed-runtime hash remains unchanged.
+
+Independent owned-package probes verified server clock 1×/2×, pause/resume/reset/finish, actual terminal replay and unchanged Life/demo timing. All owned servers stopped. The current user session and original immutable package remain untouched; no port-3000 request or restart was performed.
+
+`./scripts/run.sh` now selects this new package for the **next manual start**. When convenient, stop the current server in its own terminal, run that command and reload teacher/wall tabs. The private phone URL is unchanged. Existing displayed defaults/teacher score examples still use the same qualified engine; scanner tests can continue in the old session until the user chooses to switch.
+
+The [main-launcher check](revision5-evidence/smooth-bat-launcher.json) launched from an unrelated directory and reproduced the current teacher examples exactly: 37 from [45,31,37], 54 from [54,0,64], and 79 from [75,80,79]. Each had the new 40,000 ms duration. This also verifies the final launcher switch; its owned server stopped afterward.
+
+The clean, fully merged implementation worktree was removed; branch `fix/smooth-bat-playback` and all source/evidence remain. Issue #31 is resolved for this software correction; user observations and fresh physical scanner/projector readiness remain separate.
