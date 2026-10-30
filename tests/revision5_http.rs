@@ -369,3 +369,119 @@ async fn teacher_benchmarks_are_cached_scoped_metadata_without_solutions_in_wall
         );
     }
 }
+
+#[tokio::test]
+async fn recurrent_teaching_metadata_describes_every_actual_inherited_value() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":2,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"search":{"generations":16,"horizon":96},"generation":1}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    let actual = body["replay"]["best_genome"]["values"].as_array().unwrap();
+    let controller = &body["replay"]["controller"];
+    let labels = controller["full_labels"]
+        .as_array()
+        .expect("actual inherited value labels");
+    assert_eq!(labels.len(), actual.len());
+    assert_eq!(
+        body["replay"]["best_genome"]["labels"],
+        controller["full_labels"]
+    );
+    assert!(labels.len() > controller["labels"].as_array().unwrap().len());
+    assert!(labels
+        .iter()
+        .all(|label| label.as_str().is_some_and(|s| !s.is_empty())));
+    let mut covered = controller["layout"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|group| group["indices"].as_array().unwrap())
+        .map(|i| i.as_u64().unwrap())
+        .collect::<Vec<_>>();
+    covered.sort_unstable();
+    assert_eq!(covered, (0..actual.len() as u64).collect::<Vec<_>>());
+}
+
+#[tokio::test]
+async fn generated_map_evidence_contains_three_actual_solutions_for_every_allowed_start() {
+    let app = router(AppState::memory());
+    async fn experiment(app: &axum::Router, request: Value) -> Value {
+        let response = app
+            .clone()
+            .oneshot(
+                Request::builder()
+                    .method("POST")
+                    .uri("/api/bats/experiment")
+                    .header("content-type", "application/json")
+                    .body(Body::from(request.to_string()))
+                    .unwrap(),
+            )
+            .await
+            .unwrap();
+        assert_eq!(response.status(), StatusCode::OK);
+        serde_json::from_slice(
+            &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                .await
+                .unwrap(),
+        )
+        .unwrap()
+    }
+    let audit=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true})).await;
+    assert_eq!(audit["accepted"], true);
+    let records = audit["evidence"]["recipes"].as_array().unwrap();
+    let starts = audit["evidence"]["development_starts"].as_array().unwrap();
+    for (index, seeds) in starts.iter().enumerate() {
+        let passing = records
+            .iter()
+            .filter(|r| r["medians"][index].as_u64().unwrap() >= 30)
+            .collect::<Vec<_>>();
+        assert!(passing.len() >= 3);
+        let record = passing[0];
+        let result=experiment(&app,json!({"controller":"recurrent","family":"branches","seed":5,"recipe":record["recipe"],"seeds":seeds,"replay":false})).await;
+        assert_eq!(
+            result["result"]["median_arrivals"],
+            record["medians"][index]
+        );
+        let actual = result["result"]["repeats"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|r| r["arrivals"].clone())
+            .collect::<Vec<_>>();
+        assert_eq!(json!(actual), record["repeats"][index]);
+    }
+}
+
+#[tokio::test]
+#[ignore = "expensive full native certificate audit; run before source freeze"]
+async fn initial_certificate_can_retain_the_complete_menu_on_all_declared_triplets() {
+    let app = router(AppState::memory());
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"branches","seed":5,"recipe":{"mutation":2,"selection":2,"echo":2,"pace":2},"qualify":true,"full_menu":true}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let audit: Value = serde_json::from_slice(
+        &to_bytes(response.into_body(), 64 * 1024 * 1024)
+            .await
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(audit["accepted"], true);
+    assert_eq!(audit["evidence"]["recipes"].as_array().unwrap().len(), 81);
+    assert_eq!(
+        audit["evidence"]["development_starts"]
+            .as_array()
+            .unwrap()
+            .len(),
+        3
+    );
+    assert_eq!(
+        audit["course"]["qualification"]["fingerprint"]
+            .as_str()
+            .unwrap()
+            .len(),
+        64
+    );
+}

@@ -21,3 +21,13 @@ Independent pilot1 (80 actual calculations) found passing case counts9/20 for ru
 ## Slice 7: cached teacher lookup
 
 The teacher endpoint test went red on404, then green with the additive lookup. It checks six scoped assignments, current declared starts, certificate profile metadata, no hidden recipe fields in wall course qualification, and unchanged revision/teams/settings/display after lookup. This verifies lookup behavior with currently unqualified development assets; fresh certificates and actual passing defaults remain to be generated after freeze. The test comparison excludes server wall-clock time.
+
+## Selected development candidate and complete initial menu
+
+The controlled pilot selected the four-state recurrent controller,64generations,192flight decisions, finite hunger180 and mutation floors[0.05,0.5,1.0]. Pose spread remains0: no evidence justified introducing it. This uses real bounded-state controllers and preserves80individuals, three raw-repeat median, parent pools40/20/8 and all four printed choices.
+
+One independent81-menu audit on each unchanged original map found all three requested bands. In original assignment order, passing recipe totals were81/59/57/49/79/64 out of81. Passing/middle/strong band counts were5/37/39,9/29/21,12/33/12,17/22/10,3/31/45 and21/24/19. Failed and zero cases remain retained. Matched selection, echo and pace reversals exist; no near-best matched mutation reversal was found on this cohort, so do not claim that each mutation choice is best somewhere. Every map's median first-generation arrivals was0; median final gains ranged36–67.
+
+The independent pilot six-request concurrent smoke preserved all literal outcomes with183–399ms request times. This is encouraging development evidence, not final optimized run-to-playback latency or a post-freeze qualification/held-out result. All six maps and declared starts were retained without substitutions.
+
+The coherent candidate is now the normal source default, with truthful57-connection genotype labels/layout and an explicit three-solutions-per-triplet certificate contract. Existing bundled certificates still fail closed. Fresh initial evidence and independent final evaluation require coordinator freeze acknowledgement.

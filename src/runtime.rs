@@ -1344,6 +1344,8 @@ struct ExperimentRequest {
     replay: bool,
     #[serde(default)]
     qualify: bool,
+    #[serde(default)]
+    full_menu: bool,
 }
 fn experiment_replay() -> bool {
     true
@@ -1367,7 +1369,11 @@ async fn bats_experiment(
         || request
             .generation
             .is_some_and(|g| !(1..=request.search.generations).contains(&g))
-        || (request.qualify && request.search != crate::bats_v4::SearchConfig::default())
+        || (request.full_menu && !request.qualify)
+        || (request.qualify
+            && (request.search != crate::bats_v4::SearchConfig::default()
+                || request.hunger.as_deref() == Some("off")
+                || request.inspect_only))
     {
         return Err(AppError::bad(
             "invalid_experiment",
@@ -1384,7 +1390,7 @@ async fn bats_experiment(
         let mut course=crate::bats_v4::generate(request.seed,&request.family);
         course.hunger.enabled=request.hunger.as_deref()!=Some("off");
         course=crate::bats_v4::configured_course(&course,request.search);
-        if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"evidence":audit.map.evidence});}
+        if request.qualify {let audit=crate::bats_maps::qualify(course,request.controller,request.full_menu,|_|true).unwrap();return json!({"course":audit.map.course,"accepted":audit.accepted,"reason":audit.reason,"initial_bands_complete":crate::bats_maps::teacher_summary(&audit.map.evidence,0)["benchmarks"].as_array().is_some_and(|r|r.len()==3),"evidence":audit.map.evidence,"controller":crate::bats_v4::controller(request.controller),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION});}
         if request.inspect_only {return json!({"course":course,"levels":crate::bats_v4::levels_for(request.search),"budgets":request.search.budgets(),"engine_fingerprint":crate::bats_v4::fingerprint(),"engine_version":crate::bats_v4::VERSION,"qualification_starts":crate::bats_maps::DEVELOPMENT_STARTS});}
         let calculated=crate::bats_v4::calculate_config(request.recipe,request.seeds,&course,request.controller,request.search);
         if request.replay {json!({"result":calculated.result,"replay":calculated.replay(0,request.generation.unwrap_or(request.search.generations))})}else{json!({"result":calculated.result})}
@@ -1539,29 +1545,31 @@ async fn prepare_maps(
                 };
                 let family = ["corridors", "branches", "foraging"][attempt % 3];
                 let course = crate::bats_v4::generate(seed, family);
-                let audit = crate::bats_maps::qualify(course, crate::bats_v4::SELECTED, |done| {
-                    if cancel.load(Ordering::Relaxed) {
-                        return false;
-                    }
-                    // Qualification yields between complete recipe evaluations; active team runs win.
-                    while blocking.workers.available_permits() < 6 {
+                let audit =
+                    crate::bats_maps::qualify(course, crate::bats_v4::SELECTED, false, |done| {
                         if cancel.load(Ordering::Relaxed) {
                             return false;
                         }
-                        std::thread::sleep(std::time::Duration::from_millis(20));
-                    }
-                    let _ = blocking.change(|store| {
-                        if let Some(job) = &mut store.preparation {
-                            if job.id == id && job.status != "cancelled" {
-                                job.status = "running".into();
-                                job.message =
-                                    format!("Проверяем карту: {done}/243. Карты команд прежние.");
+                        // Qualification yields between complete recipe evaluations; active team runs win.
+                        while blocking.workers.available_permits() < 6 {
+                            if cancel.load(Ordering::Relaxed) {
+                                return false;
                             }
+                            std::thread::sleep(std::time::Duration::from_millis(20));
                         }
-                        Ok(())
+                        let _ = blocking.change(|store| {
+                            if let Some(job) = &mut store.preparation {
+                                if job.id == id && job.status != "cancelled" {
+                                    job.status = "running".into();
+                                    job.message = format!(
+                                        "Проверяем карту: {done} проб. Карты команд прежние."
+                                    );
+                                }
+                            }
+                            Ok(())
+                        });
+                        true
                     });
-                    true
-                });
                 let Some(audit) = audit else { return };
                 let _ = blocking.change(|store| {
                     if !store

@@ -11,11 +11,11 @@ use std::{
 pub(crate) const SEEDS: [u64; 3] = [314159, 271828, 161803];
 pub(crate) const DEMO_SEEDS: [u64; 3] = [42424242, 42424243, 42424244];
 pub(crate) const POPULATION: usize = 80;
-pub(crate) const GENERATIONS: usize = 32;
-pub(crate) const HORIZON: usize = 96;
+pub(crate) const GENERATIONS: usize = 64;
+pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-pilot2";
-pub(crate) const SELECTED: ControllerKind = ControllerKind::Rules;
+pub(crate) const VERSION: &str = "db2-reactive-v5";
+pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
 pub(crate) struct SearchConfig {
@@ -30,7 +30,7 @@ impl Default for SearchConfig {
         Self {
             generations: GENERATIONS,
             horizon: HORIZON,
-            mutation_floor: [0.025; 3],
+            mutation_floor: [0.05, 0.5, 1.0],
             hunger_limit: None,
             start_spread: 0,
         }
@@ -400,7 +400,7 @@ pub(crate) fn normal_hunger() -> HungerRules {
     HungerRules {
         enabled: true,
         initial: 10.,
-        limit: 120.,
+        limit: 180.,
         move_cost: 0.5,
         rune_cost: 2.,
         food_relief: 24.,
@@ -431,13 +431,17 @@ pub(crate) fn levels() -> Value {
 }
 pub(crate) fn levels_for(config: SearchConfig) -> Value {
     let mut levels = json!({
-     "mutation":[{"level":1,"label":"Мягкие","description":"Малые изменения; к концу — мягкая настройка","initial_sigma":0.18,"late_sigma":0.025,"initial_immigrants":0},{"level":2,"label":"Средние","description":"Средние изменения и новые мыши вначале; к концу — мягкая настройка","initial_sigma":0.55,"late_sigma":0.025,"initial_immigrants":4},{"level":3,"label":"Смелые","description":"Смелый поиск и новые мыши вначале; к концу — мягкая настройка","initial_sigma":1.1,"late_sigma":0.025,"initial_immigrants":8}],
+     "mutation":[{"level":1,"label":"Мягкие","description":"Малые изменения","initial_sigma":0.18,"late_sigma":0.025,"initial_immigrants":0},{"level":2,"label":"Средние","description":"Средние изменения; вначале есть новые мыши","initial_sigma":0.55,"late_sigma":0.025,"initial_immigrants":4},{"level":3,"label":"Смелые","description":"Сильные изменения; вначале есть новые мыши","initial_sigma":1.1,"late_sigma":0.025,"initial_immigrants":8}],
      "selection":[{"level":1,"label":"Много","description":"Из 40 лучших"},{"level":2,"label":"Средне","description":"Из 20 лучших"},{"level":3,"label":"Мало","description":"Из 8 лучших"}],
      "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +1 за решение","range":20,"cost":1.}],
      "pace":[{"level":1,"label":"Медленно","description":"1 клетка; голод +0,5 за клетку","distance":1,"cost":0.5},{"level":2,"label":"Обычно","description":"2 клетки; голод +0,75 за клетку","distance":2,"cost":0.75},{"level":3,"label":"Быстро","description":"3 клетки; голод +1,1 за клетку","distance":3,"cost":1.1}]
     });
     for i in 0..3 {
         levels["mutation"][i]["late_sigma"] = json!(config.mutation_floor[i]);
+        levels["mutation"][i]["initial_sigma"] = json!(
+            config.mutation_floor[i]
+                + [0.18, 0.55, 1.1][i] * (1. - 1. / config.generations as f32).powi(3)
+        );
     }
     levels
 }
@@ -484,15 +488,7 @@ impl Serialize for Genotype {
         let mut state = serializer.serialize_struct("Genotype", 3)?;
         state.serialize_field("kind", &self.kind)?;
         state.serialize_field("values", &self.values)?;
-        let labels = (0..self.values.len())
-            .map(|i| {
-                if self.kind == ControllerKind::Rules {
-                    LABELS[i].to_owned()
-                } else {
-                    format!("Связь {}", i + 1)
-                }
-            })
-            .collect::<Vec<_>>();
+        let (labels, _) = genome_metadata(self.kind);
         state.serialize_field("labels", &labels)?;
         state.end()
     }
@@ -990,8 +986,44 @@ pub(crate) struct Calculation {
     starts: Vec<Vec<[i32; 2]>>,
     cache: Mutex<VecDeque<((usize, usize), Value)>>,
 }
+fn genome_metadata(kind: ControllerKind) -> (Vec<String>, Value) {
+    let units = hidden_units(kind);
+    if units == 0 {
+        return (
+            LABELS.iter().map(|s| (*s).to_owned()).collect(),
+            json!([{"key":"choice","label":"Выбор","indices":(0..8).collect::<Vec<_>>()}]),
+        );
+    }
+    let mut labels = vec![];
+    let mut signals = vec![];
+    let mut memory = vec![];
+    let mut choice = vec![];
+    for hidden in 1..=units {
+        for feature in LABELS {
+            signals.push(labels.len());
+            labels.push(format!("{feature} → память {hidden}"));
+        }
+        for previous in 1..=units {
+            memory.push(labels.len());
+            labels.push(format!("Память {previous} → память {hidden}"));
+        }
+        memory.push(labels.len());
+        labels.push(format!("Постоянный сигнал → память {hidden}"));
+    }
+    for hidden in 1..=units {
+        choice.push(labels.len());
+        labels.push(format!("Память {hidden} → выбор"));
+    }
+    choice.push(labels.len());
+    labels.push("Постоянный сигнал → выбор".into());
+    (
+        labels,
+        json!([{"key":"signals","label":"Сигналы","indices":signals},{"key":"memory","label":"Память","indices":memory},{"key":"choice","label":"Выбор","indices":choice}]),
+    )
+}
 pub(crate) fn controller(kind: ControllerKind) -> Value {
-    json!({"kind":kind,"version":VERSION,"labels":LABELS,"hidden_units":hidden_units(kind)})
+    let (full_labels, layout) = genome_metadata(kind);
+    json!({"kind":kind,"version":VERSION,"labels":LABELS,"hidden_units":hidden_units(kind),"full_labels":full_labels,"layout":layout})
 }
 fn starting_positions(world: &World, seed: u64, spread: u8) -> Vec<[i32; 2]> {
     // Separate randomness preserves identical inherited initial values across arms.
