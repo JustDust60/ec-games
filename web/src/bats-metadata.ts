@@ -1,4 +1,4 @@
-import type { BatsResult, Course, Replay } from './types';
+import type { BatsResult, Course, Replay, CalculationProgress } from './types';
 
 const numeric = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 export function batsNumber(value: number): string { return numeric.format(value); }
@@ -19,4 +19,8 @@ export function teachingGenerations(result: BatsResult): number[] {
     const available = teamGenerations(result);
     const first = available[0], last = available.at(-1)!;
     return [first, first, first, available[Math.floor(available.length / 2)], last];
+}
+
+export function calculationCaption(progress: CalculationProgress): string {
+    return `Считаем: ${progress.completed} / ${progress.total}${progress.repeat === null ? ' · Ждём очередь' : ` · Повтор ${progress.repeat + 1} · Поколение ${progress.generation}`} · ${batsNumber(progress.elapsed_ms / 1000)} с`;
 }

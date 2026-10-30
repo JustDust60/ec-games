@@ -40,6 +40,7 @@ export interface RunSummary {
     game: Game;
     playback: Playback;
     generation?: number;
+    calculation_progress?: CalculationProgress | null;
 }
 export interface Slot {
     team: number;
@@ -116,6 +117,7 @@ export interface Course {
         hunger?: 'normal' | 'off';
         version?: string;
         engine_version?: string;
+        fingerprint?: string;
     };
     width: number;
     height: number;
@@ -176,12 +178,56 @@ export interface BatsResult {
     course: Course;
     recipe: Record<BatsChoice, number>;
     seeds: number[];
-    controller: { kind: 'rules' | 'recurrent'; version: string; labels: string[] };
+    controller: BatsController;
+    engine_fingerprint?: string;
     budgets: BatsBudgets;
     traits: BatsTraits;
     replay_generations: number[];
     demo_generations: number[];
     elapsed_ms: number;
+}
+export type BatsRecipe = Record<BatsChoice, number>;
+export interface BatsController {
+    kind: 'rules' | 'recurrent' | 'memory';
+    version: string;
+    labels: string[];
+    full_labels: string[];
+    hidden_units: number;
+    layout: { key: string; label: string; indices: number[] }[];
+}
+export interface CalculationProgress {
+    completed: number;
+    total: number;
+    repeat: number | null;
+    generation: number;
+    elapsed_ms: number;
+}
+export interface BatsBenchmark {
+    band?: 'passing' | 'middle' | 'strong';
+    recipe: BatsRecipe;
+    median_arrivals: number;
+    repeats: { seed: number; arrivals: number }[];
+}
+export interface TeamBenchmarks {
+    team: number;
+    course_id: string;
+    certified: boolean;
+    profile_matches_current: boolean;
+    default_recipe: BatsRecipe | null;
+    passing_recipes: BatsBenchmark[];
+    available_bands: string[];
+    benchmarks: BatsBenchmark[];
+}
+export interface BatsBenchmarks {
+    engine_fingerprint: string;
+    engine_version: string;
+    controller: BatsController;
+    budgets: BatsBudgets;
+    checked_target: number;
+    checked_hunger: HungerRules;
+    starts: number[];
+    ready: boolean;
+    teams: TeamBenchmarks[];
 }
 export interface BatsBudgets {
     population: number;
@@ -198,7 +244,7 @@ export interface BatsTraits {
     memory_limit: number;
 }
 export interface Genome {
-    kind: 'rules' | 'recurrent';
+    kind: 'rules' | 'recurrent' | 'memory';
     values: number[];
     labels: string[];
 }
@@ -214,12 +260,14 @@ export interface LeaderObservation {
     previous_bump: boolean;
     memory_cells: number;
     memory_limit: number;
+    controller_state?: number[];
 }
 export interface Run {
     id: string;
     submission: Submission;
     status: 'running' | 'complete' | 'failed';
     result: LifeResult | BatsResult | null;
+    calculation_progress?: CalculationProgress | null;
     error: string | {
         code?: string;
         message: string;

@@ -25,7 +25,9 @@ Scored Life keeps 1–12 starting cells inside the paper area and 40 generations
 
 Shared playback clocks synchronize teacher and wall. Large colored goal values appear after visual completion or “Результат”. Pause, speed, reset, and endless Stop act through the real server. Bats replay details use a bounded cache keyed by run/repeat/generation. Layout never pauses the underlying simulations.
 
-Demos visibly list all 13 “Паттерны”. Manual Back/Next and Arrow/Page/Space keys show actual births/deaths, neighbor and movement arrows. “Авто” advances annotated stages; “В движении” plays the selected example quickly; “Повторять” controls looping. Manual stepping pauses automatic motion. The bats demo shows genuine evolved trajectories and actual selection/crossover/mutation metadata. Pattern/mode switches discard stale requests, and shared timestamps drive the projected demo.
+Demos visibly list all 13 “Паттерны”. Manual Back/Next and Arrow/Page/Space keys show actual births/deaths, neighbor and movement arrows. One “Повторять” control loops the selected example at a readable pace. Manual stepping pauses automatic motion. The bats demo shows genuine evolved trajectories and actual selection/crossover/mutation metadata. Pattern/mode switches discard stale requests, and shared timestamps drive the projected demo.
+
+Fresh untouched manual bats editors read cached `/api/bats/benchmarks` evidence for the current course, starts, engine fingerprint and normal target/hunger profile. Manual edits and photographed or legacy null fields are never replaced. Collapsed teacher map details show measured recipes and raw repeat counts; wall and demo views do not expose solution recipes. Calculation bars show actual completed generations from the server, and replay/demo labels use the result’s immutable budgets and inherited-connection metadata.
 
 ## Real-browser checks
 
@@ -33,7 +35,7 @@ Demos visibly list all 13 “Паттерны”. Manual Back/Next and Arrow/Pag
 npm test
 ```
 
-The test runner builds static assets, starts the actual transient Rust application on loopback port 3015, and uses the installed Chrome binary. Set `CHROME_PATH` to another executable. `DB2_TEST_URL` uses a separately running isolated test server. Run suites sequentially when sharing a server, because they operate the same classroom state.
+The test runner builds static assets, starts the actual transient Rust application on loopback port 3015, and uses the installed Chrome binary. Set `CHROME_PATH` to another executable. `DB2_TEST_URL` uses a separately running isolated test server. Run suites sequentially when sharing a server, because they operate the same classroom state. The reactive and reliable bats suites launch fresh temporary public servers per test so cancellation cleanup and previous drafts cannot leak across cases. `DB2_TEST_BINARY` selects the matching built binary (by default `/private/tmp/ec-games-interface-target/debug/ec-games`). Use a separate Playwright `--output` directory for independent agents.
 
 Native scanner checks need the local model/runtime setup described at repository level. `EC_GAMES_MODEL` and `ORT_DYLIB_PATH` may point to existing trusted local files. Required synthetic fixture photos are tracked in the repository; tests do not skip missing fixtures.
 

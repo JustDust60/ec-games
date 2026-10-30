@@ -1,17 +1,17 @@
 import { api, escape, message, post } from './api';
 import { drawBats, lifeBounds } from './drawing';
 import { LifeCamera } from './life-camera';
-import { batsNumber, familyName, flightHorizon, teamGenerations } from './bats-metadata';
-import type { Cell, Draft, Game, LifeMode, Playback, Preset, Replay, Run, Settings, Slot, Submission, Course, BatsChoice } from './types';
+import { batsNumber, familyName, flightHorizon, teamGenerations, calculationCaption } from './bats-metadata';
+import type { Cell, Draft, Game, LifeMode, Playback, Preset, Replay, Run, Settings, Slot, Submission, Course, BatsChoice, BatsBenchmarks, TeamBenchmarks } from './types';
 export class Runner {
     readonly element = document.createElement('article');
     game: Game = 'life';
     private lifeMode: LifeMode = 'finite';
     private cells = new Set<string>();
-    private mutation: number | null = 2;
-    private selection: number | null = 2;
-    private echo: number | null = 2;
-    private pace: number | null = 2;
+    private mutation: number | null = null;
+    private selection: number | null = null;
+    private echo: number | null = null;
+    private pace: number | null = null;
     private draft: Draft | null = null;
     private reviewed = new Set<string>();
     private presets: Preset[] = [];
@@ -21,6 +21,9 @@ export class Runner {
     private busy = false;
     private editing: boolean;
     private dirty = false;
+    private batsTouched = false;
+    private defaultContext = '';
+    private benchmarks: BatsBenchmarks | null = null;
     private canvas: HTMLCanvasElement;
     private camera: LifeCamera;
     private error = '';
@@ -41,7 +44,7 @@ export class Runner {
         this.element.className = readOnly ? 'wall-pane' : 'runner';
         this.element.dataset.testid = readOnly ? 'wall-pane' : 'runner';
         this.element.setAttribute('aria-label', `Команда ${team}`);
-        this.element.innerHTML = `<div class="scene"><canvas aria-label="Игра команды ${team}"></canvas><div class="team-tag">${team}</div><button class="expand-button" aria-label="Развернуть команду ${team}" title="Развернуть">⛶</button><div class="run-metrics" hidden></div><div class="scene-status" role="status"></div><div class="hunger-meter" role="meter" aria-label="Голод ведущей мыши" aria-valuemin="0" aria-valuenow="0" hidden><span>Голод</span><output></output><div class="hunger-track"><i></i></div></div><div class="camera-tools" hidden><button class="fit-button">Вместить</button></div></div>${readOnly ? '' : `<div class="editor"><div class="editor-heading"><h2>Команда ${team}</h2><span class="run-status"></span><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="seed-options"><select class="life-mode" aria-label="Режим Жизни команды ${team}"><option value="finite">40 шагов</option><option value="endless">Без конца</option></select><select class="preset-select" aria-label="Паттерн команды ${team}"><option value="">Паттерны…</option></select><button class="clear-seed">Очистить</button><span class="cell-count"></span></div><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><p class="free-hint" hidden>Нажмите — клетка. Потяните с Shift — двигать. Колесо — масштаб.</p></div><div class="bats-editor" hidden>${this.choices('mutation', 'Изменения', ['Мягкие', 'Средние', 'Смелые'])}${this.choices('selection', 'Родители', ['Много', 'Средне', 'Мало'])}${this.choices('echo', 'Эхо', ['Близко', 'Средне', 'Далеко'])}${this.choices('pace', 'Темп', ['Медленно', 'Обычно', 'Быстро'])}</div><details class="course-details" hidden><summary>Карта</summary><div class="course-description"></div><button type="button" class="new-team-map" aria-label="Новая карта для команды ${team}">Новая карта</button></details><div class="scan-review" hidden><span></span><button type="button">Оставить пустыми</button></div><div class="runner-warning" role="alert" hidden></div><div class="runner-actions"><button class="start-button primary">Старт</button><button class="edit-button" hidden>Изменить</button><div class="play-controls" hidden><button class="pause-button">Пауза</button><button class="reset-button">Сначала</button><button class="stop-button">Стоп</button><button class="finish-button">Результат</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div></div></div>`}`;
+        this.element.innerHTML = `<div class="scene"><canvas aria-label="Игра команды ${team}"></canvas><div class="team-tag">${team}</div><button class="expand-button" aria-label="Развернуть команду ${team}" title="Развернуть">⛶</button><div class="run-metrics" hidden></div><div class="scene-status" role="status"></div><progress class="calculation-progress" aria-label="Расчёт команды ${team}" hidden></progress><div class="hunger-meter" role="meter" aria-label="Голод ведущей мыши" aria-valuemin="0" aria-valuenow="0" hidden><span>Голод</span><output></output><div class="hunger-track"><i></i></div></div><div class="camera-tools" hidden><button class="fit-button">Вместить</button></div></div>${readOnly ? '' : `<div class="editor"><div class="editor-heading"><h2>Команда ${team}</h2><span class="run-status"></span><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="seed-options"><select class="life-mode" aria-label="Режим Жизни команды ${team}"><option value="finite">40 шагов</option><option value="endless">Без конца</option></select><select class="preset-select" aria-label="Паттерн команды ${team}"><option value="">Паттерны…</option></select><button class="clear-seed">Очистить</button><span class="cell-count"></span></div><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><p class="free-hint" hidden>Нажмите — клетка. Потяните с Shift — двигать. Колесо — масштаб.</p></div><div class="bats-editor" hidden>${this.choices('mutation', 'Изменения', ['Мягкие', 'Средние', 'Смелые'])}${this.choices('selection', 'Родители', ['Много', 'Средне', 'Мало'])}${this.choices('echo', 'Эхо', ['Близко', 'Средне', 'Далеко'])}${this.choices('pace', 'Темп', ['Медленно', 'Обычно', 'Быстро'])}</div><details class="course-details" hidden><summary>Карта</summary><div class="course-description"></div><button type="button" class="new-team-map" aria-label="Новая карта для команды ${team}">Новая карта</button></details><div class="scan-review" hidden><span></span><button type="button">Оставить пустыми</button></div><div class="runner-warning" role="alert" hidden></div><div class="runner-actions"><button class="start-button primary">Старт</button><button class="edit-button" hidden>Изменить</button><div class="play-controls" hidden><button class="pause-button">Пауза</button><button class="reset-button">Сначала</button><button class="stop-button">Стоп</button><button class="finish-button">Результат</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div></div></div>`}`;
         this.canvas = this.find('canvas');
         this.camera = new LifeCamera(this.canvas);
         this.find<HTMLButtonElement>('.expand-button').addEventListener('click', () => onFocus?.());
@@ -74,6 +77,7 @@ export class Runner {
             const key = button.dataset.option;
             if (key !== 'mutation' && key !== 'selection' && key !== 'echo' && key !== 'pace') return;
             this[key] = Number(button.dataset.value);
+            this.batsTouched = true;
             this.review(key);
             this.dirty = true;
             this.updateEditor();
@@ -86,6 +90,7 @@ export class Runner {
         this.find('.edit-button').addEventListener('click', () => {
             this.editing = true;
             this.dirty = true;
+            if (this.game === 'bats') this.batsTouched = true;
             if (!this.draft && this.game === 'bats' && this.run?.submission.game === 'bats') {
                 this.mutation = this.run.submission.mutation;
                 this.selection = this.run.submission.selection;
@@ -166,12 +171,44 @@ export class Runner {
     private updatePresets() { const select = this.find<HTMLSelectElement>('.preset-select'); const value = select.value; const group = (advanced: boolean) => this.presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => { const allowed = this.lifeMode === 'endless' || p.cells.length <= 12 && p.cells.every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8); return `<option value="${escape(p.id)}" ${allowed ? '' : 'disabled'}>${escape(p.name)}${allowed ? '' : ' · Без конца'}</option>`; }).join(''); select.innerHTML = `<option value="">Паттерны…</option><optgroup label="Простые">${group(false)}</optgroup><optgroup label="Сложнее">${group(true)}</optgroup>`; select.value = value; }
     setGame(game: Game) { if (this.game === game || this.readOnly && !!this.run?.result)
         return; this.game = game; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
-    setSettings(settings: Settings) { this.settings = settings; this.updateMapDetails(); this.draw(); }
+    private settingsContext() {
+        const course = this.assignedCourse();
+        return JSON.stringify([course?.id, course?.qualification?.fingerprint, this.settings?.seeds, this.settings?.hunger, this.settings?.target]);
+    }
+    setSettings(settings: Settings) {
+        this.settings = settings;
+        if (!this.readOnly && !this.batsTouched && this.defaultContext !== this.settingsContext()) {
+            this.mutation = this.selection = this.echo = this.pace = null;
+            this.defaultContext = '';
+        }
+        this.applyDefault();
+        this.updateEditor();
+    }
+    setBenchmarks(benchmarks: BatsBenchmarks | null) {
+        this.benchmarks = benchmarks;
+        this.applyDefault();
+        this.updateEditor();
+    }
+    private currentBenchmarks(): TeamBenchmarks | null {
+        const evidence = this.benchmarks, course = this.assignedCourse();
+        if (this.readOnly || !evidence || !course || !this.settings || evidence.engine_fingerprint !== course.qualification?.fingerprint ||
+            JSON.stringify(evidence.starts) !== JSON.stringify(this.settings.seeds) || this.settings.hunger !== 'normal' ||
+            this.settings.target !== evidence.checked_target || !course.hunger ||
+            Object.entries(evidence.checked_hunger).some(([key, value]) => course.hunger![key as keyof typeof course.hunger] !== value)) return null;
+        return evidence.teams.find(team => team.team === this.team && team.course_id === course.id && team.certified && team.profile_matches_current) || null;
+    }
+    private applyDefault() {
+        if (this.readOnly || this.batsTouched || this.busy || this.draft?.game === 'bats' || this.run?.submission.game === 'bats') return;
+        const recipe = this.currentBenchmarks()?.default_recipe;
+        if (!recipe || !['mutation', 'selection', 'echo', 'pace'].every(key => [1, 2, 3].includes(recipe[key as BatsChoice]))) return;
+        this.mutation = recipe.mutation; this.selection = recipe.selection; this.echo = recipe.echo; this.pace = recipe.pace;
+        this.defaultContext = this.settingsContext();
+    }
     setMapBusy(busy: boolean, writeBusy = busy) { if (this.mapBusy === busy && this.mapWriteBusy === writeBusy) return; this.mapBusy = busy; this.mapWriteBusy = writeBusy; this.updateEditor(); }
     setClock(offset: number) { this.nowOffset = offset; }
-    reset() { this.runTarget = null; this.run = null; this.draft = null; this.reviewed.clear(); this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
+    reset() { this.runTarget = null; this.run = null; this.draft = null; this.reviewed.clear(); this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.batsTouched = false; this.defaultContext = ''; this.benchmarks = null; this.mutation = this.selection = this.echo = this.pace = null; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
-        return; this.draft = draft; this.reviewed.clear(); this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); if (draft.game === 'bats') { this.mutation = draft.mutation; this.selection = draft.selection; this.echo = draft.echo ?? null; this.pace = draft.pace ?? null; } this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
+        return; this.draft = draft; this.reviewed.clear(); this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); if (draft.game === 'bats') { this.batsTouched = true; this.mutation = draft.mutation; this.selection = draft.selection; this.echo = draft.echo ?? null; this.pace = draft.pace ?? null; } this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
     applySlot(slot: Slot) {
         if (slot.draft)
             this.acceptDraft(slot.draft);
@@ -185,8 +222,10 @@ export class Runner {
         if (slot.run) {
             const changed = this.runTarget !== slot.run.id;
             this.runTarget = slot.run.id;
-            if (this.run?.id === slot.run.id)
+            if (this.run?.id === slot.run.id) {
                 this.run.playback = slot.run.playback;
+                this.run.calculation_progress = slot.run.calculation_progress;
+            }
             if (changed || !this.run || this.run.status === 'running' || this.run?.submission.life_mode === 'endless')
                 this.fetchRun(slot.run.id);
         }
@@ -232,7 +271,7 @@ export class Runner {
         this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
         this.find<HTMLElement>('.play-controls').hidden = this.editing || !this.run?.result;
         this.find<HTMLElement>('.draft-team').hidden = !this.draft || !this.editing;
-        this.find<HTMLElement>('.run-status').textContent = this.busy ? 'Считаем…' : this.draft ? 'Бланк готов' : '';
+        this.find<HTMLElement>('.run-status').textContent = this.busy || !this.editing && this.run?.status === 'running' && !this.run.result ? 'Считаем…' : this.draft ? 'Бланк готов' : '';
         const endlessRun = this.run?.submission.game === 'life' && this.run.submission.life_mode === 'endless';
         this.find<HTMLElement>('.finish-button').hidden = endlessRun;
         this.find<HTMLElement>('.stop-button').hidden = !endlessRun;
@@ -278,6 +317,21 @@ export class Runner {
         }
         if (course?.hunger && !course.hunger.enabled) html += '<p>Голод выключен: расход не учитываем.</p>';
         if (current && assigned && assigned.id !== current.id) html += `<p>Для следующего запуска: ${escape(familyName(assigned))} · № ${escape(assigned.seed ?? '—')}.</p>`;
+        const evidence = this.currentBenchmarks();
+        if (evidence) {
+            const labels: Record<BatsChoice, string> = { mutation: 'Изменения', selection: 'Родители', echo: 'Эхо', pace: 'Темп' };
+            const bands = { passing: 'Прошли', middle: 'Хорошо', strong: 'Очень хорошо' };
+            const examples = [...evidence.benchmarks];
+            for (const passing of evidence.passing_recipes) {
+                if (examples.length >= 3) break;
+                if (!examples.some(example => (['mutation', 'selection', 'echo', 'pace'] as BatsChoice[]).every(key => example.recipe[key] === passing.recipe[key]))) examples.push(passing);
+            }
+            html += `<section class="teacher-benchmarks"><h3>Только учителю · карта для старта</h3><p>Проверенные настройки. Результат — середина трёх полётов.</p><table><thead><tr><th>У выхода</th><th>Настройки</th></tr></thead><tbody>${examples.map(benchmark => `<tr data-benchmark-band="${escape(benchmark.band || '')}"><td>${escape(bands[benchmark.band!] || 'Прошли')}<br><strong>${benchmark.median_arrivals} / ${this.benchmarks!.budgets.population}</strong><br><small>${benchmark.repeats.map(repeat => repeat.arrivals).join(' · ')}</small></td><td>${(['mutation', 'selection', 'echo', 'pace'] as BatsChoice[]).map(key => `${labels[key]}: ${escape(this.settings?.levels?.[key]?.find(level => level.level === benchmark.recipe[key])?.label || benchmark.recipe[key])}`).join('<br>')}</td></tr>`).join('')}</tbody></table><p>Старты: ${this.benchmarks!.starts.join(' · ')}.</p></section>`;
+        }
+        if (current && this.run?.result?.kind === 'bats') {
+            const result = this.run.result;
+            html += `<p>Этот запуск: ${result.budgets.generations} поколений · до ${result.budgets.horizon} шагов · ${result.controller.full_labels.length} связей.</p>`;
+        }
         if (descriptions) html += `<dl class="parameter-details">${descriptions}</dl>`;
         const body = this.find<HTMLElement>('.course-description');
         if (body.innerHTML !== html) body.innerHTML = html;
@@ -293,6 +347,7 @@ export class Runner {
         if (this.busy || this.unreviewed().length > 0 || this.game === 'bats' && this.mapBusy)
             return;
         this.busy = true;
+        if (this.game === 'bats') this.batsTouched = true;
         const reservesSettings = this.game === 'bats';
         if (reservesSettings) this.onStartBusy?.(true);
         this.error = '';
@@ -381,13 +436,17 @@ export class Runner {
     private draw() {
         if (!this.canvas.clientWidth || !this.canvas.clientHeight)
             return;
+        const progress = !this.editing && this.run?.status === 'running' && !this.run.result ? this.run.calculation_progress : null;
+        const bar = this.find<HTMLProgressElement>('.calculation-progress');
+        bar.hidden = !progress;
+        if (progress) { bar.max = progress.total; bar.value = progress.completed; }
         if (this.editing || !this.run?.result) {
             if (this.game === 'life')
                 this.camera.draw(this.seedCells(), this.editing && this.lifeMode === 'finite');
             else if (this.assignedCourse())
                 drawBats(this.canvas, { course: this.assignedCourse()!, individuals: [] }, 0, performance.now());
             this.find<HTMLElement>('.run-metrics').hidden = true;
-            this.find<HTMLElement>('.scene-status').textContent = '';
+            this.find<HTMLElement>('.scene-status').textContent = this.runError() || (progress ? calculationCaption(progress) : '');
             this.find<HTMLElement>('.hunger-meter').hidden = true;
             return;
         }
@@ -408,7 +467,7 @@ export class Runner {
             } else {
                 const target = result.target_arrivals ?? result.course.target_arrivals;
                 if (target !== undefined) metrics.dataset.outcome = result.median_arrivals >= target ? 'reached' : result.median_arrivals > 0 ? 'partial' : 'none';
-                metrics.innerHTML = `<div><small>У выхода</small><strong data-metric="median">${result.median_arrivals}</strong>${target === undefined ? '' : `<span class="metric-target">Цель <b data-metric="target">${target}</b> / 80</span>`}<span class="metric-detail">${result.repeats.map(repeat => repeat.arrivals).join(' · ')}</span></div>`;
+                metrics.innerHTML = `<div><small>У выхода</small><strong data-metric="median">${result.median_arrivals}</strong>${target === undefined ? '' : `<span class="metric-target">Цель <b data-metric="target">${target}</b> / ${result.budgets.population}</span>`}<span class="metric-detail">${result.repeats.map(repeat => repeat.arrivals).join(' · ')}</span></div>`;
             }
             this.lastMetrics = run.id;
         }
