@@ -209,7 +209,7 @@ The castle textures, sprites, wing animation and torches are bundled locally. De
 
 Teacher playback controls are shared with the wall. **Пауза / Продолжить**, **Сначала**, speed, and **Результат** control the selected current run. **Стоп** stops endless Life; **Изменить** returns to editing. Reset/replay of a finite run does not calculate a new score; starting a fresh run uses the current input/settings.
 
-Calculation can finish before playback. The large result overlay appears when visual playback finishes or you explicitly jump to it, and remains until the next run. The final scene stays underneath. Record the results you choose before replacing a run or restarting the server.
+Calculation can finish before playback. At **1×**, each displayed bat generation has an eight-second flight (currently five flights, about 40 seconds total). Movement follows the recorded route smoothly between steps; calculation time and scores do not change. Choose a higher speed or **Результат** when you want to move on sooner. The large result overlay appears when visual playback finishes or you explicitly jump to it, and remains until the next run. The final scene stays underneath. Record the results you choose before replacing a run or restarting the server.
 
 ## Demonstrations
 
