@@ -1,0 +1,38 @@
+# Revision 5 review fixes — S1, S2 and F1
+
+This focused implementation starts at integration `18292b7e34ade00b9a49c9856fd78f6cd708cf54`. It addresses the two independent [scanner findings](revision5-scanner-review.md) and the [preparation lifecycle finding](revision5-review-notes.md). Separate merger/recheck and the later bats balance review remain coordinator work; these checks do not accept the failed ranking gate or establish fresh real-photo readiness.
+
+## Changes
+
+- **S1:** runner reassignment sends the actual edited submission and explicit `reviewed_fields`. The server moves those values under the original draft ID, resolves only acknowledged fields and the explicitly assigned team, and retains untouched review requirements. Incomplete editors can move; Start still validates their values and outstanding review. Occupied destinations fail without changing either editor. Transfer reserves the source editor against simultaneous Start/edits; moving and uploading do not replace prior runs.
+- **S2:** `scanner_dataset.py generate` refuses a nonempty output directory before changing any file. The caller must choose a fresh directory. Nothing is silently deleted. A fresh invocation still imports actual native exports from a late `photo_quality` rejection; subprocess success is not used as an export gate. No model, policy, weights or frozen corpus was changed, and the original review does not establish frozen-corpus corruption.
+- **F1:** cancellation publishes `cancelling` while cooperative work is still exiting. All terminal statuses are now published in the same state transaction that releases the preparation slot, after the blocking worker finishes. Progress/admission callbacks cannot overwrite cancellation. The browser disables preparation and repeated cancellation until terminal status. Accepted inventory, assignments and prior runs are retained; ordinary Starts remain available during preparation/cancellation acknowledgments.
+
+The additive public contract is in [revision5-http-interface.md](../specs/revision5-http-interface.md).
+
+## Public red → green evidence
+
+| Finding | Failing check before its fix | Fixed behavior |
+| --- | --- | --- |
+| S1 | Real Chrome: upload `local-uncertain.png`, correct A1 and confidently read A2, move team 3 → 4. Destination A1 was `aria-pressed=false`, with unresolved review restored. | Destination A1/A2 stay live, A1 is reviewed, the same draft ID moves, and Start's actual run contains both corrected cells for team 4. |
+| S2 | Public data CLI: seed 77, two base sheets/one view, then rerun the same directory with two views and a missing model. The regression expected refusal but received exit 0. | The rerun exits nonzero with “not empty”; hashes of every original photo/manifest/crop/tensor remain identical. The same missing-model command in a fresh directory produces four rejected reads and zero crops. |
+| F1 | Real Chrome: cancel an actually running preparation. The response said `cancelled` while cancellation had only been requested. | Response/UI show `cancelling`, preparation and repeated cancel stay disabled, then terminal `cancelled` enables an immediately accepted new preparation request. No UI delay is used. |
+
+Additional Chrome coverage moves both partially reviewed legacy bats input and edited four-choice bats input through Start. Legacy untouched selection/pace remain null and unresolved, including a public `/api/run` rejection when review is omitted. An occupied destination preserves corrections; a held real assignment request disables Start/edits; both teams' existing run IDs survive the move. Browser tests hold real transport at approved boundaries and never fabricate scanner, qualification or run responses.
+
+## Verification
+
+All checks used the isolated `/private/tmp/ec-games-revision5-review-fixes` worktree and its separate target directory, pinned Node 24 and optimized Rust 1.90.0 binaries. Native inference used the bundled selected model and the existing runtime library through an explicit `ORT_DYLIB_PATH`.
+
+- **37 optimized native checks passed:** 16 runtime HTTP, 18 scanner HTTP, two scanner CLI, and the updated preparation cancellation/restart HTTP test. The cancellation test polls public status, then immediately prepares again after terminal cancellation; no regression was deleted.
+- **Five native camera data-CLI checks passed**, including the unsafe-regeneration regression, exact production tensor comparison, quality rejection behavior and optical/hybrid fixture comparison. A deterministic fresh weak-fill sample (`seed=6103`, base 21, one view) returns `photo_quality` while retaining all **70** freshly exported native tensors.
+- **Seven focused real-Chrome checks passed:** five new review-fix cases and both existing preparation/cancellation flow regressions. Every browser case has its own public temporary server.
+- TypeScript checking and Vite production build passed. `cargo +1.90.0 clippy --release --all-targets -- -D warnings` and `git diff --check` passed. Rust 1.90's formatter component is absent; the installed stable formatter checked the two changed Rust files successfully.
+
+Focused browser artifacts are retained under `/private/tmp/ec-games-review-fixes-red-s1`, `...-red-f1`, and `...-final-browser`. No new calibration matrix, training, holdout scoring or private real-photo acceptance was claimed.
+
+## Scope and cleanup
+
+`src/bats_v4.rs`, `src/bats_maps.rs`, recognition/model/preprocessing sources and all bundled assets are byte-for-byte unchanged from the starting integration commit. The selected model remains SHA-256 `f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61`. Game budgets, generator, qualified pool and frozen recognition policy are unchanged.
+
+Owned browser servers have exited. The borrowed `web/node_modules` symlink is removed before handoff. Root browser assets, installed models, root release binaries and the user's server/session were never changed. Current-photo development, synthetic validation and future independent real night/daylight testing retain their previous evidence limits. No GitHub issue is closed by this report or the local task status.

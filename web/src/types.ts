@@ -149,7 +149,7 @@ export interface ParameterLevel {
 }
 export interface PreparationJob {
     id: string;
-    status: 'queued' | 'running' | 'complete' | 'failed' | 'cancelled';
+    status: 'queued' | 'running' | 'cancelling' | 'complete' | 'failed' | 'cancelled';
     completed: number;
     total: number;
     accepted: number;

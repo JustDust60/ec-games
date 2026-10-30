@@ -19,6 +19,7 @@ export class Runner {
     private runTarget: string | null = null;
     private fetching = false;
     private busy = false;
+    private moving = false;
     private editing: boolean;
     private dirty = false;
     private batsTouched = false;
@@ -108,20 +109,28 @@ export class Runner {
         this.find<HTMLSelectElement>('.speed-select').addEventListener('change', event => this.control('speed', Number((event.target as HTMLSelectElement).value)));
         this.find<HTMLSelectElement>('.draft-team select').addEventListener('change', async (event) => {
             const select = event.target as HTMLSelectElement;
-            if (!this.draft)
+            if (!this.draft || this.busy || Number(select.value) === this.team)
                 return;
+            const draftId = this.draft.id;
+            const submission = { ...this.submission(), team: Number(select.value) };
+            this.busy = this.moving = true;
+            this.updateEditor();
             try {
-                await post('/api/drafts/assign', { draft_id: this.draft.id, team: Number(select.value) });
-                this.draft = null;
-                this.cells.clear();
-                this.dirty = false;
-                this.updateEditor();
+                await post('/api/drafts/assign', { draft_id: draftId, team: submission.team, submission, reviewed_fields: [...this.reviewed] });
+                if (this.draft?.id === draftId) {
+                    this.draft = null;
+                    this.cells.clear();
+                    this.reviewed.clear();
+                    this.dirty = false;
+                }
             }
             catch (error) {
                 this.showError(error);
             }
             finally {
+                this.busy = this.moving = false;
                 select.value = String(this.team);
+                this.updateEditor();
             }
         });
     }
@@ -158,6 +167,7 @@ export class Runner {
     }
     private reviewCells() { for (const field of this.unreviewed().filter(field => /^[A-H][1-8]$/.test(field))) this.review(field); this.review('cells'); }
     private toggle(cell: Cell) {
+    if (this.moving) return;
     if (cell[0] >= 0 && cell[0] < 8 && cell[1] >= 0 && cell[1] < 8) this.review(`${String.fromCharCode(65+cell[1])}${cell[0]+1}`);
     this.review('cells'); const key = cell.join(','); if (this.cells.has(key))
         this.cells.delete(key);
@@ -238,6 +248,8 @@ export class Runner {
             this.draw();
             return;
         }
+        this.element.querySelectorAll<HTMLButtonElement | HTMLSelectElement>('.editor button, .editor select').forEach(control => { control.disabled = this.moving; });
+        this.find<HTMLSelectElement>('.draft-team select').disabled = this.busy;
         this.find<HTMLElement>('.editor').hidden = false;
         this.find<HTMLElement>('.seed-options').hidden = this.game !== 'life' || !this.editing;
         this.find<HTMLElement>('.life-editor').hidden = this.game !== 'life' || !this.editing;
