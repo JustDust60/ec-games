@@ -1,0 +1,1028 @@
+//! Reactive evolutionary controllers. Geometry guides selection, never actions.
+use serde::{ser::SerializeStruct, Deserialize, Serialize, Serializer};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{
+    collections::VecDeque,
+    sync::{Arc, Mutex, OnceLock},
+    time::Instant,
+};
+
+pub(crate) const SEEDS: [u64; 3] = [314159, 271828, 161803];
+pub(crate) const DEMO_SEEDS: [u64; 3] = [42424242, 42424243, 42424244];
+pub(crate) const POPULATION: usize = 80;
+pub(crate) const GENERATIONS: usize = 32;
+pub(crate) const HORIZON: usize = 96;
+pub(crate) const MEMORY: usize = 20;
+pub(crate) const VERSION: &str = "db2-reactive-v4-1";
+pub(crate) const SELECTED: ControllerKind = ControllerKind::Rules;
+pub(crate) fn fingerprint() -> &'static str {
+    static VALUE: OnceLock<String> = OnceLock::new();
+    VALUE
+        .get_or_init(|| {
+            Sha256::digest(
+                concat!(include_str!("bats_v4.rs"), include_str!("bats_maps.rs")).as_bytes(),
+            )
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect()
+        })
+        .as_str()
+}
+const DIRS: [[i32; 2]; 8] = [
+    [1, 0],
+    [1, 1],
+    [0, 1],
+    [-1, 1],
+    [-1, 0],
+    [-1, -1],
+    [0, -1],
+    [1, -1],
+];
+const LABELS: [&str; 8] = [
+    "К выходу",
+    "Свободный путь",
+    "Новые места",
+    "Продолжать",
+    "К еде",
+    "Осторожно",
+    "Поворот",
+    "После удара",
+];
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct Recipe {
+    pub mutation: u8,
+    pub selection: u8,
+    pub echo: u8,
+    pub pace: u8,
+}
+impl Recipe {
+    pub fn valid(self) -> bool {
+        [self.mutation, self.selection, self.echo, self.pace]
+            .iter()
+            .all(|n| (1..=3).contains(n))
+    }
+}
+#[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum ControllerKind {
+    Rules,
+    Recurrent,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub(crate) struct HungerRules {
+    pub enabled: bool,
+    pub initial: f64,
+    pub limit: f64,
+    pub move_cost: f64,
+    pub rune_cost: f64,
+    pub food_relief: f64,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub(crate) struct Food {
+    pub position: [i32; 2],
+    pub radius: i32,
+}
+#[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
+pub(crate) struct CourseSpec {
+    pub id: String,
+    pub family: String,
+    pub seed: u32,
+    pub qualification: Value,
+    pub width: i32,
+    pub height: i32,
+    pub start: [i32; 2],
+    pub target: [i32; 2],
+    pub target_radius: i32,
+    pub walls: Vec<[i32; 4]>,
+    pub runes: Vec<[i32; 4]>,
+    pub food: Vec<Food>,
+    pub hunger: HungerRules,
+    pub target_arrivals: u8,
+}
+impl CourseSpec {
+    pub fn teaching() -> Self {
+        let mut course = generate(42424242, "branches");
+        course.id = "teaching-reactive".into();
+        course.start = [10, 40];
+        course.target = [88, 40];
+        course.target_radius = 5;
+        course.walls = vec![[44, 0, 8, 54]];
+        course.runes.clear();
+        course.food.clear();
+        course.hunger.enabled = false;
+        course.target_arrivals = 1;
+        course.qualification = json!({"status":"teaching","target":1,"version":VERSION});
+        course
+    }
+}
+
+pub(crate) fn generate(seed: u32, family: &str) -> CourseSpec {
+    let salt = match family {
+        "corridors" => 0x91,
+        "branches" => 0x237,
+        _ => 0x985,
+    };
+    let mut random = Random::new(u64::from(seed) ^ salt);
+    let cols = 5usize;
+    let rows = 4usize;
+    let rooms = cols * rows;
+    let mut graph = vec![Vec::new(); rooms];
+    let mut visited = vec![false; rooms];
+    let mut frontier = vec![random.index(rooms)];
+    visited[frontier[0]] = true;
+    while !frontier.is_empty() {
+        let pick = if family == "corridors" && random.index(10) < 8 {
+            frontier.len() - 1
+        } else {
+            random.index(frontier.len())
+        };
+        let at = frontier[pick];
+        let x = at % cols;
+        let y = at / cols;
+        let mut neighbors = vec![];
+        if x > 0 && !visited[at - 1] {
+            neighbors.push(at - 1)
+        }
+        if x + 1 < cols && !visited[at + 1] {
+            neighbors.push(at + 1)
+        }
+        if y > 0 && !visited[at - cols] {
+            neighbors.push(at - cols)
+        }
+        if y + 1 < rows && !visited[at + cols] {
+            neighbors.push(at + cols)
+        }
+        if neighbors.is_empty() {
+            frontier.swap_remove(pick);
+            continue;
+        }
+        let next = neighbors[random.index(neighbors.len())];
+        graph[at].push(next);
+        graph[next].push(at);
+        visited[next] = true;
+        frontier.push(next);
+    }
+    if family == "foraging" {
+        for at in 0..rooms {
+            if graph.iter().filter(|e| e.len() == 1).count() <= 5 {
+                break;
+            }
+            if graph[at].len() != 1 || random.index(3) == 0 {
+                continue;
+            }
+            let x = at % cols;
+            let y = at / cols;
+            let mut choices = vec![];
+            if x > 0 && !graph[at].contains(&(at - 1)) {
+                choices.push(at - 1)
+            }
+            if x + 1 < cols && !graph[at].contains(&(at + 1)) {
+                choices.push(at + 1)
+            }
+            if y > 0 && !graph[at].contains(&(at - cols)) {
+                choices.push(at - cols)
+            }
+            if y + 1 < rows && !graph[at].contains(&(at + cols)) {
+                choices.push(at + cols)
+            }
+            if !choices.is_empty() {
+                let next = choices[random.index(choices.len())];
+                graph[at].push(next);
+                graph[next].push(at);
+            }
+        }
+    }
+    let start_room = random.index(rows) * cols;
+    let mut distance = vec![usize::MAX; rooms];
+    let mut parent = vec![usize::MAX; rooms];
+    distance[start_room] = 0;
+    let mut queue = VecDeque::from([start_room]);
+    while let Some(at) = queue.pop_front() {
+        for &next in &graph[at] {
+            if distance[next] == usize::MAX {
+                distance[next] = distance[at] + 1;
+                parent[next] = at;
+                queue.push_back(next);
+            }
+        }
+    }
+    let exit_col = if family == "branches" {
+        2
+    } else if family == "foraging" {
+        3
+    } else {
+        4
+    };
+    let mut exits = (0..rows)
+        .map(|row| row * cols + exit_col)
+        .collect::<Vec<_>>();
+    exits.sort_by_key(|&n| distance[n]);
+    let exit = if family == "corridors" {
+        *exits
+            .iter()
+            .filter(|&&n| distance[n] <= 12)
+            .next_back()
+            .unwrap_or(&exits[0])
+    } else if family == "branches" {
+        exits[0]
+    } else {
+        exits[random.index(exits.len())]
+    };
+    let mut path = vec![exit];
+    while *path.last().unwrap() != start_room {
+        path.push(parent[*path.last().unwrap()]);
+    }
+    path.reverse();
+    let center = |room: usize| {
+        [
+            (room % cols) as i32 * 20 + 10,
+            (room / cols) as i32 * 20 + 10,
+        ]
+    };
+    let connected = |a: usize, b: usize| graph[a].contains(&b);
+    let door_half = if family == "branches" { 3 } else { 4 };
+    let mut walls = vec![];
+    for row in 0..rows {
+        for col in 0..cols {
+            let at = row * cols + col;
+            if col + 1 < cols {
+                let x = col as i32 * 20 + 19;
+                let y = row as i32 * 20;
+                if connected(at, at + 1) {
+                    let door = 7 + random.index(7) as i32;
+                    walls.push([x, y, 2, door - door_half]);
+                    walls.push([x, y + door + door_half, 2, 20 - door - door_half]);
+                } else {
+                    walls.push([x, y, 2, 20]);
+                }
+            }
+            if row + 1 < rows {
+                let x = col as i32 * 20;
+                let y = row as i32 * 20 + 19;
+                if connected(at, at + cols) {
+                    let door = 7 + random.index(7) as i32;
+                    walls.push([x, y, door - door_half, 2]);
+                    walls.push([x + door + door_half, y, 20 - door - door_half, 2]);
+                } else {
+                    walls.push([x, y, 20, 2]);
+                }
+            }
+        }
+    }
+    let mut food = vec![];
+    let mut runes = vec![];
+    if family == "corridors" {
+        for &room in path
+            .iter()
+            .skip(1)
+            .take(path.len().saturating_sub(2))
+            .step_by(2)
+        {
+            food.push(Food {
+                position: center(room),
+                radius: 3,
+            });
+        }
+    } else if family == "branches" {
+        for _ in 0..2 {
+            let room = random.index(rooms);
+            if room != start_room && room != exit {
+                food.push(Food {
+                    position: center(room),
+                    radius: 3,
+                });
+            }
+        }
+        for &room in path.iter().skip(1).take(2) {
+            let p = center(room);
+            runes.push([p[0] - 5, p[1] - 5, 10, 10]);
+        }
+    } else {
+        for &room in path.iter().skip(1).take(path.len().saturating_sub(2)) {
+            let p = center(room);
+            if random.index(2) == 0 {
+                runes.push([p[0] - 6, p[1] - 6, 12, 12]);
+            } else {
+                food.push(Food {
+                    position: p,
+                    radius: 3,
+                });
+            }
+        }
+        for _ in 0..3 {
+            let room = random.index(rooms);
+            if room != start_room && room != exit {
+                food.push(Food {
+                    position: center(room),
+                    radius: 3,
+                });
+            }
+        }
+    }
+    food.sort_by_key(|f| f.position);
+    food.dedup_by_key(|f| f.position);
+    let dead_ends = graph
+        .iter()
+        .enumerate()
+        .filter(|(n, e)| *n != start_room && *n != exit && e.len() == 1)
+        .count();
+    let edges = graph.iter().map(Vec::len).sum::<usize>() / 2;
+    CourseSpec {
+        id: format!("{family}-{seed}"),
+        family: family.into(),
+        seed,
+        qualification: json!({"status":"experimental","target":30,"passing_recipes":0,"starts_tested":0,"version":VERSION,"dead_ends":dead_ends,"room_edges":edges,"room_route":distance[exit]}),
+        width: 100,
+        height: 80,
+        start: center(start_room),
+        target: center(exit),
+        target_radius: 4,
+        walls,
+        runes,
+        food,
+        hunger: HungerRules {
+            enabled: true,
+            initial: 10.,
+            limit: 120.,
+            move_cost: 0.5,
+            rune_cost: 2.,
+            food_relief: 24.,
+        },
+        target_arrivals: 30,
+    }
+}
+
+#[derive(Clone, Copy, Serialize)]
+pub(crate) struct Traits {
+    pub echo_range: i32,
+    pub echo_cost: f64,
+    pub pace: i32,
+    pub move_cost_per_unit: f64,
+    pub bump_cost: f64,
+    pub memory_limit: usize,
+}
+pub(crate) fn traits(recipe: Recipe) -> Traits {
+    Traits {
+        echo_range: [4, 10, 20][recipe.echo as usize - 1],
+        echo_cost: [0.1, 0.4, 1.0][recipe.echo as usize - 1],
+        pace: [1, 2, 3][recipe.pace as usize - 1],
+        move_cost_per_unit: [0.5, 0.75, 1.1][recipe.pace as usize - 1],
+        bump_cost: 1.5,
+        memory_limit: MEMORY,
+    }
+}
+pub(crate) fn levels() -> Value {
+    json!({
+     "mutation":[{"level":1,"label":"Мягкие","description":"Малые изменения; к концу — мягкая настройка","initial_sigma":0.18,"late_sigma":0.025,"initial_immigrants":0},{"level":2,"label":"Средние","description":"Средние изменения и новые мыши вначале; к концу — мягкая настройка","initial_sigma":0.55,"late_sigma":0.025,"initial_immigrants":4},{"level":3,"label":"Смелые","description":"Смелый поиск и новые мыши вначале; к концу — мягкая настройка","initial_sigma":1.1,"late_sigma":0.025,"initial_immigrants":8}],
+     "selection":[{"level":1,"label":"Много","description":"Из 40 лучших"},{"level":2,"label":"Средне","description":"Из 20 лучших"},{"level":3,"label":"Мало","description":"Из 8 лучших"}],
+     "echo":[{"level":1,"label":"Близко","description":"4 клетки; голод +0,1 за решение","range":4,"cost":0.1},{"level":2,"label":"Средне","description":"10 клеток; голод +0,4 за решение","range":10,"cost":0.4},{"level":3,"label":"Далеко","description":"20 клеток; голод +1 за решение","range":20,"cost":1.}],
+     "pace":[{"level":1,"label":"Медленно","description":"1 клетка; голод +0,5 за клетку","distance":1,"cost":0.5},{"level":2,"label":"Обычно","description":"2 клетки; голод +0,75 за клетку","distance":2,"cost":0.75},{"level":3,"label":"Быстро","description":"3 клетки; голод +1,1 за клетку","distance":3,"cost":1.1}]
+    })
+}
+#[derive(Clone)]
+struct Random(u64);
+impl Random {
+    fn new(seed: u64) -> Self {
+        Self(seed ^ 0x9e3779b97f4a7c15)
+    }
+    fn next(&mut self) -> u64 {
+        let mut x = self.0;
+        x ^= x >> 12;
+        x ^= x << 25;
+        x ^= x >> 27;
+        self.0 = x;
+        x.wrapping_mul(0x2545f4914f6cdd1d)
+    }
+    fn index(&mut self, n: usize) -> usize {
+        (self.next() % n as u64) as usize
+    }
+    fn unit(&mut self) -> f32 {
+        (self.next() >> 40) as f32 / (1u32 << 24) as f32
+    }
+    fn signed(&mut self) -> f32 {
+        self.unit() * 2. - 1.
+    }
+}
+#[derive(Clone, Copy, Serialize)]
+#[serde(rename_all = "snake_case")]
+enum Origin {
+    Initial,
+    Elite,
+    Crossover,
+    Immigrant,
+}
+#[derive(Clone)]
+struct Genotype {
+    kind: ControllerKind,
+    values: Vec<f32>,
+    origin: Origin,
+}
+impl Serialize for Genotype {
+    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        let mut state = serializer.serialize_struct("Genotype", 3)?;
+        state.serialize_field("kind", &self.kind)?;
+        state.serialize_field("values", &self.values)?;
+        let labels = (0..self.values.len())
+            .map(|i| {
+                if self.kind == ControllerKind::Rules {
+                    LABELS[i].to_owned()
+                } else {
+                    format!("Связь {}", i + 1)
+                }
+            })
+            .collect::<Vec<_>>();
+        state.serialize_field("labels", &labels)?;
+        state.end()
+    }
+}
+fn genotype(kind: ControllerKind, random: &mut Random) -> Genotype {
+    let size = if kind == ControllerKind::Rules { 8 } else { 57 };
+    Genotype {
+        kind,
+        values: (0..size).map(|_| random.signed() * 2.5).collect(),
+        origin: Origin::Initial,
+    }
+}
+struct World {
+    spec: CourseSpec,
+    blocked: Vec<bool>,
+    danger: Vec<bool>,
+    rays: Vec<[u8; 8]>,
+    distance: Vec<u16>,
+    compass: Vec<[f32; 8]>,
+    turn: Vec<[f32; 8]>,
+    sensed_danger: [Vec<[f32; 8]>; 3],
+}
+impl World {
+    fn new(spec: CourseSpec) -> Self {
+        let len = ((spec.width + 1) * (spec.height + 1)) as usize;
+        let mut world = Self {
+            spec,
+            blocked: vec![false; len],
+            danger: vec![false; len],
+            rays: vec![[0; 8]; len],
+            distance: vec![u16::MAX; len],
+            compass: vec![[0.; 8]; len],
+            turn: vec![[0.; 8]; len],
+            sensed_danger: std::array::from_fn(|_| vec![[0.; 8]; len]),
+        };
+        for y in 0..=world.spec.height {
+            for x in 0..=world.spec.width {
+                let p = [x, y];
+                let i = world.index(p);
+                world.blocked[i] = world.spec.walls.iter().any(|r| in_rect(p, r));
+                world.danger[i] = world.spec.runes.iter().any(|r| in_rect(p, r));
+            }
+        }
+        for y in 0..=world.spec.height {
+            for x in 0..=world.spec.width {
+                let p = [x, y];
+                let i = world.index(p);
+                if world.blocked[i] {
+                    continue;
+                }
+                let goal = [world.spec.target[0] - x, world.spec.target[1] - y];
+                for (d, dir) in DIRS.iter().enumerate() {
+                    world.compass[i][d] = dot(*dir, goal);
+                    world.turn[i][d] = (dir[0] * goal[1] - dir[1] * goal[0]) as f32
+                        / (goal[0].abs() + goal[1].abs()).max(1) as f32;
+                    let mut length = 0;
+                    for step in 1..=20 {
+                        if world.blocked([x + dir[0] * step, y + dir[1] * step]) {
+                            break;
+                        }
+                        length = step;
+                    }
+                    world.rays[i][d] = length as u8;
+                    for (level, range) in [4, 10, 20].into_iter().enumerate() {
+                        let count = (1..=range.min(length))
+                            .filter(|&step| {
+                                world.danger[world.index([x + dir[0] * step, y + dir[1] * step])]
+                            })
+                            .count();
+                        world.sensed_danger[level][i][d] = count as f32 / range as f32;
+                    }
+                }
+            }
+        }
+        let mut queue = VecDeque::new();
+        for y in 0..=world.spec.height {
+            for x in 0..=world.spec.width {
+                let p = [x, y];
+                if !world.blocked(p) && world.arrived(p) {
+                    let i = world.index(p);
+                    world.distance[i] = 0;
+                    queue.push_back(p);
+                }
+            }
+        }
+        while let Some(p) = queue.pop_front() {
+            let next = world.distance[world.index(p)] + 1;
+            for dir in DIRS {
+                let q = [p[0] + dir[0], p[1] + dir[1]];
+                if !world.blocked(q) {
+                    let i = world.index(q);
+                    if next < world.distance[i] {
+                        world.distance[i] = next;
+                        queue.push_back(q);
+                    }
+                }
+            }
+        }
+        world
+    }
+    fn index(&self, p: [i32; 2]) -> usize {
+        (p[1] * (self.spec.width + 1) + p[0]) as usize
+    }
+    fn blocked(&self, p: [i32; 2]) -> bool {
+        p[0] < 0
+            || p[1] < 0
+            || p[0] > self.spec.width
+            || p[1] > self.spec.height
+            || self.blocked[self.index(p)]
+    }
+    fn arrived(&self, p: [i32; 2]) -> bool {
+        (p[0] - self.spec.target[0]).pow(2) + (p[1] - self.spec.target[1]).pow(2)
+            <= self.spec.target_radius.pow(2)
+    }
+    fn distance(&self, p: [i32; 2]) -> u16 {
+        self.distance[self.index(p)]
+    }
+    fn visible(&self, a: [i32; 2], b: [i32; 2]) -> bool {
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        let n = dx.abs().max(dy.abs());
+        (1..=n).all(|s| {
+            !self.blocked([
+                a[0] + (dx as f32 * s as f32 / n as f32).round() as i32,
+                a[1] + (dy as f32 * s as f32 / n as f32).round() as i32,
+            ])
+        })
+    }
+}
+fn in_rect(p: [i32; 2], r: &[i32; 4]) -> bool {
+    p[0] >= r[0] && p[0] <= r[0] + r[2] && p[1] >= r[1] && p[1] <= r[1] + r[3]
+}
+fn dot(a: [i32; 2], b: [i32; 2]) -> f32 {
+    let norm =
+        ((a[0] * a[0] + a[1] * a[1]) as f32).sqrt() * ((b[0] * b[0] + b[1] * b[1]) as f32).sqrt();
+    if norm == 0. {
+        0.
+    } else {
+        (a[0] * b[0] + a[1] * b[1]) as f32 / norm
+    }
+}
+fn coarse(p: [i32; 2]) -> [i32; 2] {
+    [p[0] / 4, p[1] / 4]
+}
+fn activation(x: f32) -> f32 {
+    x / (1. + x.abs())
+}
+fn score(g: &Genotype, features: &[f32; 8], state: &[f32; 4]) -> (f32, [f32; 4]) {
+    if g.kind == ControllerKind::Rules {
+        return (
+            g.values.iter().zip(features).map(|(w, x)| w * x).sum(),
+            *state,
+        );
+    }
+    let mut next = [0.; 4];
+    for (h, output) in next.iter_mut().enumerate() {
+        let start = h * 13;
+        let mut value = g.values[start + 12];
+        for (i, feature) in features.iter().enumerate() {
+            value += g.values[start + i] * feature;
+        }
+        for (i, memory) in state.iter().enumerate() {
+            value += g.values[start + 8 + i] * memory;
+        }
+        *output = activation(value);
+    }
+    let value = g.values[56] + (0..4).map(|i| g.values[52 + i] * next[i]).sum::<f32>();
+    (value, next)
+}
+#[derive(Clone)]
+struct Flight {
+    arrived: bool,
+    best: u16,
+    final_distance: u16,
+    steps: usize,
+    hunger_end: f64,
+    bumps_count: usize,
+    points: Vec<[i32; 2]>,
+    hunger: Vec<f64>,
+    bumps: Vec<usize>,
+    pickups: Vec<Value>,
+    observations: Vec<Value>,
+    exhausted: bool,
+    stop_reason: &'static str,
+}
+fn fly(g: &Genotype, world: &World, recipe: Recipe, trace: bool, observations: bool) -> Flight {
+    let abilities = traits(recipe);
+    let rules = &world.spec.hunger;
+    let mut p = world.spec.start;
+    let mut hunger = if rules.enabled { rules.initial } else { 0. };
+    let mut memory = VecDeque::<[i32; 2]>::new();
+    let mut hidden = [0.; 4];
+    let mut previous = None;
+    let mut bumped = false;
+    let mut eaten = vec![false; world.spec.food.len()];
+    let mut flight = Flight {
+        arrived: false,
+        best: world.distance(p),
+        final_distance: world.distance(p),
+        steps: 0,
+        hunger_end: hunger,
+        bumps_count: 0,
+        points: if trace { vec![p] } else { vec![] },
+        hunger: if trace { vec![hunger] } else { vec![] },
+        bumps: vec![],
+        pickups: vec![],
+        observations: vec![],
+        exhausted: false,
+        stop_reason: "horizon",
+    };
+    for tick in 0..HORIZON {
+        let distances = world.rays[world.index(p)].map(|n| i32::from(n).min(abilities.echo_range));
+        let food = if rules.enabled {
+            world
+                .spec
+                .food
+                .iter()
+                .enumerate()
+                .filter(|(i, f)| {
+                    !eaten[*i]
+                        && (f.position[0] - p[0])
+                            .abs()
+                            .max((f.position[1] - p[1]).abs())
+                            <= abilities.echo_range
+                        && world.visible(p, f.position)
+                })
+                .min_by_key(|(_, f)| (f.position[0] - p[0]).pow(2) + (f.position[1] - p[1]).pow(2))
+                .map(|(_, f)| f.position)
+        } else {
+            None
+        };
+        let mut danger = [0.; 8];
+        let mut best_score = f32::NEG_INFINITY;
+        let mut choice = 0;
+        let mut chosen_hidden = hidden;
+        for (d, dir) in DIRS.iter().enumerate() {
+            let q = [
+                p[0] + dir[0] * abilities.pace,
+                p[1] + dir[1] * abilities.pace,
+            ];
+            let cell = coarse(q);
+            let revisit = memory.iter().filter(|&&m| m == cell).count() as f32;
+            let clear = distances[d] as f32 / abilities.echo_range as f32;
+            danger[d] = if rules.enabled {
+                world.sensed_danger[recipe.echo as usize - 1][world.index(p)][d]
+            } else {
+                0.
+            };
+            let features = [
+                world.compass[world.index(p)][d],
+                clear,
+                -revisit,
+                previous.map_or(0., |old: usize| dot(*dir, DIRS[old])),
+                food.map_or(0., |f| {
+                    dot(*dir, [f[0] - p[0], f[1] - p[1]])
+                        * (0.2 + hunger as f32 / rules.limit as f32)
+                }),
+                -danger[d],
+                world.turn[world.index(p)][d],
+                if bumped && previous == Some(d) {
+                    -1.
+                } else {
+                    0.
+                },
+            ];
+            let (value, next) = score(g, &features, &hidden);
+            if value > best_score {
+                best_score = value;
+                choice = d;
+                chosen_hidden = next;
+            }
+        }
+        if observations {
+            flight.observations.push(json!({"tick":tick,"position":p,"wall_distances":distances,"echo_range":abilities.echo_range,"food":food,"danger":danger,"hunger":hunger,"previous_action":previous,"previous_bump":bumped,"memory_cells":memory.len(),"memory_limit":MEMORY,"memory":memory,"controller_state":if g.kind==ControllerKind::Recurrent{hidden.to_vec()}else{vec![]}}));
+        }
+        let dir = DIRS[choice];
+        let mut path = [[0; 2]; 3];
+        let mut path_len = 0;
+        let mut collision = false;
+        for s in 1..=abilities.pace {
+            let q = [p[0] + dir[0] * s, p[1] + dir[1] * s];
+            if world.blocked(q) {
+                collision = true;
+                break;
+            }
+            path[path_len] = q;
+            path_len += 1;
+            if world.arrived(q) {
+                break;
+            }
+        }
+        let mut cost = abilities.echo_cost;
+        if collision {
+            cost += abilities.bump_cost;
+        } else {
+            cost += path_len as f64 * abilities.move_cost_per_unit;
+            if rules.enabled {
+                cost += path[..path_len]
+                    .iter()
+                    .filter(|&&q| world.danger[world.index(q)])
+                    .count() as f64
+                    * rules.rune_cost;
+            }
+        }
+        if rules.enabled && hunger + cost > rules.limit + 1e-7 {
+            flight.exhausted = true;
+            flight.stop_reason = "hunger";
+            break;
+        }
+        if rules.enabled {
+            hunger += cost;
+        }
+        previous = Some(choice);
+        bumped = collision;
+        hidden = chosen_hidden;
+        flight.steps = tick + 1;
+        if collision {
+            flight.bumps_count += 1;
+            if trace {
+                flight.bumps.push(tick + 1);
+            }
+        } else {
+            for &q in &path[..path_len] {
+                p = q;
+                if rules.enabled {
+                    for (item, f) in world.spec.food.iter().enumerate() {
+                        if !eaten[item]
+                            && (p[0] - f.position[0]).pow(2) + (p[1] - f.position[1]).pow(2)
+                                <= f.radius.pow(2)
+                        {
+                            eaten[item] = true;
+                            hunger = (hunger - rules.food_relief).max(0.);
+                            if trace {
+                                flight
+                                    .pickups
+                                    .push(json!({"tick":tick+1,"item":item,"position":p}));
+                            }
+                        }
+                    }
+                }
+                if world.arrived(p) {
+                    flight.arrived = true;
+                    flight.stop_reason = "arrived";
+                    break;
+                }
+            }
+        }
+        let cell = coarse(p);
+        if memory.back() != Some(&cell) {
+            memory.push_back(cell);
+            if memory.len() > MEMORY {
+                memory.pop_front();
+            }
+        }
+        flight.best = flight.best.min(world.distance(p));
+        if trace {
+            flight.points.push(p);
+            flight.hunger.push((hunger * 1000.).round() / 1000.);
+        }
+        if flight.arrived {
+            break;
+        }
+        if rules.enabled && hunger >= rules.limit - 1e-7 {
+            flight.exhausted = true;
+            flight.stop_reason = "hunger";
+            break;
+        }
+    }
+    flight.final_distance = world.distance(p);
+    flight.hunger_end = hunger;
+    flight
+}
+fn rank(flights: &[Flight]) -> Vec<usize> {
+    let mut order = (0..flights.len()).collect::<Vec<_>>();
+    order.sort_by(|&a, &b| {
+        let x = &flights[a];
+        let y = &flights[b];
+        (
+            !x.arrived,
+            if x.arrived { x.steps } else { x.best as usize },
+            x.final_distance,
+            x.bumps_count,
+        )
+            .cmp(&(
+                !y.arrived,
+                if y.arrived { y.steps } else { y.best as usize },
+                y.final_distance,
+                y.bumps_count,
+            ))
+            .then_with(|| x.hunger_end.total_cmp(&y.hunger_end))
+            .then(a.cmp(&b))
+    });
+    order
+}
+fn reproduce(
+    pop: &[Genotype],
+    order: &[usize],
+    recipe: Recipe,
+    random: &mut Random,
+    generation: usize,
+    capture: bool,
+) -> (Vec<Genotype>, Value) {
+    let pool = [40, 20, 8][recipe.selection as usize - 1];
+    let profile = recipe.mutation as usize - 1;
+    let progress = generation as f32 / GENERATIONS as f32;
+    let decay = (1. - progress).powi(3);
+    let chance = 0.25 + ([0.22, 0.35, 0.5][profile] - 0.25) * decay;
+    let sigma = 0.025 + [0.18, 0.55, 1.1][profile] * decay;
+    let immigrants = ([0., 4., 8.][profile] * (1. - progress / 0.7).max(0.)).round() as usize;
+    let mut elite = pop[order[0]].clone();
+    elite.origin = Origin::Elite;
+    let mut next = vec![elite];
+    let mut example = Value::Null;
+    for child_index in 1..POPULATION {
+        if child_index >= POPULATION - immigrants {
+            let mut immigrant = genotype(pop[0].kind, random);
+            immigrant.origin = Origin::Immigrant;
+            next.push(immigrant);
+            continue;
+        }
+        let a = order[random.index(pool)];
+        let b = order[random.index(pool)];
+        let split = 1 + random.index(pop[a].values.len() - 1);
+        let mut child = pop[a].clone();
+        child.origin = Origin::Crossover;
+        child.values[split..].copy_from_slice(&pop[b].values[split..]);
+        let mut mutated = vec![];
+        for (i, w) in child.values.iter_mut().enumerate() {
+            if random.unit() < chance {
+                let old = *w;
+                *w = (*w + random.signed() * sigma).clamp(-5., 5.);
+                if *w != old {
+                    mutated.push(i);
+                }
+            }
+        }
+        if capture
+            && (example.is_null()
+                || (!mutated.is_empty()
+                    && example["mutated_indices"]
+                        .as_array()
+                        .is_some_and(Vec::is_empty)))
+        {
+            example = json!({"child_index":child_index,"parent_indices":[a,b],"crossover_at":split,"parent_genomes":[pop[a],pop[b]],"child_genome":child,"mutated_indices":mutated});
+        }
+        next.push(child);
+    }
+    (next, example)
+}
+#[derive(Clone)]
+struct Checkpoint {
+    repeat: usize,
+    generation: usize,
+    population: Vec<Genotype>,
+    random: Random,
+}
+pub(crate) struct Calculation {
+    pub result: Value,
+    world: Arc<World>,
+    recipe: Recipe,
+    checkpoints: Vec<Checkpoint>,
+    cache: Mutex<VecDeque<((usize, usize), Value)>>,
+}
+pub(crate) fn replay_generations() -> [usize; 5] {
+    [
+        1,
+        GENERATIONS / 4,
+        GENERATIONS / 2,
+        GENERATIONS * 3 / 4,
+        GENERATIONS,
+    ]
+}
+pub(crate) fn budgets() -> Value {
+    json!({"population":POPULATION,"generations":GENERATIONS,"horizon":HORIZON,"memory_limit":MEMORY})
+}
+fn controller(kind: ControllerKind) -> Value {
+    json!({"kind":kind,"version":VERSION,"labels":LABELS})
+}
+pub(crate) fn calculate(
+    recipe: Recipe,
+    seeds: [u64; 3],
+    spec: &CourseSpec,
+    kind: ControllerKind,
+) -> Calculation {
+    let started = Instant::now();
+    let world = Arc::new(World::new(spec.clone()));
+    let mut repeats = vec![];
+    let mut progress = vec![];
+    let mut checkpoints = vec![];
+    for (repeat, seed) in seeds.iter().enumerate() {
+        let mut random = Random::new(*seed);
+        let mut population = (0..POPULATION)
+            .map(|_| genotype(kind, &mut random))
+            .collect::<Vec<_>>();
+        let mut arrivals = 0;
+        for generation in 1..=GENERATIONS {
+            if replay_generations().contains(&generation) {
+                checkpoints.push(Checkpoint {
+                    repeat,
+                    generation,
+                    population: population.clone(),
+                    random: random.clone(),
+                });
+            }
+            let flights = population
+                .iter()
+                .map(|g| fly(g, &world, recipe, false, false))
+                .collect::<Vec<_>>();
+            arrivals = flights.iter().filter(|f| f.arrived).count();
+            let order = rank(&flights);
+            progress.push(json!({"repeat":repeat,"generation":generation,"arrivals":arrivals,"best_distance":flights[order[0]].best}));
+            if generation < GENERATIONS {
+                population =
+                    reproduce(&population, &order, recipe, &mut random, generation, false).0;
+            }
+        }
+        repeats.push(json!({"seed":seed,"arrivals":arrivals}));
+    }
+    let mut counts = repeats
+        .iter()
+        .map(|r| r["arrivals"].as_u64().unwrap())
+        .collect::<Vec<_>>();
+    counts.sort_unstable();
+    let median = counts[1];
+    let median_index = repeats
+        .iter()
+        .position(|r| r["arrivals"] == median)
+        .unwrap();
+    let result = json!({"kind":"bats","repeats":repeats,"median_arrivals":median,"median_repeat_index":median_index,"progress":progress,"course":spec,"target_arrivals":spec.target_arrivals,"reached_target":median>=spec.target_arrivals as u64,"engine_version":VERSION,"engine_fingerprint":fingerprint(),"controller":controller(kind),"budgets":budgets(),"recipe":recipe,"traits":traits(recipe),"seeds":seeds,"replay_generations":replay_generations(),"demo_generations":[1,1,1,GENERATIONS/2,GENERATIONS],"elapsed_ms":started.elapsed().as_secs_f64()*1000.});
+    Calculation {
+        result,
+        world,
+        recipe,
+        checkpoints,
+        cache: Mutex::new(VecDeque::new()),
+    }
+}
+impl Calculation {
+    pub fn replay(&self, repeat: usize, generation: usize) -> Value {
+        if let Ok(cache) = self.cache.lock() {
+            if let Some((_, v)) = cache.iter().find(|(key, _)| *key == (repeat, generation)) {
+                return v.clone();
+            }
+        }
+        let cp = self
+            .checkpoints
+            .iter()
+            .filter(|c| c.repeat == repeat && c.generation <= generation)
+            .max_by_key(|c| c.generation)
+            .unwrap();
+        let mut pop = cp.population.clone();
+        let mut random = cp.random.clone();
+        for g in cp.generation..generation {
+            let flights = pop
+                .iter()
+                .map(|v| fly(v, &self.world, self.recipe, false, false))
+                .collect::<Vec<_>>();
+            pop = reproduce(&pop, &rank(&flights), self.recipe, &mut random, g, false).0;
+        }
+        let flights = pop
+            .iter()
+            .map(|v| fly(v, &self.world, self.recipe, true, false))
+            .collect::<Vec<_>>();
+        let order = rank(&flights);
+        let mut ranks = vec![0; POPULATION];
+        for (rank, &i) in order.iter().enumerate() {
+            ranks[i] = rank;
+        }
+        let leader = fly(&pop[order[0]], &self.world, self.recipe, true, true);
+        let example = if generation < GENERATIONS {
+            reproduce(&pop, &order, self.recipe, &mut random, generation, true).1
+        } else {
+            Value::Null
+        };
+        let value = json!({"repeat":repeat,"generation":generation,"course":self.world.spec,"budgets":budgets(),"horizon":HORIZON,"engine_fingerprint":fingerprint(),"controller":controller(pop[0].kind),"traits":traits(self.recipe),"recipe":self.recipe,"individuals":flights.iter().enumerate().map(|(i,f)|json!({"points":f.points,"arrived":f.arrived,"crashed":false,"rank":ranks[i],"hunger":f.hunger,"pickups":f.pickups,"exhausted":f.exhausted,"stop_reason":f.stop_reason,"bumps":f.bumps,"origin":pop[i].origin})).collect::<Vec<_>>(),"best_genome":pop[order[0]],"parent_pool_size":([40,20,8][self.recipe.selection as usize-1]),"eligible_parent_indices":order[..[40,20,8][self.recipe.selection as usize-1]].to_vec(),"breeding_example":example,"leader_trace":{"individual_index":order[0],"memory_initial":0,"observations":leader.observations}});
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.push_back(((repeat, generation), value.clone()));
+            while cache.len() > 2 {
+                cache.pop_front();
+            }
+        }
+        value
+    }
+}
+
+/// Necessary physical checks precede actual menu qualification; successful flights
+/// are the resource-feasible witnesses, never inputs to evolved controllers.
+pub(crate) fn geometry_summary(spec: &CourseSpec) -> Value {
+    let world = World::new(spec.clone());
+    let distance = world.distance(spec.start);
+    json!({"connected":distance!=u16::MAX,"shortest":if distance==u16::MAX{Value::Null}else{json!(distance)}})
+}
