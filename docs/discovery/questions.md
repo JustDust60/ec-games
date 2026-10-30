@@ -727,3 +727,22 @@ The running server, teams and current scans belong to the user and stay untouche
 ### Recorded scanner agreement
 
 Dark fills remain the primary target. The supplied photo already satisfies that protocol and must be read exactly. Use quality-aware global retake and local unselected/unresolved fields; clear sheets stay one Start with zero corrections. Engineering compares preprocessing/data/model candidates. Proceed provisionally on synthetic data plus the current development photo; preserve a few of the six Life/three bats spare sheets for fresh daylight validation. Existing paper fields/layouts remain fixed. No additional design or test-seam permission round is required.
+
+## Round 8 — classroom guarantee versus research consistency
+
+**Status: awaiting Q46.** You have offered to relax the minimum to one guaranteed solution. I interpret a solution as one complete four-choice configuration whose actual median reaches the existing target **30/80**, on the problem's fixed declared starts. It can differ between maps or start triplets. This does not mean one escaped bat or success on arbitrary unchecked seeds.
+
+The retained reviewed build already has **three** verified passing configurations per offered map/start profile, and passing/middle/strong examples on all six initial maps. It meets the measured Mac runtime budget: six concurrent runs completed in 0.38–1.21 seconds, with the local photo preview in 1.09 seconds and server RSS 93 MB in one quiet rehearsal. A PC is not required for those guarantees.
+
+The unresolved release condition is different: the same competing strategies must repeatedly rank near the best across several maps and random starts, with different families favoring different strategies. That strong research test has failed. Lowering the number of required passing configurations alone does not remove it. The current complete B-only experiment can supply further evidence; no later tuning or source selection will assume your answer here.
+
+### ❓ Q46 — Should verified classroom solvability and score examples be sufficient for this handoff?
+
+➡️ **Recommended: yes. Finish the reviewed classroom build with a known passing configuration on every offered problem, keep the stronger guarantees and initial score-band examples already demonstrated, and report strategy variability honestly. Treat the strict repeated near-best family-ranking test as research rather than a release blocker.**
+
+- [ ] **A — Recommended: classroom handoff.** Require at least one verified passing configuration per offered map/current audited start triplet. Keep the existing three where already certified and the existing initial passing/middle/strong examples. Keep real trait costs, actual evolution, raw scores, six unique levels, offline operation and the Mac runtime limits. Remove the strict repeated near-best ranking requirement as a release blocker, while retaining its failed reports. Finalize the reviewed build and guides; park further controller tuning. Fresh physical scanner/teacher observations remain explicitly unverified until performed.
+- [ ] **B — Keep the research consistency gate.** One passing configuration per problem is the minimum, but also retain the original repeated near-best cross-family ranking requirement before final handoff. Continue the bounded full B-only verification; after any failure, agree a concrete next design before more tuning. The reviewed provisional build stays available for your own trials meanwhile.
+
+**Answer / any correction to the definition of one solution:**
+
+**Shared understanding:** checking A/B and telling me to proceed confirms that release scope. A blank answer is not approval. The [grilling skill](/Users/melikhov/.codex/skills/grilling/SKILL.md) says: “Do not act on it until the user confirms you have reached a shared understanding.” This question is about changing the agreed release condition; it is not a request to launch your server or buy/use another computer.
