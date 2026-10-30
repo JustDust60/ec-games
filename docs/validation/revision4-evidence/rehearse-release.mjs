@@ -90,6 +90,12 @@ try {
     const replayMs = performance.now() - replayStart;
     expect(replay.individuals).toHaveLength(80);
     expect(replay.individuals.every(individual => individual.points.length === individual.hunger.length)).toBe(true);
+    for (const { run } of runs) {
+        await call('/api/runs/' + run.id + '/control', { action: 'reset' });
+        await call('/api/runs/' + run.id + '/control', { action: 'pause' });
+    }
+    for (const { run } of runs) await call('/api/runs/' + run.id + '/control', { action: 'resume' });
+    await pause(300);
     await wall.screenshot({ path: root + 'docs/images/user-guide-active-castles.png' });
     await teacher.screenshot({ path: root + 'docs/images/user-guide-teacher.png' });
     await phone.screenshot({ path: root + 'docs/images/user-guide-phone.png' });
@@ -116,10 +122,10 @@ try {
         results: runs.map(({ run, wall_ms }) => ({ id: run.id, median: run.result.median_arrivals, target: run.result.target_arrivals, calculation_ms: run.result.elapsed_ms, start_to_complete_ms: wall_ms, controller: run.result.controller, budgets: run.result.budgets })),
         emulated_capture_to_editable_preview_ms: photoToPreview, scan: scan.scan, replay_ms: replayMs,
         six_canvas_areas: areas, resident_mb: Math.round(resident), animation_callback_median_ms: intervals[Math.floor(intervals.length * .5)], animation_callback_p95_ms: intervals[Math.floor(intervals.length * .95)],
-        external_app_requests: external.length, browser_errors: errors.length, legacy_new_traits_unresolved: true, uploaded_preview_never_started: true, work,
+        external_app_requests: external.length, browser_errors: errors.length, legacy_new_traits_unresolved: true, uploaded_preview_never_started: true,
     };
     writeFileSync('/private/tmp/ec-games-revision4-release-report.json', JSON.stringify(report, null, 2));
-    console.log(JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ ...report, local_diagnostics: work }, null, 2));
 } finally {
     if (browser) await browser.close();
     if (server.exitCode === null) { server.kill('SIGTERM'); await new Promise(resolve => server.once('exit', resolve)); }

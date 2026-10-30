@@ -58,6 +58,8 @@ These concise criteria are editable as the remaining design is agreed. Every cri
 - **teacher-trial:** The user runs representative prototype cases and records acceptance or corrections before paper fields are frozen.
 - **forms-scanner:** Only after accepted trial, agreed form/contract/data/scanner changes are validated; retraining is justified by evaluation, synthetic and available real-photo evidence remain distinct, and final documentation/checks are complete.
 
+Design agreement/publication is now supported by the user's recorded answers and a direct comparison of published issue #18 with the committed specification. That criterion was verified separately in local tracking; no source task status supplied the verification. Prototype, tradeoff, checks, teacher-trial and form/scanner outcomes remain unverified. Development pilot scores are not held-out acceptance.
+
 ## Next steps and process ownership
 
 Grilling is complete for the prototype. Follow the established to-spec → implement-spec/TDD → separate merger → independent review pipeline. Automated calibration must reserve unseen maps/starts and measure compute costs; prototype latency and success claims are unmeasured until tested on this Mac. User trial is a real phase gate before new forms/template/synthetic data and any justified scanner retraining.
