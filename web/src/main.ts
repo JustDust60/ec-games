@@ -46,7 +46,7 @@ function classroom() {
         runner.element.classList.toggle('focused', team === focusTeam);
         runner.element.hidden = !!focusTeam && team !== focusTeam;
     } const restore = root.querySelector<HTMLButtonElement>('.restore-all'); if (restore)
-        restore.hidden = !focusTeam; }
+        restore.hidden = !focusTeam || demoOnly || display.view === 'demo'; }
     root.querySelector('.restore-all')?.addEventListener('click', () => { if (dedicated)
         location.href = '/wall';
     else
@@ -152,11 +152,11 @@ function classroom() {
             button.disabled = false;
         } });
     }
-    function applyDisplay() { const showingDemo = demoOnly || display.view === 'demo'; grid.hidden = showingDemo; const workspace = root.querySelector<HTMLElement>('.teacher-workspace'); if (workspace) workspace.hidden = showingDemo; demos.show(showingDemo); root.querySelector<HTMLElement>('.operator-tools')?.toggleAttribute('hidden', showingDemo); root.querySelector<HTMLElement>('.wall-tools')?.toggleAttribute('hidden', showingDemo); root.querySelectorAll<HTMLElement>('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === (showingDemo ? 'demo' : display.game)))); if (!showingDemo) {
+    function applyDisplay() { const showingDemo = demoOnly || display.view === 'demo'; root.classList.toggle('showing-demo', showingDemo); grid.hidden = showingDemo; const workspace = root.querySelector<HTMLElement>('.teacher-workspace'); if (workspace) workspace.hidden = showingDemo; demos.show(showingDemo); root.querySelector<HTMLElement>('.operator-tools')?.toggleAttribute('hidden', showingDemo); root.querySelector<HTMLElement>('.wall-tools')?.toggleAttribute('hidden', showingDemo); root.querySelectorAll<HTMLElement>('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === (showingDemo ? 'demo' : display.game)))); if (!showingDemo) {
         for (const runner of runners.values())
             runner.setGame(display.game);
     } const bats = root.querySelector<HTMLElement>('.bats-global'); if (bats)
-        bats.hidden = showingDemo || display.game !== 'bats'; }
+        bats.hidden = showingDemo || display.game !== 'bats'; applyFocus(); }
     let appliedRevision = -1, boot = '';
     async function poll() {
         const epoch = stateWriteEpoch();

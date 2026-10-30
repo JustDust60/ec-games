@@ -1,9 +1,14 @@
+.teacher-page #app.showing-demo {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100dvh;
+}
+.teacher-page #app.showing-demo .classic-demo { height: auto; }
 .demo-view.classic-demo {
   display: grid;
   grid-template-columns: 248px minmax(0, 1fr);
   gap: 18px;
   padding: 16px 24px 18px;
-  height: calc(100dvh - 60px);
   min-height: 0;
   background: #f2f4ec;
   color: #193831;
@@ -83,9 +88,6 @@
   .classic-demo .demo-preset { grid-template-columns: 28px minmax(0, 1fr) 12px; gap: 6px; padding-left: 4px; font-size: 12px; }
   .classic-demo .mini-pattern { width: 28px; height: 28px; }
   .classic-demo.classic-projection { grid-template-columns: minmax(0, 1fr); padding: 10px; }
-}
-@media (max-width: 750px) {
-  .demo-view.classic-demo:not(.classic-projection) { height: calc(100dvh - 104px); }
 }
 @media (max-width: 520px) {
   .demo-view.classic-demo:not(.classic-projection) { grid-template-columns: minmax(0, 1fr); grid-template-rows: 124px minmax(0, 1fr); }

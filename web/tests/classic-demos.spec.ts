@@ -65,15 +65,26 @@ test('Space activates a focused loop button while clicker arrows still advance m
 });
 
 test('phone-sized teacher demo keeps captions and manual controls within the viewport', async ({ page, request }) => {
-    await request.post('/api/display', { data: { view: 'demo', demo: { kind: 'life', preset: 'P9', stage: 1, motion: false, playing: false, loop: true } } });
+    await request.post('/api/display', { data: { view: 'demo', focus_team: 4, demo: { kind: 'life', preset: 'P9', stage: 1, motion: false, playing: false, loop: true } } });
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/demo');
-    await expect(page.getByTestId('demo-caption')).toContainText('соседа');
-    for (const control of [page.locator('.demo-explanation'), page.getByRole('button', { name: 'Дальше', exact: true }), page.getByRole('button', { name: 'Повторять', exact: true })]) {
-        const box = await control.boundingBox();
-        expect(box).not.toBeNull();
-        expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+    async function expectControlsFit(height: number) {
+        await expect(page.getByTestId('demo-caption')).toContainText('соседа');
+        for (const control of [page.locator('.demo-explanation'), page.getByRole('button', { name: 'Дальше', exact: true }), page.getByRole('button', { name: 'Повторять', exact: true })]) {
+            const box = await control.boundingBox();
+            expect(box).not.toBeNull();
+            expect(box!.y + box!.height).toBeLessThanOrEqual(height);
+        }
+        await expect(page.getByRole('button', { name: 'Все 6', exact: true })).toBeHidden();
     }
+    for (const path of ['/demo', '/']) {
+        await page.goto(path);
+        await expectControlsFit(844);
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expectControlsFit(900);
+    expect((await (await request.get('/api/state')).json()).display.focus_team).toBe(4);
+    await page.getByRole('button', { name: 'Жизнь', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Все 6', exact: true })).toBeVisible();
 });
 
 test('the paused successful bats scene shows the completed flight rather than the starting flock', async ({ page, request }) => {
