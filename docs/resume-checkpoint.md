@@ -1,22 +1,31 @@
-# Revision 3 checkpoint — active
+# Revision 3 checkpoint — complete
 
-The user answered Round 3 and explicitly said “Answered the questions, proceed”. Development is active. Historical pause instructions from revision 2 are no longer active. Keep the user-facing app stopped; isolated temporary test servers are authorized and stopped after their checks.
+The user-approved software revision is complete on `integration/classroom-revision-3`. Final app merge: `8ed507e`; acceptance evidence: `cfd0d08`. Specifications and implementation issues #13–#17 are closed. This is a completed handoff, not an active or paused implementation.
 
-## Objective and decisions
+## Delivered and verified
 
-Follow [the approved specification](specs/branching-castle-and-classic-demos.md) and [task graph](specs/revision-3-plan.md). Preserve genetic movement plans and80/60/120/three-repeat budgets; add real branching castles, safe/risky routes, dead ends, optional shared hunger/food, calibrated success target, and restore classic light/card/manual demos with one loop button. The user's term is “Голод”. Keep extra settings few and paper forms unchanged. Use a fixed simple genuine bats teaching course independent of team setup. Equal-pane reset #12 is already complete.
+Six calibrated branching castles have real side dead ends, safe/risky routes and optional **Голод**/food rules. The initial setup is normal hunger and target 30; the teacher can disable hunger or set target 1–80. Original paper choices and 80/60/120/three-repeat budgets remain unchanged. Classic light/card/manual demos expose all 13 patterns and one motion-loop control. The bats teaching course is fixed/simple/genuine, independent of team settings. Equal-pane reset, unbounded/endless Life, editable scan confirmation and removal of attempts/groups/persistence remain intact.
 
-## Current work
+- 45 Rust HTTP/startup/native-scanner cases pass; clippy/format/build pass.
+- All 35 browser cases pass together on the final release in 53.0 seconds.
+- Calibration covers 432 runs / 1,296 repeat evolutions; median calculation 42.73 ms.
+- Final offline six-run/upload rehearsal passes: score 37 each at target 30, concurrent calculations 72.90–82.27 ms, emulated preview 197 ms, actual local model available, no external app requests or browser errors.
+- Independent review and follow-up found no remaining required corrections. All fixes used one implementer; a separate merger integrated each branch.
+- Guide screenshots were refreshed and visually inspected. See [acceptance](validation/revision3-integration.md), [runtime calibration](validation/revision3-runtime.md), [review](validation/revision3-review.md), [follow-up](validation/revision3-review-followup.md), and [teacher guide](user-guide.md).
 
-- Main checkout: `/Users/melikhov/Repos/ec-games`, branch `integration/classroom-revision-3`; approved spec commit1786799, task links e00eef8, hunger-aware rehearsal helper15a6a3e.
-- Parent issue #13; runtime #14, gameplay #15, demos #16, integration/review #17. Native acceptance dependencies are recorded.
-- Runtime worktree `/private/tmp/ec-games-revision3-runtime`, branch `revision3/runtime`, owner `/root/revision3_runtime`: Rust engine/settings/simple-demo isolation, public HTTP tests and calibration. API additions are documented early in its current `docs/specs/http-interface.md`; final calibration is pending.
-- Gameplay worktree `/private/tmp/ec-games-revision3-gameplay`, branch `revision3/gameplay`, owner `/root/revision3_gameplay`: main/runner/castle/types/non-demo styles and new gameplay browser cases. Its isolated server uses3031 and scoped test output.
-- Demo worktree `/private/tmp/ec-games-revision3-demos`, branch `revision3/demos`, owner `/root/revision3_demos`: classic component/new demos.css and demo-related tests. Its isolated server uses3036 and scoped test output.
-- Root owns specification, guide, overall evidence, final release build/rehearsal and tracker closure. Root's new rehearsal is `docs/validation/revision3-evidence/ec-games-revision3-acceptance.mjs`; run it only after the new API/source are integrated. It accepts mutation/selection environment overrides for a calibrated example.
+## Repository and processes
 
-## Recovery and completion
+The only remaining worktree is `/Users/melikhov/Repos/ec-games`. All four revision-3 implementation worktrees were checked clean and fully merged before normal removal; their branches/commits remain. No force removal, branch deletion, reset, push or merge into another branch was performed.
 
-On recovery, list agents and inspect every worktree before repeating work. Preserve all committed and uncommitted work; do not reset a partial implementation. If workers vanished, resume their roles in the same worktrees. Do not start duplicate servers on occupied ports, or stop a user-owned application. The existing revision-2 native model/runtime and working Node24/Rust1.90 installations remain the tooling baseline.
+The app and owned temporary servers/browser processes are stopped. Do not start the user-facing app unless requested. The user launches it with:
 
-Use a separate merger for completed branches, then independent code review. Fix all review findings in one implementer worktree. Complete appropriate real HTTP/browser checks, offline release/six-run/upload rehearsal, visual inspection and English illustrated guide. Record actual measured calibration and choose a justified target; the user delegated target-vs-rare-escape balance. Close validated #13–#17 work and clean only fully merged clean worktrees. Physical phone/printed-photo/projector rehearsal remains separate under #1/#6.
+```sh
+cd /Users/melikhov/Repos/ec-games
+./scripts/run.sh
+```
+
+Teacher: `http://127.0.0.1:3000/`; wall: `/wall`; capture: `/capture`. The existing private Tailscale Serve proxy was verified unchanged: `https://macos.tail5ba253.ts.net` → `http://127.0.0.1:3000`. No Funnel was enabled. Existing state files and printed source forms were not deleted or rewritten.
+
+## Remaining physical rehearsal
+
+Original issues #1/#6 stay open for real printed photographs, actual phone camera/HEIC and network transfer, and classroom projector readability. Synthetic fixtures and desktop browser emulation do not establish those results. Preserve a held-out real-photo subset when examples arrive. No further required software work remains in revision 3.

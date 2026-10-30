@@ -36,6 +36,8 @@ Round 2 is answered and the user explicitly authorized proceeding. Follow `docs/
 
 Round 3 is answered and the user explicitly says to proceed. Follow `docs/specs/branching-castle-and-classic-demos.md` and `docs/specs/revision-3-plan.md`. Keep the genetic movement-plan controller and original80/60/120/three-repeat budgets; add calibrated forked castles with real dead ends, safe/risky routes and a hunger/food challenge. The user's product term is “Голод”; show increasing hunger, not a decreasing bar mislabeled as hunger. Keep new environment controls few and shared by the teacher; printed M/O choices stay unchanged. The user delegates flock-target versus rare-escape difficulty to actual calibration. Restore the original teaching presentation for both games with one motion-loop control, all13 discoverable patterns and current correctness guards. Use a fixed simple genuine bats teaching demo independent of team environment changes. Equal-pane reset #12 is complete and must be preserved. Do not restore obsolete attempts/groups/persistence.
 
+Revision 3 software is complete on `integration/classroom-revision-3`; #13–#17 are closed. Calibration selected normal hunger and target 30. See `docs/validation/revision3-integration.md` and the completed `docs/resume-checkpoint.md` before starting further work. Physical phone/photo/projector rehearsal remains under #1/#6. Keep the app stopped until the user launches it.
+
 ## Workflow
 
 - Use `grilling` to settle design decisions. Record questions with options and answers in `docs/discovery/questions.md`; the user prefers answering in Markdown. Never treat a blank answer as approval.
