@@ -1,3 +1,4 @@
+import './demos.css';
 import { api, escape, message, post } from './api';
 import { canvasContext, drawBats, drawLife, lifeBounds, type Bounds } from './drawing';
 import type { BatsResult, Cell, DemoState, LifeResult, Preset, Replay, Run } from './types';
@@ -12,7 +13,6 @@ export class Demos {
     private shared: DemoState = { kind: 'life', preset: 'P1', stage: 0, motion: false, playing: false, loop: true, updated_at_ms: 0 };
     private clockOffset = 0;
     private emitting = Promise.resolve();
-    private lastPaintedStage = -1;
     private lastMotionFrame = -1;
     private loadingPattern = '';
     private canvas: HTMLCanvasElement;
@@ -24,10 +24,10 @@ export class Demos {
     private batsPending = new Set<string>();
     private genePanel: HTMLElement;
     constructor(private readOnly = false, private onChange: (change: Partial<DemoState>) => Promise<void> = async () => {}) {
-        this.element.className = 'demo-view';
+        this.element.className = `demo-view classic-demo${readOnly ? ' classic-projection' : ''}`;
         this.element.hidden = true;
-        this.element.innerHTML = `<div class="demo-toolbar" ${readOnly ? 'hidden' : ''}><label>Паттерны <select class="pattern-picker" aria-label="Паттерны"><option value="P1">Блок</option></select></label><button class="bats-demo-link">Показ мышей</button><button class="demo-motion" aria-pressed="false">В движении</button><button class="demo-auto" aria-pressed="false">Авто</button><label class="loop-control"><input class="demo-loop" type="checkbox" checked>Повторять</label><div class="demo-navigation"><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-next">Дальше</button></div></div>
-        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div></div>`;
+        this.element.innerHTML = `<aside class="demo-side" ${readOnly ? 'hidden' : ''}><h2>Паттерны</h2><div class="pattern-list"></div><button class="bats-demo-link">Показ мышей <span aria-hidden="true">→</span></button></aside>
+        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><nav class="demo-navigation" aria-label="Шаги показа" ${readOnly ? 'hidden' : ''}><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-loop" aria-pressed="false"><span aria-hidden="true">▶</span> Повторять</button><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></nav></div>`;
         this.canvas = this.element.querySelector('canvas')!;
         this.genePanel = document.createElement('div');
         this.genePanel.className = 'gene-panel';
@@ -38,12 +38,19 @@ export class Demos {
         this.element.querySelector('.demo-next')!.addEventListener('click', () => this.next());
         this.element.querySelector('.demo-back')!.addEventListener('click', () => this.back());
         this.element.querySelector('.demo-reset')!.addEventListener('click', () => { this.stage = 0; this.emit({ stage: 0, motion: false, playing: false }); this.render(); });
-        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.addEventListener('change', event => this.select((event.target as HTMLSelectElement).value));
-        this.element.querySelector('.demo-motion')!.addEventListener('click', () => { this.emit({ motion: !this.shared.motion, playing: !this.shared.motion, stage: this.stage }); this.renderControls(); });
-        this.element.querySelector('.demo-auto')!.addEventListener('click', () => { this.emit({ motion: false, playing: !this.shared.playing, stage: this.stage }); this.renderControls(); });
-        this.element.querySelector<HTMLInputElement>('.demo-loop')!.addEventListener('change', event => this.emit({ loop: (event.target as HTMLInputElement).checked, stage: this.stage }));
+        this.element.querySelector('.pattern-list')!.addEventListener('click', event => {
+            const card = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-preset]');
+            if (card) this.select(card.dataset.preset!);
+        });
+        this.element.querySelector('.demo-loop')!.addEventListener('click', () => {
+            const playing = !(this.shared.playing && this.shared.motion);
+            this.emit({ motion: playing, playing, loop: true, stage: this.stage });
+            this.render();
+        });
         document.addEventListener('keydown', event => {
             if (this.readOnly || this.element.hidden || (event.target as HTMLElement).closest('input,select,textarea'))
+                return;
+            if (event.key === ' ' && (event.target as HTMLElement).closest('button,a,[role="button"]'))
                 return;
             if (['ArrowRight', 'PageDown', ' '].includes(event.key)) {
                 event.preventDefault();
@@ -63,8 +70,15 @@ export class Demos {
     }
     setPresets(presets: Preset[]) {
         this.presets = presets;
-        const options = (advanced: boolean) => presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => `<option value="${escape(p.id)}">${escape(p.name)}</option>`).join('');
-        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.innerHTML = `<optgroup label="Простые">${options(false)}</optgroup><optgroup label="Сложнее">${options(true)}</optgroup>`;
+        const cards = (advanced: boolean) => presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => {
+            const xs = p.cells.map(cell => cell[0]), ys = p.cells.map(cell => cell[1]);
+            const left = Math.min(...xs) - 1, top = Math.min(...ys) - 1;
+            const width = Math.max(...xs) - left + 2, height = Math.max(...ys) - top + 2;
+            const picture = `<svg class="mini-pattern" viewBox="${left} ${top} ${width} ${height}" aria-hidden="true">${p.cells.map(([x,y]) => `<rect x="${x}" y="${y}" width=".85" height=".85"/>`).join('')}</svg>`;
+            return `<button class="demo-preset" data-preset="${escape(p.id)}" aria-label="${escape(p.name)}" aria-pressed="false">${picture}<span>${escape(p.name)}</span><span class="preset-arrow" aria-hidden="true">↗</span></button>`;
+        }).join('');
+        this.element.querySelector('.pattern-list')!.innerHTML = `<section><h3>Простые</h3>${cards(false)}</section><section><h3>Сложнее</h3>${cards(true)}</section>`;
+        this.renderControls();
         if (this.shared.kind === 'life' && !this.current) this.select(this.shared.preset, false);
     }
     applyRemote(shared: DemoState, offset: number) {
@@ -76,23 +90,24 @@ export class Demos {
             if (shared.kind === 'bats') this.startBats(false);
             else this.select(shared.preset, false);
         }
-        if (timelineChanged) { this.stage = Math.min(this.maxStage, shared.stage); this.lastPaintedStage = -1; this.lastMotionFrame = -1; }
+        if (timelineChanged) { this.stage = Math.min(this.maxStage, shared.stage); this.lastMotionFrame = -1; }
         this.renderControls();
-        if (!shared.playing) this.render();
+        this.render();
     }
-    reset() { this.request++; this.loadingPattern = '';  this.current = null; this.life = null; this.batsRun = null; this.batsReplays.clear(); this.batsPending.clear(); this.lastPaintedStage = -1; this.lastMotionFrame = -1; }
+    reset() { this.request++; this.loadingPattern = '';  this.current = null; this.life = null; this.batsRun = null; this.batsReplays.clear(); this.batsPending.clear(); this.lastMotionFrame = -1; }
     invalidateBats() { this.batsRun = null; this.batsReplays.clear(); this.batsPending.clear(); if (this.kind === 'bats') this.startBats(false); }
     private emit(change: Partial<DemoState>) {
         this.shared = { ...this.shared, ...change, updated_at_ms: Date.now() + this.clockOffset };
-        this.lastPaintedStage = -1; this.lastMotionFrame = -1;
+        this.lastMotionFrame = -1;
         this.emitting = this.emitting.then(() => this.onChange(change)).catch(error => { this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error); });
         this.renderControls();
     }
     private renderControls() {
-        this.element.querySelector('.demo-motion')!.setAttribute('aria-pressed', String(this.shared.motion && this.shared.playing));
-        this.element.querySelector('.demo-auto')!.setAttribute('aria-pressed', String(!this.shared.motion && this.shared.playing));
-        this.element.querySelector<HTMLInputElement>('.demo-loop')!.checked = this.shared.loop;
-        this.element.querySelector<HTMLSelectElement>('.pattern-picker')!.value = this.shared.preset;
+        const loop = this.element.querySelector<HTMLButtonElement>('.demo-loop')!;
+        loop.setAttribute('aria-pressed', String(this.shared.motion && this.shared.playing));
+        loop.disabled = this.kind === 'bats' && this.stage === 2;
+        this.element.querySelectorAll<HTMLElement>('[data-preset]').forEach(button => button.setAttribute('aria-pressed', String(this.shared.kind === 'life' && button.dataset.preset === this.shared.preset)));
+        this.element.querySelector('.bats-demo-link')!.setAttribute('aria-pressed', String(this.shared.kind === 'bats'));
     }
     show(visible: boolean) {
         this.element.hidden = !visible;
@@ -131,12 +146,14 @@ export class Demos {
         }
         catch (error) {
             if (request !== this.request) return;
+            this.loadingPattern = '';
             this.element.querySelector('[data-testid="demo-caption"]')!.textContent = message(error);
         }
     }
     private next() { this.stage = Math.min(this.maxStage, this.stage + 1); this.emit({ stage: this.stage, motion: false, playing: false }); this.render(); }
     private back() { this.stage = Math.max(0, this.stage - 1); this.emit({ stage: this.stage, motion: false, playing: false }); this.render(); }
     private render() {
+        if (this.shared.playing && this.shared.motion && this.kind === 'life' && this.life) { this.lastMotionFrame = -1; this.tick(performance.now()); return; }
         if (this.kind === 'bats') {
             this.renderBats();
             return;
@@ -193,8 +210,8 @@ export class Demos {
         if (publish) this.emit({ kind: 'bats', stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'bats';
-        this.stage = publish ? 0 : this.shared.stage;
         this.maxStage = 4;
+        this.stage = publish ? 0 : Math.max(0, Math.min(this.maxStage, this.shared.stage));
         this.canvas.hidden = false;
         this.genePanel.hidden = true;
         this.element.querySelector('[data-testid="demo-caption"]')!.textContent = 'Готовим пример полёта…';
@@ -254,9 +271,9 @@ export class Demos {
         }
     }
     tick(now: number) {
-        if (this.element.hidden) return;
+        if (this.element.hidden || !this.shared.playing || !this.shared.motion) return;
         const elapsed = Math.max(0, Date.now() + this.clockOffset - this.shared.updated_at_ms);
-        if (this.shared.playing && this.shared.motion && this.kind === 'life' && this.life && this.current) {
+        if (this.kind === 'life' && this.life && this.current) {
             const count = this.life.frames.length;
             const raw = Math.floor(elapsed / 90);
             const index = this.shared.loop ? raw % count : Math.min(count - 1, raw);
@@ -272,31 +289,11 @@ export class Demos {
             }
             return;
         }
-        if (this.shared.playing && !this.shared.motion) {
-            const raw = this.shared.stage + Math.floor(elapsed / 1600);
-            const stage = this.shared.loop ? raw % (this.maxStage + 2) : Math.min(this.maxStage, raw);
-            this.stage = Math.min(stage, this.maxStage);
-            if (this.stage !== this.lastPaintedStage) { this.lastPaintedStage = this.stage; this.render(); }
-        }
-        if (this.kind !== 'bats') return;
-        if (this.shared.playing && this.shared.motion) {
-            const segment = Math.floor(elapsed / 2100);
-            const index = this.shared.loop ? segment % 5 : Math.min(4, segment);
-            const generation = [1, 10, 20, 40, 60][index];
-            const replay = this.batsReplays.get(generation);
-            if (!replay) this.loadBatsReplay(generation);
-            else {
-                this.canvas.hidden = false; this.genePanel.hidden = true;
-                drawBats(this.canvas, replay, !this.shared.loop && segment >= 5 ? 120 : Math.min(120, elapsed % 2100 / 15), now);
-                this.element.querySelector('.demo-step')!.textContent = `Поколение ${generation}`;
-                this.element.querySelector('[data-testid="demo-caption"]')!.textContent = generation === 60 ? 'Путь найден' : 'Учимся летать';
-                this.element.querySelector('.demo-description')!.textContent = 'Новые поколения всё лучше находят путь к выходу.';
-            }
-            return;
-        }
+        if (this.kind !== 'bats' || this.stage === 2) return;
         const generation = [1, 1, 1, 20, 60][this.stage];
         const replay = this.batsReplays.get(generation);
-        if (replay && this.stage !== 2) drawBats(this.canvas, replay, this.stage === 1 && !this.shared.motion ? 120 : this.shared.motion && !this.shared.loop ? Math.min(120, elapsed / 15) : now / 15 % 145, now, this.stage === 1);
+        if (!replay) this.loadBatsReplay(generation);
+        else drawBats(this.canvas, replay, this.shared.loop ? elapsed / 55 % 145 : Math.min(120, elapsed / 55), now, this.stage === 1);
     }
     private renderBats() {
         if (this.element.hidden || !this.batsRun?.result || this.batsRun.result.kind !== 'bats')
@@ -329,7 +326,9 @@ export class Demos {
         }
         if (this.stage === 2 && replay.breeding_example)
             this.genePanel.innerHTML = this.geneExample(replay.breeding_example);
-        this.tick(performance.now());
+        this.renderControls();
+        if (this.shared.playing && this.shared.motion) this.tick(performance.now());
+        else if (this.stage !== 2) drawBats(this.canvas, replay, this.stage === 0 ? 0 : 120, Date.now() + this.clockOffset, this.stage === 1);
     }
     private geneExample(example: NonNullable<Replay['breeding_example']>): string {
         const focus = example.crossover_at;

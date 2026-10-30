@@ -82,7 +82,7 @@ This rebuild is explicitly offline and expects the setup dependencies already in
 5. Use teacher pause/reset/result controls and confirm the projected wall follows them.
 6. Run endless Life past step 40; test pan/zoom, Fit, reset, and stop. Try the glider gun.
 7. Open **Паттерны**, select an advanced example, and test fast motion/looping and manual explanation steps.
-8. Shuffle shared bats starts, and change the shared maze if enabled; previous replays must keep their original setup.
+8. Try **Голод** and **Цель**, shuffle shared bats starts, and change the shared maze; previous replays must keep their original setup. Confirm the simple teaching demo is unaffected.
 9. Stop and restart the server; current slots must be empty. Keep any needed score notes first.
 10. Rehearse real phone transfer, pencil/pen/erasures, room lighting, and the classroom projector. Synthetic checks do not establish physical-photo accuracy.
 
