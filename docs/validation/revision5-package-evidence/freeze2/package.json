@@ -33,10 +33,7 @@
   "excluded_native_rejections": [
     "branches-6"
   ],
-  "checks_pending": [
-    "18 ordinary defaults and cached examples",
-    "complete optimized native suite",
-    "strict all-target Clippy"
-  ],
-  "outcomes_verified": false
+  "checks_pending": [],
+  "outcomes_verified": false,
+  "source_matching_checks": "checks.json"
 }
