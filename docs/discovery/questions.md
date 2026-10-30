@@ -197,7 +197,7 @@ Also like dragging and expanding one of the windows maybe should downsize the ot
 - [X] **C:** a separate teacher-control window on the Mac and a clean projected wall on an extended display.
 
 **Answer / controls that must always be visible:**
-I like option C with separate pages and routing basically 
+I like option C with separate pages and routing basically
 
 ### ❓ Q13 — When and where should the big results appear?
 
@@ -670,7 +670,7 @@ Scanner work is still open: the existing Life reader has a separately reproduced
 
 ## Round 7 — scanner repair, marking rules and real-photo acceptance
 
-**Status: awaiting answers.** This is a required scanner workstream alongside bats, not a task to defer until all bat simulations are finished. The user explicitly requests action on the network/training/marking approach. The printed Life form and new four-choice bats layout are already fixed; preserve their geometry and paper fields. Existing editable previews, explicit team assignment/Start and local offline inference remain required.
+**Status: answered; the user explicitly says to proceed.** Q43 A (dark fills primary; other conventions only if evidence supports them), Q44 A (global retake/local non-selection and focused review), Q45 C (current photo only now; provisional candidate followed by fresh real testing). No required scanner product decision remains open. This is a required scanner workstream alongside bats, not a task to defer until all bat simulations are finished. The user explicitly requests action on the network/training/marking approach. The printed Life form and new four-choice bats layout are already fixed; preserve their geometry and paper fields. Existing editable previews, explicit team assignment/Start and local offline inference remain required.
 
 ### What the investigation already established
 
@@ -686,11 +686,12 @@ Engineering will compare robust local contrast/ink processing with corrected tra
 
 This gives the first repaired release a concrete, teachable target. The synthetic generator should still include partial fills, nearby filled cells, paper texture and erasures as hard examples; it must not pretend every unclear stroke has an obvious intended meaning.
 
-- [ ] **A — Recommended:** reliable dark filled squares first; other styles may be flagged for review. I can tell children to use this protocol.
+- [X] **A — Recommended:** reliable dark filled squares first; other styles may be flagged for review. I can tell children to use this protocol.
 - [ ] **B:** pencil, pen, ticks and crosses must all be supported reliably from the first repaired release; include them in the real validation set.
 - [ ] **C:** specify another required writing tool or marking convention below, keeping the existing printed fields.
 
 **Answer / tools the children will actually use:**
+I wanted to do dark filled squares, but if X's or ticks work better for some reason - I can tell the kids to do that
 
 ### ❓ Q44 — What should happen when a cell genuinely remains ambiguous?
 
@@ -698,10 +699,11 @@ This gives the first repaired release a concrete, teachable target. The syntheti
 
 This must not turn normal sheets into 43 warnings. The model/quality calibration is responsible for keeping ordinary solid fills automatic. This choice concerns the exceptional case after that repair.
 
-- [ ] **A — Recommended:** prefer a small number of explicit corrections/retakes over confidently wrong patterns; unresolved fields block Start until reviewed.
+- [X] **A — Recommended:** prefer a small number of explicit corrections/retakes over confidently wrong patterns; unresolved fields block Start until reviewed.
 - [ ] **B:** return the best-guess cell pattern with localized warnings; one Start confirms the entire preview without requiring each warned cell to be separately resolved. Team ambiguity still requires explicit assignment.
 
 **Answer / tolerance for rare correction versus retake:**
+The whole idea is speed, so too many corrections is bad - as is a sheet filled completely wrong. So I'd do some confidence level stuff. Like global confidence - if it's too low - retake the picture, local confidence - bellow a certain level of confidence we don't call a cell filled
 
 ### ❓ Q45 — What small real-photo pack can we use for validation?
 
@@ -711,12 +713,17 @@ Use the existing photo for development. A fresh angle of that same marked sheet 
 
 - [ ] **A — Recommended:** I can provide roughly 8–12 additional photos; use separate real cases for final validation.
 - [ ] **B:** I can provide 2–4 additional photos; repair and compare candidates now, but clearly label real-photo reliability as provisional until more validation is available.
-- [ ] **C:** only the current photo is available now; proceed with synthetic development and a provisional candidate, then I will test fresh phone photos before we call recognition ready.
+- [X] **C:** only the current photo is available now; proceed with synthetic development and a provisional candidate, then I will test fresh phone photos before we call recognition ready.
 
 **Answer / local filenames when available (no need to upload a training set):**
+Realistically I have 6 spare sheets for life and like 3 spare sheets for bats, so that's all we can use in the end. Right now it's night time and I can use artifical lighting/my phone's flashlight, but the lesson will be during daylight
 
 ### Next steps
 
 Bats Round 6 is answered and can proceed independently. After the scanner answers, publish its explicit acceptance contract/task graph and implement the repair through the same TDD/separate-merger/review pipeline. Fix the existing Life-photo failure and connect the already-printed four-choice bats geometry; evaluate old/fine-tuned/replacement models with identical deployed preprocessing. Keep a versioned checksum and export parity checks for any promoted model. Never claim the current photo is held out after using it for development, or that synthetic success proves classroom-camera accuracy.
 
 The running server, teams and current scans belong to the user and stay untouched during development. Test candidates use isolated stopped-afterward servers. Deploy/restart only as a concrete reviewed handoff under the existing manual-launch preference.
+
+### Recorded scanner agreement
+
+Dark fills remain the primary target. The supplied photo already satisfies that protocol and must be read exactly. Use quality-aware global retake and local unselected/unresolved fields; clear sheets stay one Start with zero corrections. Engineering compares preprocessing/data/model candidates. Proceed provisionally on synthetic data plus the current development photo; preserve a few of the six Life/three bats spare sheets for fresh daylight validation. Existing paper fields/layouts remain fixed. No additional design or test-seam permission round is required.
