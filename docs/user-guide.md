@@ -1,10 +1,19 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The four-choice bats prototype passed its internal release checks and is ready for [your trial](trials/bats-prototype.md). You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. This revision 5 guide is being updated alongside the candidate; final release checks and the renewed trial record are still pending. The user-owned running server remains the previous release until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 
-Open Terminal and run:
+The revision 5 candidate is staged separately to avoid changing the running app. When its validation is complete, stop the old server with **Control-C in its own Terminal**, then run:
+
+```sh
+cd /Users/melikhov/Repos/ec-games
+./.local/releases/revision5/run.sh
+```
+
+Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
+
+For the previously installed release, the original launch command remains:
 
 ```sh
 cd /Users/melikhov/Repos/ec-games
@@ -25,13 +34,13 @@ The private phone URL needs Tailscale connected on both devices, the Mac awake, 
 
 To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-If you have just changed source code, build before launching:
+For a source checkout with no running app, build before launching:
 
 ```sh
 ./scripts/build.sh
 ```
 
-This uses cached dependencies offline. On a fresh installation, run `./scripts/setup.sh` once while online instead. See [operations.md](operations.md) for build-cache options.
+This uses cached dependencies offline and replaces the checkout's built files. While a user-owned app is running from the checkout, use `scripts/stage-release.sh` with a new directory and prepared candidate model directory instead. On a fresh installation, run `./scripts/setup.sh` once while online instead. See [operations.md](operations.md) for build-cache options.
 
 ## Set up the teacher and projector windows
 
@@ -70,8 +79,10 @@ The clean wall is for viewing. Inputs, uploads, settings, and playback controls 
 Use whole portrait A4 sheets at **100% / Actual Size**, one sheet per page:
 
 - **Life:** the original DB-2 sheet; mark one team and 1–12 cells in the 8×8 grid.
-- **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. **Use manual entry for this new layout for now. Its camera recognition is not integrated yet.**
+- **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. The revised candidate recognizes this exact four-choice layout; the previous installed release still requires manual entry.
 - **Legacy bats sheet:** camera-preview support remains available for the old two-choice layout. It cannot encode Эхо or Темп. The old printed mutation percentages describe the previous game model; review choices against the current controls.
+
+Fill the chosen squares clearly with black or dark-blue pen/marker. Leave other squares empty. Faint pencil, ticks, crosses and erased marks are not the supported first-release protocol.
 
 Ignore the old printed attempt boxes. Blank, marked, or conflicting attempt boxes do not affect recognition. You track scored runs yourself.
 
@@ -88,13 +99,13 @@ Keep the whole page, four corner targets, and QR visible. The player reference i
 5. Wait for the success message. If no team was confidently read, choose it on the Mac.
 6. Use **Следующий бланк** for another sheet.
 
-Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. This Mac supports HEIC conversion, but the actual phone's camera/HEIC path still needs rehearsal. The phone only uploads; it never starts a simulation automatically.
+Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The revised reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically.
 
 To import an image already on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow.
 
 ### Review and correct on the Mac
 
-Check the team, game, and selected cells or all four bats choices. Compare warnings with the actual sheet. Confidence is not proof that every mark is correct.
+Check the team, game, and selected cells or all four bats choices. Compare any highlighted uncertain fields with the actual sheet. Locally uncertain marks stay unselected; Start remains blocked until you review them. Clear empty cells do not require individual confirmation. Confidence is not proof that every mark is correct.
 
 For Life, click a cell to fill or clear it. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
 
@@ -108,9 +119,9 @@ A fresh preview and Start can repeat exactly the same input as often as wanted. 
 
 ### Unreadable QR or uncertain marks
 
-On the phone, expand **Если код не читается**, choose the form type and clockwise rotation (0°, 90°, 180°, or 270°), and retry the selected image. The Mac upload offers equivalent fallback controls. A decoded unknown form/version is rejected. The new four-choice bats sheet has a distinct QR and currently requires manual entry; do not force it through the old-template fallback.
+On the phone, expand **Если код не читается**, choose the form type and clockwise rotation (0°, 90°, 180°, or 270°), and retry the selected image. The Mac upload offers equivalent fallback controls. A decoded unknown form/version is rejected. The new four-choice bats sheet has a distinct QR. Choose its exact form type if a fallback is necessary; do not force it through the old two-choice layout.
 
-Retake cropped/blurred pages with all targets visible, or use manual input. Correct uncertain cells/options on the teacher page before Start. Obsolete attempt markings need no correction.
+A globally poor photograph requests a retake and leaves any previous preview and run intact. Retake cropped/blurred pages with all targets visible, or use manual input. Review locally uncertain cells/options on the teacher page before Start, explicitly confirming empty cells where appropriate. Obsolete attempt markings need no correction.
 
 ## Manual input
 
@@ -150,9 +161,9 @@ Teacher controls pause/resume, reset to the original seed, or stop endless evolu
 
 ![Expanded castle labyrinth with a genuine evolved path](images/user-guide-castle.png)
 
-Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Initial problems have checked regions of successful choices and useful failures; this does not mean every choice succeeds. The [teacher trial](trials/bats-prototype.md) gives exact reproducible comparisons.
+Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Every offered problem must have at least three distinct complete recipes with verified passing medians on each offered start triplet. Initial six problems also have actual passing (30–44), middle (45–64) and strong (65–80) examples on the default triplet. This does not mean every choice succeeds, or that every additional map/start triplet has all three bands. The old [revision 4 trial](trials/bats-prototype.md) is historical; use the renewed revision 5 trial when the candidate is released.
 
-Each run evolves **80 bats over 32 generations**, with up to **96 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Inherited priorities change between generations; no prepared winning route is supplied. The selected compact rule controller was faster than the small recurrent-network alternative in the measured pilot; the paper-recognition neural model is a separate system.
+Each run evolves **80 bats over 64 generations**, with up to **192 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Each bat has four small recurrent memory units. Its 57 inherited connection values evolve between generations; its internal state changes during an actual flight. No prepared winning route or controller is supplied. The paper-recognition network is a separate system.
 
 | Choice | Left: 1 | Middle: 2 | Right: 3 |
 | --- | --- | --- | --- |
@@ -161,7 +172,7 @@ Each run evolves **80 bats over 32 generations**, with up to **96 decisions per 
 | **Эхо** | **Близко**: range 4 | **Средне**: range 10 | **Далеко**: range 20 |
 | **Темп** | **Медленно**: 1 unit/decision | **Обычно**: 2 | **Быстро**: 3 |
 
-Changes control early exploration strength. Every profile settles toward gentle late changes; fresh random immigrants taper away before scoring. Parents controls how many of the best bats can breed. Farther echo costs more hunger. Faster flight costs more per distance and gives fewer opportunities to turn per distance. Bigger values are not universally better. A team's **Карта** disclosure shows its family, seed, qualification and actual setting explanations.
+Changes control early exploration and the magnitude of later inherited changes. The three late per-connection perturbation magnitudes are 0.05 / 0.5 / 1.0; fresh random immigrants taper away before scoring. Parents controls how many of the best bats can breed. Farther echo costs more hunger. Faster flight costs more per distance and gives fewer opportunities to turn per distance. Bigger values are not universally better. A team's **Карта** disclosure shows its family, seed, qualification and actual setting explanations.
 
 The large result is the **raw median of three final arrival counts, out of 80**. Counts 10, 20, 15 give 15. Zero is failure, a positive result below the target is amber, and a result at/above target is green. There is no automatic normalized leaderboard across different maps. You choose awards and record the three scored runs manually; practice is unlimited.
 
@@ -170,18 +181,18 @@ The large result is the **raw median of three final arrival counts, out of 80**.
 - Open a team's **Карта**, then **Новая карта**, to replace only its future problem from checked inventory. Existing results/replays keep their original problem.
 - Open shared **Карты**, then **Новые карты всем**, to assign six different qualified problems. This does not generate or qualify new ones.
 - **Подготовить карты** starts a bounded background job requesting six additional qualified maps. It reports actual progress and rejected candidates. **Отменить подготовку** cancels it. Preparation grows transient inventory and does not assign maps; explicitly replace one or all afterward.
-- Qualification evaluates all 81 choices over three declared start sets. It can take tens of seconds per accepted map and longer when candidates fail; ordinary team runs remain separate. A measured one-map preparation took about 25 seconds after one rejection. A six-map request can take much longer. Cancellation or failure keeps current assignments; accepted partial inventory remains usable.
+- Initial qualification evaluates all 81 complete recipes over three declared start triplets. Additional-map preparation may stop when it has actually found three distinct passing recipes on every triplet. Preparation is separate from ordinary runs and can take much longer; progress and rejected candidates remain visible. Cancellation/failure keeps current assignments and accepted partial inventory.
 - **Новые старты** cycles the three disclosed, audited random-start triplets. It does not select arbitrary unchecked starts or inject prepared genomes. Keep the same map, hunger, target and starts for a one-choice comparison.
 
 Initial assignments, run slots and additionally prepared inventory reset on a server restart. Browser refresh reconnects to the running server. A missing/stale qualified pool blocks Start instead of silently offering an unchecked problem. Rebuild the current source/assets if that diagnostic appears.
 
-A fresh server uses normal hunger and target **30**. Repeating a recipe on the same map and unchanged starts gives the same score. Different maps have different useful recipes and difficulty; a qualification certificate states what was actually tested, not that all maps are equally difficult or that every future random evolution wins.
+A fresh server uses normal hunger and target **30**. A fresh untouched manual bats editor starts from an actually passing recipe for its current map and audited starts. Scanned, incomplete or manually changed inputs are never filled from this default. Repeating a recipe on the same map and unchanged starts gives the same score. Different maps have different useful recipes and difficulty; a qualification certificate states what was actually tested, not that all maps are equally difficult or that every future random evolution wins.
 
 ### Hunger, food and costs
 
 The shared **Голод** selector chooses **Без голода** or **С голодом** for future runs. Hunger-off is free practice: resource costs, food and danger are inactive and the normal-profile balance claim does not apply. Decorative torches never hurt bats.
 
-With hunger enabled, larger numbers mean hungrier bats. Hunger starts at **10** and is limited to **120**. Each decision pays for sensing: **0.1 / 0.4 / 1.0** for echo levels 1/2/3. Movement costs **0.5 / 0.75 / 1.1 per crossed unit** for pace levels 1/2/3. One diagonal unit counts the same as one straight unit. Red runes add **2 per crossed unit**. A wall aborts the whole stride, leaves the bat in place and costs sensing plus **1.5**. It may recover on a later decision.
+With hunger enabled, larger numbers mean hungrier bats. Hunger starts at **10** and is limited to **180**. Each decision pays for sensing: **0.1 / 0.4 / 1.0** for echo levels 1/2/3. Movement costs **0.5 / 0.75 / 1.1 per crossed unit** for pace levels 1/2/3. One diagonal unit counts the same as one straight unit. Red runes add **2 per crossed unit**. A wall aborts the whole stride, leaves the bat in place and costs sensing plus **1.5**. It may recover on a later decision.
 
 A food item reduces hunger by **24**, once per item per bat per flight, down to zero. Each bat has its own pickup opportunity. The complete proposed movement must be affordable before moving or collecting food. Food cannot rescue an unaffordable stride. A clear pace-3/echo-2 decision costs `0.4 + 3 × 1.1 = 3.7`; one rune unit makes it 5.7 before food.
 
@@ -241,7 +252,7 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 | --- | --- |
 | Mac page will not open | Run the launch command and wait for the server URL in Terminal. |
 | Address already in use | Open the existing server or stop the verified `ec-games` process before launching another. Use `lsof -nP -iTCP:3000 -sTCP:LISTEN` to inspect. |
-| Old interface after an update | Run the offline build, restart the server, and reload the browser. |
+| Old interface after an update | Check that you launched the staged release rather than the previous checkout binary, then reload the browser. |
 | Wall differs from teacher | Use the same server/port; keep the connection active. Reopen `/wall` after a server restart. |
 | Phone URL will not open | Check Tailscale on both devices, the Mac server, and the Mac's sleep state. Use the rehearsed LAN/hotspot fallback if needed. |
 | Uploaded sheet is missing | Check all team previews and the unassigned-sheet area. No group selector is needed. |
@@ -255,11 +266,11 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 
 ## Before the lesson
 
-1. Rehearse the actual phone and printed sheets, including pencil/pen marks and one correction.
+1. Rehearse the actual phone and printed sheets, using clear dark fills and one explicit uncertain-field correction.
 2. Confirm the room's Tailscale or shared-Wi-Fi/hotspot path.
 3. Check six-up and expanded readability on the real projector; test teacher-to-wall controls.
-4. Choose the common bats maze, **Голод**, target and starts; decide when you will change them.
+4. Check all six different bats maps, **Голод**, target and starts; decide when you will change them.
 5. Keep the Mac awake, the server terminal open, and manual score notes ready.
 6. Start a fresh server if you want empty slots, then open the desired game/demo.
 
-Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. Current measured evidence is recorded in the [current integration report](validation/revision4-integration.md); physical rehearsal remains necessary with your real examples.
+Synthetic fixtures and desktop-browser checks do not establish real printed-photo accuracy, actual phone latency/HEIC behavior, or projector quality. The [revision 4 integration report](validation/revision4-integration.md) is historical. Revision 5 results will be documented separately; physical rehearsal remains necessary with fresh real examples. Reserve distinct sheets/photos for validation rather than tuning on every spare copy.
