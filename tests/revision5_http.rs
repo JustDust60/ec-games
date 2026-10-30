@@ -782,3 +782,145 @@ async fn branching_exit_depth_extends_the_same_seeded_castle_for_both_original_m
         );
     }
 }
+
+#[tokio::test]
+async fn regular_foraging_places_route_food_and_offroute_rewards_without_replacing_the_castle() {
+    use std::collections::{BTreeSet, VecDeque};
+    let app = router(AppState::memory());
+    for (family, seed) in [
+        ("foraging", 900002),
+        ("foraging", 900004),
+        ("corridors", 900001),
+        ("branches", 2),
+    ] {
+        let mut courses = vec![];
+        for generator in ["balanced_castle", "regular_foraging"] {
+            let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":family,"seed":seed,"recipe":{"mutation":1,"selection":2,"echo":2,"pace":1},"generator":generator,"inspect_only":true}).to_string())).unwrap()).await.unwrap();
+            assert_eq!(response.status(), StatusCode::OK);
+            let body: Value = serde_json::from_slice(
+                &to_bytes(response.into_body(), 64 * 1024 * 1024)
+                    .await
+                    .unwrap(),
+            )
+            .unwrap();
+            assert_eq!(
+                body["course"]["qualification"]["generator_profile"],
+                generator
+            );
+            courses.push(body["course"].clone());
+        }
+        for field in [
+            "walls",
+            "start",
+            "target",
+            "runes",
+            "hunger",
+            "target_radius",
+        ] {
+            assert_eq!(
+                courses[0][field], courses[1][field],
+                "{family}/{seed}/{field}"
+            );
+        }
+        if family != "foraging" {
+            assert_eq!(courses[0]["food"], courses[1]["food"]);
+            continue;
+        }
+        let course = &courses[1];
+        assert_eq!(course["qualification"]["room_route"], 9);
+        assert_eq!(course["food"].as_array().unwrap().len(), 6);
+        let blocked = |x: i64, y: i64| {
+            course["walls"].as_array().unwrap().iter().any(|r| {
+                x >= r[0].as_i64().unwrap()
+                    && x <= r[0].as_i64().unwrap() + r[2].as_i64().unwrap()
+                    && y >= r[1].as_i64().unwrap()
+                    && y <= r[1].as_i64().unwrap() + r[3].as_i64().unwrap()
+            })
+        };
+        let mut graph = vec![vec![]; 20];
+        for row in 0..4usize {
+            for col in 0..5usize {
+                let at = row * 5 + col;
+                for (other, vertical) in [(at + 1, true), (at + 5, false)] {
+                    if (vertical && col == 4) || (!vertical && row == 3) {
+                        continue;
+                    }
+                    let passage = (1..20).any(|offset| {
+                        (0..3).all(|wide| {
+                            let (x, y) = if vertical {
+                                (col * 20 + 19 + wide, row * 20 + offset)
+                            } else {
+                                (col * 20 + offset, row * 20 + 19 + wide)
+                            };
+                            !blocked(x as i64, y as i64)
+                        })
+                    });
+                    if passage {
+                        graph[at].push(other);
+                        graph[other].push(at);
+                    }
+                }
+            }
+        }
+        let room =
+            |p: &Value| (p[1].as_u64().unwrap() / 20 * 5 + p[0].as_u64().unwrap() / 20) as usize;
+        let start = room(&course["start"]);
+        let target = room(&course["target"]);
+        let foods = course["food"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|f| room(&f["position"]))
+            .collect::<BTreeSet<_>>();
+        assert_eq!(foods.len(), 6);
+        assert_eq!(foods.iter().filter(|&&at| graph[at].len() == 1).count(), 2);
+        let mut distance = [usize::MAX; 20];
+        distance[start] = 0;
+        let mut queue = VecDeque::from([start]);
+        while let Some(at) = queue.pop_front() {
+            for &other in &graph[at] {
+                if distance[other] == usize::MAX {
+                    distance[other] = distance[at] + 1;
+                    queue.push_back(other);
+                }
+            }
+        }
+        let mut paths = vec![vec![target]];
+        let mut valid = false;
+        while let Some(mut path) = paths.pop() {
+            let at = *path.last().unwrap();
+            if at == start {
+                path.reverse();
+                let expected = path
+                    .iter()
+                    .enumerate()
+                    .filter(|(i, _)| *i > 0 && *i < path.len() - 1 && *i % 2 == 0)
+                    .map(|(_, room)| *room)
+                    .collect::<BTreeSet<_>>();
+                if expected.is_subset(&foods)
+                    && foods
+                        .difference(&expected)
+                        .all(|room| !path.contains(room) && graph[*room].len() == 1)
+                {
+                    valid = true;
+                    break;
+                }
+            } else {
+                for &other in &graph[at] {
+                    if distance[other] + 1 == distance[at] {
+                        let mut previous = path.clone();
+                        previous.push(other);
+                        paths.push(previous);
+                    }
+                }
+            }
+        }
+        assert!(valid,"regular rewards must follow an actual shortest room route and two distinct off-route dead ends");
+    }
+    let response=app.oneshot(Request::builder().method("POST").uri("/api/bats/experiment").header("content-type","application/json").body(Body::from(json!({"controller":"recurrent","family":"foraging","seed":900002,"recipe":{"mutation":1,"selection":2,"echo":2,"pace":1},"generator":"regular_foraging","qualify":true}).to_string())).unwrap()).await.unwrap();
+    assert_eq!(
+        response.status(),
+        StatusCode::BAD_REQUEST,
+        "development profile must not certify classroom maps"
+    );
+}

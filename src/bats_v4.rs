@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 128;
 pub(crate) const HORIZON: usize = 192;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v5-2";
+pub(crate) const VERSION: &str = "db2-reactive-v5-food-pilot1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Recurrent;
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
@@ -24,6 +24,7 @@ pub(crate) enum GeneratorProfile {
     PassageRunes,
     DeepCastle,
     BalancedCastle,
+    RegularForaging,
 }
 pub(crate) const SELECTED_GENERATOR: GeneratorProfile = GeneratorProfile::BalancedCastle;
 impl Default for GeneratorProfile {
@@ -295,7 +296,10 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             .next_back()
             .unwrap_or(&exits[0])
     } else if family == "branches" {
-        if profile == GeneratorProfile::BalancedCastle {
+        if matches!(
+            profile,
+            GeneratorProfile::BalancedCastle | GeneratorProfile::RegularForaging
+        ) {
             exits
                 .iter()
                 .copied()
@@ -449,12 +453,35 @@ pub(crate) fn generate_profile(seed: u32, family: &str, profile: GeneratorProfil
             }
         }
     }
+    if family == "foraging" && profile == GeneratorProfile::RegularForaging {
+        food.clear();
+        for (index, &room) in path.iter().enumerate() {
+            if index > 0 && index + 1 < path.len() && index % 2 == 0 {
+                food.push(Food {
+                    position: center(room),
+                    radius: 3,
+                });
+            }
+        }
+        let mut rewards = (0..rooms)
+            .filter(|room| graph[*room].len() == 1 && !path.contains(room))
+            .collect::<Vec<_>>();
+        for _ in 0..2.min(rewards.len()) {
+            let pick = random.index(rewards.len());
+            let room = rewards.swap_remove(pick);
+            food.push(Food {
+                position: center(room),
+                radius: 3,
+            });
+        }
+    }
     if family == "foraging"
         && matches!(
             profile,
             GeneratorProfile::PassageRunes
                 | GeneratorProfile::DeepCastle
                 | GeneratorProfile::BalancedCastle
+                | GeneratorProfile::RegularForaging
         )
     {
         runes = passage_runes;
