@@ -532,9 +532,14 @@ async fn all_initial_defaults_reproduce_their_hidden_certificate_on_each_allowed
             "initial certificates must match the frozen engine"
         );
         let mut runs = vec![];
-        for team in benchmarks["teams"].as_array().unwrap() {
+        let state = call(&app, "GET", "/api/state", Value::Null).await;
+        for (index, team) in benchmarks["teams"].as_array().unwrap().iter().enumerate() {
             assert_eq!(team["certified"], true);
             assert_eq!(team["profile_matches_current"], true);
+            let certificate = &state["settings"]["courses"][index]["qualification"];
+            assert_eq!(certificate["slow_feasible"], true);
+            assert!(certificate["dead_ends"].as_u64().unwrap() >= 3);
+            assert!(certificate["physical_shortest"].as_u64().unwrap() <= 192);
             let passing = team["passing_recipes"].as_array().unwrap();
             assert!(passing.len() >= 3);
             if triplet == 0 {

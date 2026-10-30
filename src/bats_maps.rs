@@ -144,6 +144,7 @@ pub(crate) fn certified(course: &CourseSpec) -> bool {
         && q["budgets"] == engine::SearchConfig::default().budgets()
         && q["required_passing"] == 3
         && q["slow_feasible"] == true
+        && q["dead_ends"].as_u64().is_some_and(|n| n >= 3)
         && q["physical_shortest"]
             .as_u64()
             .is_some_and(|n| n <= engine::HORIZON as u64)
