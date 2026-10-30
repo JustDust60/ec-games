@@ -1,6 +1,6 @@
 # Bats prototype: teacher trial
 
-**Draft — exact frozen-engine cases are populated; final integrated release checks are still running.** Do not use this as acceptance of the new controller. The app is kept stopped; launch instructions below apply once the validated prototype handoff is ready.
+**Ready for your trial.** Internal release checks passed; your hands-on acceptance is still pending. The app is stopped so you can launch it yourself. Tested controller: `db2-reactive-v4-1`, compact rules, 80 bats / 32 generations / 96 decisions / three repeats. See [integrated evidence](../validation/revision4-integration.md).
 
 The purpose is to try the actual game before accepting the final controls and migrating the scanner. Use the Mac teacher page and a separate projected wall; no scanner-weight changes are needed for this trial. The new four-choice paper design was delivered early at your printshop request; it currently uses manual entry. Use the four manual controls for game comparisons. Existing bats sheets describe the older plan model and lack Эхо and Темп; use them for capture/preview checks, review the current profile definitions and manually choose the missing traits.
 
@@ -19,7 +19,7 @@ Each team has a different map. The large result is its raw median out of 80, com
 
 Recipe order is **Изменения / Родители / Эхо / Темп**, each numbered left-to-right 1/2/3. A command in **Быстрый ввод** creates a preview; the team's **Старт** confirms it. On a fresh server, keep **С голодом**, target **30**, and default starts `[314159,271828,161803]`. Do not press **Новые старты** or replace maps for these exact comparisons.
 
-The counts below come from actual frozen-engine public-HTTP qualification records, not predictions. The final release rehearsal separately checks the six initial strong cases. If your map differs, restart the server to restore initial assignments before using the table; a browser refresh alone does not reset them.
+The counts below come from actual frozen-engine public-HTTP qualification records, not predictions. The final optimized release rehearsal independently reproduced all six initial strong cases. If your map differs, restart the server to restore initial assignments before using the table; a browser refresh alone does not reset them.
 
 | Pair | Initial team / map | First command and raw median | Change one choice | Second command and raw median | Your observation |
 | --- | --- | --- | --- | --- | --- |

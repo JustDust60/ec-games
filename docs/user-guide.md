@@ -1,6 +1,6 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The four-choice bats prototype is ready for a hands-on teacher trial once the release checks in the linked validation report pass. You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The four-choice bats prototype passed its internal release checks and is ready for [your trial](trials/bats-prototype.md). You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 

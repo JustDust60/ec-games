@@ -1,22 +1,66 @@
-# Revision 4 integration — in progress
+# Revision 4: validated prototype and teacher handoff
 
-The approved prototype is tracked by GitHub #18–#22 on `integration/classroom-revision-4`. The maintained task projection is [the checkpoint](../resume-checkpoint.md#tasks). This is a development checkpoint, **not final prototype acceptance**.
+The offline four-choice procedural-bats prototype is ready for the teacher's trial. All implementation tracks and review fixes are merged on `integration/classroom-revision-4`; tested application-source integration: `55cf81fe`. The user-facing app and owned test servers are stopped. Launch with `./scripts/run.sh`; use [the trial cases](../trials/bats-prototype.md) and [complete guide](../user-guide.md).
 
-The [agreed specification](../specs/procedural-bats-prototype.md) and [coordinated contract](../specs/revision4-http-interface.md) define reactive bounded-memory bats, four team choices, individual qualified generated maps, truthful classic demos and a real teacher trial before any paper/scanner changes. Existing approved public HTTP/Chrome/model-CLI seams carry forward.
+This validates the prototype handoff, not teacher acceptance or recognition of the new printed layout. The user explicitly advanced paper design for a printshop deadline. [The new A4 sheet](../../output/pdf/bats-form-v4.pdf) is delivered for manual entry; scanner migration remains after the actual trial.
 
-## Current evidence
+## Delivered behavior
 
-- Design agreement is evidenced by the answered Rounds 4–5 and the matching published specification. It is the only outcome verified in local tracking so far.
-- Runtime vertical slices cover incomplete legacy previews versus four-choice Start, actual reactive rule/NN traces and generated topology. Interface slices cover four-choice persistence/remote-run editing, unresolved legacy abilities and actual typed inheritance/sensing demos. Full integrated validation is pending.
-- Independent development pilot 1 evaluated 486 actual HTTP runs: 81 recipes × three cases × two controllers. Rules passed target30 in104/243 runs, median computation134ms; recurrent policies passed111/243, median208ms. These are provisional single-run development measurements, not six-team or held-out claims.
-- That pilot exposed a physical impossibility: slow pace1 with horizon96 could not finish the sampled136/107/106-unit shortest paths. Development pilot2 shortened the branch problem: all81 recipes then passed on that one branch/start slice, while corridors/foraging retained failures. The branch family and search profiles still need tuning before freeze. Permanent immigration caps were also identified and replaced with a common late refinement phase so large early changes are not inherently capped below80.
-- The sensing demo's terminal observation and phone-size inheritance labels received actual browser red→green checks. Sensor overlays now require a real observation at the displayed tick rather than showing stale pre-terminal state.
-- No qualified classroom pool, frozen held-out matrix, final latency/memory envelope, full suite or teacher acceptance is claimed here yet. Development data must remain labeled development.
+Four three-level choices, Изменения / Родители / Эхо / Темп, control genuine inherited reactive priorities, local sensing, compass and bounded memory. Bumps are recoverable and paid; no winning route/genome is inserted. Each team has a different qualified generated castle. Twelve maps across three families are bundled; explicit replacement and bounded preparation expose progress/cancellation. Preparation grows transient inventory without assigning it. Shared starts cycle three disclosed audited triplets.
 
-## Required completion
+Results remain raw medians of three final arrival counts out of 80, normal target 30. Awards and recordkeeping are manual; runs are unlimited. There is no attempt/group/history/persistence administration. Classic five-stage bats demos use actual sensing/inheritance with one flight-loop control. Life's 13 patterns, annotations, genuine endless mode, unbounded editing/viewing, finite seed limits, pane expansion/dividers and Поровну remain intact.
 
-Freeze the selected controller, rules/levels/generator/budgets and source fingerprint; qualify the initial varied pool and real preparation flow; complete disjoint-map/start and near-optimal ranking-reversal evidence. Integrate all tracks through a separate merger, independently review, fix findings in one worktree, run final relevant checks and the optimized offline six-run/native-upload rehearsal, and inspect refreshed visuals.
+Legacy scans create editable previews with echo/pace unresolved; only explicit correction plus Start launches. The new four-choice layout is not yet enabled in recognition.
 
-The [release rehearsal helper](revision4-evidence/rehearse-release.mjs) is prepared but unexecuted against the final build. The [teacher trial record](../trials/bats-prototype.md) is a draft until measured release cases are filled. The recognition model remains the existing pinned artifact; weights, printed forms and synthetic labels have not been redesigned.
+## Frozen controller and independent calibration
 
-The user-facing app stays stopped; each worker owns and cleans up isolated test servers. The final handoff must provide manual launch instructions and reproducible trial cases. User trial and later form/scanner outcomes remain unverified until their own evidence exists.
+Engineering compared an eight-weight evolved rules controller with a 57-weight recurrent candidate under the same observations and budgets. Both produced genuine successes. Compact rules were simpler and faster without a demonstrated capability benefit from the recurrent weights. Failed development cases and all admission rejections remain in [calibration evidence](revision4-calibration.md) and [the pilot](revision4-controller-pilot.md).
+
+Frozen version `db2-reactive-v4-1`, fingerprint `cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9`: 80 bats, 32 generations, 96 decisions, memory 20, three repeats. Hunger starts at 10, limit 120; food relief 24, rune surcharge 2/unit, bump surcharge 1.5. Echo range/cost levels: 4/.1, 10/.4, 20/1. Pace stride/per-unit cost levels: 1/.5, 2/.75, 3/1.1. [The HTTP contract](../specs/revision4-http-interface.md) records exact payment/observation ordering and annealed mutation profiles.
+
+The preregistered assessment retained 27 admission audits and selected the first three qualified maps per family before evaluation: **nine disjoint maps × 81 recipes × three independent start triplets = 2,187 actual runs / 6,561 repeats**. All registered predicates passed. Every map/triplet had at least 24 passing recipes (required 4); every map had at least 28 stable recipes (required 8). Supported near-top ranking reversals occurred across families; no complete recipe was universally exact-best or within five of best. Root and reviewer independently reran `python3 docs/validation/revision4-evidence/verify.py` successfully. Task status did not supply verification.
+
+Selection level 3 contains a case-best recipe in every evaluation slice, a disclosed envelope bias. It is not pointwise dominance: holding other choices fixed produces useful wins for all three parent levels. Finite evaluation does not guarantee arbitrary future maps or equal difficulty.
+
+## Review and checks
+
+[Independent review](revision4-review.md) found two P2 browser races. One implementer fixed both with red-to-green tests: delayed per-team replacement now blocks only the affected Start, and Start reserves confirmed settings across preview and launch to prevent conflicting map/shared-setting writes. Inventory-only preparation/cancellation acknowledgments leave runners available. [Independent recheck](revision4-fix-recheck.md) confirms both resolved at `55cf81fe`, with no additional actionable issue. Frozen runtime/assets/models were unchanged.
+
+| Check | Actual result |
+| --- | --- |
+| Rust public HTTP/native startup | **54 passed**. Sandbox denied two temporary startup listeners; those two passed with loopback binding allowed. |
+| Stale and empty starter packages | **Both passed**: Start returns 409 `maps_not_ready`, preserves draft, creates no run. The deliberately incompatible fixture is skipped in the normal qualified-package suite and run explicitly in isolated variants. |
+| Clippy / formatting | Passed, warnings denied / format check. |
+| Production browser build | Strict TypeScript and Vite passed; approximately 75.37 kB JS and 21.29 kB CSS before compression. |
+| Integrated real-Chrome suite | **48/48 passed together**, 1.1 minutes; [case log](revision4-evidence/browser-final.log). Includes native upload, delayed responses, both review races, Life/endless/resource safety, demos and wall layouts. |
+| Public model/data CLI | **7/7 passed**: split/noise compatibility, native inference, one actual optimizer/export/parity smoke update and artifact checksum refusal. Training output was temporary; installed weights unchanged. This checks existing geometry, not the new sheet. |
+| Frozen evidence verifier | Passed: 27 audits, nine maps, 2,187 runs, 6,561 repeats and all registered predicates. |
+
+Recognition model SHA-256 remains `ada735da9eef990edc82e0c98c0621426b8b85bc35f204e3256f7ea89057e115`. [Package-integrity evidence](revision4-evidence/pool-integrity.json) and [preparation evidence](revision4-evidence/preparation.json) retain actual outcomes. Final integration reran both package variants from current source.
+
+## Optimized offline rehearsal
+
+[The reproducible helper](revision4-evidence/rehearse-release.mjs) used an owned temporary loopback server under a macOS profile denying non-loopback networking. Real Chrome opened teacher, wall and phone-sized capture pages while blocking external app requests. Six genuine calculations ran concurrently with native-model upload of a legacy synthetic bats photograph. No simulation/scanner response was mocked. [Sanitized measurements](revision4-evidence/release-report.json) record binary/model/pool hashes.
+
+| Team | Map | Recipe M / O / E / P | Median | Calculation | Start to complete, including queue/request |
+| --- | --- | --- | ---: | ---: | ---: |
+| 1 | corridors / 100 | 1 / 1 / 1 / 2 | 79 | 70.05 ms | 77 ms |
+| 2 | branches / 2 | 3 / 2 / 2 / 1 | 77 | 76.52 ms | 100 ms |
+| 3 | foraging / 100 | 3 / 3 / 3 / 2 | 80 | 58.35 ms | 78 ms |
+| 4 | corridors / 107 | 3 / 3 / 2 / 2 | 79 | 84.61 ms | 99 ms |
+| 5 | branches / 5 | 1 / 1 / 1 / 2 | 80 | 45.41 ms | 56 ms |
+| 6 | foraging / 103 | 3 / 2 / 2 / 2 | 80 | 72.87 ms | 77 ms |
+
+Median request-to-completion was **77.5 ms**, maximum **100 ms**, below the roughly one-second-per-team target in this rehearsal. Native scanning took **115.94 ms**; emulated capture to editable Mac preview took **272 ms**. The incoming legacy sheet left new traits null and Start unavailable, never started automatically, and did not replace the current run.
+
+Replay extraction took **3.80 ms**. Warm server RSS was approximately **63 MB**. Six wall canvases were **479×449 px** each at 1440×900. Headless animation callback intervals were median 16.7 ms / p95 16.8 ms; callback timing does not prove physical projector performance. There were **zero external app requests and zero browser errors**. All eight guide images were captured and visually inspected for readable labels/results/HUD, annotated Life, classic controls and actual inheritance.
+
+Separate one-map preparation took **25.11 seconds** after one rejected candidate. Assignments stayed unchanged until explicit selected-team replacement; ordinary concurrent runs took 79.02/48.97 ms. A six-map request can take substantially longer. Qualification is outside the normal run latency budget.
+
+## Handoff and remaining acceptance
+
+[The trial record](../trials/bats-prototype.md) provides exact successful/weak one-choice pairs and six-pane recipes. The guide, operations and README describe costs, maps, restart behavior and the paper/scanner limitation. Existing Tailscale Serve was inspected unchanged: tailnet-only HTTPS forwards to the normal loopback launch port. No public Funnel or network configuration change was made.
+
+Owned servers/review browsers stopped. Clean implementer worktrees are removed only after merge/ancestry checks; branches and commits are retained. Original supplied PDFs and legacy state files were not deleted or overwritten. The new print artifacts are separately versioned. Prototype issues #18–#22 close after this evidence is saved; original #1/#6 retain physical rehearsal work.
+
+**Still unverified:** the user's actual trial/acceptance, new-sheet scanner/synthetic-data migration and justified retraining, real pencil/erasure/lighting accuracy, physical phone/Tailscale/LAN/HEIC transfer and projector readability. The broader tracking goal stays incomplete until teacher-trial and forms/scanner criteria have their own evidence.

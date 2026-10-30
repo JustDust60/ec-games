@@ -1,0 +1,509 @@
+{
+  "recipes": [
+    {
+      "mutation": 1,
+      "selection": 1,
+      "echo": 1,
+      "pace": 2
+    },
+    {
+      "mutation": 3,
+      "selection": 2,
+      "echo": 2,
+      "pace": 1
+    },
+    {
+      "mutation": 3,
+      "selection": 3,
+      "echo": 3,
+      "pace": 2
+    },
+    {
+      "mutation": 3,
+      "selection": 3,
+      "echo": 2,
+      "pace": 2
+    },
+    {
+      "mutation": 1,
+      "selection": 1,
+      "echo": 1,
+      "pace": 2
+    },
+    {
+      "mutation": 3,
+      "selection": 2,
+      "echo": 2,
+      "pace": 2
+    }
+  ],
+  "courses": [
+    {
+      "id": "corridors-100",
+      "family": "corridors",
+      "seed": 100,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 7,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 54,
+        "passing_per_start": [
+          54,
+          54,
+          54
+        ],
+        "passing_recipes": 54,
+        "physical_shortest": 106,
+        "room_edges": 19,
+        "room_route": 6,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 27
+      }
+    },
+    {
+      "id": "branches-2",
+      "family": "branches",
+      "seed": 2,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 5,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 14,
+        "passing_per_start": [
+          14,
+          16,
+          22
+        ],
+        "passing_recipes": 18,
+        "physical_shortest": 88,
+        "room_edges": 19,
+        "room_route": 5,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 72
+      }
+    },
+    {
+      "id": "foraging-100",
+      "family": "foraging",
+      "seed": 100,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 4,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 16,
+        "passing_per_start": [
+          17,
+          17,
+          16
+        ],
+        "passing_recipes": 16,
+        "physical_shortest": 86,
+        "room_edges": 21,
+        "room_route": 6,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 71
+      }
+    },
+    {
+      "id": "corridors-107",
+      "family": "corridors",
+      "seed": 107,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 4,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 12,
+        "passing_per_start": [
+          12,
+          14,
+          12
+        ],
+        "passing_recipes": 13,
+        "physical_shortest": 146,
+        "room_edges": 19,
+        "room_route": 9,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 74
+      }
+    },
+    {
+      "id": "branches-5",
+      "family": "branches",
+      "seed": 5,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 6,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 60,
+        "passing_per_start": [
+          64,
+          60,
+          63
+        ],
+        "passing_recipes": 62,
+        "physical_shortest": 62,
+        "room_edges": 19,
+        "room_route": 4,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 22
+      }
+    },
+    {
+      "id": "foraging-103",
+      "family": "foraging",
+      "seed": 103,
+      "qualification": {
+        "controller": "rules",
+        "dead_ends": 3,
+        "fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+        "hunger": "normal",
+        "minimum_passing": 36,
+        "passing_per_start": [
+          41,
+          41,
+          36
+        ],
+        "passing_recipes": 41,
+        "physical_shortest": 111,
+        "room_edges": 19,
+        "room_route": 7,
+        "starts": [
+          [
+            314159,
+            271828,
+            161803
+          ],
+          [
+            4248371487,
+            2506840368,
+            4051070756
+          ],
+          [
+            386300352,
+            1287833218,
+            598781722
+          ]
+        ],
+        "starts_tested": 3,
+        "status": "qualified",
+        "target": 30,
+        "version": "db2-reactive-v4-1",
+        "weak_recipes": 50
+      }
+    }
+  ],
+  "results": [
+    {
+      "median": 79,
+      "target": 30,
+      "calculation_ms": 70.045167,
+      "start_to_complete_ms": 77,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    },
+    {
+      "median": 77,
+      "target": 30,
+      "calculation_ms": 76.51875,
+      "start_to_complete_ms": 100,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    },
+    {
+      "median": 80,
+      "target": 30,
+      "calculation_ms": 58.345875,
+      "start_to_complete_ms": 78,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    },
+    {
+      "median": 79,
+      "target": 30,
+      "calculation_ms": 84.608625,
+      "start_to_complete_ms": 99,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    },
+    {
+      "median": 80,
+      "target": 30,
+      "calculation_ms": 45.407333,
+      "start_to_complete_ms": 56,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    },
+    {
+      "median": 80,
+      "target": 30,
+      "calculation_ms": 72.870167,
+      "start_to_complete_ms": 77,
+      "controller": {
+        "kind": "rules",
+        "labels": [
+          "К выходу",
+          "Свободный путь",
+          "Новые места",
+          "Продолжать",
+          "К еде",
+          "Осторожно",
+          "Поворот",
+          "После удара"
+        ],
+        "version": "db2-reactive-v4-1"
+      },
+      "budgets": {
+        "generations": 32,
+        "horizon": 96,
+        "memory_limit": 20,
+        "population": 80
+      }
+    }
+  ],
+  "emulated_capture_to_editable_preview_ms": 272,
+  "scan": {
+    "elapsed_ms": 115.93575,
+    "fields": 14,
+    "model_available": true,
+    "neural_ms": 95.26770900000001,
+    "template": "DB2-E",
+    "warning_count": 3
+  },
+  "replay_ms": 3.7964170000000195,
+  "six_canvas_areas": [
+    {
+      "width": 479,
+      "height": 449
+    },
+    {
+      "width": 479,
+      "height": 449
+    },
+    {
+      "width": 479,
+      "height": 449
+    },
+    {
+      "width": 479,
+      "height": 449
+    },
+    {
+      "width": 479,
+      "height": 449
+    },
+    {
+      "width": 479,
+      "height": 449
+    }
+  ],
+  "resident_mb": 63,
+  "animation_callback_median_ms": 16.699999999999818,
+  "animation_callback_p95_ms": 16.799999999999955,
+  "external_app_requests": 0,
+  "browser_errors": 0,
+  "legacy_new_traits_unresolved": true,
+  "uploaded_preview_never_started": true,
+  "build_commit": "55cf81fe992a199b093fb3e382ca2bc7582863ff",
+  "binary_sha256": "5e7d7081aef0f35acccb48fd05fbf1f9ce684c74c85da0753bd85c758283582c",
+  "engine_fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+  "model_sha256": "ada735da9eef990edc82e0c98c0621426b8b85bc35f204e3256f7ea89057e115",
+  "qualified_pool_sha256": "3404b59e4fa49d19877a9d8b70eac37fed3f1876af70a602ad24fbc4c6f8c23e",
+  "start_to_complete_median_ms": 77.5,
+  "start_to_complete_maximum_ms": 100,
+  "scope": "One native optimized six-run/desktop-Chrome upload rehearsal. Runtime denied external networking; browser blocked external app requests. Not physical phone/photo/projector validation."
+}
