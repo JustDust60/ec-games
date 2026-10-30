@@ -23,6 +23,7 @@ export interface Draft extends Omit<Submission, 'team'> {
     id: string;
     team: number | null;
     warnings: Notice[];
+    unresolved_fields?: string[];
     source: string;
 }
 export interface Playback {
