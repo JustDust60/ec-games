@@ -1,6 +1,6 @@
 # Teacher's guide to the DB-2 games
 
-This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The reviewed provisional scanner build is available for the [limited-sheet real-photo trial](trials/scanner-revision5.md). Bats defaults and score bands work on their checked profiles, but its robust cross-family balance test still fails; bats engineering and the final renewed trial remain in progress. The previous server stays in place until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
+This guide is English. Quoted controls match the simple Russian interface. The teacher operates the Mac and phone; children choose settings on paper. The reviewed provisional build is available for the [limited-sheet scanner trial](trials/scanner-revision5.md) and [three quick bats runs](trials/bats-revision5-2.md). Bats defaults and score bands work on their checked profiles, but its robust cross-family balance test still fails; the final balance revision remains in progress. The previous server stays in place until you switch it yourself. You decide which three runs count and record scores yourself. Practice runs are unlimited.
 
 ## Launch and stop
 
@@ -31,7 +31,7 @@ The private phone URL needs Tailscale connected on both devices, the Mac awake, 
 
 To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-For a source checkout with no running app, build before launching:
+The working source checkout currently contains unselected experiments and certificates from an earlier fingerprint. Use the retained staged package above for the provisional trial. Source rebuilds are a development procedure until a new candidate has fresh qualification:
 
 ```sh
 ./scripts/build.sh
@@ -158,7 +158,7 @@ Teacher controls pause/resume, reset to the original seed, or stop endless evolu
 
 ![Expanded castle labyrinth with a genuine evolved path](images/user-guide-castle.png)
 
-Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Every offered problem must have at least three distinct complete recipes with verified passing medians on each offered start triplet. Initial six problems also have actual passing (30–44), middle (45–64) and strong (65–80) examples on the default triplet. This does not mean every choice succeeds, or that every additional map/start triplet has all three bands. The [revision 4 trial](trials/bats-prototype.md) and [first-freeze revision 5 record](trials/bats-revision5.md) are historical and do not supply scores for this staged candidate. A new current trial will bind its commands/counts to the next selected source and qualification; it is not ready yet.
+Each team starts with a different genuinely generated, qualified castle. There are three families: corridors, branching paths and food/rune problems. They contain dead ends. Every offered problem must have at least three distinct complete recipes with verified passing medians on each offered start triplet. Initial six problems also have actual passing (30–44), middle (45–64) and strong (65–80) examples on the default triplet. This does not mean every choice succeeds, or that every additional map/start triplet has all three bands. The [revision 4 trial](trials/bats-prototype.md) and [first-freeze revision 5 record](trials/bats-revision5.md) are historical. Use the [retained second-freeze trial](trials/bats-revision5-2.md) for this package. A future changed engine needs its own source-bound trial.
 
 Each run evolves **80 bats over 128 generations**, with up to **192 decisions per flight**, and repeats that evolution three times. A bat reacts to local echoes, the exit direction, visible food/danger and a bounded memory of 20 recent coarse locations. Wall bumps are recoverable and cost time/hunger. Each bat has four small recurrent memory units. Its 57 inherited connection values evolve between generations; its internal state changes during an actual flight. No prepared winning route or controller is supplied. The paper-recognition network is a separate system.
 
