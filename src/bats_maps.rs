@@ -114,6 +114,17 @@ pub(crate) fn qualify(
     })
 }
 
+pub(crate) fn certified(course: &CourseSpec) -> bool {
+    let q = &course.qualification;
+    q["status"] == "qualified"
+        && q["fingerprint"] == engine::fingerprint()
+        && q["version"] == engine::VERSION
+        && q["target"] == 30
+        && q["hunger"] == "normal"
+        && q["controller"] == json!(engine::SELECTED)
+        && q["starts"] == json!(DEVELOPMENT_STARTS)
+}
+
 pub(crate) fn bundled() -> Vec<CourseSpec> {
     let Ok(pool) = serde_json::from_str::<Pool>(include_str!("../assets/bats/qualified-pool.json"))
     else {
@@ -122,22 +133,52 @@ pub(crate) fn bundled() -> Vec<CourseSpec> {
     if pool.fingerprint != engine::fingerprint() {
         return vec![];
     }
-    pool.maps
+    let maps = pool
+        .maps
         .into_iter()
         .filter_map(|item| {
-            let q = &item.course.qualification;
+            if !certified(&item.course)
+                || item.evidence["development_starts"] != json!(DEVELOPMENT_STARTS)
+            {
+                return None;
+            }
+            let mut expected = engine::generate(item.course.seed, &item.course.family);
+            expected.qualification = item.course.qualification.clone();
+            if expected != item.course {
+                return None;
+            }
             let records = item.evidence["recipes"].as_array()?;
+            let mut seen = std::collections::BTreeSet::new();
             let mut counts = [0usize; 3];
             let mut stable = 0;
             let mut weak = 0;
             for record in records {
+                let recipe = serde_json::from_value::<Recipe>(record["recipe"].clone()).ok()?;
+                if !recipe.valid()
+                    || !seen.insert((recipe.mutation, recipe.selection, recipe.echo, recipe.pace))
+                {
+                    return None;
+                }
                 let medians = record["medians"].as_array()?;
-                if medians.len() != 3 {
+                let repeats = record["repeats"].as_array()?;
+                if medians.len() != 3 || repeats.len() != 3 {
                     return None;
                 }
                 let mut wins = 0;
                 for (i, n) in medians.iter().enumerate() {
-                    if n.as_u64()? >= 30 {
+                    let mut values = repeats[i]
+                        .as_array()?
+                        .iter()
+                        .map(Value::as_u64)
+                        .collect::<Option<Vec<_>>>()?;
+                    if values.len() != 3 || values.iter().any(|&n| n > 80) {
+                        return None;
+                    }
+                    values.sort_unstable();
+                    if n.as_u64()? != values[1] {
+                        return None;
+                    }
+                    if values[1] >= 30 {
                         counts[i] += 1;
                         wins += 1;
                     }
@@ -145,19 +186,31 @@ pub(crate) fn bundled() -> Vec<CourseSpec> {
                 stable += usize::from(wins >= 2);
                 weak += usize::from(wins < 3);
             }
+            let q = &item.course.qualification;
             if records.len() != 81
                 || stable < 12
                 || counts.iter().any(|&n| n < 8)
                 || weak < 6
-                || q["status"] != "qualified"
-                || q["fingerprint"] != engine::fingerprint()
-                || q["hunger"] != "normal"
-                || q["controller"] != json!(engine::SELECTED)
-                || item.course.food.len() > 16
+                || q["passing_recipes"] != json!(stable)
+                || q["passing_per_start"] != json!(counts)
+                || q["weak_recipes"] != json!(weak)
             {
                 return None;
             }
             Some(item.course)
         })
-        .collect()
+        .collect::<Vec<_>>();
+    let unique = maps
+        .iter()
+        .map(|c| &c.id)
+        .collect::<std::collections::BTreeSet<_>>();
+    if unique.len() != maps.len()
+        || ["corridors", "branches", "foraging"]
+            .iter()
+            .any(|family| maps.iter().filter(|c| c.family == *family).count() < 4)
+    {
+        vec![]
+    } else {
+        maps
+    }
 }

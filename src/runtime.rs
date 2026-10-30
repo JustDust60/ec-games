@@ -473,6 +473,17 @@ async fn start_run(
                 "Проверьте игру перед стартом.",
             ));
         }
+        if request.submission.game == Game::Bats
+            && !crate::bats_maps::certified(
+                &store.settings.courses[request.submission.team as usize - 1],
+            )
+        {
+            return Err(AppError::new(
+                StatusCode::CONFLICT,
+                "maps_not_ready",
+                "Карты не прошли проверку. Подготовьте и выберите новые карты.",
+            ));
+        }
         store.next_id += 1;
         let id = format!("{}-run-{}", store.boot_id, store.next_id);
         let team = request.submission.team;
@@ -1142,10 +1153,12 @@ impl Settings {
 async fn shuffle(State(state): State<AppState>) -> Result<Json<Value>, AppError> {
     let settings = state.change(|store| {
         // These are disclosed audited random-start sets, not prepared genomes.
-        if store.settings.courses.iter().any(|course| {
-            course.qualification["status"] != "qualified"
-                || course.qualification["fingerprint"] != crate::bats_v4::fingerprint()
-        }) {
+        if store
+            .settings
+            .courses
+            .iter()
+            .any(|course| !crate::bats_maps::certified(course))
+        {
             return Err(AppError::new(
                 StatusCode::CONFLICT,
                 "starts_not_ready",
@@ -1397,6 +1410,17 @@ async fn prepare_maps(
             "За один раз: от 1 до 12 карт.",
         ));
     }
+    let permit = state
+        .preparation_workers
+        .clone()
+        .try_acquire_owned()
+        .map_err(|_| {
+            AppError::new(
+                StatusCode::CONFLICT,
+                "preparation_busy",
+                "Подготовка ещё останавливается. Попробуйте через секунду.",
+            )
+        })?;
     let cancel = Arc::new(AtomicBool::new(false));
     let job = state.change(|store| {
         if store
@@ -1427,9 +1451,7 @@ async fn prepare_maps(
     let worker = state.clone();
     let id = job.id.clone();
     tokio::spawn(async move {
-        let Ok(_permit) = worker.preparation_workers.clone().acquire_owned().await else {
-            return;
-        };
+        let _permit = permit;
         let blocking = worker.clone();
         let panic_worker = worker.clone();
         let panic_id = id.clone();

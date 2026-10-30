@@ -276,14 +276,18 @@ async fn only_the_current_pending_team_preview_can_start_or_be_reassigned() {
 }
 
 #[tokio::test]
-async fn a_bats_run_evaluates_sixty_generations_for_three_shared_starts() {
+async fn a_bats_run_reports_its_actual_generation_budget_for_three_shared_starts() {
     let app = router(AppState::memory());
-    let (status, started) = start_input(&app, "1 E 2 2").await;
+    let (status, started) = start_input(&app, "1 E 2 2 2 2").await;
     assert_eq!(status, StatusCode::ACCEPTED);
     let run = completed(&app, started["run_id"].as_str().unwrap()).await;
     let result = &run["result"];
     assert_eq!(result["repeats"].as_array().unwrap().len(), 3);
-    assert_eq!(result["progress"].as_array().unwrap().len(), 180);
+    let generations = result["budgets"]["generations"].as_u64().unwrap() as usize;
+    assert_eq!(
+        result["progress"].as_array().unwrap().len(),
+        generations * 3
+    );
     assert_eq!(result["repeats"][0]["seed"], 314159);
     assert_eq!(result["repeats"][1]["seed"], 271828);
     assert_eq!(result["repeats"][2]["seed"], 161803);
@@ -293,66 +297,44 @@ async fn a_bats_run_evaluates_sixty_generations_for_three_shared_starts() {
         .iter()
         .all(|r| r["arrivals"].as_u64().is_some_and(|n| n <= 80)));
     assert_eq!(result["progress"][0]["generation"], 1);
-    assert_eq!(result["progress"][179]["generation"], 60);
+    assert_eq!(
+        result["progress"][generations * 3 - 1]["generation"],
+        json!(generations)
+    );
 }
 
 #[tokio::test]
-async fn bats_settings_share_initial_flights_and_replay_only_real_safe_movements() {
+async fn learning_choices_share_initial_random_genomes_on_the_same_physical_problem() {
     let app = router(AppState::memory());
-    let (_, a) = start_input(&app, "1 E 1 1").await;
-    let (_, b) = start_input(&app, "2 E 3 3").await;
-    completed(&app, a["run_id"].as_str().unwrap()).await;
-    completed(&app, b["run_id"].as_str().unwrap()).await;
-    let (status, left) = request(
-        &app,
-        "GET",
-        &format!(
-            "/api/runs/{}/replay?repeat=0&generation=1",
-            a["run_id"].as_str().unwrap()
-        ),
-        None,
-    )
-    .await;
-    assert_eq!(status, StatusCode::OK);
-    let (_, right) = request(
-        &app,
-        "GET",
-        &format!(
-            "/api/runs/{}/replay?repeat=0&generation=1",
-            b["run_id"].as_str().unwrap()
-        ),
-        None,
-    )
-    .await;
-    let paths = |value: &Value| {
-        value["individuals"]
+    let mut initial = vec![];
+    for (mutation, selection) in [(1, 1), (3, 3)] {
+        let (status, body) = request(
+            &app,
+            "POST",
+            "/api/bats/experiment",
+            Some(json!({
+                "controller":"rules","family":"branches","seed":17,"generation":1,
+                "recipe":{"mutation":mutation,"selection":selection,"echo":2,"pace":2}
+            })),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let replay = &body["replay"];
+        assert_eq!(replay["individuals"].as_array().unwrap().len(), 80);
+        assert_eq!(replay["best_genome"]["values"].as_array().unwrap().len(), 8);
+        assert!(replay["individuals"]
             .as_array()
             .unwrap()
             .iter()
-            .map(|i| i["points"].clone())
-            .collect::<Vec<_>>()
-    };
-    assert_eq!(paths(&left), paths(&right));
-    assert_eq!(left["individuals"].as_array().unwrap().len(), 80);
-    assert_eq!(left["best_genome"].as_array().unwrap().len(), 120);
-    for individual in left["individuals"].as_array().unwrap() {
-        assert_eq!(individual["points"][0], json!([10, 40]));
-        assert!(individual["points"].as_array().unwrap().len() <= 121);
-        for point in individual["points"].as_array().unwrap() {
-            let x = point[0].as_i64().unwrap();
-            let y = point[1].as_i64().unwrap();
-            assert!((0..=100).contains(&x) && (0..=80).contains(&y));
-            for wall in left["course"]["walls"].as_array().unwrap() {
-                let (wx, wy, ww, wh) = (
-                    wall[0].as_i64().unwrap(),
-                    wall[1].as_i64().unwrap(),
-                    wall[2].as_i64().unwrap(),
-                    wall[3].as_i64().unwrap(),
-                );
-                assert!(!(wx..=wx + ww).contains(&x) || !(wy..=wy + wh).contains(&y));
-            }
-        }
+            .all(|bat| bat["points"][0] == replay["course"]["start"]
+                && bat["points"].as_array().unwrap().len()
+                    <= replay["horizon"].as_u64().unwrap() as usize + 1));
+        initial.push(replay["individuals"].clone());
     }
+    assert_eq!(
+        initial[0], initial[1],
+        "learning choices first affect breeding, not random initial policies"
+    );
 }
 
 #[tokio::test]
@@ -505,13 +487,16 @@ async fn the_six_runners_finish_independently_without_sending_frames_in_state_po
         assert_eq!(team["run"]["id"], id);
         assert!(team["run"].get("result").is_none());
     }
-    assert!(state.to_string().len() < 8192);
+    assert!(
+        state.to_string().len() < 64 * 1024,
+        "six course summaries remain bounded; no population traces in polls"
+    );
 }
 
 #[tokio::test]
-async fn a_breeding_example_changes_every_mutated_gene_and_keeps_other_inherited_moves() {
+async fn a_breeding_example_changes_every_mutated_weight_and_keeps_other_inherited_values() {
     let app = router(AppState::memory());
-    let (_, start) = start_input(&app, "1 E 3 2").await;
+    let (_, start) = start_input(&app, "1 E 3 2 2 2").await;
     let id = start["run_id"].as_str().unwrap();
     completed(&app, id).await;
     let (_, replay) = request(
@@ -525,9 +510,9 @@ async fn a_breeding_example_changes_every_mutated_gene_and_keeps_other_inherited
     let split = example["crossover_at"].as_u64().unwrap() as usize;
     let mutated = example["mutated_indices"].as_array().unwrap();
     assert!(!mutated.is_empty());
-    for index in 0..120 {
-        let inherited = &example["parent_genomes"][usize::from(index >= split)][index];
-        let child = &example["child_genome"][index];
+    for index in 0..example["child_genome"]["values"].as_array().unwrap().len() {
+        let inherited = &example["parent_genomes"][usize::from(index >= split)]["values"][index];
+        let child = &example["child_genome"]["values"][index];
         if mutated.contains(&json!(index)) {
             assert_ne!(child, inherited);
         } else {

@@ -57,7 +57,7 @@ The official [Golly QuickLife documentation](https://golly.sourceforge.io/Help/A
 
 ### Current model and reusable ideas
 
-[`src/bats.rs`](../../src/bats.rs) already implements the relevant genetic algorithm, independently of the scanner's neural model. Each inherited genome has 120 discrete movement genes. There are eight directions, each component is -2, 0, or 2, and the zero vector is excluded. The course is 100×80, start `[10,40]`, exit center `[88,40]`, and arrival radius 5. A single inclusive rectangle `[44,0,8,54]` is the present obstacle. Destination and midpoint checks prevent passing through that rectangle between legal endpoints.
+[`archived bats-v3.rs`](revision4-evidence/bats-v3.rs) already implements the relevant genetic algorithm, independently of the scanner's neural model. Each inherited genome has 120 discrete movement genes. There are eight directions, each component is -2, 0, or 2, and the zero vector is excluded. The course is 100×80, start `[10,40]`, exit center `[88,40]`, and arrival radius 5. A single inclusive rectangle `[44,0,8,54]` is the present obstacle. Destination and midpoint checks prevent passing through that rectangle between legal endpoints.
 
 The algorithm already uses remaining traversable distance, computed by BFS over the legal step-2 movement lattice, for non-arrival fitness. It therefore has route-aware guidance around walls. It also freezes arrivals/crashes, preserves one elite, uses common initial populations, stable tie ordering, uniform sampling within the selected 40/20/8 parent pool, single-point crossover, and 1/5/20% mutations that change the selected gene. There are 60 evaluated populations and 59 reproduction transitions. Keep these shared numerical budgets while choosing a new course unless the user explicitly changes them.
 
@@ -124,3 +124,5 @@ Discovery still needs the user's choices on:
 - Which result numbers should remain visible during animation versus appearing prominently only when animation finishes.
 
 After those choices, useful public-boundary verification covers repeated deliberate starts without attempt limits, absent group requirements, scanner indifference to attempt marks, unchanged fixed-horizon scores, growth beyond both the sheet and generation 40, independent six-runner control, bounded frame retention, read-only expanded views, shared collision/render geometry, and a truly successful evolved maze demo. This note proposes those boundaries; no new production tests or application implementation were started.
+
+Historical source note: fixed-plan engine citations refer to the uncompiled [revision-3 source archive](revision4-evidence/bats-v3.rs), byte-identical to `git show 6bd0e9f:src/bats.rs`. Runtime line references in these historical findings describe that baseline; inspect `git show 6bd0e9f:src/runtime.rs` for its original wiring. The active revision-4 engine is `src/bats_v4.rs`.

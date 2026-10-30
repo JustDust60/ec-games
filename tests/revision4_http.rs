@@ -334,20 +334,193 @@ async fn exploration_profiles_do_not_force_random_new_bats_into_the_final_scored
 
 #[tokio::test]
 async fn unchanged_bats_paper_explicitly_warns_that_echo_and_pace_require_teacher_choices() {
-    let app=router(AppState::memory());
-    let boundary="db2-v4-scan-boundary";
+    let app = router(AppState::memory());
+    let boundary = "db2-v4-scan-boundary";
     let mut bytes=format!("--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"bats.png\"\r\nContent-Type: image/png\r\n\r\n").into_bytes();
     bytes.extend_from_slice(include_bytes!("fixtures/bats.png"));
     bytes.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
-    let response=app.clone().oneshot(Request::builder().method("POST").uri("/api/scans")
-        .header("Content-Type",format!("multipart/form-data; boundary={boundary}"))
-        .body(Body::from(bytes)).unwrap()).await.unwrap();
-    assert_eq!(response.status(),StatusCode::OK);
-    let body:Value=serde_json::from_slice(&to_bytes(response.into_body(),1024*1024).await.unwrap()).unwrap();
-    assert!(body["draft"]["echo"].is_null()&&body["draft"]["pace"].is_null());
-    for field in ["echo","pace"]{
-        assert!(body["draft"]["warnings"].as_array().unwrap().iter().any(|warning|warning["field"]==field),"old paper must not silently choose {field}: {body}");
+    let response = app
+        .clone()
+        .oneshot(
+            Request::builder()
+                .method("POST")
+                .uri("/api/scans")
+                .header(
+                    "Content-Type",
+                    format!("multipart/form-data; boundary={boundary}"),
+                )
+                .body(Body::from(bytes))
+                .unwrap(),
+        )
+        .await
+        .unwrap();
+    assert_eq!(response.status(), StatusCode::OK);
+    let body: Value =
+        serde_json::from_slice(&to_bytes(response.into_body(), 1024 * 1024).await.unwrap())
+            .unwrap();
+    assert!(body["draft"]["echo"].is_null() && body["draft"]["pace"].is_null());
+    for field in ["echo", "pace"] {
+        assert!(
+            body["draft"]["warnings"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|warning| warning["field"] == field),
+            "old paper must not silently choose {field}: {body}"
+        );
     }
-    let (_,state)=call(&app,"GET","/api/state",Value::Null).await;
-    assert!(state["teams"].as_array().unwrap().iter().all(|team|team["run"].is_null()));
+    let (_, state) = call(&app, "GET", "/api/state", Value::Null).await;
+    assert!(state["teams"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|team| team["run"].is_null()));
+}
+
+fn position(value: &Value) -> [i64; 2] {
+    [value[0].as_i64().unwrap(), value[1].as_i64().unwrap()]
+}
+fn in_rectangle(p: [i64; 2], rect: &Value) -> bool {
+    let x = rect[0].as_i64().unwrap();
+    let y = rect[1].as_i64().unwrap();
+    p[0] >= x
+        && p[0] <= x + rect[2].as_i64().unwrap()
+        && p[1] >= y
+        && p[1] <= y + rect[3].as_i64().unwrap()
+}
+
+#[tokio::test]
+async fn actual_replays_obey_swept_walls_upfront_affordability_and_single_use_food() {
+    let app = router(AppState::memory());
+    let mut witnessed = [false; 3]; // bump, rune, food
+    for (family, seed) in [("branches", 17), ("foraging", 23), ("corridors", 11)] {
+        let (status, body) = call(
+            &app,
+            "POST",
+            "/api/bats/experiment",
+            json!({
+                "controller":"rules","family":family,"seed":seed,"generation":1,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":3}
+            }),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let replay = &body["replay"];
+        let course = &replay["course"];
+        let traits = &replay["traits"];
+        let limit = course["hunger"]["limit"].as_f64().unwrap();
+        let relief = course["hunger"]["food_relief"].as_f64().unwrap();
+        let rune = course["hunger"]["rune_cost"].as_f64().unwrap();
+        let sense = traits["echo_cost"].as_f64().unwrap();
+        let unit = traits["move_cost_per_unit"].as_f64().unwrap();
+        let stride = traits["pace"].as_i64().unwrap();
+        for bat in replay["individuals"].as_array().unwrap() {
+            let points = bat["points"].as_array().unwrap();
+            let hunger = bat["hunger"].as_array().unwrap();
+            let mut eaten = std::collections::BTreeSet::new();
+            let mut pickups = vec![];
+            for tick in 1..points.len() {
+                let a = position(&points[tick - 1]);
+                let b = position(&points[tick]);
+                let dx = b[0] - a[0];
+                let dy = b[1] - a[1];
+                let distance = dx.abs().max(dy.abs());
+                let before = hunger[tick - 1].as_f64().unwrap();
+                let mut cost = sense;
+                if distance == 0 {
+                    witnessed[0] = true;
+                    assert!(bat["bumps"].as_array().unwrap().contains(&json!(tick)));
+                    cost += traits["bump_cost"].as_f64().unwrap();
+                } else {
+                    assert!(distance <= stride && (dx == 0 || dy == 0 || dx.abs() == dy.abs()));
+                    cost += distance as f64 * unit;
+                    for step in 1..=distance {
+                        let point = [a[0] + dx.signum() * step, a[1] + dy.signum() * step];
+                        assert!((0..=course["width"].as_i64().unwrap()).contains(&point[0]));
+                        assert!((0..=course["height"].as_i64().unwrap()).contains(&point[1]));
+                        assert!(
+                            !course["walls"]
+                                .as_array()
+                                .unwrap()
+                                .iter()
+                                .any(|r| in_rectangle(point, r)),
+                            "swept wall crossing: {a:?}->{b:?}"
+                        );
+                        if course["runes"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .any(|r| in_rectangle(point, r))
+                        {
+                            witnessed[1] = true;
+                            cost += rune;
+                        }
+                    }
+                }
+                assert!(
+                    before + cost <= limit + 0.001,
+                    "food cannot fund an unaffordable proposed stride"
+                );
+                let mut expected = before + cost;
+                for step in 1..=distance {
+                    let point = [a[0] + dx.signum() * step, a[1] + dy.signum() * step];
+                    for (item, food) in course["food"].as_array().unwrap().iter().enumerate() {
+                        let f = position(&food["position"]);
+                        let radius = food["radius"].as_i64().unwrap();
+                        if !eaten.contains(&item)
+                            && (f[0] - point[0]).pow(2) + (f[1] - point[1]).pow(2) <= radius.pow(2)
+                        {
+                            eaten.insert(item);
+                            witnessed[2] = true;
+                            expected = (expected - relief).max(0.);
+                            pickups.push(json!({"tick":tick,"item":item,"position":point}));
+                        }
+                    }
+                }
+                assert!(
+                    (hunger[tick].as_f64().unwrap() - expected).abs() < 0.0011,
+                    "actual resource accounting at {family}/{seed} tick {tick}"
+                );
+            }
+            assert_eq!(bat["pickups"], json!(pickups));
+        }
+    }
+    assert!(
+        witnessed.into_iter().all(|yes| yes),
+        "test must cover real bump/rune/food events: {witnessed:?}"
+    );
+}
+
+#[tokio::test]
+async fn recurrent_state_is_actual_bounded_and_resets_for_new_flights() {
+    let app = router(AppState::memory());
+    for generation in [1, 2] {
+        let (status, body) = call(
+            &app,
+            "POST",
+            "/api/bats/experiment",
+            json!({
+                "controller":"recurrent","family":"branches","seed":17,"generation":generation,
+                "recipe":{"mutation":2,"selection":2,"echo":2,"pace":2}
+            }),
+        )
+        .await;
+        assert_eq!(status, StatusCode::OK, "{body}");
+        let observations = body["replay"]["leader_trace"]["observations"]
+            .as_array()
+            .unwrap();
+        assert_eq!(observations[0]["controller_state"], json!([0., 0., 0., 0.]));
+        assert_eq!(observations[0]["memory"], json!([]));
+        assert!(observations.iter().skip(1).any(|o| o["controller_state"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|n| n.as_f64().unwrap().abs() > 0.001)));
+        for observation in observations {
+            let state = observation["controller_state"].as_array().unwrap();
+            assert_eq!(state.len(), 4);
+            assert!(state.iter().all(|n| n.as_f64().unwrap().abs() <= 1.));
+            assert!(observation["memory"].as_array().unwrap().len() <= 20);
+        }
+    }
 }

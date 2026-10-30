@@ -589,16 +589,16 @@ fn score(g: &Genotype, features: &[f32; 8], state: &[f32; 4]) -> (f32, [f32; 4])
         );
     }
     let mut next = [0.; 4];
-    for h in 0..4 {
+    for (h, output) in next.iter_mut().enumerate() {
         let start = h * 13;
         let mut value = g.values[start + 12];
-        for i in 0..8 {
-            value += g.values[start + i] * features[i];
+        for (i, feature) in features.iter().enumerate() {
+            value += g.values[start + i] * feature;
         }
-        for i in 0..4 {
-            value += g.values[start + 8 + i] * state[i];
+        for (i, memory) in state.iter().enumerate() {
+            value += g.values[start + 8 + i] * memory;
         }
-        next[h] = activation(value);
+        *output = activation(value);
     }
     let value = g.values[56] + (0..4).map(|i| g.values[52 + i] * next[i]).sum::<f32>();
     (value, next)

@@ -778,8 +778,16 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
         });
     }
     if game == Game::Bats {
-        warnings.push(Warning { code:"missing_echo".into(), message:"На этом бланке нет эха. Выберите его на экране.".into(), field:Some("echo".into()) });
-        warnings.push(Warning { code:"missing_pace".into(), message:"На этом бланке нет темпа. Выберите его на экране.".into(), field:Some("pace".into()) });
+        warnings.push(Warning {
+            code: "missing_echo".into(),
+            message: "На этом бланке нет эха. Выберите его на экране.".into(),
+            field: Some("echo".into()),
+        });
+        warnings.push(Warning {
+            code: "missing_pace".into(),
+            message: "На этом бланке нет темпа. Выберите его на экране.".into(),
+            field: Some("pace".into()),
+        });
     }
     let warning_count = warnings.len();
     let draft = Draft {
