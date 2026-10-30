@@ -1,0 +1,115 @@
+{
+  "phase": "development",
+  "created_at_utc": "2026-10-30T18:54:51.354163+00:00",
+  "plan": {
+    "phase": "development",
+    "purpose": "Actual final-flight traces distinguish resource exhaustion from horizon cycling on retained pilot failures; no trajectories fed into controllers",
+    "candidate": {
+      "source_commit": "e8db1da463ecf5b753627f41eed5959cc557787c",
+      "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+      "engine_fingerprint": "1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94"
+    },
+    "cases": [
+      {
+        "id": "rules64h192e120-branches-2-3332",
+        "request": {
+          "controller": "rules",
+          "search": {
+            "generations": 64,
+            "horizon": 192,
+            "hunger_limit": 120,
+            "start_spread": 0
+          },
+          "family": "branches",
+          "seed": 2,
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            314159,
+            271828,
+            161803
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "rules64h192e180-branches-2-3332",
+        "request": {
+          "controller": "rules",
+          "search": {
+            "generations": 64,
+            "horizon": 192,
+            "hunger_limit": 180,
+            "start_spread": 0
+          },
+          "family": "branches",
+          "seed": 2,
+          "recipe": {
+            "mutation": 3,
+            "selection": 3,
+            "echo": 3,
+            "pace": 2
+          },
+          "seeds": [
+            314159,
+            271828,
+            161803
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          79,
+          80,
+          80
+        ]
+      },
+      {
+        "id": "memory64h192e180-slow_corridor",
+        "request": {
+          "controller": "memory",
+          "search": {
+            "generations": 64,
+            "horizon": 192,
+            "hunger_limit": 180,
+            "start_spread": 0
+          },
+          "family": "corridors",
+          "seed": 100,
+          "recipe": {
+            "mutation": 1,
+            "selection": 1,
+            "echo": 1,
+            "pace": 1
+          },
+          "seeds": [
+            314159,
+            271828,
+            161803
+          ],
+          "replay": false
+        },
+        "expected_repeats": [
+          66,
+          15,
+          1
+        ]
+      }
+    ]
+  },
+  "plan_sha256": "bede9cdf52acc83c63347c20b0963bf2f339d215f1cf001a14b9581a8c78ace1",
+  "binary_sha256": "9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed",
+  "client_sha256": "3dc6df6c32e2f4ec219ed02f5ec00dd52df82ba94000ec130b3a3f29925c0be6",
+  "complete": true,
+  "completed_records": 3,
+  "outcomes_verified": false,
+  "owned_server_stopped": true
+}

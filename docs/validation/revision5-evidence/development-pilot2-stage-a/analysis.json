@@ -1,0 +1,552 @@
+{
+  "phase": "development",
+  "outcomes_verified": false,
+  "arms": {
+    "rules64h192e120": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 77,
+          "repeats": [
+            76,
+            77,
+            78
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 148.311375
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            76
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            4,
+            20,
+            0
+          ],
+          "calculation_ms": 70.672
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            36,
+            36,
+            36
+          ],
+          "calculation_ms": 45.32125
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            30,
+            43,
+            43
+          ],
+          "calculation_ms": 34.521125
+        }
+      ],
+      "passing": 1,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 1
+      },
+      "maximum_calculation_ms": 148.311375
+    },
+    "rules64h192e180": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 78,
+          "repeats": [
+            80,
+            78,
+            72
+          ],
+          "first_generation_arrivals": [
+            1,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 169.022167
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            71
+          ],
+          "first_generation_arrivals": [
+            0,
+            2,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 82.395167
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 80,
+          "repeats": [
+            79,
+            80,
+            80
+          ],
+          "first_generation_arrivals": [
+            1,
+            2,
+            1
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 77.430375
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            3,
+            3,
+            3
+          ],
+          "calculation_ms": 56.588333
+        }
+      ],
+      "passing": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 3
+      },
+      "maximum_calculation_ms": 169.022167
+    },
+    "recurrent64h192e120": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 34,
+          "repeats": [
+            34,
+            1,
+            65
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 322.878833
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 0,
+          "repeats": [
+            80,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            20,
+            9
+          ],
+          "calculation_ms": 138.73037499999998
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            8,
+            36,
+            36
+          ],
+          "calculation_ms": 112.909292
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            43,
+            30,
+            31
+          ],
+          "calculation_ms": 77.292875
+        }
+      ],
+      "passing": 1,
+      "bands": {
+        "passing": 1,
+        "middle": 0,
+        "very_good": 0
+      },
+      "maximum_calculation_ms": 322.878833
+    },
+    "recurrent64h192e180": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 77,
+          "repeats": [
+            77,
+            73,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 340.98083299999996
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 80,
+          "repeats": [
+            80,
+            76,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 177.814792
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 77,
+          "repeats": [
+            69,
+            77,
+            80
+          ],
+          "first_generation_arrivals": [
+            1,
+            1,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 160.917667
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 75,
+          "repeats": [
+            79,
+            0,
+            75
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            3,
+            0
+          ],
+          "calculation_ms": 124.161791
+        }
+      ],
+      "passing": 4,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 4
+      },
+      "maximum_calculation_ms": 340.98083299999996
+    },
+    "memory64h192e120": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 71,
+          "repeats": [
+            74,
+            71,
+            2
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 564.717375
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 0,
+          "repeats": [
+            0,
+            58,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            6,
+            0,
+            12
+          ],
+          "calculation_ms": 254.0355
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            36,
+            10,
+            22
+          ],
+          "calculation_ms": 204.935667
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            15,
+            40,
+            24
+          ],
+          "calculation_ms": 156.32816699999998
+        }
+      ],
+      "passing": 1,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 1
+      },
+      "maximum_calculation_ms": 564.717375
+    },
+    "memory64h192e180": {
+      "runs": [
+        {
+          "case_id": "branches-2-1111",
+          "median": 64,
+          "repeats": [
+            68,
+            62,
+            64
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 681.6488750000001
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 74,
+          "repeats": [
+            74,
+            73,
+            78
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            1
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 337.049041
+        },
+        {
+          "case_id": "branches-2-3332",
+          "median": 71,
+          "repeats": [
+            76,
+            71,
+            67
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            2
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 298.640917
+        },
+        {
+          "case_id": "branches-2-3333",
+          "median": 79,
+          "repeats": [
+            0,
+            79,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            3,
+            0,
+            0
+          ],
+          "calculation_ms": 221.201708
+        }
+      ],
+      "passing": 4,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 3
+      },
+      "maximum_calculation_ms": 681.6488750000001
+    }
+  }
+}

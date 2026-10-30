@@ -1,0 +1,570 @@
+{
+  "phase": "development",
+  "outcomes_verified": false,
+  "arms": {
+    "common_floor": {
+      "cases": [
+        {
+          "case_id": "corridors-100-1222",
+          "median": 80,
+          "repeats": [
+            80,
+            74,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 238.659791
+        },
+        {
+          "case_id": "corridors-100-2222",
+          "median": 79,
+          "repeats": [
+            73,
+            79,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 231.644834
+        },
+        {
+          "case_id": "corridors-100-3222",
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            75
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 251.597625
+        },
+        {
+          "case_id": "branches-2-1222",
+          "median": 79,
+          "repeats": [
+            79,
+            69,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 162.845375
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 80,
+          "repeats": [
+            80,
+            76,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 178.410917
+        },
+        {
+          "case_id": "branches-2-3222",
+          "median": 75,
+          "repeats": [
+            78,
+            75,
+            75
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 197.059458
+        },
+        {
+          "case_id": "foraging-100-1222",
+          "median": 78,
+          "repeats": [
+            78,
+            58,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 216.50033299999998
+        },
+        {
+          "case_id": "foraging-100-2222",
+          "median": 78,
+          "repeats": [
+            80,
+            74,
+            78
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 204.143666
+        },
+        {
+          "case_id": "foraging-100-3222",
+          "median": 80,
+          "repeats": [
+            80,
+            78,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 221.168125
+        },
+        {
+          "case_id": "corridors-107-1222",
+          "median": 63,
+          "repeats": [
+            0,
+            78,
+            63
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 367.741584
+        },
+        {
+          "case_id": "corridors-107-2222",
+          "median": 76,
+          "repeats": [
+            76,
+            66,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 343.990166
+        },
+        {
+          "case_id": "corridors-107-3222",
+          "median": 76,
+          "repeats": [
+            68,
+            80,
+            76
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 361.508167
+        },
+        {
+          "case_id": "branches-5-1222",
+          "median": 79,
+          "repeats": [
+            80,
+            78,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 137.094208
+        },
+        {
+          "case_id": "branches-5-2222",
+          "median": 77,
+          "repeats": [
+            79,
+            73,
+            77
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 160.635792
+        },
+        {
+          "case_id": "branches-5-3222",
+          "median": 80,
+          "repeats": [
+            80,
+            76,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 168.997542
+        },
+        {
+          "case_id": "foraging-103-1222",
+          "median": 70,
+          "repeats": [
+            70,
+            74,
+            62
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 340.957667
+        },
+        {
+          "case_id": "foraging-103-2222",
+          "median": 74,
+          "repeats": [
+            74,
+            80,
+            67
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 319.696167
+        },
+        {
+          "case_id": "foraging-103-3222",
+          "median": 79,
+          "repeats": [
+            79,
+            79,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 276.927958
+        }
+      ],
+      "passing": 18,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 17
+      },
+      "median_calculation_ms": 226.4064795,
+      "maximum_calculation_ms": 367.741584
+    },
+    "distinct_floors": {
+      "cases": [
+        {
+          "case_id": "corridors-100-1222",
+          "median": 78,
+          "repeats": [
+            80,
+            78,
+            72
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 239.51287499999998
+        },
+        {
+          "case_id": "corridors-100-2222",
+          "median": 68,
+          "repeats": [
+            64,
+            72,
+            68
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 283.60808399999996
+        },
+        {
+          "case_id": "corridors-100-3222",
+          "median": 69,
+          "repeats": [
+            70,
+            69,
+            63
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 271.057541
+        },
+        {
+          "case_id": "branches-2-1222",
+          "median": 77,
+          "repeats": [
+            77,
+            74,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 178.196084
+        },
+        {
+          "case_id": "branches-2-2222",
+          "median": 67,
+          "repeats": [
+            74,
+            67,
+            63
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 190.300625
+        },
+        {
+          "case_id": "branches-2-3222",
+          "median": 65,
+          "repeats": [
+            70,
+            65,
+            49
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 204.815459
+        },
+        {
+          "case_id": "foraging-100-1222",
+          "median": 59,
+          "repeats": [
+            59,
+            32,
+            67
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 243.278416
+        },
+        {
+          "case_id": "foraging-100-2222",
+          "median": 65,
+          "repeats": [
+            56,
+            65,
+            66
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 209.298667
+        },
+        {
+          "case_id": "foraging-100-3222",
+          "median": 50,
+          "repeats": [
+            50,
+            57,
+            48
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 227.60887499999998
+        },
+        {
+          "case_id": "corridors-107-1222",
+          "median": 51,
+          "repeats": [
+            44,
+            54,
+            51
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 365.125875
+        },
+        {
+          "case_id": "corridors-107-2222",
+          "median": 59,
+          "repeats": [
+            59,
+            45,
+            70
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 344.497875
+        },
+        {
+          "case_id": "corridors-107-3222",
+          "median": 63,
+          "repeats": [
+            64,
+            63,
+            40
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 355.373875
+        },
+        {
+          "case_id": "branches-5-1222",
+          "median": 80,
+          "repeats": [
+            73,
+            80,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 137.857417
+        },
+        {
+          "case_id": "branches-5-2222",
+          "median": 75,
+          "repeats": [
+            74,
+            78,
+            75
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 152.626375
+        },
+        {
+          "case_id": "branches-5-3222",
+          "median": 73,
+          "repeats": [
+            73,
+            73,
+            71
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 170.550834
+        },
+        {
+          "case_id": "foraging-103-1222",
+          "median": 71,
+          "repeats": [
+            78,
+            63,
+            71
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 327.42525
+        },
+        {
+          "case_id": "foraging-103-2222",
+          "median": 47,
+          "repeats": [
+            62,
+            47,
+            38
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 358.730167
+        },
+        {
+          "case_id": "foraging-103-3222",
+          "median": 49,
+          "repeats": [
+            49,
+            30,
+            62
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 358.23387499999995
+        }
+      ],
+      "passing": 18,
+      "bands": {
+        "passing": 0,
+        "middle": 7,
+        "very_good": 11
+      },
+      "median_calculation_ms": 241.3956455,
+      "maximum_calculation_ms": 365.125875
+    }
+  }
+}

@@ -54,7 +54,39 @@ These are sequential, single-client native calculation timings. They do not esta
 
 Longer flights made corridor/100/1111 pass: medians 0 → 71 → 77 across the three rules arms, and 79 with recurrent. More evolution did not monotonically improve the original foraging/100/1222 failure: raw repeats were 0/0/78, then 55/0/80, then 0/0/79; recurrent produced 75/55/48. The exact branching failure, branches/2/3332, remained 0/0/0 in every arm. Branches/2/2222 and /3333 also stayed at median zero. Recurrent increased the number of passing sampled cases and produced two partial passing-band results, but no arm demonstrated all three bands on every initial map. A new engine freeze or full qualification is not justified by this sample.
 
-The next bounded comparison will separate persistent branching failures' resource limits from controller capacity. It is declared before scoring: branches/2, recipes 1111/2222/3332/3333, three controllers (rules, recurrent, bounded-memory), hunger limits 120/180, 64 generations, horizon 192, default mutation floors and zero starting spread. That is 24 three-repeat calculations. Further controls or mutation/spread probes depend on these results; no broad seed or full-menu search is scheduled yet.
+## Resource and policy pilot 2
+
+The second immutable executable uses source `e8db1da463ecf5b753627f41eed5959cc557787c`, semantic fingerprint `1e5ca19ab77203229742c4cf881d172a716137ce1f2d147ff1029fe1806b7e94`, binary SHA-256 `9ac81ff0192fc27bff41024a2127ec2f8fffd42695da07c02d7673a718ac95ed`. All following stages use 64 generations, horizon 192, the same declared triplet, zero starting spread and three actual 80-bat repeats. Stages were declared sequentially before their outcomes, not selected from a hidden larger search.
+
+Stage A ([plan](revision5-evidence/pilot2-stage-a-plan.json), [raw provenance](revision5-evidence/development-pilot2-stage-a/manifest.json), [analysis](revision5-evidence/development-pilot2-stage-a/analysis.json)) is the declared 24-calculation branches/2 comparison. Entries below list medians for 1111 / 2222 / 3332 / 3333.
+
+| Controller | Hunger limit 120 | Hunger limit 180 |
+| --- | --- | --- |
+| Rules | 77 / 0 / 0 / 0 | 78 / 80 / 80 / 0 |
+| Recurrent, 4 units | 34 / 0 / 0 / 0 | 77 / 80 / 77 / 75 |
+| Memory, 8 units | 71 / 0 / 0 / 0 | 64 / 74 / 71 / 79 |
+
+All three controllers' exact prior 3332 failure remained 0/0/0 at limit 120. At 180 their raw repeat counts became 79/80/80, 69/77/80 and 76/71/67 respectively. Most generation-one counts were 0–2, so final success was not supplied as an initial winner. Increasing controller memory alone did not fix the resource failure. The memory model's 1111 median fell from 71 to 64 when resources increased; a lower score is not itself evidence of a better model.
+
+Stage B ([plan](revision5-evidence/pilot2-stage-b-plan.json), [raw provenance](revision5-evidence/development-pilot2-stage-b/manifest.json), [analysis](revision5-evidence/development-pilot2-stage-b/analysis.json)) adds 18 calculations on three retained controls. Entries list corridor/100/1111, foraging/100/1222 and branches/5/3333.
+
+| Controller | Hunger limit 120 | Hunger limit 180 |
+| --- | --- | --- |
+| Rules | 71 / 55 / 0 | 77 / 0 / 80 |
+| Recurrent, 4 units | 79 / 55 / 80 | 67 / 78 / 79 |
+| Memory, 8 units | 53 / 62 / 80 | 15 / 77 / 65 |
+
+The recurrent/180 candidate passes all seven sampled cases across A/B; rules and memory each fail one. Memory's corridor/180 repeats are 66/15/1, so its larger state is not a general improvement. The maximum sequential calculation observed was 1,000 ms for memory, and 545 ms for recurrent. These figures do not certify concurrent latency.
+
+Three [actual final-flight replay reproductions](revision5-evidence/development-pilot2-replays/manifest.json) preserve the corresponding native traces. Rules/3332/120 has 80 hunger stops; rules/3332/180 has 79 arrivals and one hunger stop in repeat zero. Memory/corridor/180 has 66 arrivals, 13 horizon stops and one hunger stop in repeat zero, while its other repeats' 15/1 outcomes remain visible. The experimental route intentionally returns repeat zero, which need not be the median repeat. The collector's initial incorrect median assumption failed and is [retained with its original source](revision5-evidence/development-pilot2-replay-contract-probe/manifest.json); the corrected check compares replay arrivals to the explicitly returned repeat's actual count. Both owned processes stopped.
+
+## Genuine mutation-schedule comparisons
+
+Stage C ([plan](revision5-evidence/pilot2-stage-c-plan.json), [raw provenance](revision5-evidence/development-pilot2-stage-c/manifest.json), [analysis](revision5-evidence/development-pilot2-stage-c/analysis.json)) holds recurrent/64/192/180 and the other three paper choices at 222. It compares mutation levels 1/2/3 on all six initial maps. A common late perturbation floor `[0.025,0.025,0.025]` yields 18/18 passing cases, with 0 passing-band, 1 middle and 17 high results. Distinct actual floors `[0.05,0.2,0.5]` also yield 18/18 passing, with 0 passing-band, 8 middle and 10 high. They alter genuine inherited offspring and search; they do not clip arrival counts or prescribe failures. This sample establishes neither universal improvement nor all requested bands.
+
+Stage D ([plan](revision5-evidence/pilot2-stage-d-plan.json), [raw provenance](revision5-evidence/development-pilot2-stage-d/manifest.json), [analysis](revision5-evidence/development-pilot2-stage-d/analysis.json)) compares `[0.05,0.3,0.8]` and `[0.05,0.5,1.0]` for recipes 2222/3222 on the six initial maps: 24 further actual calculations. Both pass all 12 cases. The first has bands 1/6/5; the second 2/8/2. Stronger perturbations are not uniformly score-reducing: branches/2/3222 rises 54→64, foraging/100/2222 rises 44→51, and both sampled branches/5 recipes improve. Different mutation choices can rank differently across problems. Selecting a schedule still requires useful completion and real learning evidence, not a preference for lower numbers.
+
+These 102 pilot-2 calculations retain every observed case and repeat. No starting-spread experiment, broad RNG-start search, full menu, new certificate or held-out claim has been made. The next development audit may measure a deliberately selected schedule's full initial menus now that multiple passing recipes exist; final qualification still requires the coordinator's frozen source/configuration acknowledgment and fresh evidence.
 
 ## Artifact verification
 

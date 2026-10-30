@@ -1,0 +1,432 @@
+{
+  "phase": "development",
+  "outcomes_verified": false,
+  "arms": {
+    "rules64h192e120": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 71,
+          "repeats": [
+            79,
+            63,
+            71
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 238.329209
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 55,
+          "repeats": [
+            55,
+            0,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            48,
+            0
+          ],
+          "calculation_ms": 81.491917
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 0,
+          "repeats": [
+            0,
+            79,
+            0
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            3,
+            0,
+            3
+          ],
+          "calculation_ms": 42.1065
+        }
+      ],
+      "passing": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 1
+      },
+      "maximum_calculation_ms": 238.329209
+    },
+    "rules64h192e180": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 77,
+          "repeats": [
+            73,
+            78,
+            77
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            1
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 215.83783300000002
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 0,
+          "repeats": [
+            0,
+            0,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            36,
+            31,
+            0
+          ],
+          "calculation_ms": 99.154375
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 80,
+          "repeats": [
+            68,
+            80,
+            80
+          ],
+          "first_generation_arrivals": [
+            1,
+            2,
+            1
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 48.201750000000004
+        }
+      ],
+      "passing": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 2
+      },
+      "maximum_calculation_ms": 215.83783300000002
+    },
+    "recurrent64h192e120": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 79,
+          "repeats": [
+            71,
+            79,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 452.241167
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 55,
+          "repeats": [
+            75,
+            55,
+            48
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 171.29549999999998
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            72
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 91.352375
+        }
+      ],
+      "passing": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 1,
+        "very_good": 2
+      },
+      "maximum_calculation_ms": 452.241167
+    },
+    "recurrent64h192e180": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 67,
+          "repeats": [
+            67,
+            70,
+            64
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 544.519708
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 78,
+          "repeats": [
+            78,
+            58,
+            79
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 211.84924999999998
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 79,
+          "repeats": [
+            79,
+            80,
+            75
+          ],
+          "first_generation_arrivals": [
+            1,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 110.73962499999999
+        }
+      ],
+      "passing": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 3
+      },
+      "maximum_calculation_ms": 544.519708
+    },
+    "memory64h192e120": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 53,
+          "repeats": [
+            73,
+            53,
+            1
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 878.5103340000001
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 62,
+          "repeats": [
+            50,
+            70,
+            62
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 283.43958299999997
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 80,
+          "repeats": [
+            80,
+            80,
+            80
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 166.548959
+        }
+      ],
+      "passing": 3,
+      "bands": {
+        "passing": 0,
+        "middle": 2,
+        "very_good": 1
+      },
+      "maximum_calculation_ms": 878.5103340000001
+    },
+    "memory64h192e180": {
+      "runs": [
+        {
+          "case_id": "slow_corridor",
+          "median": 15,
+          "repeats": [
+            66,
+            15,
+            1
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            0
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 999.9745829999999
+        },
+        {
+          "case_id": "prior_foraging_failure",
+          "median": 77,
+          "repeats": [
+            77,
+            77,
+            61
+          ],
+          "first_generation_arrivals": [
+            0,
+            0,
+            1
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 363.882958
+        },
+        {
+          "case_id": "prior_branch_policy_reversal",
+          "median": 65,
+          "repeats": [
+            78,
+            62,
+            65
+          ],
+          "first_generation_arrivals": [
+            2,
+            2,
+            2
+          ],
+          "last_generation_best_distances": [
+            0,
+            0,
+            0
+          ],
+          "calculation_ms": 210.884209
+        }
+      ],
+      "passing": 2,
+      "bands": {
+        "passing": 0,
+        "middle": 0,
+        "very_good": 2
+      },
+      "maximum_calculation_ms": 999.9745829999999
+    }
+  }
+}
