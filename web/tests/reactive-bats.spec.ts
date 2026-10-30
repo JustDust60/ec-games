@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './support/isolated-runtime';
 
 test('four independent learning and ability choices remain editable without cluttering the wall', async ({ page, context, request }) => {
     await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });

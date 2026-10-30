@@ -115,3 +115,15 @@
   font-size: clamp(10px, 1vw, 13px);
   pointer-events: none;
 }
+.classic-demo .gene-panel { display: block; overflow: auto; overscroll-behavior: contain; padding: 0 4px 8px; color: #d6e5c9; }
+.classic-demo .gene-panel svg { max-height: none; }
+.gene-intro { font-size: 13px; line-height: 1.4; }
+.gene-intro strong { font-size: 16px; }
+.gene-intro p { margin: 6px 0; }
+.controller-groups { display: flex; flex-wrap: wrap; gap: 4px 14px; color: #aac8b7; }
+.gene-keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 5px 14px; font-size: 12px; line-height: 1.4; }
+.gene-keys b { color: #f0d37c; white-space: nowrap; }
+.gene-change { font-size: 13px; line-height: 1.45; color: #f0d37c; margin: 10px 0 0; }
+.low-board .gene-intro p { display: none; }
+.low-board .controller-groups { margin-top: 5px; }
+.classic-demo .demo-step { max-width: calc(100% - 32px); }

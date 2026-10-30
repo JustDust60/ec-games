@@ -12,6 +12,7 @@ test('a weak cell stays empty, blocks Start and can be explicitly confirmed empt
     await expect(runner.getByRole('button', { name: 'A1', exact: true })).toHaveAttribute('aria-pressed', 'false');
     await expect(start).toBeDisabled();
     await expect(runner.getByRole('button', { name: 'A1', exact: true })).toHaveAttribute('data-unresolved', 'true');
+    await expect(runner.locator('.runner-warning')).toBeHidden();
     await runner.getByRole('button', { name: 'Оставить пустыми', exact: true }).click();
     await expect(start).toBeEnabled();
     const response = page.waitForResponse(r => r.url().endsWith('/api/run') && r.request().method() === 'POST');

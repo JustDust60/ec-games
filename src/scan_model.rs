@@ -5,23 +5,28 @@ use std::{
     sync::{Mutex, OnceLock},
 };
 
-const APPROVED_SHA256: &str = "ada735da9eef990edc82e0c98c0621426b8b85bc35f204e3256f7ea89057e115";
+const APPROVED_SHA256: &str = "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61";
 struct Model {
     path: PathBuf,
+    sha256: String,
     session: Session,
 }
 static MODEL: OnceLock<Mutex<Option<Model>>> = OnceLock::new();
 
+pub fn expected_sha256() -> String {
+    std::env::var("EC_GAMES_MODEL_SHA256").unwrap_or_else(|_| APPROVED_SHA256.into())
+}
+
 pub fn classify(crops: &[Vec<f32>]) -> Result<Vec<f32>, String> {
     let path = PathBuf::from(
-        std::env::var("EC_GAMES_MODEL").unwrap_or_else(|_| "models/omr_model.onnx".into()),
+        std::env::var("EC_GAMES_MODEL").unwrap_or_else(|_| "assets/scanner/omr-v3.onnx".into()),
     );
     let library = PathBuf::from(
         std::env::var("ORT_DYLIB_PATH").unwrap_or_else(|_| "models/libonnxruntime.dylib".into()),
     );
     if !path.is_file() || !library.is_file() {
         return Err(
-            "Model or native runtime is not installed; run tools/model.py fetch during setup"
+            "Selected recognizer or native runtime is missing; restore the candidate or run tools/model.py fetch --runtime-dir models during setup"
                 .into(),
         );
     }
@@ -29,11 +34,13 @@ pub fn classify(crops: &[Vec<f32>]) -> Result<Vec<f32>, String> {
         .get_or_init(|| Mutex::new(None))
         .lock()
         .map_err(|_| "Model lock unavailable")?;
-    if model.as_ref().is_none_or(|loaded| loaded.path != path) {
+    let expected = expected_sha256();
+    if model
+        .as_ref()
+        .is_none_or(|loaded| loaded.path != path || loaded.sha256 != expected)
+    {
         let bytes = std::fs::read(&path).map_err(|e| e.to_string())?;
         let digest = format!("{:x}", Sha256::digest(&bytes));
-        let expected =
-            std::env::var("EC_GAMES_MODEL_SHA256").unwrap_or_else(|_| APPROVED_SHA256.into());
         if digest != expected {
             return Err("Classifier checksum mismatch".into());
         }
@@ -48,7 +55,11 @@ pub fn classify(crops: &[Vec<f32>]) -> Result<Vec<f32>, String> {
             .map_err(|e| e.to_string())?
             .commit_from_file(&path)
             .map_err(|e| e.to_string())?;
-        *model = Some(Model { path, session });
+        *model = Some(Model {
+            path,
+            sha256: expected,
+            session,
+        });
     }
     let data: Vec<f32> = crops.iter().flatten().copied().collect();
     let input = Tensor::from_array(([crops.len(), 1, 64, 64], data.into_boxed_slice()))

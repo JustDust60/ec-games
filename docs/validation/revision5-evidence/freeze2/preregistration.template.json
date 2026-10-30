@@ -1,0 +1,61 @@
+{
+  "freeze_generation": 2,
+  "template_only": true,
+  "cohort_selected": false,
+  "new_root_freeze_ack_required": true,
+  "source_fingerprint": null,
+  "source_commit": null,
+  "binary_sha256": null,
+  "exclusions_inventory_sha256": null,
+  "admission": {
+    "first_seed": null,
+    "last_seed": null,
+    "families": [
+      "corridors",
+      "branches",
+      "foraging"
+    ],
+    "required_per_family": 3,
+    "rule": "After new freeze, declare a bounded ascending stream; first three native-qualified distinct problems per family; retain every rejection."
+  },
+  "evaluation_starts": null,
+  "recipes": "All81 on each of three new disjoint triplets for all nine selected maps.",
+  "minimum_passing_per_case": 3,
+  "initial_default_bands": [
+    [
+      30,
+      44
+    ],
+    [
+      45,
+      64
+    ],
+    [
+      65,
+      80
+    ]
+  ],
+  "initial_bands_scope": "Default offered triplet only; other offered triplets require at least three actual passing recipes.",
+  "additional_bands_scope": "Report measured bands; do not require all three.",
+  "qualification_safeguards": {
+    "unit_shortest_at_most_actual_horizon": true,
+    "minimum_dead_ends_excluding_start_exit": 3,
+    "required_retained_pace1_arrival": true,
+    "generator_profile_must_match_frozen_selection": true
+  },
+  "ranking": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "default_rule": "Highest passing median on admissiondefaulttriplet; ties preserve ascending mutation/selection/echo/pace order, fixed before evaluation",
+  "failure_policy": "Retain and report all counts, missingbands/defaultfailures and rankfailures; do not tune or replace heldoutmaps",
+  "maximum_concurrency": 6,
+  "timing_scope": "Study timings do not establish the separate quiet release3s target/10s hard ordinary-run test.",
+  "outcomes_verified": false,
+  "phase": "evaluation"
+}

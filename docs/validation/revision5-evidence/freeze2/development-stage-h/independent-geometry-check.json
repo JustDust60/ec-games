@@ -1,0 +1,232 @@
+{
+  "phase": "development",
+  "scope": "Consumed literal geometry and raw outcomes; not fresh qualification.",
+  "starts": [
+    [
+      100000007,
+      100000037,
+      100000039
+    ],
+    [
+      100000049,
+      100000073,
+      100000081
+    ],
+    [
+      100000123,
+      100000127,
+      100000193
+    ]
+  ],
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 700001,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 138,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 11,
+        "room_graph_connected": true
+      },
+      "horizon": 192,
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 200,
+        "examples": [
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 3
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 2,
+            "repeat": 1,
+            "arrivals": 67
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 2,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 69
+          }
+        ]
+      }
+    },
+    {
+      "family": "corridors",
+      "seed": 700002,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 107,
+        "dead_ends": 4,
+        "room_edges": 19,
+        "room_route": 8,
+        "room_graph_connected": true
+      },
+      "horizon": 192,
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 230,
+        "examples": [
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 54
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 64
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 72
+          }
+        ]
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 700001,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 106,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 7,
+        "room_graph_connected": true
+      },
+      "horizon": 192,
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 229,
+        "examples": [
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 76
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 71
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 2,
+            "arrivals": 78
+          }
+        ]
+      }
+    },
+    {
+      "family": "foraging",
+      "seed": 700002,
+      "geometry": {
+        "connected": true,
+        "physical_shortest": 137,
+        "dead_ends": 4,
+        "room_edges": 21,
+        "room_route": 9,
+        "room_graph_connected": true
+      },
+      "horizon": 192,
+      "retained_slow_arrival_proof": {
+        "slow_feasible": true,
+        "positive_raw_counts": 151,
+        "examples": [
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 0,
+            "arrivals": 55
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 0,
+            "repeat": 1,
+            "arrivals": 1
+          },
+          {
+            "recipe": {
+              "mutation": 1,
+              "selection": 1,
+              "echo": 1,
+              "pace": 1
+            },
+            "profile": 1,
+            "repeat": 1,
+            "arrivals": 50
+          }
+        ]
+      }
+    }
+  ],
+  "outcomes_verified": false
+}

@@ -89,7 +89,8 @@ export class MapControls {
     }
     private render() {
         const job = this.state.job;
-        const active = job?.status === 'queued' || job?.status === 'running';
+        const cancelling = job?.status === 'cancelling';
+        const active = job?.status === 'queued' || job?.status === 'running' || cancelling;
         const disabled = this.busy || this.blocked;
         const sharedDisabled = disabled || this.startingTeams.size > 0;
         this.shuffle.textContent = this.changingStarts ? 'Проверяем старты…' : 'Новые старты';
@@ -98,7 +99,7 @@ export class MapControls {
         this.element.querySelector<HTMLButtonElement>('.prepare-maps')!.disabled = disabled || active;
         const cancel = this.element.querySelector<HTMLButtonElement>('.cancel-maps')!;
         cancel.hidden = !active;
-        cancel.disabled = disabled || !active;
+        cancel.disabled = disabled || !active || cancelling;
         const summary = this.element.querySelector('summary')!;
         summary.textContent = active ? `Карты · ${job.completed} / ${job.total}` : 'Карты';
         const pool = this.element.querySelector<HTMLElement>('.map-pool')!;
@@ -107,7 +108,7 @@ export class MapControls {
         const status = this.element.querySelector<HTMLElement>('.map-job')!;
         status.hidden = !job;
         if (job) {
-            const fallback = active ? 'Готовим новые карты…' : job.status === 'complete' ? 'Карты готовы. Теперь можно выбрать новые.' : job.status === 'cancelled' ? 'Подготовка отменена.' : 'Не удалось подготовить карты. Попробуйте ещё раз.';
+            const fallback = cancelling ? 'Останавливаем подготовку…' : active ? 'Готовим новые карты…' : job.status === 'complete' ? 'Карты готовы. Теперь можно выбрать новые.' : job.status === 'cancelled' ? 'Подготовка отменена.' : 'Не удалось подготовить карты. Попробуйте ещё раз.';
             status.textContent = job.message && /[А-Яа-яЁё]/.test(job.message) ? job.message : fallback;
             status.dataset.status = job.status;
         }

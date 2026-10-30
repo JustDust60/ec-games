@@ -1,0 +1,113 @@
+{
+  "phase": "development",
+  "scope": "Consumed development only; no new freeze, held-out acceptance or certificate.",
+  "records": 972,
+  "repeat_evolutions": 2916,
+  "complete_map_start_menus": 12,
+  "minimum_passing_recipes": 19,
+  "coverage_requirement_met": true,
+  "ranking_requirement_met": true,
+  "development_predicates_pass": true,
+  "prior_ranking_implementation_agrees": true,
+  "prior_analysis_sha256": "974e1c45854186e9973c25a2736a11a0587f5d75d4bff0243ecad8d0a6f2bc73",
+  "raw_records_sha256": "6b679870e2784dd05deaa038713b9ab9cb1d9411cd93ba556036324c47498913",
+  "cross_family_reversals": [
+    {
+      "family_a": "corridors",
+      "recipe_a": [
+        1,
+        1,
+        3,
+        2
+      ],
+      "support_a": [
+        {
+          "seed": 700001,
+          "starts": [
+            [
+              100000049,
+              100000073,
+              100000081
+            ],
+            [
+              100000007,
+              100000037,
+              100000039
+            ],
+            [
+              100000123,
+              100000127,
+              100000193
+            ]
+          ]
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            [
+              100000007,
+              100000037,
+              100000039
+            ],
+            [
+              100000123,
+              100000127,
+              100000193
+            ]
+          ]
+        }
+      ],
+      "family_b": "foraging",
+      "recipe_b": [
+        1,
+        1,
+        2,
+        1
+      ],
+      "support_b": [
+        {
+          "seed": 700001,
+          "starts": [
+            [
+              100000007,
+              100000037,
+              100000039
+            ],
+            [
+              100000123,
+              100000127,
+              100000193
+            ]
+          ]
+        },
+        {
+          "seed": 700002,
+          "starts": [
+            [
+              100000007,
+              100000037,
+              100000039
+            ],
+            [
+              100000049,
+              100000073,
+              100000081
+            ],
+            [
+              100000123,
+              100000127,
+              100000193
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "universal_near_best_complete_recipes": [],
+  "case_best_learning_envelopes": {
+    "mutation": [],
+    "selection": []
+  },
+  "prior_global_evaluation_boolean_not_applied": "This development set has only two maps in two families; the old full-cohort coverage requirement is inapplicable.",
+  "outcomes_verified": false
+}

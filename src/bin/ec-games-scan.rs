@@ -8,6 +8,13 @@ fn main() -> anyhow::Result<()> {
         match argument.as_str() {
             "--image" => image = args.next(),
             "--template" => options.template = args.next(),
+            "--export-crops" => {
+                options.export_crops = Some(
+                    args.next()
+                        .ok_or_else(|| anyhow::anyhow!("Missing crop directory"))?
+                        .into(),
+                )
+            }
             "--rotation" => {
                 options.rotation = Some(
                     args.next()
@@ -17,7 +24,7 @@ fn main() -> anyhow::Result<()> {
             }
             "--help" | "-h" => {
                 println!(
-                    "ec-games-scan --image FILE [--template DB2-L|DB2-E --rotation 0|90|180|270]"
+                    "ec-games-scan --image FILE [--template DB2-L|DB2-E|DB2-E4 --rotation 0|90|180|270] [--export-crops DIR]"
                 );
                 return Ok(());
             }

@@ -518,9 +518,15 @@ async fn start_run(
                 "Проверьте игру перед стартом.",
             ));
         }
-        if draft.unresolved_fields.iter().any(|field| !request.reviewed_fields.contains(field)) {
+        if draft
+            .unresolved_fields
+            .iter()
+            .any(|field| !request.reviewed_fields.contains(field))
+        {
             return Err(AppError::new(
-                StatusCode::CONFLICT, "unresolved_fields", "Проверьте выделенные поля перед стартом.",
+                StatusCode::CONFLICT,
+                "unresolved_fields",
+                "Проверьте выделенные поля перед стартом.",
             ));
         }
         if request.submission.game == Game::Bats
@@ -580,6 +586,9 @@ async fn get_run(
 struct AssignRequest {
     draft_id: String,
     team: u8,
+    submission: Option<Submission>,
+    #[serde(default)]
+    reviewed_fields: Vec<String>,
 }
 async fn assign_draft(
     State(state): State<AppState>,
@@ -588,6 +597,25 @@ async fn assign_draft(
     let Json(request) = request.map_err(|_| AppError::bad("invalid_json", "Проверьте данные."))?;
     if !(1..=6).contains(&request.team) {
         return Err(AppError::bad("invalid_team", "Выберите команду от 1 до 6."));
+    }
+    if let Some(s) = &request.submission {
+        // Moving an editor does not confirm it: empty/incomplete choices and
+        // temporarily invalid scored seeds must remain editable at destination.
+        if s.team != request.team
+            || s.cells.len() > 20000
+            || s.cells
+                .iter()
+                .any(|[x, y]| x.unsigned_abs() > 1000000 || y.unsigned_abs() > 1000000)
+            || [s.mutation, s.selection, s.echo, s.pace]
+                .iter()
+                .flatten()
+                .any(|n| !(1..=3).contains(n))
+        {
+            return Err(AppError::bad(
+                "invalid_submission",
+                "Проверьте введённые данные.",
+            ));
+        }
     }
     let draft = state.change(|store| {
         let mut draft = store
@@ -616,11 +644,26 @@ async fn assign_draft(
             store.slots.remove(&team);
         }
         store.unassigned.retain(|id| id != &request.draft_id);
+        if let Some(s) = request.submission {
+            draft.game = s.game;
+            draft.life_mode = s.life_mode;
+            draft.cells = s.cells;
+            draft.mutation = s.mutation;
+            draft.selection = s.selection;
+            draft.echo = s.echo;
+            draft.pace = s.pace;
+        }
         draft.team = Some(request.team);
-        draft.unresolved_fields.retain(|field| field != "team");
         draft
-            .warnings
-            .retain(|w| w.field.as_deref() != Some("team"));
+            .unresolved_fields
+            .retain(|field| field != "team" && !request.reviewed_fields.contains(field));
+        draft.warnings.retain(|w| {
+            w.field.as_deref() != Some("team")
+                && !w
+                    .field
+                    .as_ref()
+                    .is_some_and(|field| request.reviewed_fields.contains(field))
+        });
         store.slots.insert(request.team, request.draft_id.clone());
         store.drafts.insert(request.draft_id, draft.clone());
         Ok(draft)
@@ -1226,7 +1269,7 @@ async fn shuffle(State(state): State<AppState>) -> Result<Json<Value>, AppError>
             [(current + 1) % crate::bats_maps::DEVELOPMENT_STARTS.len()];
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({"settings":settings})))
+    Ok(Json(json!({ "settings": settings })))
 }
 
 #[derive(Deserialize, Default)]
@@ -1288,7 +1331,7 @@ async fn new_maze(
         store.settings.maze_seed = store.settings.maze_seed.wrapping_add(1);
         Ok(store.settings.clone())
     })?;
-    Ok(Json(json!({"settings":settings})))
+    Ok(Json(json!({ "settings": settings })))
 }
 
 #[derive(Deserialize)]
@@ -1474,13 +1517,13 @@ async fn cancel_maps(State(state): State<AppState>) -> Result<Json<Value>, AppEr
         }
         if let Some(job) = &mut store.preparation {
             if ["queued", "running"].contains(&job.status.as_str()) {
-                job.status = "cancelled".into();
-                job.message = "Подготовка остановлена. Карты команд прежние.".into();
+                job.status = "cancelling".into();
+                job.message = "Останавливаем подготовку. Карты команд прежние.".into();
             }
         }
         Ok(store.preparation.clone())
     })?;
-    Ok(Json(json!({"job":job})))
+    Ok(Json(json!({ "job": job })))
 }
 async fn prepare_maps(
     State(state): State<AppState>,
@@ -1502,7 +1545,7 @@ async fn prepare_maps(
             AppError::new(
                 StatusCode::CONFLICT,
                 "preparation_busy",
-                "Подготовка ещё останавливается. Попробуйте через секунду.",
+                "Подготовка ещё идёт. Подождите окончания или отмены.",
             )
         })?;
     let cancel = Arc::new(AtomicBool::new(false));
@@ -1510,7 +1553,7 @@ async fn prepare_maps(
         if store
             .preparation
             .as_ref()
-            .is_some_and(|j| ["queued", "running"].contains(&j.status.as_str()))
+            .is_some_and(|j| ["queued", "running", "cancelling"].contains(&j.status.as_str()))
         {
             return Err(AppError::new(
                 StatusCode::CONFLICT,
@@ -1535,15 +1578,13 @@ async fn prepare_maps(
     let worker = state.clone();
     let id = job.id.clone();
     tokio::spawn(async move {
-        let _permit = permit;
         let blocking = worker.clone();
-        let panic_worker = worker.clone();
-        let panic_id = id.clone();
+        let final_id = id.clone();
         let result = tokio::task::spawn_blocking(move || {
             let mut accepted = 0;
             for attempt in 0..request.count * 12 {
                 if cancel.load(Ordering::Relaxed) {
-                    return;
+                    return accepted;
                 }
                 let seed = match blocking.change(|store| {
                     store.generation_cursor = store
@@ -1553,7 +1594,7 @@ async fn prepare_maps(
                     Ok(store.generation_cursor)
                 }) {
                     Ok(seed) => seed,
-                    Err(_) => return,
+                    Err(_) => return accepted,
                 };
                 let family = ["corridors", "branches", "foraging"][attempt % 3];
                 let course = crate::bats_v4::generate(seed, family);
@@ -1571,7 +1612,9 @@ async fn prepare_maps(
                         }
                         let _ = blocking.change(|store| {
                             if let Some(job) = &mut store.preparation {
-                                if job.id == id && job.status != "cancelled" {
+                                if job.id == id
+                                    && ["queued", "running"].contains(&job.status.as_str())
+                                {
                                     job.status = "running".into();
                                     job.message = format!(
                                         "Проверяем карту: {done} проб. Карты команд прежние."
@@ -1582,13 +1625,11 @@ async fn prepare_maps(
                         });
                         true
                     });
-                let Some(audit) = audit else { return };
+                let Some(audit) = audit else { return accepted };
                 let _ = blocking.change(|store| {
-                    if !store
-                        .preparation
-                        .as_ref()
-                        .is_some_and(|j| j.id == id && j.status != "cancelled")
-                    {
+                    if !store.preparation.as_ref().is_some_and(|j| {
+                        j.id == id && ["queued", "running"].contains(&j.status.as_str())
+                    }) {
                         return Ok(());
                     }
                     if audit.accepted {
@@ -1631,38 +1672,40 @@ async fn prepare_maps(
                     break;
                 }
             }
-            let _ = blocking.change(|store| {
-                if let Some(job) = &mut store.preparation {
-                    if job.id == id && job.status != "cancelled" {
-                        job.status = if accepted == request.count {
-                            "complete"
-                        } else {
-                            "failed"
-                        }
-                        .into();
-                        job.message = if accepted == request.count {
-                            "Новые карты готовы. Выберите команду и замените карту."
-                        } else {
-                            "Не все карты прошли проверку. Карты команд прежние."
-                        }
-                        .into();
-                    }
-                }
-                Ok(())
-            });
+            accepted
         })
         .await;
-        if result.is_err() {
-            let _ = panic_worker.change(|store| {
-                if let Some(job) = &mut store.preparation {
-                    if job.id == panic_id && job.status != "cancelled" {
-                        job.status = "failed".into();
-                        job.message = "Не получилось подготовить карты. Попробуйте ещё раз.".into();
-                    }
+        let _ = worker.change(|store| {
+            // Publish readiness in the same transaction that releases the slot,
+            // after cooperative work has exited (including cancellation/panic).
+            drop(permit);
+            if let Some(job) = &mut store.preparation {
+                if job.id == final_id {
+                    let (status, message) = if job.status == "cancelling" {
+                        ("cancelled", "Подготовка остановлена. Карты команд прежние.")
+                    } else {
+                        match result {
+                            Ok(accepted) if accepted == request.count => (
+                                "complete",
+                                "Новые карты готовы. Выберите команду и замените карту.",
+                            ),
+                            Ok(_) => (
+                                "failed",
+                                "Не все карты прошли проверку. Карты команд прежние.",
+                            ),
+                            Err(_) => (
+                                "failed",
+                                "Не получилось подготовить карты. Попробуйте ещё раз.",
+                            ),
+                        }
+                    };
+                    job.status = status.into();
+                    job.message = message.into();
+                    store.preparation_cancel = None;
                 }
-                Ok(())
-            });
-        }
+            }
+            Ok(())
+        });
     });
-    Ok((StatusCode::ACCEPTED, Json(json!({"job":job}))))
+    Ok((StatusCode::ACCEPTED, Json(json!({ "job": job }))))
 }

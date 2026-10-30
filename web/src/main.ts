@@ -5,7 +5,7 @@ import { Demos } from './demos';
 import { renderCapture } from './capture';
 import { Imports } from './imports';
 import { MapControls, type AssignmentScope } from './maps';
-import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset, Settings } from './types';
+import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset, Settings, BatsBenchmarks } from './types';
 const root = document.getElementById('app')!;
 const defaultDisplay: DisplayState = { view: 'teams', game: 'life', focus_team: null, demo: { kind: 'life', preset: 'P1', stage: 0, motion: false, loop: true, playing: false, updated_at_ms: 0 } };
 function classroom() {
@@ -88,6 +88,23 @@ function classroom() {
             settingsBusy || mapsBusy || !sharedSettings,
         );
     }
+    let benchmarkContext = '', benchmarkRequest = 0, benchmarkRetryAt = 0;
+    function refreshBenchmarks(settings: Settings) {
+        if (wall || demoOnly || display.view === 'demo') return;
+        const context = JSON.stringify([settings.courses?.map(course => [course.id, course.qualification?.fingerprint]), settings.seeds, settings.hunger, settings.target]);
+        if (context === benchmarkContext || Date.now() < benchmarkRetryAt) return;
+        benchmarkContext = context;
+        const request = ++benchmarkRequest;
+        for (const runner of runners.values()) runner.setBenchmarks(null);
+        api<BatsBenchmarks>('/api/bats/benchmarks').then(benchmarks => {
+            if (request !== benchmarkRequest || context !== benchmarkContext) return;
+            for (const runner of runners.values()) runner.setBenchmarks(benchmarks);
+        }).catch(() => {
+            if (request !== benchmarkRequest) return;
+            benchmarkContext = '';
+            benchmarkRetryAt = Date.now() + 3000;
+        });
+    }
     function applySettings(settings: Settings, acceptedMapAction = false) {
         if (mapsBusy && !acceptedMapAction) {
             if (assignmentScope === 'all') return;
@@ -105,6 +122,7 @@ function classroom() {
         if (target && !settingsBusy && !targetDirty) target.value = String(settings.target ?? settings.courses?.[0]?.target_arrivals ?? settings.course?.target_arrivals ?? 1);
         updateSettingsControls();
         for (const runner of runners.values()) runner.setSettings(settings);
+        refreshBenchmarks(settings);
     }
     async function saveBatsSettings(update: Partial<Pick<Settings, 'hunger' | 'target'>>) {
         if (settingsBusy || mapsBusy || startingTeams.size > 0) return;
@@ -163,7 +181,7 @@ function classroom() {
             button.disabled = false;
         } });
     }
-    function applyDisplay() { const showingDemo = demoOnly || display.view === 'demo'; root.classList.toggle('showing-demo', showingDemo); grid.hidden = showingDemo; const workspace = root.querySelector<HTMLElement>('.teacher-workspace'); if (workspace) workspace.hidden = showingDemo; demos.show(showingDemo); root.querySelector<HTMLElement>('.operator-tools')?.toggleAttribute('hidden', showingDemo); root.querySelector<HTMLElement>('.wall-tools')?.toggleAttribute('hidden', showingDemo); root.querySelectorAll<HTMLElement>('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === (showingDemo ? 'demo' : display.game)))); if (!showingDemo) {
+    function applyDisplay() { const showingDemo = demoOnly || display.view === 'demo'; if (showingDemo) { benchmarkRequest++; benchmarkContext = ''; for (const runner of runners.values()) runner.setBenchmarks(null); } root.classList.toggle('showing-demo', showingDemo); grid.hidden = showingDemo; const workspace = root.querySelector<HTMLElement>('.teacher-workspace'); if (workspace) workspace.hidden = showingDemo; demos.show(showingDemo); root.querySelector<HTMLElement>('.operator-tools')?.toggleAttribute('hidden', showingDemo); root.querySelector<HTMLElement>('.wall-tools')?.toggleAttribute('hidden', showingDemo); root.querySelectorAll<HTMLElement>('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === (showingDemo ? 'demo' : display.game)))); if (!showingDemo) {
         for (const runner of runners.values())
             runner.setGame(display.game);
     } const bats = root.querySelector<HTMLElement>('.bats-global'); if (bats)
@@ -178,6 +196,7 @@ function classroom() {
             if (boot !== state.boot_id) {
                 boot = state.boot_id;
                 appliedRevision = -1;
+                benchmarkRequest++; benchmarkContext = ''; benchmarkRetryAt = 0;
                 runners.forEach(runner => runner.reset());
                 demos.reset();
                 maps?.reset();

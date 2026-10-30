@@ -11,12 +11,30 @@ fi
 
 ec_games_release_dir="$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$1")"
 ec_games_model_dir="$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve())' "$2")"
-for ec_games_required_file in omr_model.onnx libonnxruntime.dylib; do
+for ec_games_required_file in omr_model.onnx libonnxruntime.dylib recognizer-v3.json; do
   if [[ ! -f "$ec_games_model_dir/$ec_games_required_file" ]]; then
     echo "Missing prepared model artifact: $ec_games_model_dir/$ec_games_required_file" >&2
     exit 1
   fi
 done
+python3 - "$ec_games_root" "$ec_games_model_dir" <<'PY'
+import hashlib
+import json
+import pathlib
+import sys
+
+root, models = map(pathlib.Path, sys.argv[1:])
+expected_path = root / 'assets/scanner/recognizer-v3.json'
+if not expected_path.is_file():
+    sys.exit('The selected scanner manifest is missing from this source checkout.')
+expected = json.loads(expected_path.read_text())
+prepared = json.loads((models / 'recognizer-v3.json').read_text())
+for key in ['version', 'model_sha256', 'preprocessing', 'decision_policy', 'policy']:
+    if prepared.get(key) != expected.get(key):
+        sys.exit(f'Prepared model manifest does not match the selected source: {key}')
+if hashlib.sha256((models / 'omr_model.onnx').read_bytes()).hexdigest() != expected['model_sha256']:
+    sys.exit('Prepared model weights do not match the selected scanner checksum.')
+PY
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo 'Commit tracked source changes before staging a reproducible release.' >&2
   exit 1
