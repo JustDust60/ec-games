@@ -1,7 +1,12 @@
 {
   "phase": "development",
   "purpose": "Observational actual-parent/cross-before-mutation/actual-child diagnosis only; no operator, mutation schedule, score or default change.",
-  "candidate": null,
+  "candidate": {
+    "source_commit": "2aca39136b1acf53529945c3e0109582c3a05c11",
+    "engine_fingerprint": "c896fad8afae5548d18ff2bff9a998fd3ea9f009bb26c7dd6fac6e415c906724",
+    "binary_sha256": "3116a404fb52f55343de54573df0272864f822d340f8cd3709a9efdf6b68573b",
+    "version": "db2-reactive-v5-offspring-diagnostic1"
+  },
   "maps": [
     {
       "family": "corridors",
