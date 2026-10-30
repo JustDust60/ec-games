@@ -1,10 +1,12 @@
 import { api, post, stateWriteEpoch } from './api';
 import type { PreparationJob, PreparationState, Settings } from './types';
+export type AssignmentScope = number | 'all' | null;
 
 export class MapControls {
     private element = document.createElement('details');
     private busy = false;
     private blocked = true;
+    private startingTeams: ReadonlySet<number> = new Set();
     private epoch = 0;
     private changingStarts = false;
     private state: PreparationState = { job: null, pool: {} };
@@ -12,7 +14,7 @@ export class MapControls {
     constructor(
         host: HTMLElement,
         private readonly onSettings: (settings: Settings) => void,
-        private readonly onBusy: (busy: boolean) => void,
+        private readonly onBusy: (busy: boolean, scope: AssignmentScope) => void,
         private readonly onError: (error: unknown) => void,
     ) {
         this.element.className = 'map-tools';
@@ -25,13 +27,17 @@ export class MapControls {
         this.element.querySelector('.cancel-maps')!.addEventListener('click', () => this.cancel());
         this.render();
     }
-    setBlocked(blocked: boolean) { this.blocked = blocked; this.render(); }
+    setBlocked(blocked: boolean, startingTeams: ReadonlySet<number> = new Set()) {
+        this.blocked = blocked;
+        this.startingTeams = startingTeams;
+        this.render();
+    }
     reset() {
         this.epoch++;
         this.busy = false;
         this.changingStarts = false;
         this.state = { job: null, pool: {} };
-        this.onBusy(false);
+        this.onBusy(false, null);
         this.render();
     }
     async refresh() {
@@ -45,7 +51,7 @@ export class MapControls {
     }
     async replace(team?: number) {
         await this.action(() => post<{ settings: Settings }>('/api/settings/maze', team ? { team } : {}),
-            response => { if (response.settings) this.onSettings(response.settings); });
+            response => { if (response.settings) this.onSettings(response.settings); }, false, team ?? 'all');
     }
     private async prepare() {
         await this.action(() => post<{ job: PreparationJob }>('/api/settings/maps/prepare', { count: 6 }),
@@ -57,14 +63,15 @@ export class MapControls {
     }
     private async changeStarts() {
         await this.action(() => post<{ settings: Settings }>('/api/settings/shuffle', {}),
-            response => { if (response.settings) this.onSettings(response.settings); }, true);
+            response => { if (response.settings) this.onSettings(response.settings); }, true, 'all');
     }
-    private async action<T>(work: () => Promise<T>, apply: (result: T) => void, changingStarts = false) {
+    private async action<T>(work: () => Promise<T>, apply: (result: T) => void, changingStarts = false, scope: AssignmentScope = null) {
         if (this.busy || this.blocked) return;
+        if (scope === 'all' ? this.startingTeams.size > 0 : typeof scope === 'number' && this.startingTeams.has(scope)) return;
         const epoch = this.epoch;
         this.busy = true;
         this.changingStarts = changingStarts;
-        this.onBusy(true);
+        this.onBusy(true, scope);
         this.render();
         try {
             const result = await work();
@@ -75,7 +82,7 @@ export class MapControls {
             if (epoch === this.epoch) {
                 this.busy = false;
                 this.changingStarts = false;
-                this.onBusy(false);
+                this.onBusy(false, null);
                 this.render();
             }
         }
@@ -84,9 +91,10 @@ export class MapControls {
         const job = this.state.job;
         const active = job?.status === 'queued' || job?.status === 'running';
         const disabled = this.busy || this.blocked;
+        const sharedDisabled = disabled || this.startingTeams.size > 0;
         this.shuffle.textContent = this.changingStarts ? 'Проверяем старты…' : 'Новые старты';
-        this.shuffle.disabled = disabled;
-        this.element.querySelector<HTMLButtonElement>('.replace-all-maps')!.disabled = disabled;
+        this.shuffle.disabled = sharedDisabled;
+        this.element.querySelector<HTMLButtonElement>('.replace-all-maps')!.disabled = sharedDisabled;
         this.element.querySelector<HTMLButtonElement>('.prepare-maps')!.disabled = disabled || active;
         const cancel = this.element.querySelector<HTMLButtonElement>('.cancel-maps')!;
         cancel.hidden = !active;

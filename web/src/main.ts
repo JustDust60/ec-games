@@ -4,7 +4,7 @@ import { Runner } from './runner';
 import { Demos } from './demos';
 import { renderCapture } from './capture';
 import { Imports } from './imports';
-import { MapControls } from './maps';
+import { MapControls, type AssignmentScope } from './maps';
 import type { ClassroomState, DemoState, DisplayState, Draft, Game, Preset, Settings } from './types';
 const root = document.getElementById('app')!;
 const defaultDisplay: DisplayState = { view: 'teams', game: 'life', focus_team: null, demo: { kind: 'life', preset: 'P1', stage: 0, motion: false, loop: true, playing: false, updated_at_ms: 0 } };
@@ -18,13 +18,18 @@ function classroom() {
     root.innerHTML = wall ? `<main class="wall-grid" aria-label="Команды"></main><div class="wall-tools"><button class="restore-all" hidden>Все 6</button>${dedicated ? '' : '<button class="equal-panes" aria-label="Сделать все окна равными">Поровну</button>'}<button class="fullscreen-button" aria-label="На весь экран" title="На весь экран">⛶</button></div><div class="connection-error" role="status" hidden></div>` : `<header class="teacher-toolbar"><nav aria-label="Режим"><button data-mode="life" aria-pressed="true">Жизнь</button><button data-mode="bats" aria-pressed="false">Летучие мыши</button><button data-mode="demo" aria-pressed="false">Показ</button></nav><div class="toolbar-links"><button class="restore-all teacher-restore" hidden>Все 6</button><a href="/wall" target="_blank" rel="noopener">Экран команд</a><a class="capture-link" href="/capture" target="_blank" rel="noopener">Снять бланк</a></div></header><main class="teacher-workspace"><div class="operator-tools"><form class="fast-input"><input id="fast-input" aria-label="Быстрый ввод" placeholder="3 L P6" autocomplete="off" spellcheck="false"><button>Показать</button></form><div class="bats-global" hidden><label class="hunger-control">Голод <select aria-label="Голод"><option value="off">Без голода</option><option value="normal">С голодом</option></select></label><details class="bats-target"><summary>Цель</summary><form class="target-form"><label>У выхода <input type="number" min="1" max="80" aria-label="Цель: мышей у выхода"></label><button type="submit">Задать</button></form></details><button class="shuffle-seeds">Новые старты</button></div></div><div class="global-notice" role="alert" hidden></div><div class="team-grid" aria-label="Команды"></div></main>`;
     const grid = root.querySelector<HTMLElement>(wall ? '.wall-grid' : '.team-grid')!;
     const runners = new Map<number, Runner>();
+    // A Start reserves its team's settings until preview and launch finish.
+    const startingTeams = new Set<number>();
     let maps: MapControls | null = null;
     const demos = new Demos(wall, change => changeDisplay({ demo: change }));
     root.append(demos.element);
     for (let team = 1; team <= 6; team++) {
         if (dedicated && dedicated !== team)
             continue;
-        const runner = new Runner(team, wall, () => setFocus(team), () => { maps?.replace(team); });
+        const runner = new Runner(team, wall, () => setFocus(team), () => { maps?.replace(team); }, busy => {
+            if (busy) startingTeams.add(team); else startingTeams.delete(team);
+            updateSettingsControls();
+        });
         runners.set(team, runner);
         grid.append(runner.element);
     }
@@ -74,13 +79,25 @@ function classroom() {
     }
     let sharedSettings: Settings | undefined;
     let settingsBusy = false, targetDirty = false, mapsBusy = false;
+    let assignmentScope: AssignmentScope = null;
     function updateSettingsControls() {
-        root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('.hunger-control select, .target-form input, .target-form button').forEach(control => { control.disabled = settingsBusy || mapsBusy || !sharedSettings; });
-        maps?.setBlocked(settingsBusy || !sharedSettings);
-        for (const runner of runners.values()) runner.setMapBusy(settingsBusy || mapsBusy || !sharedSettings);
+        root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>('.hunger-control select, .target-form input, .target-form button').forEach(control => { control.disabled = settingsBusy || mapsBusy || startingTeams.size > 0 || !sharedSettings; });
+        maps?.setBlocked(settingsBusy || !sharedSettings, startingTeams);
+        for (const [team, runner] of runners) runner.setMapBusy(
+            settingsBusy || !sharedSettings || mapsBusy && (assignmentScope === 'all' || assignmentScope === team),
+            settingsBusy || mapsBusy || !sharedSettings,
+        );
     }
     function applySettings(settings: Settings, acceptedMapAction = false) {
-        if (mapsBusy && !acceptedMapAction) return;
+        if (mapsBusy && !acceptedMapAction) {
+            if (assignmentScope === 'all') return;
+            if (typeof assignmentScope === 'number' && sharedSettings) {
+                // Polling may update other slots, but must not reveal this pending assignment early.
+                const pendingTeam = assignmentScope;
+                settings = { ...settings, courses: settings.courses?.map((course, index) => index === pendingTeam - 1 ? sharedSettings!.courses![index] : course),
+                    course: pendingTeam === 1 ? sharedSettings.course : settings.course };
+            }
+        }
         sharedSettings = settings;
         const hunger = root.querySelector<HTMLSelectElement>('.hunger-control select');
         const target = root.querySelector<HTMLInputElement>('.target-form input');
@@ -90,7 +107,7 @@ function classroom() {
         for (const runner of runners.values()) runner.setSettings(settings);
     }
     async function saveBatsSettings(update: Partial<Pick<Settings, 'hunger' | 'target'>>) {
-        if (settingsBusy || mapsBusy) return;
+        if (settingsBusy || mapsBusy || startingTeams.size > 0) return;
         settingsBusy = true;
         updateSettingsControls();
         try {
@@ -118,14 +135,15 @@ function classroom() {
         root.querySelector<HTMLInputElement>('.target-form input')?.addEventListener('input', () => { targetDirty = true; });
         root.querySelector<HTMLFormElement>('.target-form')?.addEventListener('submit', async event => {
             event.preventDefault();
-            if (settingsBusy || mapsBusy) return;
+            if (settingsBusy || mapsBusy || startingTeams.size > 0) return;
             const input = root.querySelector<HTMLInputElement>('.target-form input')!;
             const target = Number(input.value);
             if (!Number.isInteger(target) || target < 1 || target > 80) { showError(new Error('Выберите цель от 1 до 80.')); return; }
             await saveBatsSettings({ target });
         });
-        maps = new MapControls(root.querySelector<HTMLElement>('.bats-global')!, settings => applySettings(settings, true), busy => {
+        maps = new MapControls(root.querySelector<HTMLElement>('.bats-global')!, settings => applySettings(settings, true), (busy, scope) => {
             mapsBusy = busy;
+            assignmentScope = scope;
             if (busy) notice.hidden = true;
             updateSettingsControls();
         }, showError);

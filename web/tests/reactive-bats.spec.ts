@@ -142,7 +142,16 @@ test('replacing one team map changes its future assignment and preserves every c
         await page.waitForTimeout(900);
         await expect(team.locator('.course-description')).toHaveText(previousDetails!);
         await expect(team.getByRole('button', { name: 'Новая карта для команды 3', exact: true })).toBeDisabled();
-        await expect(page.getByTestId('runner').first().getByRole('button', { name: 'Старт', exact: true })).toBeDisabled();
+        const unaffected = page.getByTestId('runner').first().getByRole('button', { name: 'Старт', exact: true });
+        await expect(unaffected).toBeEnabled();
+        const started = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().method() === 'POST');
+        await unaffected.click();
+        const launch = await started;
+        expect(launch.status()).toBe(202);
+        const { run_id: unaffectedRun } = await launch.json();
+        await expect.poll(async () => (await (await request.get(`/api/runs/${unaffectedRun}`)).json()).status).toBe('complete');
+        const actual = await (await request.get(`/api/runs/${unaffectedRun}`)).json();
+        expect(actual.result.course).toEqual(before.settings.courses[0]);
     } finally { release(); }
     expect((await changed).status()).toBe(200);
     const after = await (await request.get('/api/state')).json();
@@ -151,6 +160,79 @@ test('replacing one team map changes its future assignment and preserves every c
     expect((await (await request.get(`/api/runs/${run_id}`)).json()).result).toEqual(original.result);
     await expect(team.locator('.course-description')).toContainText('Для следующего запуска');
     await expect(team.locator('.course-description')).toContainText(String(after.settings.courses[2].seed));
+});
+
+test('a pending Start keeps its confirmed settings through preview and launch without blocking another team', async ({ page, request }) => {
+    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });
+    const { draft } = await (await request.post('/api/preview', { data: { input: '1 E 2 2 2 2' } })).json();
+    const { run_id } = await (await request.post('/api/run', { data: { draft_id: draft.id, submission: draft } })).json();
+    await expect.poll(async () => (await (await request.get(`/api/runs/${run_id}`)).json()).status).toBe('complete');
+    await request.post('/api/preview', { data: { input: '2 E 2 2 2 2' } });
+    await page.goto('/');
+    const team = page.getByTestId('runner').first();
+    const other = page.getByTestId('runner').nth(1);
+    await team.getByRole('button', { name: 'Изменить', exact: true }).click();
+    await team.getByText('Карта', { exact: true }).click();
+    await other.getByText('Карта', { exact: true }).click();
+    await page.locator('.map-tools > summary').click();
+    await page.locator('.bats-target > summary').click();
+    const before = await (await request.get('/api/state')).json();
+    let releasePreview!: () => void, previewSeen!: () => void;
+    let releaseRun!: () => void, runSeen!: () => void;
+    const previewGate = new Promise<void>(resolve => { releasePreview = resolve; });
+    const previewReceived = new Promise<void>(resolve => { previewSeen = resolve; });
+    const runGate = new Promise<void>(resolve => { releaseRun = resolve; });
+    const runReceived = new Promise<void>(resolve => { runSeen = resolve; });
+    await page.route('**/api/preview', async route => {
+        if (route.request().postDataJSON()?.submission?.team !== 1) { await route.continue(); return; }
+        const response = await route.fetch();
+        previewSeen();
+        await previewGate;
+        await route.fulfill({ response });
+    });
+    await page.route('**/api/run', async route => {
+        if (route.request().postDataJSON()?.submission?.team !== 1) { await route.continue(); return; }
+        const response = await route.fetch();
+        runSeen();
+        await runGate;
+        await route.fulfill({ response });
+    });
+    const started = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().postDataJSON()?.submission?.team === 1);
+    try {
+        await team.getByRole('button', { name: 'Старт', exact: true }).click();
+        await previewReceived;
+        for (const control of [team.getByRole('button', { name: 'Новая карта для команды 1', exact: true }),
+            page.getByRole('button', { name: 'Новые старты', exact: true }),
+            page.getByRole('button', { name: 'Новые карты всем', exact: true }),
+            page.getByRole('combobox', { name: 'Голод', exact: true }),
+            page.getByRole('spinbutton', { name: 'Цель: мышей у выхода', exact: true }),
+            page.getByRole('button', { name: 'Задать', exact: true })]) await expect(control).toBeDisabled();
+        await expect(other.getByRole('button', { name: 'Старт', exact: true })).toBeEnabled();
+        const mapChanged = page.waitForResponse(response => response.url().endsWith('/api/settings/maze') && response.request().method() === 'POST');
+        await other.getByRole('button', { name: 'Новая карта для команды 2', exact: true }).click();
+        expect((await mapChanged).status()).toBe(200);
+        const afterOtherMap = await (await request.get('/api/state')).json();
+        expect(afterOtherMap.settings.courses[0]).toEqual(before.settings.courses[0]);
+        expect(afterOtherMap.settings.courses[1].id).not.toBe(before.settings.courses[1].id);
+        const otherStarted = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().postDataJSON()?.submission?.team === 2);
+        await other.getByRole('button', { name: 'Старт', exact: true }).click();
+        expect((await otherStarted).status()).toBe(202);
+        releasePreview();
+        await runReceived;
+        await expect(team.getByRole('button', { name: 'Новая карта для команды 1', exact: true })).toBeDisabled();
+        await expect(page.getByRole('button', { name: 'Новые старты', exact: true })).toBeDisabled();
+        await expect(page.getByRole('combobox', { name: 'Голод', exact: true })).toBeDisabled();
+    } finally { releasePreview(); releaseRun(); }
+    const response = await started;
+    expect(response.status()).toBe(202);
+    const { run_id: confirmedRun } = await response.json();
+    await expect.poll(async () => (await (await request.get(`/api/runs/${confirmedRun}`)).json()).status).toBe('complete');
+    const actual = await (await request.get(`/api/runs/${confirmedRun}`)).json();
+    expect(actual.result.course).toEqual(before.settings.courses[0]);
+    expect(actual.result.seeds).toEqual(before.settings.seeds);
+    expect(actual.result.course.hunger).toEqual(before.settings.courses[0].hunger);
+    expect(actual.result.target_arrivals).toEqual(before.settings.target);
+    await expect(page.getByRole('button', { name: 'Новые старты', exact: true })).toBeEnabled();
 });
 
 test('preparing and cancelling new maps shows real progress while assignments and local choices remain unchanged', async ({ page, request }) => {
@@ -180,6 +262,61 @@ test('preparing and cancelling new maps shows real progress while assignments an
     await expect(team.getByRole('group', { name: 'Эхо', exact: true }).getByRole('button').nth(2)).toHaveAttribute('aria-pressed', 'true');
     await expect(team.getByRole('group', { name: 'Темп', exact: true }).getByRole('button').nth(0)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.getByRole('button', { name: 'Подготовить карты', exact: true })).toBeEnabled();
+});
+
+test('preparation and cancellation acknowledgments keep ordinary Starts available', async ({ page, request }) => {
+    await request.post('/api/display', { data: { view: 'teams', game: 'bats', focus_team: null } });
+    for (const team of [1, 2]) await request.post('/api/preview', { data: { input: `${team} E 2 2 2 2` } });
+    const before = await (await request.get('/api/state')).json();
+    await page.goto('/');
+    await page.locator('.map-tools > summary').click();
+    let releasePrepare!: () => void, prepareSeen!: () => void;
+    let releaseCancel!: () => void, cancelSeen!: () => void;
+    const prepareGate = new Promise<void>(resolve => { releasePrepare = resolve; });
+    const prepareReceived = new Promise<void>(resolve => { prepareSeen = resolve; });
+    const cancelGate = new Promise<void>(resolve => { releaseCancel = resolve; });
+    const cancelReceived = new Promise<void>(resolve => { cancelSeen = resolve; });
+    await page.route('**/api/settings/maps/prepare', async route => {
+        if (route.request().method() !== 'POST') { await route.continue(); return; }
+        const response = await route.fetch();
+        prepareSeen();
+        await prepareGate;
+        await route.fulfill({ response });
+    });
+    await page.route('**/api/settings/maps/cancel', async route => {
+        const response = await route.fetch();
+        cancelSeen();
+        await cancelGate;
+        await route.fulfill({ response });
+    });
+    async function startTeam(team: number) {
+        const start = page.getByTestId('runner').nth(team - 1).getByRole('button', { name: 'Старт', exact: true });
+        await expect(start).toBeEnabled();
+        const started = page.waitForResponse(response => response.url().endsWith('/api/run') && response.request().postDataJSON()?.submission?.team === team);
+        await start.click();
+        const response = await started;
+        expect(response.status()).toBe(202);
+        const { run_id } = await response.json();
+        await expect.poll(async () => (await (await request.get(`/api/runs/${run_id}`)).json()).status).toBe('complete');
+        expect((await (await request.get(`/api/runs/${run_id}`)).json()).result.course).toEqual(before.settings.courses[team - 1]);
+    }
+    try {
+        await page.getByRole('button', { name: 'Подготовить карты', exact: true }).click();
+        await prepareReceived;
+        await startTeam(1);
+        releasePrepare();
+        const cancel = page.getByRole('button', { name: 'Отменить подготовку', exact: true });
+        await expect(cancel).toBeEnabled();
+        await cancel.click();
+        await cancelReceived;
+        await startTeam(2);
+        releaseCancel();
+        await expect(page.locator('.map-job')).toHaveAttribute('data-status', 'cancelled');
+        expect((await (await request.get('/api/state')).json()).settings.courses).toEqual(before.settings.courses);
+    } finally {
+        releasePrepare(); releaseCancel();
+        await request.post('/api/settings/maps/cancel', { data: {} });
+    }
 });
 
 test('controller inheritance labels remain readable in a smaller teacher window and phone-sized view', async ({ page, request }) => {
