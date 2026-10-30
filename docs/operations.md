@@ -86,4 +86,4 @@ This rebuild is explicitly offline and expects the setup dependencies already in
 9. Stop and restart the server; current slots must be empty. Keep any needed score notes first.
 10. Rehearse real phone transfer, pencil/pen/erasures, room lighting, and the classroom projector. Synthetic checks do not establish physical-photo accuracy.
 
-Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. Revision-1 validation reports describe historical behavior; current acceptance is recorded separately for revision 2.
+Measured results and unperformed physical checks belong in `docs/validation/`; this checklist does not claim they have passed. The [revision 3 integration report](validation/revision3-integration.md) records current acceptance; earlier revision reports remain historical evidence.
