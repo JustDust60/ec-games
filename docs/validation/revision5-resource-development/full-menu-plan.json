@@ -1,0 +1,110 @@
+{
+  "phase": "development",
+  "purpose": "Single unchanged regular-food candidate complete menus on all6 consumed forage IDs; old cohort map identities now use CURRENT consumed200xx triplets, not relabeled oldG64 data. No fresh acceptance or native certification.",
+  "candidate": {
+    "source_commit": "305690571bcfdc3b55d8b140d955e6fd30343c0c",
+    "engine_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+    "binary_sha256": "630ea21cae2e892669b689cd70333d2bcfcd7ac5722dcd8ad8c4361c89176df2",
+    "version": "db2-reactive-v5-food-pilot1"
+  },
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "regular_foraging",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      },
+      "expect": {
+        "engine_fingerprint": "b0710b44237ba135a21e63395732707ac264992a9bf553d2d3962027fdc5451e",
+        "engine_version": "db2-reactive-v5-food-pilot1",
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging"
+      }
+    }
+  ],
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "foraging",
+        "seed": 700001
+      },
+      {
+        "family": "foraging",
+        "seed": 700002
+      },
+      {
+        "family": "foraging",
+        "seed": 700003
+      },
+      {
+        "family": "foraging",
+        "seed": 900001
+      },
+      {
+        "family": "foraging",
+        "seed": 900002
+      },
+      {
+        "family": "foraging",
+        "seed": 900004
+      }
+    ],
+    "recipes": "all"
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_calculations": 1458
+  },
+  "minimum_passing_per_case": 3,
+  "ranking_rules": {
+    "minimum_advantage": 5,
+    "maximum_gap_from_case_best": 5,
+    "support_maps_per_family": 2,
+    "support_triplets_per_map": 2,
+    "exclude_third_recipe_pair_dominators": true,
+    "require_some_cross_family_reversal": true,
+    "exclude_universal_near_best_complete_recipe": true
+  },
+  "original_protocol_sha256": "d4fa8262c3aee62003ade4c2ff4e6413faa4a7e55fc529380561c80f1288eb6d",
+  "outcomes_verified": false
+}
