@@ -47,12 +47,17 @@ def main():
     assert plan['starts'] == protocol['evaluation_starts'] and len(plan['starts']) == 3
     assert not set(protocol['forbidden_start_seeds']).intersection(value for starts in plan['starts'] for value in starts)
     selected = admission['selected_maps']
+    declared_defaults_path = args.plan.with_name('admission-defaults.json')
+    assert hashlib.sha256(declared_defaults_path.read_bytes()).hexdigest() == plan['admission_defaults_sha256']
+    declared_defaults = {(item['family'], item['seed']): item
+        for item in json.loads(declared_defaults_path.read_text())['defaults']}
     assert plan['matrix']['maps'] == selected and plan['matrix']['recipes'] == 'all'
     assert len(selected) == 9
     assert all(sum(item['family'] == family for item in selected) == 3 for family in ('corridors', 'branches', 'foraging'))
     with gzip.open(args.admission / 'audits.jsonl.gz', 'rt') as stream:
         audits = {(item['family'], item['map_seed']): item['response'] for item in map(json.loads, stream)}
     admitted = {(item['family'], item['seed']) for item in selected}
+    assert set(declared_defaults) == admitted
     defaults = {}
     for identity in admitted:
         audit = audits[identity]
@@ -60,6 +65,9 @@ def main():
         passing = [item for item in audit['evidence']['recipes'] if item['medians'][0] >= 30]
         chosen = min(passing, key=lambda item: (-item['medians'][0], recipe(item['recipe'])))
         defaults[identity] = recipe(chosen['recipe'])
+        assert recipe(declared_defaults[identity]['recipe']) == defaults[identity]
+        assert declared_defaults[identity]['admission_default_median'] == chosen['medians'][0]
+        assert declared_defaults[identity]['admission_default_repeats'] == chosen['repeats'][0]
     with gzip.open(args.measurement / 'records.jsonl.gz', 'rt') as stream:
         rows = [json.loads(line) for line in stream]
     expected = set(itertools.product((1, 2, 3), repeat=4))
