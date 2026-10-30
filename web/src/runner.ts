@@ -33,7 +33,9 @@ export class Runner {
     private lastMetrics = '';
     private consumed = new Set<string>();
     private mapBusy = false;
-    constructor(readonly team: number, private readonly readOnly = false, onFocus?: () => void, onNewMap?: () => void) {
+    private mapWriteBusy = false;
+    constructor(readonly team: number, private readonly readOnly = false, onFocus?: () => void, onNewMap?: () => void,
+        private readonly onStartBusy?: (busy: boolean) => void) {
         this.editing = !readOnly;
         this.element.className = readOnly ? 'wall-pane' : 'runner';
         this.element.dataset.testid = readOnly ? 'wall-pane' : 'runner';
@@ -151,7 +153,7 @@ export class Runner {
     setGame(game: Game) { if (this.game === game || this.readOnly && !!this.run?.result)
         return; this.game = game; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     setSettings(settings: Settings) { this.settings = settings; this.updateMapDetails(); this.draw(); }
-    setMapBusy(busy: boolean) { if (this.mapBusy === busy) return; this.mapBusy = busy; this.updateEditor(); }
+    setMapBusy(busy: boolean, writeBusy = busy) { if (this.mapBusy === busy && this.mapWriteBusy === writeBusy) return; this.mapBusy = busy; this.mapWriteBusy = writeBusy; this.updateEditor(); }
     setClock(offset: number) { this.nowOffset = offset; }
     reset() { this.runTarget = null; this.run = null; this.draft = null; this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
@@ -253,7 +255,7 @@ export class Runner {
         if (descriptions) html += `<dl class="parameter-details">${descriptions}</dl>`;
         const body = this.find<HTMLElement>('.course-description');
         if (body.innerHTML !== html) body.innerHTML = html;
-        this.find<HTMLButtonElement>('.new-team-map').disabled = this.mapBusy || !assigned;
+        this.find<HTMLButtonElement>('.new-team-map').disabled = this.busy || this.mapWriteBusy || !assigned;
         for (const key of ['mutation', 'selection', 'echo', 'pace'] as BatsChoice[]) {
             for (const level of this.settings?.levels?.[key] || []) {
                 const button = this.element.querySelector<HTMLButtonElement>(`[data-option="${key}"][data-value="${level.level}"]`);
@@ -265,6 +267,8 @@ export class Runner {
         if (this.busy || this.game === 'bats' && this.mapBusy)
             return;
         this.busy = true;
+        const reservesSettings = this.game === 'bats';
+        if (reservesSettings) this.onStartBusy?.(true);
         this.error = '';
         this.updateEditor();
         const submission = this.submission();
@@ -292,6 +296,7 @@ export class Runner {
         }
         finally {
             this.busy = false;
+            if (reservesSettings) this.onStartBusy?.(false);
             this.updateEditor();
         }
     }
