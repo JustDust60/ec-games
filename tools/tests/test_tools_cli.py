@@ -207,5 +207,77 @@ class NativeEvaluation(unittest.TestCase):
                 self.assertEqual(sorted(native["draft"]["cells"]), [[2, 4], [3, 2], [3, 4], [4, 3], [4, 4]])
 
 
+class NativeCameraDataset(unittest.TestCase):
+    def test_camera_dataset_uses_exact_native_registered_tensors_for_related_views(self):
+        scanner = os.environ.get('DB2_TEST_SCANNER')
+        if not scanner:
+            self.skipTest('Set DB2_TEST_SCANNER to the public native CLI')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            output = root / 'dataset'
+            command = subprocess.run([sys.executable, str(ROOT/'tools/scanner_dataset.py'), 'generate',
+                '--scanner', scanner, '--output', str(output), '--count', '1', '--variants', '2', '--seed', '77'],
+                text=True, capture_output=True)
+            self.assertEqual(command.returncode,0,command.stderr)
+            manifest = json.loads((output/'manifest.json').read_text())
+            self.assertEqual(manifest['version'],3)
+            self.assertEqual(manifest['domain'],'synthetic')
+            samples = manifest['samples']
+            self.assertEqual(len(samples),2)
+            self.assertEqual(len({s['base_id'] for s in samples}),1)
+            self.assertEqual(len({s['split'] for s in samples}),1)
+            sample = samples[0]
+            check = root/'direct'
+            direct = subprocess.run([scanner,'--image',str(output/sample['image']),'--export-crops',str(check)],text=True,capture_output=True)
+            self.assertEqual(direct.returncode,0,direct.stdout+direct.stderr)
+            native = json.loads((check/'crops.json').read_text())
+            self.assertEqual(len(sample['fields']),70)
+            for expected, actual in zip(native['fields'], sample['fields']):
+                self.assertEqual(actual['preprocessing'],'registered-gray64-v1')
+                self.assertEqual((output/actual['tensor']).read_bytes(),(check/expected['tensor']).read_bytes())
+                self.assertEqual(actual['split'],sample['split'])
+                self.assertNotEqual(actual['field'],'attempt')
+
+    def test_unusable_camera_cases_are_kept_and_reported_as_retakes(self):
+        scanner = os.environ.get('DB2_TEST_SCANNER')
+        if not scanner: self.skipTest('Set DB2_TEST_SCANNER')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            generated = subprocess.run([sys.executable,str(ROOT/'tools/scanner_dataset.py'),'generate',
+                '--scanner',scanner,'--output',folder,'--count','1','--variants','1','--quality-set'],text=True,capture_output=True)
+            self.assertEqual(generated.returncode,0,generated.stderr)
+            sample = json.loads((root/'manifest.json').read_text())['samples'][0]
+            self.assertEqual(sample['mode'],'reject')
+            self.assertIn('error',sample['development_read'])
+            evaluated = subprocess.run([sys.executable,str(ROOT/'tools/scanner_dataset.py'),'evaluate',
+                '--manifest',str(root/'manifest.json'),'--scanner',scanner,'--split','train','--output',str(root/'report.json')],text=True,capture_output=True)
+            self.assertEqual(evaluated.returncode,0,evaluated.stderr)
+            report = json.loads((root/'report.json').read_text())
+            self.assertEqual(report['expected_retakes'],1)
+            self.assertEqual(report['accepted_unusable'],0)
+
+
+class NativeTensorTraining(unittest.TestCase):
+    def test_training_rejects_corrupt_native_tensors_instead_of_using_old_png_crops(self):
+        source = Path(os.environ.get('DB2_TEST_BASE_MODEL',str(ROOT/'models/omr_model.onnx')))
+        if not source.is_file(): self.skipTest('Set DB2_TEST_BASE_MODEL')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            subprocess.run([sys.executable,str(ROOT/'tools/synthetic_data.py'),'generate','--output',folder,
+                '--count','1','--fixture','life-glider','--no-augment'],check=True,capture_output=True)
+            path = root/'manifest.json'; manifest = json.loads(path.read_text())
+            (root/'broken.f32').write_bytes(b'bad')
+            manifest['samples'][0]['fields'][0].update(tensor='broken.f32',preprocessing='registered-gray64-v1')
+            path.write_text(json.dumps(manifest))
+            command = subprocess.run([sys.executable,str(ROOT/'tools/train_model.py'),'--manifest',str(path),
+                '--base-model',str(source),'--output',str(root/'out.onnx'),'--epochs','1','--max-samples','16'],text=True,capture_output=True)
+            self.assertNotEqual(command.returncode,0)
+            self.assertIn('tensor',command.stderr.lower())
+            evaluation = subprocess.run([sys.executable,str(ROOT/'tools/evaluate_model.py'),'--manifest',str(path),
+                '--model',str(source),'--split','all'],text=True,capture_output=True)
+            self.assertNotEqual(evaluation.returncode,0)
+            self.assertIn('tensor',evaluation.stderr.lower())
+
+
 if __name__ == "__main__":
     unittest.main()

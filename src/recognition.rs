@@ -17,6 +17,8 @@ pub struct ScanOptions {
     pub template: Option<String>,
     /// Clockwise correction applied before reading an unreadable QR.
     pub rotation: Option<u16>,
+    /// Offline model/data CLI only; HTTP uploads never set an export path.
+    pub export_crops: Option<std::path::PathBuf>,
 }
 
 #[derive(Serialize)]
@@ -27,6 +29,9 @@ pub struct ScanStats {
     pub template: String,
     pub fields: usize,
     pub warning_count: usize,
+    pub preprocessing: &'static str,
+    pub decision_policy: &'static str,
+    pub model_sha256: String,
 }
 
 #[derive(Serialize)]
@@ -99,7 +104,7 @@ fn decode(bytes: &[u8]) -> Result<GrayImage, AppError> {
             std::fs::write(&input, bytes)
                 .map_err(|_| error("image_decode", "Не удалось открыть фото."))?;
             let status = std::process::Command::new("/usr/bin/sips")
-                .args(["-s", "format", "png"])
+                .args(["-Z", "1800", "-s", "format", "png"])
                 .arg(&input)
                 .arg("--out")
                 .arg(&output)
@@ -499,23 +504,48 @@ fn model_crop(image: &GrayImage, bbox: [f64; 4]) -> Vec<f32> {
 // ink. Bright local corner patches estimate smooth illumination independently
 // of the cell interior. A neighboring fill may darken a corner; discard those
 // contaminated estimates before interpolating the paper surface.
-fn ink(image: &GrayImage, bbox: [f64; 4]) -> (f64, f64) {
+fn ink(image: &GrayImage, bbox: [f64; 4]) -> (f64, f64, bool) {
     let [x, y, width, height] = bbox.map(|v| v * SCALE);
     let mut anchors = [0.0; 4];
     for (index, (dx, dy)) in [(-0.12, -0.12), (0.97, -0.12), (-0.12, 0.97), (0.97, 0.97)]
-        .into_iter().enumerate()
+        .into_iter()
+        .enumerate()
     {
         let mut patch = Vec::new();
         for row in 0..10 {
             for column in 0..10 {
-                patch.push(sample(image, Point {
-                    x: x + width * (dx + column as f64 * 0.015),
-                    y: y + height * (dy + row as f64 * 0.015),
-                }));
+                patch.push(sample(
+                    image,
+                    Point {
+                        x: x + width * (dx + column as f64 * 0.015),
+                        y: y + height * (dy + row as f64 * 0.015),
+                    },
+                ));
             }
         }
         patch.sort_by(f64::total_cmp);
         anchors[index] = patch[85];
+    }
+    let mut surrounding = Vec::with_capacity(24 * 24);
+    for row in 0..24 {
+        for column in 0..24 {
+            surrounding.push(sample(
+                image,
+                Point {
+                    x: x + width * (-1.5 + (column as f64 + 0.5) / 6.0),
+                    y: y + height * (-1.5 + (row as f64 + 0.5) / 6.0),
+                },
+            ));
+        }
+    }
+    surrounding.sort_by(f64::total_cmp);
+    let broad_paper = surrounding[surrounding.len() * 9 / 10];
+    // A solid 3x3 cluster can contaminate all four nearby corners. The paper
+    // outside that cluster supplies a fallback; it is not a global whitepoint.
+    for anchor in &mut anchors {
+        if *anchor < broad_paper * 0.60 {
+            *anchor = broad_paper;
+        }
     }
     let brightest = anchors.iter().copied().fold(0.0, f64::max);
     for anchor in &mut anchors {
@@ -526,20 +556,93 @@ fn ink(image: &GrayImage, bbox: [f64; 4]) -> (f64, f64) {
     let mut strong = 0;
     let mut weak = 0;
     let mut total = 0;
+    let (mut min_x, mut min_y, mut max_x, mut max_y) = (32usize, 32usize, 0usize, 0usize);
     for row in 0..32 {
         for column in 0..32 {
             let u = 0.20 + (column as f64 + 0.5) * 0.60 / 32.0;
             let v = 0.20 + (row as f64 + 0.5) * 0.60 / 32.0;
-            let paper = anchors[0] * (1.0-u) * (1.0-v) + anchors[1] * u * (1.0-v)
-                + anchors[2] * (1.0-u) * v + anchors[3] * u * v;
-            let pixel = sample(image, Point { x: x + width*u, y: y + height*v });
+            let paper = anchors[0] * (1.0 - u) * (1.0 - v)
+                + anchors[1] * u * (1.0 - v)
+                + anchors[2] * (1.0 - u) * v
+                + anchors[3] * u * v;
+            let pixel = sample(
+                image,
+                Point {
+                    x: x + width * u,
+                    y: y + height * v,
+                },
+            );
             let contrast = (paper - pixel) / paper.max(40.0);
             strong += usize::from(contrast > 0.45);
             weak += usize::from(contrast > 0.14);
+            if contrast > 0.14 {
+                min_x = min_x.min(column);
+                max_x = max_x.max(column);
+                min_y = min_y.min(row);
+                max_y = max_y.max(row);
+            }
             total += 1;
         }
     }
-    (strong as f64 / total as f64, weak as f64 / total as f64)
+    let broad_shape = weak > 0 && max_x + 1 - min_x >= 12 && max_y + 1 - min_y >= 12;
+    (
+        strong as f64 / total as f64,
+        weak as f64 / total as f64,
+        broad_shape,
+    )
+}
+
+fn export_crops(
+    directory: &std::path::Path,
+    template: &str,
+    page: &GrayImage,
+    definitions: &[Field],
+    crops: &[Vec<f32>],
+    predictions: Option<&Vec<f32>>,
+) -> Result<(), AppError> {
+    let save = || -> anyhow::Result<()> {
+        std::fs::create_dir_all(directory)?;
+        page.save(directory.join("registered.png"))?;
+        let mut entries = Vec::new();
+        for (i, field) in definitions
+            .iter()
+            .enumerate()
+            .filter(|(_, f)| f.name != "attempt")
+        {
+            let name = format!("field-{i:02}");
+            let image_name = format!("{name}.png");
+            let tensor_name = format!("{name}.f32");
+            let data: Vec<u8> = crops[i]
+                .iter()
+                .map(|v| ((v + 1.0) * 127.5).round().clamp(0.0, 255.0) as u8)
+                .collect();
+            GrayImage::from_raw(64, 64, data)
+                .unwrap()
+                .save(directory.join(&image_name))?;
+            let exact: Vec<u8> = crops[i].iter().flat_map(|v| v.to_le_bytes()).collect();
+            std::fs::write(directory.join(&tensor_name), exact)?;
+            let (strong, weak, broad_shape) = ink(page, field.bbox);
+            entries.push(
+                serde_json::json!({"field":field.name, "coordinate":field.coordinate,
+                "value":field.value,"bbox_mm":field.bbox,"image":image_name,"tensor":tensor_name,
+                "strong":strong,"weak":weak,"broad_shape":broad_shape,"probability":predictions.and_then(|p|p.get(i))}),
+            );
+        }
+        let manifest = serde_json::json!({"version":3,"template":template,
+            "preprocessing":"registered-gray64-v1", "model_sha256":scan_model::expected_sha256(),
+            "decision_policy":"local-paper-and-smallomr-v3", "tensor_format":"little-endian float32[1,64,64] normalized [-1,1]",
+            "registration":"four-target homography; canonical 840x1188; production orientation and bilinear sampling",
+            "fields":entries});
+        std::fs::write(
+            directory.join("crops.json"),
+            serde_json::to_vec_pretty(&manifest)?,
+        )?;
+        Ok(())
+    };
+    save().map_err(|e| {
+        eprintln!("Native crop export failed: {e}");
+        error("crop_export", "Не удалось подготовить данные фото.")
+    })
 }
 
 fn border_quality(image: &GrayImage, definitions: &[Field]) -> f64 {
@@ -704,26 +807,39 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     let predictions = scan_model::classify(&crops);
     let neural_ms = neural_started.elapsed().as_secs_f64() * 1000.0;
     if let Err(diagnostic) = &predictions {
-        eprintln!("DB-2 neural recognition unavailable: {diagnostic}");
-        warnings.push(Warning {
-            code: "model_unavailable".into(),
-            message: "Нейросеть недоступна. Проверьте отмеченные клетки.".into(),
-            field: None,
-        });
+        eprintln!("DB-2 selected recognizer unavailable: {diagnostic}");
+        return Err(error(
+            "recognizer_unavailable",
+            "Чтение фото недоступно. Введите данные вручную.",
+        ));
     }
+    if let Some(directory) = &options.export_crops {
+        export_crops(
+            directory,
+            &template,
+            &page,
+            &definitions,
+            &crops,
+            predictions.as_ref().ok(),
+        )?;
+    }
+    let mut uncertain_count = 0;
     let mut unresolved = std::collections::BTreeSet::new();
     let mut selected: std::collections::BTreeMap<String, Vec<Value>> =
         std::collections::BTreeMap::new();
-    for field in &definitions {
+    for (index, field) in definitions.iter().enumerate() {
         if field.name == "attempt" {
             continue;
         }
-        let (strong, weak) = ink(&page, field.bbox);
-        let marked = strong >= 0.08;
-        // The legacy classifier is an evaluated diagnostic, not a calibrated
-        // confidence score. Intermediate optical evidence requires review.
-        let uncertain = !marked && (strong > 0.015 || weak > 0.035);
+        let (strong, weak, broad_shape) = ink(&page, field.bbox);
+        let optical_mark = strong >= 0.08 && broad_shape;
+        let neural = predictions.as_ref().unwrap()[index];
+        // Dark ink, a two-dimensional mark and the adapted classifier must
+        // agree. A raw neural score can never turn shaded paper into a mark.
+        let marked = optical_mark && neural >= 0.5;
+        let uncertain = !marked && (strong > 0.015 || weak > 0.035 && broad_shape);
         if uncertain {
+            uncertain_count += 1;
             unresolved.insert(field.coordinate.clone());
             warnings.push(Warning {
                 code: "uncertain_mark".into(),
@@ -734,9 +850,11 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
                         "Проверьте поле: {}.",
                         match field.name.as_str() {
                             "team" => "команда",
-                            "attempt" => "попытка",
                             "mutation" => "изменения",
-                            _ => "отбор",
+                            "selection" => "родители",
+                            "echo" => "эхо",
+                            "pace" => "темп",
+                            _ => "поле",
                         }
                     )
                 },
@@ -749,6 +867,13 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
                 .or_default()
                 .push(field.value.clone());
         }
+    }
+    let active_count = definitions.iter().filter(|f| f.name != "attempt").count();
+    if uncertain_count >= 12 || (uncertain_count >= 5 && uncertain_count * 2 > active_count) {
+        return Err(error(
+            "photo_quality",
+            "Отметки плохо видны. Снимите лист при ровном свете без бликов.",
+        ));
     }
     let mut choice = |name: &str, label: &str| -> Option<u8> {
         let values = selected.get(name).map(Vec::as_slice).unwrap_or(&[]);
@@ -775,12 +900,16 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
         None
     };
     let selection = if game == Game::Bats {
-        choice("selection", "отбор")
+        choice("selection", "родители")
     } else {
         None
     };
-    let echo = (template == "DB2-E4").then(|| choice("echo", "эхо")).flatten();
-    let pace = (template == "DB2-E4").then(|| choice("pace", "темп")).flatten();
+    let echo = (template == "DB2-E4")
+        .then(|| choice("echo", "эхо"))
+        .flatten();
+    let pace = (template == "DB2-E4")
+        .then(|| choice("pace", "темп"))
+        .flatten();
     let cells: Vec<[i32; 2]> = selected
         .get("cells")
         .map(|values| {
@@ -834,6 +963,9 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             template,
             fields: definitions.len(),
             warning_count,
+            preprocessing: "registered-gray64-v1",
+            decision_policy: "local-paper-and-smallomr-v3",
+            model_sha256: scan_model::expected_sha256(),
         },
     })
 }

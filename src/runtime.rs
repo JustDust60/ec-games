@@ -476,9 +476,15 @@ async fn start_run(
                 "Проверьте игру перед стартом.",
             ));
         }
-        if draft.unresolved_fields.iter().any(|field| !request.reviewed_fields.contains(field)) {
+        if draft
+            .unresolved_fields
+            .iter()
+            .any(|field| !request.reviewed_fields.contains(field))
+        {
             return Err(AppError::new(
-                StatusCode::CONFLICT, "unresolved_fields", "Проверьте выделенные поля перед стартом.",
+                StatusCode::CONFLICT,
+                "unresolved_fields",
+                "Проверьте выделенные поля перед стартом.",
             ));
         }
         if request.submission.game == Game::Bats
