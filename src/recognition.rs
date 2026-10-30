@@ -364,6 +364,7 @@ fn qr_template(payload: &str) -> Result<String, AppError> {
     match payload {
         "DB2|L|A4P" => Ok("DB2-L".into()),
         "DB2|E|A4P" => Ok("DB2-E".into()),
+        "DB2|E4|A4P|1" => Ok("DB2-E4".into()),
         _ => Err(error(
             "unknown_qr",
             "Этот QR-код не подходит. Нужен бланк DB-2.",
@@ -603,7 +604,7 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     if options
         .template
         .as_ref()
-        .is_some_and(|template| !["DB2-L", "DB2-E"].contains(&template.as_str()))
+        .is_some_and(|template| !["DB2-L", "DB2-E", "DB2-E4"].contains(&template.as_str()))
     {
         return Err(error(
             "unknown_template",
@@ -710,6 +711,7 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             field: None,
         });
     }
+    let mut unresolved = std::collections::BTreeSet::new();
     let mut selected: std::collections::BTreeMap<String, Vec<Value>> =
         std::collections::BTreeMap::new();
     for field in &definitions {
@@ -717,11 +719,12 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             continue;
         }
         let (strong, weak) = ink(&page, field.bbox);
-        let marked = strong >= 0.22;
+        let marked = strong >= 0.08;
         // The legacy classifier is an evaluated diagnostic, not a calibrated
         // confidence score. Intermediate optical evidence requires review.
         let uncertain = !marked && (strong > 0.015 || weak > 0.035);
         if uncertain {
+            unresolved.insert(field.coordinate.clone());
             warnings.push(Warning {
                 code: "uncertain_mark".into(),
                 message: if field.name == "cells" {
@@ -740,7 +743,7 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
                 field: Some(field.coordinate.clone()),
             });
         }
-        if marked {
+        if marked && !uncertain {
             selected
                 .entry(field.name.clone())
                 .or_default()
@@ -749,9 +752,10 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     }
     let mut choice = |name: &str, label: &str| -> Option<u8> {
         let values = selected.get(name).map(Vec::as_slice).unwrap_or(&[]);
-        if values.len() == 1 {
+        if values.len() == 1 && !unresolved.contains(name) {
             return values[0].as_u64().map(|v| v as u8);
         }
+        unresolved.insert(name.into());
         warnings.push(Warning {
             code: "invalid_choice".into(),
             message: format!("Выберите один вариант: {label}."),
@@ -775,6 +779,8 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
     } else {
         None
     };
+    let echo = (template == "DB2-E4").then(|| choice("echo", "эхо")).flatten();
+    let pace = (template == "DB2-E4").then(|| choice("pace", "темп")).flatten();
     let cells: Vec<[i32; 2]> = selected
         .get("cells")
         .map(|values| {
@@ -791,7 +797,8 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
             field: Some("cells".into()),
         });
     }
-    if game == Game::Bats {
+    if game == Game::Bats && template != "DB2-E4" {
+        unresolved.extend(["echo".to_owned(), "pace".to_owned()]);
         warnings.push(Warning {
             code: "missing_echo".into(),
             message: "На этом бланке нет эха. Выберите его на экране.".into(),
@@ -812,9 +819,10 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
         cells,
         mutation,
         selection,
-        echo: None,
-        pace: None,
+        echo,
+        pace,
         warnings,
+        unresolved_fields: unresolved.into_iter().collect(),
         source: "scan".into(),
     };
     Ok(Recognition {
