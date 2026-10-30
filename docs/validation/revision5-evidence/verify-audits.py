@@ -9,7 +9,9 @@ import gzip
 import hashlib
 import itertools
 import json
+import math
 from pathlib import Path
+import statistics
 
 FIELDS = ('mutation', 'selection', 'echo', 'pace')
 PHYSICAL = ('width', 'height', 'start', 'target', 'target_radius', 'walls', 'runes', 'food', 'hunger', 'target_arrivals')
@@ -49,11 +51,15 @@ def main():
     summaries = []
     expected_recipes = set(itertools.product((1, 2, 3), repeat=4))
     calculations = 0
+    timing_events = []
     for row in rows:
         assert 'request_error' not in row
         identity = (row['family'], row['map_seed'])
         assert identity not in seen
         seen.add(identity)
+        assert 0 <= row['started_ms'] < row['finished_ms']
+        assert math.isclose(row['finished_ms'] - row['started_ms'], row['request_ms'], abs_tol=1e-5)
+        timing_events.extend([(row['started_ms'], 1), (row['finished_ms'], -1)])
         request, response = row['request'], row['response']
         assert request['family'] == row['family'] and request['seed'] == row['map_seed']
         assert request['controller'] == plan['controller'] and request['qualify'] and not request['replay']
@@ -138,9 +144,17 @@ def main():
             assert len(accepted) == 3
             selected.extend({'family': family, 'seed': row['seed']} for row in accepted)
         assert manifest['selected_maps'] == selected
+    active = peak = 0
+    for _at, change in sorted(timing_events):
+        active += change
+        peak = max(peak, active)
+    assert active == 0 and 1 <= peak <= plan['maximum_concurrency'] <= 6
     result = {'phase': plan['phase'], 'artifact_integrity_verified': True, 'outcomes_verified': False,
         'audits': len(rows), 'actual_three_repeat_calculations': calculations,
         'actual_repeat_evolutions': calculations * 3, 'cases': summaries,
+        'maximum_concurrent_audits': peak,
+        'median_preparation_request_ms': statistics.median(row['request_ms'] for row in rows),
+        'maximum_preparation_request_ms': max(row['request_ms'] for row in rows),
         'fixed_cohort_predicates_pass': all(row['required_predicates_pass'] for row in summaries)
             if plan['phase'] == 'qualification' else None,
         'native_rejections': sum(not row['accepted'] for row in summaries)}

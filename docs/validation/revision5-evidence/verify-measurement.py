@@ -51,6 +51,7 @@ def main():
                      for course in matrix['maps'] for recipe in recipes)
     expected_cases = {(arm, case['family'], case['seed'], tuple(starts), tuple(case['recipe']))
                       for arm in arms for case in cases for starts in plan['starts']}
+    declared_cases = {(case['family'], case['seed'], tuple(case['recipe'])): case for case in cases}
     assert len(expected_cases) == manifest['expected_records']
     observed = set()
     grouped = defaultdict(list)
@@ -77,6 +78,11 @@ def main():
         counts = [item['arrivals'] for item in repeats]
         assert all(type(value) is int and 0 <= value <= 80 for value in counts)
         assert sorted(counts)[1] == result['median_arrivals']
+        declared_case = declared_cases[(row['family'], row['map_seed'], tuple(row['recipe'][field] for field in FIELDS))]
+        if 'expected_repeats' in declared_case:
+            assert counts == declared_case['expected_repeats']
+        if 'expected_median' in declared_case:
+            assert result['median_arrivals'] == declared_case['expected_median']
         metadata = signature['metadata']
         assert result['engine_fingerprint'] == metadata['engine_fingerprint']
         assert result['engine_version'] == metadata['engine_version']
