@@ -34,7 +34,7 @@ export class Runner {
         this.element.className = readOnly ? 'wall-pane' : 'runner';
         this.element.dataset.testid = readOnly ? 'wall-pane' : 'runner';
         this.element.setAttribute('aria-label', `Команда ${team}`);
-        this.element.innerHTML = `<div class="scene"><canvas aria-label="Игра команды ${team}"></canvas><div class="team-tag">${team}</div><button class="expand-button" aria-label="Развернуть команду ${team}" title="Развернуть">⛶</button><div class="run-metrics" hidden></div><div class="scene-status" role="status"></div><div class="camera-tools" hidden><button class="fit-button">Вместить</button></div></div>${readOnly ? '' : `<div class="editor"><div class="editor-heading"><h2>Команда ${team}</h2><span class="run-status"></span><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="seed-options"><select class="life-mode" aria-label="Режим Жизни команды ${team}"><option value="finite">40 шагов</option><option value="endless">Без конца</option></select><select class="preset-select" aria-label="Паттерн команды ${team}"><option value="">Паттерны…</option></select><button class="clear-seed">Очистить</button><span class="cell-count"></span></div><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><p class="free-hint" hidden>Нажмите — клетка. Потяните с Shift — двигать. Колесо — масштаб.</p></div><div class="bats-editor" hidden>${this.choices('mutation', 'Изменения', ['Редкие', 'Средние', 'Частые'])}${this.choices('selection', 'Родители', ['Из 40 лучших', 'Из 20 лучших', 'Из 8 лучших'])}</div><div class="runner-warning" role="alert" hidden></div><div class="runner-actions"><button class="start-button primary">Старт</button><button class="edit-button" hidden>Изменить</button><div class="play-controls" hidden><button class="pause-button">Пауза</button><button class="reset-button">Сначала</button><button class="stop-button">Стоп</button><button class="finish-button">Результат</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div></div></div>`}`;
+        this.element.innerHTML = `<div class="scene"><canvas aria-label="Игра команды ${team}"></canvas><div class="team-tag">${team}</div><button class="expand-button" aria-label="Развернуть команду ${team}" title="Развернуть">⛶</button><div class="run-metrics" hidden></div><div class="scene-status" role="status"></div><div class="hunger-meter" role="meter" aria-label="Голод ведущей мыши" aria-valuemin="0" aria-valuemax="120" aria-valuenow="0" hidden><span>Голод</span><output></output><div class="hunger-track"><i></i></div></div><div class="camera-tools" hidden><button class="fit-button">Вместить</button></div></div>${readOnly ? '' : `<div class="editor"><div class="editor-heading"><h2>Команда ${team}</h2><span class="run-status"></span><label class="draft-team" hidden>Команда <select aria-label="Команда бланка команды ${team}">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === team ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div><div class="seed-options"><select class="life-mode" aria-label="Режим Жизни команды ${team}"><option value="finite">40 шагов</option><option value="endless">Без конца</option></select><select class="preset-select" aria-label="Паттерн команды ${team}"><option value="">Паттерны…</option></select><button class="clear-seed">Очистить</button><span class="cell-count"></span></div><div class="life-editor"><div class="seed-grid" role="grid" aria-label="Поле команды ${team}"></div><p class="free-hint" hidden>Нажмите — клетка. Потяните с Shift — двигать. Колесо — масштаб.</p></div><div class="bats-editor" hidden>${this.choices('mutation', 'Изменения', ['Редкие', 'Средние', 'Частые'])}${this.choices('selection', 'Родители', ['Из 40 лучших', 'Из 20 лучших', 'Из 8 лучших'])}</div><div class="runner-warning" role="alert" hidden></div><div class="runner-actions"><button class="start-button primary">Старт</button><button class="edit-button" hidden>Изменить</button><div class="play-controls" hidden><button class="pause-button">Пауза</button><button class="reset-button">Сначала</button><button class="stop-button">Стоп</button><button class="finish-button">Результат</button><select class="speed-select" aria-label="Скорость команды ${team}"><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select></div></div></div>`}`;
         this.canvas = this.find('canvas');
         this.camera = new LifeCamera(this.canvas);
         this.find<HTMLButtonElement>('.expand-button').addEventListener('click', () => onFocus?.());
@@ -292,6 +292,7 @@ export class Runner {
                 drawBats(this.canvas, { repeat: 0, generation: 0, course: this.settings.course, individuals: [], best_genome: [] }, 0, performance.now());
             this.find<HTMLElement>('.run-metrics').hidden = true;
             this.find<HTMLElement>('.scene-status').textContent = '';
+            this.find<HTMLElement>('.hunger-meter').hidden = true;
             return;
         }
         const run = this.run, result = run.result!;
@@ -305,9 +306,17 @@ export class Runner {
         const metrics = this.find<HTMLElement>('.run-metrics');
         metrics.hidden = !finished;
         if (finished && this.lastMetrics !== run.id) {
-            metrics.innerHTML = result.kind === 'life' ? `<div><small>Нашествие</small><strong data-metric="peak">${result.peak_population}</strong><span class="metric-detail">шаг ${result.first_peak_generation}</span></div><div><small>Пульс</small><strong data-metric="pulse">${result.pulse_period ?? '—'}</strong></div><div><small>Беглец</small><strong data-metric="travel">${result.travel?.score ?? '—'}</strong></div>` : `<div><small>У выхода</small><strong data-metric="median">${result.median_arrivals}</strong><span class="metric-detail">${result.repeats.map(repeat => repeat.arrivals).join(" · ")}</span></div>`;
+            delete metrics.dataset.outcome;
+            if (result.kind === 'life') {
+                metrics.innerHTML = `<div><small>Нашествие</small><strong data-metric="peak">${result.peak_population}</strong><span class="metric-detail">шаг ${result.first_peak_generation}</span></div><div><small>Пульс</small><strong data-metric="pulse">${result.pulse_period ?? '—'}</strong></div><div><small>Беглец</small><strong data-metric="travel">${result.travel?.score ?? '—'}</strong></div>`;
+            } else {
+                const target = result.target_arrivals ?? result.course.target_arrivals;
+                if (target !== undefined) metrics.dataset.outcome = result.median_arrivals >= target ? 'reached' : result.median_arrivals > 0 ? 'partial' : 'none';
+                metrics.innerHTML = `<div><small>У выхода</small><strong data-metric="median">${result.median_arrivals}</strong>${target === undefined ? '' : `<span class="metric-target">Цель <b data-metric="target">${target}</b> / 80</span>`}<span class="metric-detail">${result.repeats.map(repeat => repeat.arrivals).join(' · ')}</span></div>`;
+            }
             this.lastMetrics = run.id;
         }
+        this.find<HTMLElement>('.hunger-meter').hidden = true;
         if (result.kind === 'life') {
             const index = endless ? result.frames.length - 1 : Math.min(result.frames.length - 1, Math.floor(pos / Math.max(1, run.playback.duration_ms) * 40));
             const frame = result.frames[index];
@@ -331,11 +340,26 @@ export class Runner {
             if (replay) {
                 const portion = finished ? 120 : (pos / (run.playback.duration_ms / 5) % 1) * 120;
                 drawBats(this.canvas, replay, portion, Date.now() + this.nowOffset);
+                this.updateHunger(replay, portion, finished);
                 this.find<HTMLElement>('.scene-status').textContent = this.runError() || (finished ? '' : `Поколение ${generation}`);
             }
             else
                 this.loadReplay(key, repeat, generation);
         }
+    }
+    private updateHunger(replay: Replay, tick: number, finished: boolean) {
+        const meter = this.find<HTMLElement>('.hunger-meter');
+        const rules = replay.course.hunger;
+        const leader = replay.individuals.find(individual => individual.rank === 0);
+        const step = leader ? Math.max(0, Math.min(Math.floor(tick), leader.points.length - 1)) : 0;
+        const hunger = leader?.hunger?.[step];
+        meter.hidden = finished || !rules?.enabled || hunger === undefined;
+        if (meter.hidden || !rules || hunger === undefined) return;
+        meter.setAttribute('aria-valuemax', String(rules.limit));
+        meter.setAttribute('aria-valuenow', String(hunger));
+        meter.querySelector('output')!.textContent = `${hunger} / ${rules.limit}`;
+        meter.style.setProperty('--hunger', `${Math.max(0, Math.min(100, hunger / Math.max(1, rules.limit) * 100))}%`);
+        meter.classList.toggle('hungry', hunger >= rules.limit * .8);
     }
     private async loadReplay(key: string, repeat: number, generation: number) { if (!this.run || this.pending.has(key) || (this.failedReplay.get(key) || 0) > performance.now())
         return; this.pending.add(key); const id = this.run.id; try {
