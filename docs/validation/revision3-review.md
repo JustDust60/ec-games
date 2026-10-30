@@ -38,3 +38,7 @@ No other actionable correctness, security or performance findings were identifie
 - No full test suite or full calibration rerun was duplicated; parent integration acceptance owns those checks. The owned port3039 server and Chrome process were stopped. Root worktree remained unmodified by review.
 
 Physical phone camera/HEIC transfer, real photographs and projector readability remain separate rehearsal limits, as documented.
+
+## Resolution
+
+The single finding was fixed in `6a9ffdb` and integrated through the separate merger as `2543c88`. Projected hunger meters sit above the bottom controls/status row. A real-browser regression first reproduced the overlap, then passed for six active panes, an expanded pane, and a resized 900×600 wall. The strict build and eight focused cases passed; see [the fix evidence](revision3-review-fixes.md). Final full-suite and release evidence is recorded in [integration acceptance](revision3-integration.md).
