@@ -1,0 +1,16 @@
+{
+  "records": 2187,
+  "ranking_logic_agrees": true,
+  "prior_analysis_source_sha256": "974e1c45854186e9973c25a2736a11a0587f5d75d4bff0243ecad8d0a6f2bc73",
+  "crosscheck_source_sha256": "460d95f244c7aa09297bfbada145ac987d7a171933347f037aebf5856085f2ea",
+  "top_region_reversals": [],
+  "universal_near_best_recipes": [],
+  "universally_best_learning_levels": {
+    "mutation": [
+      1
+    ],
+    "selection": []
+  },
+  "scope": "Independent ranking crosscheck only; legacy coverage/stability thresholds are not substituted for the revised minimum three.",
+  "outcomes_verified": false
+}

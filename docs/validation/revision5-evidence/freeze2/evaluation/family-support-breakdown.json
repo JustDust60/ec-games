@@ -1,0 +1,1494 @@
+{
+  "scope": "Observed per-map/seed behavior on the unchanged consumed study. Mixed signs indicate starting-RNG sensitivity; stable direction differences between maps indicate family heterogeneity. These observations alone do not prove a mechanical cause.",
+  "outcomes_verified": false,
+  "strongest_pairs": [
+    {
+      "family_a": "corridors",
+      "family_b": "branches",
+      "recipe_a": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "recipe_b": {
+        "mutation": 1,
+        "selection": 1,
+        "echo": 3,
+        "pace": 2
+      },
+      "support_counts": [
+        1,
+        1
+      ],
+      "cases": [
+        {
+          "family": "corridors",
+          "seed": 900001,
+          "intended_winner": "a",
+          "qualified_support_triplets": 1,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 57,
+              "b": 54,
+              "a_raw": [
+                57,
+                57,
+                67
+              ],
+              "b_raw": [
+                54,
+                70,
+                0
+              ],
+              "best": 68,
+              "a_advantage": 3,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 45,
+              "b": 0,
+              "a_raw": [
+                45,
+                52,
+                0
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 66,
+              "a_advantage": 45,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 73,
+              "b": 67,
+              "a_raw": [
+                73,
+                74,
+                52
+              ],
+              "b_raw": [
+                64,
+                71,
+                67
+              ],
+              "best": 73,
+              "a_advantage": 6,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "corridors",
+          "seed": 900003,
+          "intended_winner": "a",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 1,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 72,
+              "b": 59,
+              "a_raw": [
+                72,
+                0,
+                73
+              ],
+              "b_raw": [
+                75,
+                0,
+                59
+              ],
+              "best": 72,
+              "a_advantage": 13,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 76,
+              "b": 59,
+              "a_raw": [
+                74,
+                76,
+                79
+              ],
+              "b_raw": [
+                59,
+                72,
+                0
+              ],
+              "best": 76,
+              "a_advantage": 17,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 67,
+              "b": 75,
+              "a_raw": [
+                75,
+                67,
+                0
+              ],
+              "b_raw": [
+                75,
+                79,
+                54
+              ],
+              "best": 75,
+              "a_advantage": -8,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            }
+          ]
+        },
+        {
+          "family": "corridors",
+          "seed": 900004,
+          "intended_winner": "a",
+          "qualified_support_triplets": 1,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 1,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 38,
+              "b": 57,
+              "a_raw": [
+                35,
+                65,
+                38
+              ],
+              "b_raw": [
+                66,
+                57,
+                0
+              ],
+              "best": 57,
+              "a_advantage": -19,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 53,
+              "b": 35,
+              "a_raw": [
+                57,
+                53,
+                0
+              ],
+              "b_raw": [
+                35,
+                0,
+                64
+              ],
+              "best": 53,
+              "a_advantage": 18,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 46,
+              "b": 1,
+              "a_raw": [
+                60,
+                0,
+                46
+              ],
+              "b_raw": [
+                1,
+                0,
+                60
+              ],
+              "best": 60,
+              "a_advantage": 45,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "branches",
+          "seed": 900001,
+          "intended_winner": "b",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 0,
+          "negative_a_advantage_triplets": 2,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 72,
+              "b": 76,
+              "a_raw": [
+                72,
+                72,
+                77
+              ],
+              "b_raw": [
+                78,
+                60,
+                76
+              ],
+              "best": 78,
+              "a_advantage": -4,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 62,
+              "b": 79,
+              "a_raw": [
+                62,
+                69,
+                0
+              ],
+              "b_raw": [
+                78,
+                79,
+                79
+              ],
+              "best": 79,
+              "a_advantage": -17,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 62,
+              "b": 76,
+              "a_raw": [
+                63,
+                62,
+                0
+              ],
+              "b_raw": [
+                76,
+                78,
+                65
+              ],
+              "best": 80,
+              "a_advantage": -14,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            }
+          ]
+        },
+        {
+          "family": "branches",
+          "seed": 900002,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 1,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 77,
+              "b": 76,
+              "a_raw": [
+                80,
+                77,
+                72
+              ],
+              "b_raw": [
+                76,
+                75,
+                80
+              ],
+              "best": 80,
+              "a_advantage": 1,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 80,
+              "b": 77,
+              "a_raw": [
+                76,
+                80,
+                80
+              ],
+              "b_raw": [
+                80,
+                76,
+                77
+              ],
+              "best": 80,
+              "a_advantage": 3,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 80,
+              "b": 74,
+              "a_raw": [
+                80,
+                78,
+                80
+              ],
+              "b_raw": [
+                74,
+                80,
+                63
+              ],
+              "best": 80,
+              "a_advantage": 6,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "branches",
+          "seed": 900003,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 0,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 80,
+              "b": 76,
+              "a_raw": [
+                80,
+                75,
+                80
+              ],
+              "b_raw": [
+                76,
+                76,
+                73
+              ],
+              "best": 80,
+              "a_advantage": 4,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 80,
+              "b": 79,
+              "a_raw": [
+                80,
+                80,
+                77
+              ],
+              "b_raw": [
+                79,
+                80,
+                79
+              ],
+              "best": 80,
+              "a_advantage": 1,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 80,
+              "b": 78,
+              "a_raw": [
+                63,
+                80,
+                80
+              ],
+              "b_raw": [
+                78,
+                77,
+                80
+              ],
+              "best": 80,
+              "a_advantage": 2,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family_a": "corridors",
+      "family_b": "foraging",
+      "recipe_a": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 3,
+        "pace": 2
+      },
+      "recipe_b": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "support_counts": [
+        1,
+        1
+      ],
+      "cases": [
+        {
+          "family": "corridors",
+          "seed": 900001,
+          "intended_winner": "a",
+          "qualified_support_triplets": 1,
+          "positive_a_advantage_triplets": 3,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 57,
+              "b": 0,
+              "a_raw": [
+                57,
+                57,
+                67
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 68,
+              "a_advantage": 57,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 45,
+              "b": 0,
+              "a_raw": [
+                45,
+                52,
+                0
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 66,
+              "a_advantage": 45,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 73,
+              "b": 0,
+              "a_raw": [
+                73,
+                74,
+                52
+              ],
+              "b_raw": [
+                0,
+                0,
+                4
+              ],
+              "best": 73,
+              "a_advantage": 73,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "corridors",
+          "seed": 900003,
+          "intended_winner": "a",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 3,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 72,
+              "b": 45,
+              "a_raw": [
+                72,
+                0,
+                73
+              ],
+              "b_raw": [
+                45,
+                0,
+                53
+              ],
+              "best": 72,
+              "a_advantage": 27,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 76,
+              "b": 0,
+              "a_raw": [
+                74,
+                76,
+                79
+              ],
+              "b_raw": [
+                6,
+                0,
+                0
+              ],
+              "best": 76,
+              "a_advantage": 76,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 67,
+              "b": 0,
+              "a_raw": [
+                75,
+                67,
+                0
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 75,
+              "a_advantage": 67,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "corridors",
+          "seed": 900004,
+          "intended_winner": "a",
+          "qualified_support_triplets": 1,
+          "positive_a_advantage_triplets": 3,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 38,
+              "b": 0,
+              "a_raw": [
+                35,
+                65,
+                38
+              ],
+              "b_raw": [
+                0,
+                1,
+                0
+              ],
+              "best": 57,
+              "a_advantage": 38,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 53,
+              "b": 0,
+              "a_raw": [
+                57,
+                53,
+                0
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 53,
+              "a_advantage": 53,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 46,
+              "b": 0,
+              "a_raw": [
+                60,
+                0,
+                46
+              ],
+              "b_raw": [
+                0,
+                0,
+                0
+              ],
+              "best": 60,
+              "a_advantage": 46,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900001,
+          "intended_winner": "b",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 0,
+          "negative_a_advantage_triplets": 3,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 0,
+              "b": 67,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                72,
+                67,
+                32
+              ],
+              "best": 68,
+              "a_advantage": -67,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 0,
+              "b": 54,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                44,
+                56,
+                54
+              ],
+              "best": 54,
+              "a_advantage": -54,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 0,
+              "b": 35,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                35,
+                73,
+                0
+              ],
+              "best": 48,
+              "a_advantage": -35,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900002,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 1,
+          "negative_a_advantage_triplets": 2,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 71,
+              "b": 2,
+              "a_raw": [
+                71,
+                71,
+                62
+              ],
+              "b_raw": [
+                63,
+                0,
+                2
+              ],
+              "best": 71,
+              "a_advantage": 69,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 0,
+              "b": 47,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                0,
+                65,
+                47
+              ],
+              "best": 67,
+              "a_advantage": -47,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 0,
+              "b": 32,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                59,
+                32,
+                0
+              ],
+              "best": 72,
+              "a_advantage": -32,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900004,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 80,
+              "b": 71,
+              "a_raw": [
+                80,
+                80,
+                80
+              ],
+              "b_raw": [
+                69,
+                71,
+                79
+              ],
+              "best": 80,
+              "a_advantage": 9,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 75,
+              "b": 57,
+              "a_raw": [
+                75,
+                0,
+                80
+              ],
+              "b_raw": [
+                66,
+                0,
+                57
+              ],
+              "best": 80,
+              "a_advantage": 18,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 74,
+              "b": 70,
+              "a_raw": [
+                74,
+                77,
+                72
+              ],
+              "b_raw": [
+                78,
+                63,
+                70
+              ],
+              "best": 79,
+              "a_advantage": 4,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "family_a": "branches",
+      "family_b": "foraging",
+      "recipe_a": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 2,
+        "pace": 1
+      },
+      "recipe_b": {
+        "mutation": 1,
+        "selection": 2,
+        "echo": 1,
+        "pace": 1
+      },
+      "support_counts": [
+        2,
+        1
+      ],
+      "cases": [
+        {
+          "family": "branches",
+          "seed": 900001,
+          "intended_winner": "a",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 1,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 69,
+              "b": 75,
+              "a_raw": [
+                63,
+                71,
+                69
+              ],
+              "b_raw": [
+                77,
+                75,
+                0
+              ],
+              "best": 78,
+              "a_advantage": -6,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 77,
+              "b": 0,
+              "a_raw": [
+                77,
+                36,
+                77
+              ],
+              "b_raw": [
+                79,
+                0,
+                0
+              ],
+              "best": 79,
+              "a_advantage": 77,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 80,
+              "b": 69,
+              "a_raw": [
+                80,
+                80,
+                0
+              ],
+              "b_raw": [
+                0,
+                76,
+                69
+              ],
+              "best": 80,
+              "a_advantage": 11,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "branches",
+          "seed": 900002,
+          "intended_winner": "a",
+          "qualified_support_triplets": 3,
+          "positive_a_advantage_triplets": 3,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 80,
+              "b": 72,
+              "a_raw": [
+                80,
+                80,
+                77
+              ],
+              "b_raw": [
+                73,
+                72,
+                53
+              ],
+              "best": 80,
+              "a_advantage": 8,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 77,
+              "b": 68,
+              "a_raw": [
+                77,
+                49,
+                77
+              ],
+              "b_raw": [
+                71,
+                68,
+                59
+              ],
+              "best": 80,
+              "a_advantage": 9,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 79,
+              "b": 71,
+              "a_raw": [
+                80,
+                79,
+                79
+              ],
+              "b_raw": [
+                79,
+                68,
+                71
+              ],
+              "best": 80,
+              "a_advantage": 8,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "branches",
+          "seed": 900003,
+          "intended_winner": "a",
+          "qualified_support_triplets": 1,
+          "positive_a_advantage_triplets": 1,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 80,
+              "b": 73,
+              "a_raw": [
+                80,
+                80,
+                79
+              ],
+              "b_raw": [
+                80,
+                73,
+                68
+              ],
+              "best": 80,
+              "a_advantage": 7,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 79,
+              "b": 78,
+              "a_raw": [
+                79,
+                80,
+                68
+              ],
+              "b_raw": [
+                78,
+                79,
+                78
+              ],
+              "best": 80,
+              "a_advantage": 1,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 79,
+              "b": 80,
+              "a_raw": [
+                80,
+                76,
+                79
+              ],
+              "b_raw": [
+                80,
+                80,
+                79
+              ],
+              "best": 80,
+              "a_advantage": -1,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900001,
+          "intended_winner": "b",
+          "qualified_support_triplets": 2,
+          "positive_a_advantage_triplets": 0,
+          "negative_a_advantage_triplets": 2,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 53,
+              "b": 67,
+              "a_raw": [
+                53,
+                66,
+                0
+              ],
+              "b_raw": [
+                72,
+                67,
+                32
+              ],
+              "best": 68,
+              "a_advantage": -14,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 0,
+              "b": 54,
+              "a_raw": [
+                0,
+                0,
+                0
+              ],
+              "b_raw": [
+                44,
+                56,
+                54
+              ],
+              "best": 54,
+              "a_advantage": -54,
+              "a_qualified_win": false,
+              "b_qualified_win": true
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 38,
+              "b": 35,
+              "a_raw": [
+                38,
+                69,
+                0
+              ],
+              "b_raw": [
+                35,
+                73,
+                0
+              ],
+              "best": 48,
+              "a_advantage": 3,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900002,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 2,
+          "negative_a_advantage_triplets": 1,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 65,
+              "b": 2,
+              "a_raw": [
+                68,
+                0,
+                65
+              ],
+              "b_raw": [
+                63,
+                0,
+                2
+              ],
+              "best": 71,
+              "a_advantage": 63,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 35,
+              "b": 47,
+              "a_raw": [
+                0,
+                35,
+                46
+              ],
+              "b_raw": [
+                0,
+                65,
+                47
+              ],
+              "best": 67,
+              "a_advantage": -12,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 54,
+              "b": 32,
+              "a_raw": [
+                78,
+                54,
+                0
+              ],
+              "b_raw": [
+                59,
+                32,
+                0
+              ],
+              "best": 72,
+              "a_advantage": 22,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            }
+          ]
+        },
+        {
+          "family": "foraging",
+          "seed": 900004,
+          "intended_winner": "b",
+          "qualified_support_triplets": 0,
+          "positive_a_advantage_triplets": 3,
+          "negative_a_advantage_triplets": 0,
+          "profiles": [
+            {
+              "starts": [
+                200000033,
+                200000039,
+                200000051
+              ],
+              "a": 77,
+              "b": 71,
+              "a_raw": [
+                73,
+                77,
+                78
+              ],
+              "b_raw": [
+                69,
+                71,
+                79
+              ],
+              "best": 80,
+              "a_advantage": 6,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000069,
+                200000083,
+                200000089
+              ],
+              "a": 71,
+              "b": 57,
+              "a_raw": [
+                71,
+                74,
+                62
+              ],
+              "b_raw": [
+                66,
+                0,
+                57
+              ],
+              "best": 80,
+              "a_advantage": 14,
+              "a_qualified_win": false,
+              "b_qualified_win": false
+            },
+            {
+              "starts": [
+                200000117,
+                200000123,
+                200000131
+              ],
+              "a": 75,
+              "b": 70,
+              "a_raw": [
+                73,
+                80,
+                75
+              ],
+              "b_raw": [
+                78,
+                63,
+                70
+              ],
+              "best": 79,
+              "a_advantage": 5,
+              "a_qualified_win": true,
+              "b_qualified_win": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
