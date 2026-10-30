@@ -1,0 +1,131 @@
+{
+  "phase": "development",
+  "purpose": "Isolated search capacity at the remaining corridor near-top stability bottleneck; fixed regular-food rule and all traits/operators/resources unchanged. No early stop, new holdout or production acceptance.",
+  "candidate": null,
+  "target": 30,
+  "bands": {
+    "passing": [
+      30,
+      44
+    ],
+    "middle": [
+      45,
+      64
+    ],
+    "very_good": [
+      65,
+      80
+    ]
+  },
+  "arms": [
+    {
+      "id": "g128",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 128,
+          "horizon": 192
+        }
+      },
+      "expect": {
+        "budgets.generations": 128,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging"
+      }
+    },
+    {
+      "id": "g256",
+      "request": {
+        "controller": "recurrent",
+        "generator": "regular_foraging",
+        "search": {
+          "generations": 256,
+          "horizon": 192
+        }
+      },
+      "expect": {
+        "budgets.generations": 256,
+        "budgets.horizon": 192,
+        "budgets.population": 80,
+        "budgets.start_spread": 0,
+        "course.hunger.limit": 180,
+        "course.qualification.generator_profile": "regular_foraging"
+      }
+    }
+  ],
+  "starts": [
+    [
+      200000033,
+      200000039,
+      200000051
+    ],
+    [
+      200000069,
+      200000083,
+      200000089
+    ],
+    [
+      200000117,
+      200000123,
+      200000131
+    ]
+  ],
+  "matrix": {
+    "maps": [
+      {
+        "family": "corridors",
+        "seed": 900001
+      },
+      {
+        "family": "corridors",
+        "seed": 900003
+      },
+      {
+        "family": "corridors",
+        "seed": 900004
+      }
+    ],
+    "recipes": [
+      [
+        1,
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        1,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        3,
+        3,
+        2
+      ]
+    ]
+  },
+  "execution": {
+    "maximum_concurrency": 4,
+    "actual_calculations": 72
+  },
+  "scope": "All fixed cases and failures retained; four recipes cannot determine full-menu near-best ranking.",
+  "actual_schedule_note": "G changes progress=generation/G, including cubic mutation decay and early immigrants. This is a true rescaled-search comparison, not continuation of a G128 population.",
+  "literal_g128_source": {
+    "journal": "docs/validation/revision5-evidence/freeze2/evaluation/records.jsonl.gz",
+    "sha256": "4b26635162e6f58e57aaf12a3c571cb46a944122e0a2d3fbfc16003203a4f2f0",
+    "fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000"
+  },
+  "outcomes_verified": false
+}
