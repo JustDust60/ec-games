@@ -88,10 +88,25 @@ This evidence supports choosing the faster compact rules candidate over the recu
 
 Evidence: [search protocol](revision4-evidence/development-admission-pilot3/manifest.json), [all candidate counts](revision4-evidence/development-admission-pilot3/summary.json), [complete candidate responses, gzip JSONL](revision4-evidence/development-admission-pilot3/audits.jsonl.gz), [development ranking analysis](revision4-evidence/development-admission-pilot3/rank-study.json).
 
-## Freeze and final evaluation still pending
+## Frozen source and initial pool
 
-The runtime owner is preparing a canonical source build with the unchanged pilot-3 numerical engine and stronger artifact validation. Old pilot fingerprints and certificates will not be relabeled as current. The twelve initial pool maps must receive complete fresh audits against the exact final fingerprint.
+The coordinator acknowledged the engineering freeze before independent admission: version `db2-reactive-v4-1`, semantic fingerprint `cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9`, executable SHA-256 `9609a7b1e6441e130de11cf95ede8bc4ce7012ff5d0e4690d96d2fb251a71e78`, public metadata signature `b7a0a83cb2175092ec4405b70a0c5b0101ce5eebcab4018e7142cd63cee5b274`. The numerical pilot-3 rules, generator, traits and scoring remain unchanged. The exact frozen executable produced **twelve fresh complete accepted audits**; old certificates were not relabeled. Their raw score matrices match the prior development matrices, while their certificates contain the new fingerprint.
 
-Before final evaluation the freeze must identify the selected controller, engine fingerprint, generator rules, trait levels, search budgets, all development maps and the three qualification triplets. Qualification and evaluation use the exact published thresholds; maps rejected during preparation and failed held-out cases remain visible. The final evaluation must reserve new maps and new starts, inspect near-top ranking reversals rather than inferior pairs, and report any universal best recipe or learning level. Actual trajectory/resource audits and six-run/scan latency are separate from this small development comparison.
+Frozen rules: population 80, generations 32, horizon 96, memory 20 recent coarse cells, hunger initially 10 and limited to 120, food relief 24, rune surcharge 2 per crossed unit and bump surcharge 1.5. Diagonal and straight unit movement both count one grid unit. Legal movement pays sensing plus all movement/rune costs before food; a wall aborts the whole stride and costs sensing plus bump surcharge.
+
+| Choice | Level 1 | Level 2 | Level 3 |
+| --- | --- | --- | --- |
+| Mutation | Initial sigma .18, 0 immigrants | Initial sigma .55, 4 immigrants | Initial sigma 1.1, 8 immigrants |
+| Parent pool | Best 40 | Best 20 | Best 8 |
+| Echo | Range 4, cost .1/decision | Range 10, cost .4/decision | Range 20, cost 1/decision |
+| Pace | Stride 1, cost .5/unit | Stride 2, cost .75/unit | Stride 3, cost 1.1/unit |
+
+All mutation profiles anneal to sigma .025, per-weight probability .25 and zero immigrants at the end. Early search behavior differs; a late immigrant ceiling no longer penalizes stronger profiles. Hunger-off practice intentionally removes these resource costs and does not carry the same balance claim.
+
+Evidence: [canonical pool manifest](revision4-evidence/frozen-initial-pool/manifest.json), [all twelve certificates](revision4-evidence/frozen-initial-pool/summary.json), [full fresh audits, gzip JSONL](revision4-evidence/frozen-initial-pool/audits.jsonl.gz). The eight corridor/foraging preparation requests took approximately 10–17 seconds each with two client workers; these are contended admission times, not per-run latency.
+
+## Independent evaluation in progress
+
+The committed [evaluation plan](revision4-evidence/evaluation-plan.json) preregisters the independent admission stream: ascending seeds 40001–40064 separately for each family, selecting the first three passing maps before evaluating any independent starts. Every rejection and any simultaneous extra candidate remain visible. Evaluation uses all nine selected maps, all 81 recipes and triplets `[8191,131071,524287]`, `[104729,1299709,15485863]`, `[6700417,2147483647,982451653]`. The map stream and all nine search seeds are disjoint from recorded development data. Failed evaluation maps must not be exchanged for better replacements. Final counts, near-top reversals, universal recipes and choice effects remain unverified until this complete batch finishes. Actual trajectory/resource audits and six-run/scan latency remain separate measurements.
 
 The teacher trial still follows a validated prototype handoff; paper layout, template/QR changes, synthetic-data adaptation and any scanner retraining remain deferred.

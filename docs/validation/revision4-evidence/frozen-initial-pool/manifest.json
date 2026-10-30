@@ -1,0 +1,12 @@
+{
+  "phase": "frozen_initial_pool",
+  "engine_fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+  "engine_version": "db2-reactive-v4-1",
+  "controller": "rules",
+  "maps": 12,
+  "recipes_per_map": 81,
+  "start_triplets_per_map": 3,
+  "repeats_per_triplet": 3,
+  "all_accepted": true,
+  "outcomes_verified": false
+}

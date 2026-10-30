@@ -1,0 +1,54 @@
+{
+  "phase": "frozen-admission",
+  "controller": "rules",
+  "binary_sha256": "9609a7b1e6441e130de11cf95ede8bc4ce7012ff5d0e4690d96d2fb251a71e78",
+  "client_sha256": "c6160a6063f0ae01e5ae904445cf6406050181e66b15b0f09be7eead806f11e2",
+  "engine_fingerprint": "cffa67f1e0bc3e4cd406a0b7624f2569a50398bc0cfaf28ac0624d3488c825e9",
+  "workers": 2,
+  "timing": "Contended preparation requests; not standalone run latency.",
+  "maps": [
+    {
+      "family": "corridors",
+      "seed": 100
+    },
+    {
+      "family": "corridors",
+      "seed": 107
+    },
+    {
+      "family": "corridors",
+      "seed": 111
+    },
+    {
+      "family": "corridors",
+      "seed": 113
+    },
+    {
+      "family": "foraging",
+      "seed": 100
+    },
+    {
+      "family": "foraging",
+      "seed": 103
+    },
+    {
+      "family": "foraging",
+      "seed": 104
+    },
+    {
+      "family": "foraging",
+      "seed": 105
+    }
+  ],
+  "families": null,
+  "seed_bounds_inclusive": [
+    null,
+    null
+  ],
+  "accept_per_family": null,
+  "selection": "First accepted seeds in ascending order; concurrent extras retained.",
+  "complete": true,
+  "outcomes_verified": false,
+  "audits": 8,
+  "selected": {}
+}
