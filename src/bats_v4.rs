@@ -14,7 +14,7 @@ pub(crate) const POPULATION: usize = 80;
 pub(crate) const GENERATIONS: usize = 32;
 pub(crate) const HORIZON: usize = 96;
 pub(crate) const MEMORY: usize = 20;
-pub(crate) const VERSION: &str = "db2-reactive-v4-pilot3";
+pub(crate) const VERSION: &str = "db2-reactive-v4-1";
 pub(crate) const SELECTED: ControllerKind = ControllerKind::Rules;
 pub(crate) fn fingerprint() -> &'static str {
     static VALUE: OnceLock<String> = OnceLock::new();
