@@ -1,0 +1,4253 @@
+{
+  "phase": "development",
+  "scope": "Original6/default declared triplet only, all81 actual recipes. No new cohort, source selection, native qualification or independent acceptance.",
+  "records": 486,
+  "candidate": {
+    "source_commit": "fa6153a3990a611606b88e18d07e75273e2c5132",
+    "engine_fingerprint": "cd5808c69ec985be7c53a1e26a3485ee2ae780e21106ea98d5005e3ec00ef524",
+    "binary_sha256": "3d0a74eeb108a652809e2f8f9d8526c9382d921347527af2db3e718d75ca9ff0",
+    "version": "db2-reactive-v5-tail-pilot1"
+  },
+  "cases": [
+    {
+      "family": "corridors",
+      "seed": 100,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 81,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 4,
+        "middle": 28,
+        "very_good": 49
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              23,
+              45,
+              39
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 43,
+            "repeats": [
+              22,
+              58,
+              43
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 40,
+            "repeats": [
+              42,
+              40,
+              31
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 38,
+            "repeats": [
+              22,
+              38,
+              46
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              62,
+              63,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              63,
+              63,
+              53
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              67,
+              60,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              57,
+              61,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              59,
+              76,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              49,
+              61,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              62,
+              66,
+              48
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              58,
+              63,
+              43
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              65,
+              64,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              57,
+              54,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              58,
+              57,
+              61
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 54,
+            "repeats": [
+              53,
+              54,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              1,
+              3
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              60,
+              64,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              59,
+              62,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              67,
+              54,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              48,
+              51,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              55,
+              49,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              48,
+              45,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              64,
+              48,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              56,
+              63,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 54,
+            "repeats": [
+              68,
+              53,
+              54
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              51,
+              44,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              57,
+              62,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              70,
+              54,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 45,
+            "repeats": [
+              45,
+              55,
+              40
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              51,
+              43,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              58,
+              48,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              69,
+              63,
+              50
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              71,
+              69,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              80,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              78,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              76,
+              78,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              80,
+              79,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              78,
+              74,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              80,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              79,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              73,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              76,
+              69,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              79,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              80,
+              66,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              73,
+              76,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              80,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              80,
+              71,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              72,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 75,
+            "repeats": [
+              80,
+              64,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              77,
+              79,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              80,
+              76,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              77,
+              80,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              70,
+              75,
+              61
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 69,
+            "repeats": [
+              67,
+              69,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              64,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              80,
+              79,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              80,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              78,
+              80,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              79,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              66,
+              68,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              3
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              54,
+              68,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              70,
+              76,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              74,
+              78,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 67,
+            "repeats": [
+              63,
+              67,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              65,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              72,
+              62,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              51,
+              77,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              76,
+              70,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              62,
+              66,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              70,
+              70,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              70,
+              73,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 69,
+            "repeats": [
+              69,
+              71,
+              67
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              70,
+              59,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              78,
+              77,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              76,
+              70,
+              65
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              66,
+              67,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              72,
+              73,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              74,
+              67,
+              70
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              75,
+              66,
+              61
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              59,
+              70,
+              66
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              69,
+              71,
+              72
+            ]
+          }
+        ]
+      },
+      "zero_medians": 0,
+      "nonpassing_recipes": 0,
+      "raw_repeat_threshold_disagreement": 4
+    },
+    {
+      "family": "branches",
+      "seed": 2,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 33,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 10,
+        "middle": 9,
+        "very_good": 14
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 31,
+            "repeats": [
+              31,
+              51,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 44,
+            "repeats": [
+              0,
+              47,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              39,
+              38,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 36,
+            "repeats": [
+              22,
+              36,
+              41
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 33,
+            "repeats": [
+              33,
+              49,
+              23
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 30,
+            "repeats": [
+              19,
+              31,
+              30
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 44,
+            "repeats": [
+              40,
+              44,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 37,
+            "repeats": [
+              35,
+              37,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 42,
+            "repeats": [
+              39,
+              42,
+              43
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 31,
+            "repeats": [
+              30,
+              31,
+              31
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "median_arrivals": 54,
+            "repeats": [
+              54,
+              80,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              70,
+              64,
+              59
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              57,
+              1,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              50,
+              50,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              27,
+              51,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              68,
+              58,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 52,
+            "repeats": [
+              52,
+              48,
+              52
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              56,
+              59,
+              59
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              42,
+              52,
+              48
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              74,
+              74,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              79,
+              78,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              80,
+              77,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 69,
+            "repeats": [
+              74,
+              69,
+              2
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              68,
+              72,
+              1
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              68,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              71,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              71,
+              67,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 67,
+            "repeats": [
+              67,
+              0,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 65,
+            "repeats": [
+              63,
+              65,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              74,
+              72,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 67,
+            "repeats": [
+              67,
+              79,
+              67
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              74,
+              1,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 65,
+            "repeats": [
+              64,
+              66,
+              65
+            ]
+          }
+        ]
+      },
+      "zero_medians": 21,
+      "nonpassing_recipes": 48,
+      "raw_repeat_threshold_disagreement": 27
+    },
+    {
+      "family": "foraging",
+      "seed": 100,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 41,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 10,
+        "middle": 17,
+        "very_good": 14
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 42,
+            "repeats": [
+              42,
+              40,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 43,
+            "repeats": [
+              40,
+              43,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 35,
+            "repeats": [
+              11,
+              35,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 31,
+            "repeats": [
+              31,
+              39,
+              31
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 35,
+            "repeats": [
+              35,
+              27,
+              39
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 32,
+            "repeats": [
+              40,
+              9,
+              32
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 31,
+            "repeats": [
+              27,
+              31,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 37,
+            "repeats": [
+              55,
+              37,
+              30
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 30,
+            "repeats": [
+              11,
+              40,
+              30
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              44,
+              39,
+              32
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              68,
+              0,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "median_arrivals": 53,
+            "repeats": [
+              51,
+              53,
+              54
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 55,
+            "repeats": [
+              0,
+              63,
+              55
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              41,
+              48,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 61,
+            "repeats": [
+              2,
+              62,
+              61
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              59,
+              64,
+              48
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              49,
+              42,
+              54
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 52,
+            "repeats": [
+              57,
+              34,
+              52
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              60,
+              51,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 47,
+            "repeats": [
+              39,
+              63,
+              47
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              64,
+              64,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              58,
+              47,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 46,
+            "repeats": [
+              32,
+              50,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 56,
+            "repeats": [
+              67,
+              50,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 55,
+            "repeats": [
+              50,
+              55,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 46,
+            "repeats": [
+              27,
+              50,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 55,
+            "repeats": [
+              50,
+              59,
+              55
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              80,
+              76,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              73,
+              77,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              77,
+              0,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              69,
+              73,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              80,
+              68,
+              74
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              77,
+              78,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              0,
+              70,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              74,
+              79,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              78,
+              63,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              80,
+              76,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              80,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 65,
+            "repeats": [
+              68,
+              65,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 69,
+            "repeats": [
+              63,
+              69,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              58,
+              68,
+              66
+            ]
+          }
+        ]
+      },
+      "zero_medians": 26,
+      "nonpassing_recipes": 40,
+      "raw_repeat_threshold_disagreement": 27
+    },
+    {
+      "family": "corridors",
+      "seed": 107,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 57,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 14,
+        "middle": 26,
+        "very_good": 17
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 38,
+            "repeats": [
+              38,
+              48,
+              28
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 34,
+            "repeats": [
+              32,
+              34,
+              43
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              39,
+              38,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 43,
+            "repeats": [
+              22,
+              50,
+              43
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 38,
+            "repeats": [
+              32,
+              40,
+              38
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 36,
+            "repeats": [
+              41,
+              31,
+              36
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 42,
+            "repeats": [
+              34,
+              53,
+              42
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 37,
+            "repeats": [
+              37,
+              55,
+              20
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 40,
+            "repeats": [
+              40,
+              54,
+              30
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 30,
+            "repeats": [
+              30,
+              33,
+              5
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 42,
+            "repeats": [
+              42,
+              48,
+              41
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 36,
+            "repeats": [
+              31,
+              42,
+              36
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 32,
+            "repeats": [
+              30,
+              32,
+              48
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 44,
+            "repeats": [
+              53,
+              44,
+              35
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              47,
+              57,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              0,
+              58,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              64,
+              79,
+              47
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 54,
+            "repeats": [
+              54,
+              55,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              59,
+              61,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 61,
+            "repeats": [
+              61,
+              61,
+              55
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              43,
+              51,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              56,
+              58,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 56,
+            "repeats": [
+              52,
+              63,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              50,
+              57,
+              36
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              51,
+              41,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 55,
+            "repeats": [
+              55,
+              42,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              51,
+              21,
+              62
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              68,
+              60,
+              53
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              51,
+              50,
+              57
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              28,
+              48,
+              54
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 58,
+            "repeats": [
+              58,
+              58,
+              32
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              51,
+              53,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              50,
+              46,
+              51
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              59,
+              57,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 45,
+            "repeats": [
+              45,
+              42,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              35,
+              54,
+              48
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              48,
+              41,
+              54
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              61,
+              47,
+              59
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              48,
+              56,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 46,
+            "repeats": [
+              44,
+              46,
+              48
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              78,
+              74,
+              65
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              80,
+              80,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              77,
+              73,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              74,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              80,
+              71,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              80,
+              78,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              69,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              76,
+              69,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              72,
+              77,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              79,
+              67,
+              74
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 72,
+            "repeats": [
+              74,
+              61,
+              72
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              75,
+              71,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              0,
+              71,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              72,
+              79,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              66,
+              70,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              71,
+              63,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              69,
+              70,
+              78
+            ]
+          }
+        ]
+      },
+      "zero_medians": 9,
+      "nonpassing_recipes": 24,
+      "raw_repeat_threshold_disagreement": 27
+    },
+    {
+      "family": "branches",
+      "seed": 5,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 61,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 8,
+        "middle": 25,
+        "very_good": 28
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              3
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              39,
+              1,
+              39
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 30,
+            "repeats": [
+              35,
+              30,
+              1
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 39,
+            "repeats": [
+              38,
+              39,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 44,
+            "repeats": [
+              44,
+              44,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 44,
+            "repeats": [
+              43,
+              47,
+              44
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 35,
+            "repeats": [
+              29,
+              35,
+              45
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              2
+            ],
+            "median_arrivals": 40,
+            "repeats": [
+              40,
+              0,
+              46
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 37,
+            "repeats": [
+              45,
+              31,
+              37
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 64,
+            "repeats": [
+              68,
+              1,
+              64
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 47,
+            "repeats": [
+              50,
+              47,
+              42
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              1,
+              60,
+              66
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              52,
+              66,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "median_arrivals": 48,
+            "repeats": [
+              41,
+              59,
+              48
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 57,
+            "repeats": [
+              57,
+              45,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "median_arrivals": 45,
+            "repeats": [
+              41,
+              45,
+              47
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              60,
+              53,
+              68
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 56,
+            "repeats": [
+              52,
+              56,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 60,
+            "repeats": [
+              54,
+              68,
+              60
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              58,
+              63,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 56,
+            "repeats": [
+              1,
+              59,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              63,
+              60,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              52,
+              50,
+              1
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              35,
+              56,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 63,
+            "repeats": [
+              65,
+              63,
+              52
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              60,
+              53,
+              59
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 51,
+            "repeats": [
+              50,
+              63,
+              51
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 56,
+            "repeats": [
+              56,
+              52,
+              58
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 61,
+            "repeats": [
+              61,
+              62,
+              52
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 47,
+            "repeats": [
+              47,
+              33,
+              52
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              3
+            ],
+            "median_arrivals": 46,
+            "repeats": [
+              46,
+              45,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 49,
+            "repeats": [
+              56,
+              33,
+              49
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 50,
+            "repeats": [
+              58,
+              50,
+              35
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 46,
+            "repeats": [
+              57,
+              46,
+              43
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              1,
+              2
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              1,
+              71,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              0,
+              73,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              79,
+              78,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              76,
+              78,
+              75
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              77,
+              79,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 71,
+            "repeats": [
+              71,
+              78,
+              1
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              77,
+              65,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              3
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              57,
+              77,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              0,
+              80,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 77,
+            "repeats": [
+              77,
+              80,
+              51
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 79,
+            "repeats": [
+              79,
+              80,
+              78
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              78,
+              75,
+              79
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              3,
+              3
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              80,
+              72,
+              74
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              1,
+              3
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              68,
+              0,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              80,
+              78,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              80,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              2
+            ],
+            "median_arrivals": 80,
+            "repeats": [
+              0,
+              80,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 78,
+            "repeats": [
+              59,
+              78,
+              80
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              1,
+              68,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              68,
+              64,
+              71
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "median_arrivals": 73,
+            "repeats": [
+              73,
+              69,
+              73
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              68,
+              72,
+              65
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              56,
+              75,
+              70
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "median_arrivals": 70,
+            "repeats": [
+              70,
+              77,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "median_arrivals": 65,
+            "repeats": [
+              65,
+              50,
+              67
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              1
+            ],
+            "median_arrivals": 66,
+            "repeats": [
+              66,
+              68,
+              63
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              3,
+              3
+            ],
+            "median_arrivals": 67,
+            "repeats": [
+              51,
+              70,
+              67
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              3,
+              1
+            ],
+            "median_arrivals": 67,
+            "repeats": [
+              68,
+              67,
+              60
+            ]
+          }
+        ]
+      },
+      "zero_medians": 6,
+      "nonpassing_recipes": 20,
+      "raw_repeat_threshold_disagreement": 28
+    },
+    {
+      "family": "foraging",
+      "seed": 103,
+      "starts": [
+        314159,
+        271828,
+        161803
+      ],
+      "observed_recipes": 81,
+      "passing_recipes": 17,
+      "minimum_passing_requirement_met": true,
+      "grade_band_counts": {
+        "passing": 4,
+        "middle": 8,
+        "very_good": 5
+      },
+      "all_grade_bands_present": true,
+      "grade_recipes": {
+        "passing": [
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 43,
+            "repeats": [
+              43,
+              47,
+              1
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "median_arrivals": 34,
+            "repeats": [
+              34,
+              37,
+              29
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "median_arrivals": 38,
+            "repeats": [
+              38,
+              44,
+              16
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 36,
+            "repeats": [
+              36,
+              34,
+              57
+            ]
+          }
+        ],
+        "middle": [
+          {
+            "recipe": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "median_arrivals": 62,
+            "repeats": [
+              62,
+              0,
+              77
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 59,
+            "repeats": [
+              79,
+              59,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 61,
+            "repeats": [
+              61,
+              61,
+              56
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 45,
+            "repeats": [
+              49,
+              42,
+              45
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 47,
+            "repeats": [
+              30,
+              47,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 53,
+            "repeats": [
+              61,
+              53,
+              50
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 52,
+            "repeats": [
+              52,
+              63,
+              47
+            ]
+          },
+          {
+            "recipe": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "median_arrivals": 47,
+            "repeats": [
+              51,
+              32,
+              47
+            ]
+          }
+        ],
+        "very_good": [
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 68,
+            "repeats": [
+              68,
+              3,
+              76
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              1,
+              2,
+              2
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              79,
+              67,
+              74
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              1
+            ],
+            "median_arrivals": 74,
+            "repeats": [
+              75,
+              74,
+              69
+            ]
+          },
+          {
+            "recipe": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "median_arrivals": 76,
+            "repeats": [
+              76,
+              78,
+              0
+            ]
+          },
+          {
+            "recipe": [
+              2,
+              1,
+              2,
+              1
+            ],
+            "median_arrivals": 65,
+            "repeats": [
+              54,
+              65,
+              65
+            ]
+          }
+        ]
+      },
+      "zero_medians": 55,
+      "nonpassing_recipes": 64,
+      "raw_repeat_threshold_disagreement": 15
+    }
+  ],
+  "minimum_passing_requirement_met": true,
+  "all_original_grade_bands_present": true,
+  "development_predicates_pass": true,
+  "journal_sha256": "c3cbc1dce10633394ed5846933edf044a9ec261c72ff3dbd3d9ac7e2f7016c5a",
+  "client_sha256": "0ade80bf827694961ac41c2eb958b61a55f17f4a4a85406620a17e9e86477141",
+  "outcomes_verified": false
+}
