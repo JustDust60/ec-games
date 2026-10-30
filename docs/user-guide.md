@@ -172,11 +172,17 @@ With hunger enabled:
 - If the next movement cannot be paid for, the bat stops before moving. Its exhaustion mark differs from a wall collision.
 - The small **Голод** meter follows the highlighted leading bat; it is not the sum for the flock.
 
+The standard profile starts at 20 hunger, with a limit of 120. An ordinary move costs 1; a move onto a red rune costs 3 in total. Each food item reduces hunger by 15, down to a minimum of zero. Food is collected after a legal affordable move, so it cannot rescue a bat that cannot pay for that move. These are shared environment rules; the teacher interface deliberately has no separate sliders for them.
+
+![Six active castles, with one hunger meter per team](images/user-guide-active-castles.png)
+
 With hunger disabled, the resource objects/meter are inactive and hidden. Torches remain harmless decoration in both modes. A dead end defeats a movement plan; bats do not suddenly gain sensors or change their inherited plan during a flight. Later generations can evolve a route that avoids it.
 
 ### Choosing a target
 
-Open **Цель**, enter the desired number under **У выхода**, and press **Задать**. Allowed targets are 1–80. The initial target is selected from actual maze calibration; a difficult task may aim for a rare escape rather than assuming 30 bats will get through.
+The initial setup uses **С голодом** and a target of **30**. Calibration found both failures and attainable flocks across all six castles and four starting-population sets. This does not mean every paper choice reaches 30; some choices or starts can produce no arrivals.
+
+Open **Цель**, enter the desired number under **У выхода**, and press **Задать**. Allowed targets are 1–80. You can lower the target for practice, including to 1 for a first escape, while retaining the actual median score.
 
 The large result remains the median of three starts. Zero is shown as failure; a positive result below the run's target is partial progress; reaching its target is shown as success. This display does not choose the three scored attempts for you or change the raw number.
 
@@ -202,6 +208,8 @@ The restored light teaching page has miniature cards under **Паттерны**,
 
 - Original eight: block, beehive, blinker, toad, beacon, glider, lightweight spaceship, and R-pentomino.
 - Added examples: Pulsar (period 3), pentadecathlon (period 15), Acorn (long development), Diehard (empty at step 130), and the canonical Gosper gun (a moving glider every 30 steps).
+
+![Teacher's pattern cards and manual demonstration controls](images/user-guide-classic-controls.png)
 
 Select a pattern card and use **Дальше**, **Назад**, or reset for annotated explanations. Highlights/arrows show births, disappearances, repeats, and displacement. **Повторять** is the single motion control: press it to repeat the current example, and press again to return to the manual explanation. Selecting a card or navigating manually stops the loop. Looping an example resets its presentation; endless free Life is the separate real continuing simulation.
 
