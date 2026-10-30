@@ -6,7 +6,20 @@ Conversation, code, and technical documentation are English. Every game-facing m
 
 For launch instructions and a complete walkthrough of the controls, phone scanning, both games, demos, free play, and troubleshooting, read the **[Teacher's user guide](docs/user-guide.md)**.
 
-## Setup and start
+## Reviewed provisional trial on this Mac
+
+After stopping any previous server yourself, launch the retained scanner candidate:
+
+```sh
+cd /Users/melikhov/Repos/ec-games
+./.local/releases/revision5/run.sh
+```
+
+Reload teacher, wall and phone tabs. Follow the [limited-sheet scanner checklist](docs/trials/scanner-revision5.md); fresh real-photo readiness remains unverified. Bats defaults/bands have checked-profile evidence, but robust cross-family balance is still being developed. This package stays unchanged while later builds use different directories.
+
+## Development setup
+
+The working checkout contains unselected experiments and stale bats certificates. Its source build is not the reviewed trial package. The following commands install/build the checkout; fresh qualification is required before a new classroom handoff.
 
 Run once while online:
 

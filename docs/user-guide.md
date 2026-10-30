@@ -31,7 +31,7 @@ The private phone URL needs Tailscale connected on both devices, the Mac awake, 
 
 To stop, press **Control-C in the server terminal**. Start again with the same command. Each server launch starts with empty team slots; there are no groups, saved attempts, or restart recovery. Record any wanted scores before stopping. Refreshing only the browser reconnects to the current server and does not clear runs.
 
-For a source checkout with no running app, build before launching:
+The working source checkout currently contains unselected experiments and certificates from an earlier fingerprint. Use the retained staged package above for the provisional trial. Source rebuilds are a development procedure until a new candidate has fresh qualification:
 
 ```sh
 ./scripts/build.sh
