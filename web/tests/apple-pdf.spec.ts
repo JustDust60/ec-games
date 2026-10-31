@@ -4,6 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 
+test.skip(process.platform !== 'darwin', 'Native PDF rendering uses macOS CoreGraphics');
+
 let fixtures: string;
 test.beforeAll(() => {
     fixtures = mkdtempSync(tmpdir() + '/ec-games-apple-pdf-browser-');
