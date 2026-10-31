@@ -290,7 +290,9 @@ async fn changing_team_mazes_keeps_a_genuine_simple_demo_and_team_runs_separate(
         );
         let (_, state) = call(&app, "GET", "/api/state", Value::Null).await;
         assert_eq!(result["course"]["walls"], json!([[44, 0, 8, 54]]));
-        assert_eq!(result["course"]["hunger"]["enabled"], false);
+        assert_eq!(result["course"]["hunger"]["enabled"], true);
+        assert!(!result["course"]["food"].as_array().unwrap().is_empty());
+        assert!(!result["course"]["runes"].as_array().unwrap().is_empty());
         assert_ne!(result["course"], state["settings"]["course"]);
         assert!(state["teams"]
             .as_array()

@@ -29,7 +29,7 @@ export class Demos {
         this.element.className = `demo-view classic-demo${readOnly ? ' classic-projection' : ''}`;
         this.element.hidden = true;
         this.element.innerHTML = `<aside class="demo-side" ${readOnly ? 'hidden' : ''}><h2>Паттерны</h2><div class="pattern-list"></div><button class="bats-demo-link">Показ мышей <span aria-hidden="true">→</span></button></aside>
-        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div><div class="demo-senses" aria-label="Что слышит мышь" hidden></div><progress class="calculation-progress" aria-label="Расчёт учебного полёта" hidden></progress></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><nav class="demo-navigation" aria-label="Шаги показа" ${readOnly ? 'hidden' : ''}><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-loop" aria-pressed="false"><span aria-hidden="true">▶</span> Повторять</button><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></nav></div>`;
+        <div class="demo-main"><div class="demo-board"><canvas class="demo-canvas" aria-label="Паттерн в игре Жизнь"></canvas><div class="demo-step" data-testid="demo-step">Шаг 0</div><div class="demo-senses" aria-label="Что слышит мышь" hidden></div><div class="demo-hunger" role="meter" aria-label="Голод ведущей мыши" aria-valuemin="0" hidden><span>Голод</span><output></output><div class="demo-hunger-track"><i></i></div></div><progress class="calculation-progress" aria-label="Расчёт учебного полёта" hidden></progress></div><div class="demo-explanation"><span class="demo-pattern-name"></span><h3 data-testid="demo-caption">Выберите паттерн</h3><p class="demo-description"></p><div class="demo-teaching-notes" hidden></div><div class="demo-legend"><span class="legend-alive">Живые</span><span class="legend-birth">Появятся</span><span class="legend-death">Исчезнут</span></div></div><nav class="demo-navigation" aria-label="Шаги показа" ${readOnly ? 'hidden' : ''}><button class="demo-back">Назад</button><button class="demo-reset" aria-label="Сначала">↺</button><span class="demo-position"></span><button class="demo-loop" aria-pressed="false"><span aria-hidden="true">▶</span> Повторять</button><button class="demo-next">Дальше <span aria-hidden="true">→</span></button></nav></div>`;
         this.canvas = this.element.querySelector('canvas')!;
         this.genePanel = document.createElement('div');
         this.genePanel.className = 'gene-panel';
@@ -126,6 +126,8 @@ export class Demos {
         if (publish) this.emit({ kind: 'life', preset: id, stage: 0, motion: false, playing: false });
         const request = ++this.request;
         this.kind = 'life';
+        this.element.querySelector<HTMLElement>('.demo-teaching-notes')!.hidden = true;
+        this.element.querySelector<HTMLElement>('.demo-hunger')!.hidden = true;
         this.element.querySelector<HTMLElement>('.calculation-progress')!.hidden = true;
         this.canvas.setAttribute('aria-label', 'Паттерн в игре Жизнь');
         this.element.querySelector<HTMLElement>('.demo-senses')!.hidden = true;
@@ -336,6 +338,18 @@ export class Demos {
         this.element.querySelector('.demo-pattern-name')!.textContent = 'Летучие мыши · слышим, помним, выбираем';
         this.element.querySelector('[data-testid="demo-caption"]')!.textContent = captions[this.stage];
         this.element.querySelector('.demo-description')!.textContent = descriptions[this.stage];
+        const teachingNotes = [
+            [['echo', 'Эхо', 'Близко — слышим рядом. Далеко — слышим дальше, но голод растёт быстрее.'], ['pace', 'Темп', 'Быстро — длиннее шаг, но голод растёт быстрее. Это не скорость показа.']],
+            [['parents', 'Родители', 'Сколько лучших мышей дадут правила детям. Много — больше, Мало — меньше.']],
+            [['mutation', 'Изменения', 'Мягкие — меняем правила чуть-чуть. Средние — больше. Смелые — сильнее всего.']],
+            [['hunger', 'Голод', 'В полёте голод растёт. Слишком большой голод — мышь остановится.'], ['food', 'Еда', 'Еда снижает голод и помогает лететь дальше.'], ['danger', 'Опасные плитки', 'Здесь голод растёт быстрее.']],
+            [],
+        ][this.stage];
+        const notes = this.element.querySelector<HTMLElement>('.demo-teaching-notes')!;
+        const noteHtml = teachingNotes.map(([key, title, text]) => `<p data-demo-explanation="${key}"><strong>${title}.</strong> ${text}</p>`).join('');
+        if (notes.innerHTML !== noteHtml) notes.innerHTML = noteHtml;
+        notes.hidden = !teachingNotes.length;
+        this.element.querySelector<HTMLElement>('.demo-hunger')!.hidden = this.stage === 2;
         this.element.querySelector('.demo-step')!.textContent = this.stage === 2 ? 'Как появились новые правила' : `Поколение ${generation}`;
         this.element.querySelector('.demo-position')!.textContent = `${this.stage + 1} / 5`;
         this.element.querySelector<HTMLElement>('.demo-legend')!.hidden = true;
@@ -357,6 +371,20 @@ export class Demos {
     }
     private drawFlight(replay: Replay, tick: number, now: number) {
         drawBats(this.canvas, replay, tick, now, this.stage === 1);
+        const meter = this.element.querySelector<HTMLElement>('.demo-hunger')!;
+        const leader = replay.individuals.find(individual => individual.rank === 0);
+        const hunger = leader?.hunger;
+        const rules = replay.course.hunger;
+        meter.hidden = !rules?.enabled || !hunger?.length || this.stage === 2;
+        if (!meter.hidden && hunger && rules) {
+            const value = hunger[Math.max(0, Math.min(Math.floor(tick), hunger.length - 1))];
+            meter.setAttribute('aria-valuenow', String(value));
+            meter.setAttribute('aria-valuemax', String(rules.limit));
+            meter.setAttribute('aria-valuetext', `${batsNumber(value)} из ${batsNumber(rules.limit)}`);
+            meter.querySelector('output')!.textContent = `${batsNumber(value)} / ${batsNumber(rules.limit)}`;
+            meter.querySelector<HTMLElement>('i')!.style.width = `${Math.min(100, value / rules.limit * 100)}%`;
+        }
+        if (this.stage >= 3) this.drawResourceLabels(replay);
         const badge = this.element.querySelector<HTMLElement>('.demo-senses')!;
         const observations = replay.leader_trace?.observations;
         const observation = observations?.find(candidate => candidate.tick === Math.floor(tick));
@@ -387,6 +415,34 @@ export class Demos {
         if (observation.food) {
             ctx.strokeStyle = '#b4f788'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.arc(ox + observation.food[0] * scale, oy + observation.food[1] * scale, 5, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+    }
+    private drawResourceLabels(replay: Replay) {
+        const ctx = this.canvas.getContext('2d');
+        if (!ctx) return;
+        const w = this.canvas.clientWidth, h = this.canvas.clientHeight;
+        const scale = Math.min((w - 24) / replay.course.width, (h - 24) / replay.course.height);
+        const ox = (w - replay.course.width * scale) / 2, oy = (h - replay.course.height * scale) / 2;
+        const food = replay.course.food?.[0], danger = replay.course.runes?.[0];
+        const labels: { text: string; point: Cell; offset: Cell; color: string }[] = [];
+        if (food) labels.push({ text: 'Еда', point: food.position, offset: [-55, 42], color: '#b4f788' });
+        if (danger) labels.push({ text: 'Опасная зона', point: [danger[0] + danger[2] / 2, danger[1] + danger[3] / 2], offset: [62, -42], color: '#ffc08b' });
+        ctx.save();
+        ctx.font = `600 ${Math.max(12, Math.min(16, w / 65))}px -apple-system, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 2;
+        for (const label of labels) {
+            const x = ox + label.point[0] * scale, y = oy + label.point[1] * scale;
+            const width = ctx.measureText(label.text).width + 16;
+            const lx = Math.max(width / 2 + 6, Math.min(w - width / 2 - 6, x + label.offset[0]));
+            const ly = Math.max(72, Math.min(h - 16, y + label.offset[1]));
+            ctx.strokeStyle = label.color;
+            ctx.beginPath(); ctx.moveTo(lx, ly - 7); ctx.lineTo(x, y); ctx.stroke();
+            const angle = Math.atan2(y - (ly - 7), x - lx);
+            ctx.beginPath(); ctx.moveTo(x - Math.cos(angle - .45) * 9, y - Math.sin(angle - .45) * 9); ctx.lineTo(x, y); ctx.lineTo(x - Math.cos(angle + .45) * 9, y - Math.sin(angle + .45) * 9); ctx.stroke();
+            ctx.fillStyle = '#102c27ee'; ctx.fillRect(lx - width / 2, ly - 21, width, 28);
+            ctx.fillStyle = label.color; ctx.fillText(label.text, lx, ly - 2);
         }
         ctx.restore();
     }
