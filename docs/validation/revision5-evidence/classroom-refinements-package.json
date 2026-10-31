@@ -1,0 +1,95 @@
+{
+  "source_commit": "62723857de9389de0ddd476536437c6fd8da9976",
+  "payload_hashes_verified": 22,
+  "results": [
+    {
+      "team": 1,
+      "median": 80,
+      "repeats": [
+        76,
+        80,
+        80
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 896.716375
+    },
+    {
+      "team": 2,
+      "median": 76,
+      "repeats": [
+        76,
+        61,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 441.498625
+    },
+    {
+      "team": 3,
+      "median": 79,
+      "repeats": [
+        80,
+        79,
+        76
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 313.69604200000003
+    },
+    {
+      "team": 4,
+      "median": 78,
+      "repeats": [
+        80,
+        78,
+        78
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 624.937458
+    },
+    {
+      "team": 5,
+      "median": 79,
+      "repeats": [
+        75,
+        80,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 305.90020899999996
+    },
+    {
+      "team": 6,
+      "median": 79,
+      "repeats": [
+        80,
+        73,
+        79
+      ],
+      "duration_ms": 40000,
+      "calculation_ms": 1098.040209
+    }
+  ],
+  "development_heic": {
+    "team": 1,
+    "exact_cells": true,
+    "warnings": 0,
+    "unresolved_fields": 0
+  },
+  "external_network_denied": true,
+  "physical_validation_verified": false,
+  "life_full64_frames": 41,
+  "life_world_unbounded": true,
+  "pdf_exact_preview_without_start": true,
+  "teacher_examples": [
+    37,
+    54,
+    79
+  ],
+  "simple_resource_demo_repeats": [
+    61,
+    64,
+    69
+  ],
+  "demo_settings_runs_preserved": true,
+  "img3800_exact_team6_eight_cells": true
+}

@@ -6,7 +6,7 @@ The official minimum is one complete passing recipe (actual median ≥30/80) per
 
 ## Selected build and boundaries
 
-- Launch manually with `./scripts/run.sh`, which now delegates to `.local/releases/revision5-smooth-flight/run.sh`; full instructions are in [the guide](user-guide.md). The original `.local/releases/revision5` stays unchanged. The playback-corrected package contains source `55b93c4`, engine `db2-reactive-v5-2`, fingerprint `d77410dc…`, pool `e6510a11…` and scanner weights `f2c7608a…`.
+- Launch manually with `./scripts/run.sh`, which now delegates to `.local/releases/revision5-classroom-refinements/run.sh`; full instructions are in [the guide](user-guide.md). The original `.local/releases/revision5` stays unchanged. The classroom-refinement package contains source `6272385`, engine `db2-reactive-v5-2`, fingerprint `d77410dc…`, pool `e6510a11…` and scanner weights `f2c7608a…`.
 - Selected budgets: 80 bats, 128 generations, 192 decisions, three repeats, normal hunger 180, genuine recurrent four-state controllers and balanced-castle generation. Six default medians are 80/76/79/78/79/79 on declared default starts.
 - The integration branch is `integration/classroom-revision-5`. Exact reviewed application source was restored through separate merge `33b2412`; independent final review found no issues under Q46 A. Subsequent playback-only merge `58e060b` adds eight-second team flights and adjacent-position interpolation without changing the engine, scanner or certificates. Experimental source remains at `revision5/runtime` / `0f336c7`, with all raw studies committed. No third freeze or new cohort is authorized/needed for the selected unchanged runtime.
 - The supplied HEIC now reads team 1 and exactly C3/C6/D2/E2/E6/F2/F3/F4/F5, zero warnings/edits. CNN weights used only synthetic training, but optical rules used this photo for development. Corrected optics and hybrid tie at whole-sheet level; no measured added NN benefit is claimed.
@@ -46,14 +46,14 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 | R5-LAUNCH | Make main launcher select reviewed package; verify isolated startup and stopped app | done | main | R4-FINAL |
 | R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | done | /root/smooth_bat_playback | R5-LAUNCH |
-| R5-INPUT-TRANSITIONS | Permit any nonempty 8×8 Life seed and remove bat boundary loading waits — #32 | active | /root/classroom_input_transitions | R5-PLAYBACK |
-| R5-APPLE-PDF | Add optional one-page Apple scan input with native local rendering — #33 | active | /root/apple_pdf_input | R5-PLAYBACK |
-| R5-RESOURCE-DEMO | Explain resources and all four choices on the same simple demo map — #34 | active | /root/bats_resource_demo | R5-PLAYBACK |
+| R5-INPUT-TRANSITIONS | Permit any nonempty 8×8 Life seed and remove bat boundary loading waits — #32 | done | /root/classroom_input_transitions | R5-PLAYBACK |
+| R5-APPLE-PDF | Add optional one-page Apple scan input with native local rendering — #33 | done | /root/apple_pdf_input | R5-PLAYBACK |
+| R5-RESOURCE-DEMO | Explain resources and all four choices on the same simple demo map — #34 | done | /root/bats_resource_demo | R5-PLAYBACK |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | active | Teacher | R4-FINAL |
 
 ## Outcome criteria
 
-Current goal revision 6 keeps the six outcome IDs and earlier evidence history. The agreed/published design is verified; current combined implementation/package checks and physical observations require their own evidence.
+Current goal revision 6 keeps the six outcome IDs and earlier evidence history. The agreed/published design and combined software outcomes are verified from actual evidence; physical observations remain unverified.
 
 - **design — verified:** Latest user decisions and published #32/#33/#34 specify minimum-one full-grid Life, all five full flights/brief switches, optional one-page Apple scans and same-simple-map resource/parameter teaching. The scanner backup preceded PDF source edits; f2 weights remain frozen.
 - **prototype:** Deliver/review the combined offline refinement build and keep the original game/scanner guarantees.
@@ -87,3 +87,5 @@ The user removes the Life twelve-cell cap (minimum one within the fixed 8×8 see
 The user explicitly requests preserving current scanner weights before modifications. A dated read-only snapshot of all ten model/runtime/checksum files was verified against the original release manifest before any PDF adapter edits; model remains f2c7608a… and is frozen. IMG_3800.HEIC was supplied: the properly unrestricted unchanged frozen CLI recognizes team 6/eight cells with no warnings (PNG too). A default-tool-sandbox HEIC decode was black and produced a confounded registration_missing error; that is not valid evidence of the user failure. The real failed camera capture remains unreproduced from the saved photo; no active server was listening on 3000 to compare its version. Avoid model/threshold changes without a reproduced cause. The user also requests resource/echo/each-parameter demo explanations while explicitly keeping the simple map topology; #34 is separate and authorized.
 
 All three application streams are now separately merged: #32 at `280582c`, #34 at `1a6b6aa`, #33 at `f4c3505`. Source review has no findings; the combined separately staged package and final public checks are next. The obsolete scanner post-read12-cell warning is removed alongside the backend/editor cap; per-cell model/preprocessing/thresholds and all f2 artifacts remain unchanged.
+
+The combined classroom-refinement package is staged from `6272385` and independently reviewed with no findings. Actual new-package checks preserve all six default scores and37/54/79 teacher examples, accept full64 Life/unbounded40steps, create exact PDF previews without starting runs, read both supplied HEICs exactly and retain the simple resource demo61/64/69. All old releases,16 installed runtime files and10 frozen snapshot/model files remain unchanged. The main launcher selects it for the next manual start; current user state was not replaced. See [current handoff](validation/classroom-refinements-handoff.md). Physical Apple capture/retry performance and classroom observations remain unverified.

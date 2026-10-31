@@ -13,7 +13,7 @@ cd /Users/melikhov/Repos/ec-games
 
 After switching releases, reload every open teacher, wall and phone tab to load the revised interface. On the Mac, use **Command-R**.
 
-The main launcher delegates to the unchanged `.local/releases/revision5-smooth-flight/run.sh` package launcher. It selects the playback-corrected build (`55b93c4`, G128, game fingerprint `d77410dc…`), retaining the second-freeze game, certificates and scanner. Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Further controller tuning is parked; archived experiments do not change this package. Any future changed engine needs a different release directory and new source-bound evidence.
+The main launcher delegates to the unchanged `.local/releases/revision5-classroom-refinements/run.sh` package launcher. It selects the classroom-refinement build (`6272385`, G128, game fingerprint `d77410dc…`), retaining the second-freeze game, certificates and scanner. Its scanner software checks and review are complete; fresh physical-photo acceptance is pending. Further controller tuning is parked; archived experiments do not change this package. Any future changed engine needs a different release directory and new source-bound evidence.
 
 Do not run two servers on port 3000. A switch clears current transient runs, so record any wanted scores first. Tailscale uses the same local port and needs no new URL.
 

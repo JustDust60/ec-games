@@ -22,7 +22,7 @@ If a different Node installation is needed, set `EC_GAMES_NODE_BIN` to its `bin`
 ./scripts/run.sh
 ```
 
-This is the selected reviewed classroom package; see the [current playback/package evidence](validation/smooth-bat-playback.md) and [guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The main `scripts/run.sh` delegates to the unchanged `.local/releases/revision5-smooth-flight/run.sh` launcher. It selects that package's matching binary, interface and model; a missing package is an explicit error, with no fallback to an older installed binary.
+This is the selected reviewed classroom package; see the [current refinement/package evidence](validation/classroom-refinements-handoff.md) and [guide](user-guide.md). Stop the previous server in its own terminal first, then reload every teacher, wall and phone tab after switching. The main `scripts/run.sh` delegates to the unchanged `.local/releases/revision5-classroom-refinements/run.sh` launcher. It selects that package's matching binary, interface and model; a missing package is an explicit error, with no fallback to an older installed binary.
 
 Open `http://127.0.0.1:3000` on the Mac. The package serves its built assets itself; no Node server, cloud inference, or internet connection is required. Keep the terminal running. Stop with Control-C.
 

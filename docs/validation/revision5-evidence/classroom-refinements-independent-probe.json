@@ -1,0 +1,52 @@
+{
+  "source_commit": "62723857de9389de0ddd476536437c6fd8da9976",
+  "package_payloads_verified": 22,
+  "previous_packages_verified": {
+    "revision5": 22,
+    "revision5-smooth-flight": 22
+  },
+  "unchanged_model_runtime_payloads": 10,
+  "native_cli_rotated_pdf": {
+    "team": 3,
+    "exact_cells": 5,
+    "warnings": 0,
+    "unresolved": 0,
+    "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61"
+  },
+  "benchmarks_ready": true,
+  "full_grid_pdf_life": {
+    "team": 2,
+    "cells": 64,
+    "warnings": 0,
+    "frames": 41,
+    "unbounded_births": true,
+    "no_auto_start": true
+  },
+  "multipage_rejection_preserves_draft_and_run": true,
+  "resource_demo": {
+    "simple_geometry_preserved": true,
+    "food": 2,
+    "risk_patches": 1,
+    "hunger_enabled": true,
+    "repeats": [
+      61,
+      64,
+      69
+    ],
+    "raw_median": 64,
+    "team_state_unchanged": true
+  },
+  "static_routes": 4,
+  "owned_server_stopped": true,
+  "temporary_fixture_directory_removed_on_exit": true,
+  "passed": true,
+  "reviewed_merge": "f4c3505d4c191e9aa3f720574cc9fe9720ad8816",
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "pool_sha256": "e6510a112fd9b28b180363381852f381b40a8be900b7874bbac7be85f472b7b0",
+  "geometry_sha256": "5cfd079255427a65d37a08b4b6773dc126220cccf9d23240cd56f8ede4f1d030",
+  "readonly_frozen_snapshot_files_verified": 10,
+  "installed_runtime_payloads_unchanged": 16,
+  "server_sha256": "1d0d62f56b3d1bf4cc04ca6c7e2904cf71aeb30356b22f191d8399b2919cb1fb",
+  "scanner_sha256": "89a4fb4916067e21f3ba4fab7024973c6986e4f9d6ff7085dcea127df5b6fded",
+  "owned_source_archive_removed": true
+}
