@@ -779,7 +779,7 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
             playback: Playback::new(6000),
             stream: None,
             seeds: crate::bats_v4::DEMO_SEEDS,
-            course: crate::bats_v4::CourseSpec::teaching(),
+            course: teaching_resources(),
             calculation: None,
         };
         store.runs.insert(id, run.clone());
@@ -793,6 +793,25 @@ async fn bats_demo(State(state): State<AppState>) -> Result<(StatusCode, Json<Va
         StatusCode::ACCEPTED,
         Json(json!({"run_id":id,"status":"running"})),
     ))
+}
+
+fn teaching_resources() -> crate::bats_v4::CourseSpec {
+    // Keep the single-wall lesson; resources illustrate the normal game rules
+    // without changing its topology or the qualified team-map generator.
+    let mut course = crate::bats_v4::CourseSpec::teaching();
+    course.hunger = crate::bats_v4::normal_hunger();
+    course.food = vec![
+        crate::bats_v4::Food {
+            position: [36, 58],
+            radius: 5,
+        },
+        crate::bats_v4::Food {
+            position: [66, 58],
+            radius: 5,
+        },
+    ];
+    course.runes = vec![[54, 54, 10, 8]];
+    course
 }
 
 fn preset_cells(id: &str) -> Option<Vec<[i32; 2]>> {

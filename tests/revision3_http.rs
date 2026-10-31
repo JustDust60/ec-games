@@ -116,7 +116,15 @@ async fn the_simple_teaching_demo_is_genuine_and_independent_of_team_environment
         original["result"]["course"]["walls"],
         json!([[44, 0, 8, 54]])
     );
-    assert_eq!(original["result"]["course"]["hunger"]["enabled"], false);
+    assert_eq!(original["result"]["course"]["hunger"]["enabled"], true);
+    assert!(!original["result"]["course"]["food"]
+        .as_array()
+        .unwrap()
+        .is_empty());
+    assert!(!original["result"]["course"]["runes"]
+        .as_array()
+        .unwrap()
+        .is_empty());
     assert!(original["result"]["median_arrivals"].as_u64().unwrap() > 0);
     for action in ["/api/settings/maze", "/api/settings/shuffle"] {
         call(&app, "POST", action, json!({})).await;
