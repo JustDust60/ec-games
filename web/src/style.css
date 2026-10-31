@@ -1169,3 +1169,9 @@ button.primary {
 .teacher-benchmarks strong { color: #d3edb3; font-size: 16px; white-space: nowrap; }
 .calculation-progress { position: absolute; left: 14px; right: 14px; bottom: 12px; width: calc(100% - 28px); height: 7px; accent-color: #a5ddbb; }
 .scene:has(.calculation-progress:not([hidden])) .scene-status { bottom: 27px; max-width: calc(100% - 28px); }
+
+.choose-scan {
+  width:100%;
+  margin-top:8px;
+  background:transparent;
+}

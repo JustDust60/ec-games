@@ -16,7 +16,7 @@ export class Imports {
         this.upload.textContent = 'Загрузить бланк';
         this.upload.type = 'button';
         this.input.type = 'file';
-        this.input.accept = 'image/*';
+        this.input.accept = 'image/*,application/pdf,.pdf';
         this.input.hidden = true;
         this.input.id = 'desktop-photo';
         this.upload.addEventListener('click', () => { this.input.value = ''; this.input.click(); });

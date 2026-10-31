@@ -91,6 +91,9 @@ fn fields(template: &str) -> Vec<Field> {
 }
 
 fn decode(bytes: &[u8]) -> Result<GrayImage, AppError> {
+    if bytes.starts_with(b"%PDF-") {
+        return super::pdf_input::render(bytes);
+    }
     if bytes.len() > 12
         && &bytes[4..8] == b"ftyp"
         && matches!(&bytes[8..12], b"heic" | b"heix" | b"mif1" | b"hevc")
@@ -919,10 +922,10 @@ pub fn recognize(bytes: &[u8], options: &ScanOptions) -> Result<Recognition, App
                 .collect()
         })
         .unwrap_or_default();
-    if game == Game::Life && !(1..=12).contains(&cells.len()) {
+    if game == Game::Life && cells.is_empty() {
         warnings.push(Warning {
             code: "invalid_cells".into(),
-            message: "Нужно от 1 до 12 живых клеток.".into(),
+            message: "Нужна хотя бы одна живая клетка.".into(),
             field: Some("cells".into()),
         });
     }

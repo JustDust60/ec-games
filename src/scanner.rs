@@ -1,4 +1,6 @@
-//! Local photo import. Recognition always produces a draft, never a run.
+//! Local photo or single-page scan import. Recognition always produces a draft, never a run.
+#[path = "pdf_input.rs"]
+mod pdf_input;
 #[path = "recognition.rs"]
 mod recognition;
 #[path = "scan_model.rs"]
@@ -48,7 +50,7 @@ async fn upload(
         let name = field.name().unwrap_or("").to_owned();
         if name == "image" {
             if bytes.is_some() {
-                return Err(error("multiple_images", "Отправьте одно фото."));
+                return Err(error("multiple_images", "Отправьте один бланк."));
             }
             bytes = Some(
                 field
@@ -78,9 +80,9 @@ async fn upload(
             }
         }
     }
-    let bytes = bytes.ok_or_else(|| error("missing_image", "Выберите фото."))?;
+    let bytes = bytes.ok_or_else(|| error("missing_image", "Выберите фото или скан."))?;
     if bytes.is_empty() || bytes.len() > MAX_UPLOAD {
-        return Err(error("invalid_upload", "Выберите фото не больше 15 МБ."));
+        return Err(error("invalid_upload", "Выберите файл не больше 15 МБ."));
     }
     let permit = SCAN_WORKERS.acquire().await.map_err(|_| {
         error(
