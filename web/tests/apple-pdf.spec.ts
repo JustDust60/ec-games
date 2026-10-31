@@ -32,6 +32,7 @@ test('the optional PDF picker publishes an editable exact preview without starti
     await expect(page.locator('.capture-status')).toContainText('Готово');
     await expect(page.locator('.photo-preview')).toBeHidden();
     await expect(page.locator('.photo-placeholder')).toBeVisible();
+    await page.screenshot({ path: '/private/tmp/ec-games-apple-pdf-capture.png' });
     const state = await (await request.get('/api/state')).json();
     expect(state.teams.every((team: any) => !team.run)).toBe(true);
     const teacher = await context.newPage();
@@ -136,4 +137,33 @@ test('the Mac file picker accepts an E4 PDF and ordinary camera images still rea
     expect((await image.json()).draft.cells).toEqual([[3, 2], [4, 3], [2, 4], [3, 4], [4, 4]]);
     const state = await (await request.get('/api/state')).json();
     expect(state.teams.every((team: any) => !team.run)).toBe(true);
+});
+
+test('a full-grid PDF starts the same forty-step Life run with no twelve-cell cap', async ({ page, request }) => {
+    await page.goto('/');
+    const uploaded = page.waitForResponse(response => response.url().endsWith('/api/scans'));
+    await page.locator('#desktop-photo').setInputFiles(resolve(fixtures, 'life-full.pdf'));
+    const response = await uploaded;
+    expect(response.status()).toBe(200);
+    const { draft } = await response.json();
+    expect(draft.team).toBe(2);
+    expect(draft.cells).toHaveLength(64);
+    expect(draft.warnings).toEqual([]);
+    expect(draft.unresolved_fields).toEqual([]);
+    const runner = page.getByTestId('runner').nth(1);
+    await expect(runner.locator('.seed-cell[aria-pressed="true"]')).toHaveCount(64);
+    await expect(runner.locator('.cell-count')).toHaveText('64');
+    const start = runner.getByRole('button', { name: 'Старт', exact: true });
+    await expect(start).toBeEnabled();
+    const accepted = page.waitForResponse(response => response.url().endsWith('/api/run'));
+    await start.click();
+    const started = await accepted;
+    expect(started.status()).toBe(202);
+    const { run_id } = await started.json();
+    await expect.poll(async () => (await (await request.get('/api/runs/' + run_id)).json()).status).toBe('complete');
+    const run = await (await request.get('/api/runs/' + run_id)).json();
+    expect(run.submission.cells).toHaveLength(64);
+    expect(run.result.frames).toHaveLength(41);
+    expect(run.result.frames[0].cells).toHaveLength(64);
+    expect(run.result.frames.some((frame: any) => frame.cells.some(([x, y]: number[]) => x < 0 || x > 7 || y < 0 || y > 7))).toBe(true);
 });
