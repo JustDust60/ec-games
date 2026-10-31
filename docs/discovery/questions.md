@@ -768,6 +768,6 @@ This is diagnosis, not a prerequisite for the Life/playback changes or optional 
 
 **Exact message / what happens:** The user reports corner/QR or wrong-angle failures. Whenever those checks passed, cells were correct in every observed trial. One sheet was fully refused; the user will provide that file and announce it. This is useful observed feedback, not a measured general accuracy estimate.
 
-**Optional existing local filename of a failed photo, if one has been saved:**
+**Optional existing local filename of a failed photo, if one has been saved:** `~/Downloads/IMG_3800.HEIC` supplied. The unchanged frozen reader, with normal macOS decoder access, reads it exactly as team6/eight cells/no warnings; the reported phone rejection is not reproduced from that saved file. Native model/code were unchanged. A sandboxed native decode produced a black image and is recorded separately as a test-environment artifact.
 
 Apple-native document scanning is being checked against primary documentation. Keep the ordinary photo path and existing paper unchanged. An optional one-page PDF import is an engineering option; a one-tap native Shortcut must not be promised until its actual action output is verified. Fresh real reliability remains unverified until the user tests it.
