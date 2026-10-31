@@ -26,7 +26,7 @@ test('the same simple teaching map uses real hunger, food and risky tiles withou
             else if ([a, b].every(point => course.runes.every((r: number[]) => point[0] < r[0] - 2 || point[0] > r[0] + r[2] + 2 || point[1] < r[1] - 2 || point[1] > r[1] + r[3] + 2))) regular.push(change);
         }
     }
-    console.log(JSON.stringify({ actual_median: run.result.median_arrivals, pickups, hungerDrops, regular_samples: regular.length, risky_samples: risky.length, regular_max: Math.max(...regular), risky_min: Math.min(...risky) }));
+    console.log(JSON.stringify({ actual_median: run.result.median_arrivals, repeats: run.result.repeats.map((repeat: { arrivals: number }) => repeat.arrivals), pickups, hungerDrops, regular_samples: regular.length, risky_samples: risky.length, regular_max: Math.max(...regular), risky_min: Math.min(...risky) }));
     expect(pickups).toBeGreaterThan(0);
     expect(hungerDrops).toBe(pickups);
     expect(risky.length).toBeGreaterThan(0);
