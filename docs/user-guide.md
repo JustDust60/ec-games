@@ -98,7 +98,18 @@ Keep the whole page, four corner targets, and QR visible. The player reference i
 
 Use a flat, evenly lit page and an image below 15 MB. JPEG/PNG are convenient; WebP/TIFF are also supported. The selected reader supports native local HEIC preparation. Your supplied Life HEIC is a development regression; fresh phone/night/daylight behavior still needs separate rehearsal. The phone only uploads; it never starts a simulation automatically. Fresh real-phone/night/daylight validation follows [the limited-sheet checklist](trials/scanner-revision5.md); synthetic checks and the development photograph do not establish that readiness.
 
-To import an image already on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow.
+To import a saved photo or one-page PDF on the Mac, use **Загрузить бланк** on the teacher page and follow the same preview flow. On the phone, **Выбрать фото или скан** opens the saved-file picker while **Снять бланк** keeps the normal camera path.
+
+### Optional Apple document scan
+
+1. In Files, open the document-scanning command; alternatively scan in Notes. Capture exactly one full sheet, including the QR and four printed corner targets. Start with a color/minimally filtered scan.
+2. Save the single-page PDF into Files, preferably **On My iPhone** if you want device-local storage; iCloud is not required by this app.
+3. Return to the private `/capture` page, tap **Выбрать фото или скан**, and select the saved PDF. The Mac renders and reads it locally.
+4. Review the usual team/cells/four choices on the Mac and press **Старт** once.
+
+Keep the file below 15 MB. Password-protected, malformed or multiple-page PDFs are rejected; save one page per file. A PDF is not started automatically. Safari's ordinary camera button does not directly invoke the Notes scanner, and no untested Shortcut is required. Native Apple capture may help framing/skew; actual retry improvement on your phone is still a physical trial. [Apple's document-scanning procedure](https://support.apple.com/en-us/108963).
+
+Your supplied `IMG_3800.HEIC` reads exactly as team 6 with B6/C5/D5/D6/D7/G1/G2/G3 under the unchanged frozen reader. Its earlier phone rejection was not reproduced from the saved file. Trying that saved photo through **Выбрать фото или скан** can help separate capture from recognition. The current scanner weights were saved in a read-only local snapshot before PDF-adapter changes and remain unchanged.
 
 ### Review and correct on the Mac
 
@@ -209,7 +220,7 @@ The castle textures, sprites, wing animation and torches are bundled locally. De
 
 Teacher playback controls are shared with the wall. **Пауза / Продолжить**, **Сначала**, speed, and **Результат** control the selected current run. **Стоп** stops endless Life; **Изменить** returns to editing. Reset/replay of a finite run does not calculate a new score; starting a fresh run uses the current input/settings.
 
-Calculation can finish before playback. At **1×**, each displayed bat generation has an eight-second flight (currently five flights, about 40 seconds total). Movement follows the recorded route smoothly between steps; calculation time and scores do not change. Choose a higher speed or **Результат** when you want to move on sooner. The large result overlay appears when visual playback finishes or you explicitly jump to it, and remains until the next run. The final scene stays underneath. Record the results you choose before replacing a run or restarting the server.
+Calculation can finish before playback. The next generation is prepared during the current flight so generation switches are brief. At **1×**, each displayed bat generation has an eight-second flight (currently five flights, about 40 seconds total). Movement follows the recorded route smoothly between steps; calculation time and scores do not change. Choose a higher speed or **Результат** when you want to move on sooner. The large result overlay appears when visual playback finishes or you explicitly jump to it, and remains until the next run. The final scene stays underneath. Record the results you choose before replacing a run or restarting the server.
 
 ## Demonstrations
 
@@ -241,7 +252,7 @@ The teacher controls the explanation stage; the loop does not advance the whole 
 
 Click **Показ мышей** for the original five teaching stages: initial flights, selected parents, crossover/mutation, later generations, and a successful route. The inheritance diagram uses actual engine data.
 
-This lesson uses a fixed simple single-wall castle course with hunger off and separate demonstration starts. Team maze, hunger, target, or seed changes do not alter it. **Повторять** animates the selected flight at the original readable pace (roughly eight seconds per repeating scene); it does not cycle the whole lesson. The inheritance diagram is static, so the flight loop is disabled there. Paused outcome stages show the completed real route. The example is independent of team maps and is not a guaranteed winning team recipe. Actual generations and flight limits come from the current engine metadata. The sensing stages show real observations and bounded memory; the inheritance diagram shows actual parent/child values and mutations. At a terminal step with no new observation, stale sensor rays are hidden and the completed route remains visible.
+This lesson retains the same fixed simple single-wall course, start and exit. It now uses normal hunger, two food locations and one nonblocking risky patch, with separate demonstration starts. No more complicated maze is added. The five existing stages explain **Эхо** and **Темп**, **Родители**, **Изменения**, and resources. The live hunger meter grows during real flight; food lowers hunger, and risky floor raises it faster. Arrows identify real food/risk locations. The parameter notes explain direct effects and costs rather than promise an always-best choice. Team maze, hunger, target, or seed changes do not alter it. **Повторять** animates the selected flight at the original readable pace (roughly eight seconds per repeating scene); it does not cycle the whole lesson. The inheritance diagram is static, so the flight loop is disabled there. Paused outcome stages show the completed real route. The example is independent of team maps and is not a guaranteed winning team recipe. Actual generations and flight limits come from the current engine metadata. The sensing stages show real observations and bounded memory; the inheritance diagram shows actual parent/child values and mutations. At a terminal step with no new observation, stale sensor rays are hidden and the completed route remains visible.
 
 ## Troubleshooting
 

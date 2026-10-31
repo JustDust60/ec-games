@@ -1,0 +1,36 @@
+{
+  "implementation_commit": "7f7f5a2",
+  "handoff_commit": "137fda1b8ce53a3ed0746b270887319f14aff6a9",
+  "native_cli_cases_passed": 5,
+  "real_chrome_cases_passed": 5,
+  "skipped_in_enabled_mac_run": 0,
+  "format": true,
+  "strict_release_clippy": true,
+  "optimized_build": true,
+  "typescript_build": true,
+  "pdf_cases": [
+    "asymmetric Life",
+    "90-degree rotation",
+    "nonzero CropBox",
+    "four-choice E4",
+    "full64-cell PDF to explicit Start"
+  ],
+  "rejected": [
+    "malformed",
+    "password-locked",
+    "multiple pages",
+    "zero pages",
+    "oversized page bounds",
+    "more than15MiB"
+  ],
+  "life_scanner_count_guard": "nonempty;13/64-cell sources exact with no obsolete warning",
+  "bitmap_maximum_edge": 1800,
+  "bitmap_maximum_bytes": 12960000,
+  "upload_limit_bytes": 15728640,
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "weights_policy_training_changed": false,
+  "development_heic_exact": true,
+  "physical_apple_scan_verified": false,
+  "production_touched": false
+}

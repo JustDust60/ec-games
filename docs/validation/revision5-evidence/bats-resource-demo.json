@@ -1,0 +1,47 @@
+{
+  "implementation_commit": "8d46f22",
+  "handoff_commit": "54962c2de0815e0fd3925084ad131e11d05ab3e5",
+  "simple_geometry": {
+    "width": 100,
+    "height": 80,
+    "start": [
+      10,
+      40
+    ],
+    "target": [
+      88,
+      40
+    ],
+    "target_radius": 5,
+    "walls": [
+      [
+        44,
+        0,
+        8,
+        54
+      ]
+    ]
+  },
+  "repeat_arrivals": [
+    61,
+    64,
+    69
+  ],
+  "median_arrivals": 64,
+  "sampled_replay_generations": [
+    1,
+    128
+  ],
+  "food_pickups": 126,
+  "food_hunger_decreases": 126,
+  "risky_comparable_steps": 48,
+  "clear_comparable_steps": 5683,
+  "risky_step_delta_approx": 5.9,
+  "clear_step_delta_approx": 1.9,
+  "new_browser_cases": 4,
+  "existing_browser_cases": 9,
+  "http_cases": 10,
+  "strict_checks": true,
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "physical_acceptance_verified": false
+}
