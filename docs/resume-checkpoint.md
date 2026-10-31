@@ -48,6 +48,7 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | done | /root/smooth_bat_playback | R5-LAUNCH |
 | R5-INPUT-TRANSITIONS | Permit any nonempty 8×8 Life seed and remove bat boundary loading waits — #32 | active | /root/classroom_input_transitions | R5-PLAYBACK |
 | R5-APPLE-PDF | Add optional one-page Apple scan input with native local rendering — #33 | active | /root/apple_pdf_input | R5-PLAYBACK |
+| R5-RESOURCE-DEMO | Explain resources and all four choices on the same simple demo map — #34 | active | /root/bats_resource_demo | R5-PLAYBACK |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | active | Teacher | R4-FINAL |
 
 ## Outcome criteria
@@ -82,3 +83,5 @@ Playback correction #31 is complete: 2 focused plus 12 existing Chrome cases, 6 
 ## Current input/capture refinements
 
 The user removes the Life twelve-cell cap (minimum one within the fixed 8×8 seed) and explicitly keeps all five full smooth bat flights with brief generation switches. #32 is active in its isolated worktree. Q48 is answered: observed capture failures concern corners/QR/wrong angle; successful captures had correct cells. One fully rejected sheet/file is promised but not available yet. Keep that pending diagnosis distinct from broad real-photo validation. Primary Apple research supports optional one-page PDF import via native Mac rasterization, preserving ordinary camera input and the current mark model. No direct Notes scanner API exists in the browser upload path; a Shortcuts action is promising but its output remains unverified.
+
+The user explicitly requests preserving current scanner weights before modifications. A dated read-only snapshot of all ten model/runtime/checksum files was verified against the original release manifest before any PDF adapter edits; model remains f2c7608a… and is frozen. IMG_3800.HEIC was supplied: the properly unrestricted unchanged frozen CLI recognizes team 6/eight cells with no warnings (PNG too). A default-tool-sandbox HEIC decode was black and produced a confounded registration_missing error; that is not valid evidence of the user failure. The real failed camera capture remains unreproduced from the saved photo; no active server was listening on 3000 to compare its version. Avoid model/threshold changes without a reproduced cause. The user also requests resource/echo/each-parameter demo explanations while explicitly keeping the simple map topology; #34 is separate and authorized.
