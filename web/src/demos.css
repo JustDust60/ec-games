@@ -127,3 +127,12 @@
 .low-board .gene-intro p { display: none; }
 .low-board .controller-groups { margin-top: 5px; }
 .classic-demo .demo-step { max-width: calc(100% - 32px); }
+
+.classic-demo .demo-teaching-notes { display: flex; gap: 8px 24px; flex-wrap: wrap; }
+.classic-demo .demo-teaching-notes p { flex: 1 1 220px; margin: 0; font-size: clamp(13px, 1.2vw, 17px); line-height: 1.35; color: #456342; }
+.classic-demo .demo-teaching-notes strong { color: #193831; }
+.classic-demo .demo-hunger { position: absolute; top: 12px; right: 12px; width: 150px; padding: 6px 8px; border-radius: 5px; background: #102c27ee; color: #f1d7a8; font-size: 12px; pointer-events: none; }
+.classic-demo .demo-hunger output { float: right; }
+.classic-demo .demo-hunger-track { height: 5px; margin-top: 5px; background: #594a35; border-radius: 3px; overflow: hidden; }
+.classic-demo .demo-hunger-track i { display: block; height: 100%; background: #edae65; }
+@media (max-width: 520px) { .classic-demo .demo-teaching-notes { gap: 4px; } .classic-demo .demo-teaching-notes p { flex-basis: 100%; font-size: 13px; } .classic-demo .demo-hunger { width: 132px; font-size: 11px; } }
