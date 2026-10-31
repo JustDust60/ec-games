@@ -1,0 +1,32 @@
+{
+  "photo_basename": "IMG_3800.HEIC",
+  "photo_sha256": "dbcc06a1d0c2ed9aa9d6ad44dd0a17e9130ccb05638235cb4811cc94c8a361d9",
+  "frozen_source": "55b93c4",
+  "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "user_report": "Repeated corner/boundary/angle rejection.",
+  "proper_native_frozen_result": {
+    "team": 6,
+    "cells": [
+      "B6",
+      "C5",
+      "D5",
+      "D6",
+      "D7",
+      "G1",
+      "G2",
+      "G3"
+    ],
+    "warnings": 0,
+    "unresolved_fields": 0,
+    "heic_exact": true,
+    "converted_png_exact": true
+  },
+  "tool_sandbox_result": {
+    "code": "registration_missing",
+    "decoded_pixels": "black",
+    "valid_user_failure_reproduction": false
+  },
+  "reader_or_model_changed_before_test": false,
+  "capture_failure_reproduced": false,
+  "physical_generalization_verified": false
+}

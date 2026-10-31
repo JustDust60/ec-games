@@ -48,18 +48,19 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | done | /root/smooth_bat_playback | R5-LAUNCH |
 | R5-INPUT-TRANSITIONS | Permit any nonempty 8×8 Life seed and remove bat boundary loading waits — #32 | active | /root/classroom_input_transitions | R5-PLAYBACK |
 | R5-APPLE-PDF | Add optional one-page Apple scan input with native local rendering — #33 | active | /root/apple_pdf_input | R5-PLAYBACK |
+| R5-RESOURCE-DEMO | Explain resources and all four choices on the same simple demo map — #34 | active | /root/bats_resource_demo | R5-PLAYBACK |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | active | Teacher | R4-FINAL |
 
 ## Outcome criteria
 
-Goal revision 4 records answered Q46 A with the same six outcome IDs and preserved evidence history. Design, prototype, classroom tradeoffs and software checks are verified against the selected source and actual evidence. Fresh physical observations remain unverified.
+Current goal revision 6 keeps the six outcome IDs and earlier evidence history. The agreed/published design is verified; current combined implementation/package checks and physical observations require their own evidence.
 
-- **design — verified:** Answered Q46 A and published #23 amendment select classroom solvability and preserve costs/budgets, initial bands and scanner limits.
-- **prototype — verified:** Exact reviewed offline package/source provides six independent unique runners, passing defaults, real four-choice evolution and immutable replays.
-- **tradeoffs — verified:** Actual native certificates prove the retained three passing recipes on every offered map/profile and all initial score bands. Failed strict-ranking studies remain failed research.
-- **checks — verified:** Public HTTP/real-Chrome/model-data regressions, independent review/fixes, package identity, offline six-run/upload evidence and clean manual handoff.
-- **teacher-trial — unverified:** Teacher records actual counts, usability and acceptance/corrections for the revised build.
-- **forms-scanner — unverified physical readiness:** Delivered measured software and synthetic pipeline do not establish fresh phone/daylight performance. Reserve distinct spare sheets before tuning.
+- **design — verified:** Latest user decisions and published #32/#33/#34 specify minimum-one full-grid Life, all five full flights/brief switches, optional one-page Apple scans and same-simple-map resource/parameter teaching. The scanner backup preceded PDF source edits; f2 weights remain frozen.
+- **prototype:** Deliver/review the combined offline refinement build and keep the original game/scanner guarantees.
+- **tradeoffs:** Preserve engine-bound native solvability, three-recipe certificates, initial grade examples and raw scores; keep failed ranking research as failed history.
+- **checks:** Relevant public HTTP/Chrome/native PDF/image checks, independent review/fixes, actual new-package/launcher checks and clean isolated handoff.
+- **teacher-trial — in progress, unverified:** User liked the baseline and observed correct detected cells; revised Life/transitions/resource-demo build still needs actual classroom observations.
+- **forms-scanner — in progress, unverified physical readiness:** IMG_3800 reads exactly under the unchanged frozen reader, but its camera rejection is unreproduced. Optional PDF input needs actual Apple-captured files/retry observations in addition to synthetic and development tests.
 
 ## Evidence and next actions
 
@@ -82,3 +83,5 @@ Playback correction #31 is complete: 2 focused plus 12 existing Chrome cases, 6 
 ## Current input/capture refinements
 
 The user removes the Life twelve-cell cap (minimum one within the fixed 8×8 seed) and explicitly keeps all five full smooth bat flights with brief generation switches. #32 is active in its isolated worktree. Q48 is answered: observed capture failures concern corners/QR/wrong angle; successful captures had correct cells. One fully rejected sheet/file is promised but not available yet. Keep that pending diagnosis distinct from broad real-photo validation. Primary Apple research supports optional one-page PDF import via native Mac rasterization, preserving ordinary camera input and the current mark model. No direct Notes scanner API exists in the browser upload path; a Shortcuts action is promising but its output remains unverified.
+
+The user explicitly requests preserving current scanner weights before modifications. A dated read-only snapshot of all ten model/runtime/checksum files was verified against the original release manifest before any PDF adapter edits; model remains f2c7608a… and is frozen. IMG_3800.HEIC was supplied: the properly unrestricted unchanged frozen CLI recognizes team 6/eight cells with no warnings (PNG too). A default-tool-sandbox HEIC decode was black and produced a confounded registration_missing error; that is not valid evidence of the user failure. The real failed camera capture remains unreproduced from the saved photo; no active server was listening on 3000 to compare its version. Avoid model/threshold changes without a reproduced cause. The user also requests resource/echo/each-parameter demo explanations while explicitly keeping the simple map topology; #34 is separate and authorized.

@@ -1,0 +1,56 @@
+{
+  "implementation_commit": "a264614",
+  "handoff_commit": "09871087c9c7196cd16136c957c1536975bfbcef",
+  "base_integration": "551c0ae",
+  "life": {
+    "original_editor_count": "13 / 12",
+    "original_64_seed_status": 400,
+    "maximum_valid_paper_cells": 64,
+    "minimum": 1,
+    "frames_for_full_seed": 41,
+    "empty_duplicate_outside_rejected": true
+  },
+  "bats": {
+    "all_generations": [
+      1,
+      32,
+      64,
+      96,
+      128
+    ],
+    "total_duration_ms": 40000,
+    "milliseconds_per_flight": 8000,
+    "transport_delay_ms": 350,
+    "red_switch_delay_ms": [
+      388.125,
+      385.125,
+      386.125,
+      387.125
+    ],
+    "red_final_flight_visible_ms_at_8x": 634,
+    "green_switch_delay_ms": [
+      17.375,
+      17.375,
+      17.375,
+      16.375
+    ],
+    "green_final_flight_visible_ms_at_8x": 1004,
+    "failed_speculative_request_quiet": true,
+    "active_retry_requests_after_speculative_failure": 1
+  },
+  "checks": {
+    "new_browser_cases": 3,
+    "existing_browser_cases": 2,
+    "public_revision2_http_cases": 6,
+    "strict_clippy": true,
+    "rust_format": true,
+    "typescript_production_build": true,
+    "owned_servers_stopped": true
+  },
+  "engine_fingerprint": "d77410dc1afc48ee973e73990413959ad3c445b10c433c7fb9ea65011f51e000",
+  "pool_sha256": "e6510a112fd9b28b180363381852f381b40a8be900b7874bbac7be85f472b7b0",
+  "model_sha256": "f2c7608a61f456bcdc5b43074d8f0cff41ed3f6b59ac672401079efb1c012b61",
+  "physical_validation_verified": false,
+  "tested_handoff_commit": "9cf66fd",
+  "latest_docs_only_integration": "f55ff41"
+}
