@@ -32,6 +32,7 @@ export class Runner {
     private repeat = -1;
     private replays = new Map<string, Replay>();
     private pending = new Set<string>();
+    private prefetchAttempted = new Set<string>();
     private failedReplay = new Map<string, number>();
     private settings: Settings | null = null;
     private lastFrame = '';
@@ -178,7 +179,7 @@ export class Runner {
     private isFreeView() { return this.game === 'life' && (this.editing ? this.lifeMode === 'endless' : this.run?.submission.life_mode === 'endless'); }
     setPresets(presets: Preset[]) { this.presets = presets; if (!this.readOnly)
         this.updatePresets(); }
-    private updatePresets() { const select = this.find<HTMLSelectElement>('.preset-select'); const value = select.value; const group = (advanced: boolean) => this.presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => { const allowed = this.lifeMode === 'endless' || p.cells.length <= 12 && p.cells.every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8); return `<option value="${escape(p.id)}" ${allowed ? '' : 'disabled'}>${escape(p.name)}${allowed ? '' : ' · Без конца'}</option>`; }).join(''); select.innerHTML = `<option value="">Паттерны…</option><optgroup label="Простые">${group(false)}</optgroup><optgroup label="Сложнее">${group(true)}</optgroup>`; select.value = value; }
+    private updatePresets() { const select = this.find<HTMLSelectElement>('.preset-select'); const value = select.value; const group = (advanced: boolean) => this.presets.filter(p => (p.advanced ?? Number(p.id.slice(1)) > 6) === advanced).map(p => { const allowed = this.lifeMode === 'endless' || p.cells.every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8); return `<option value="${escape(p.id)}" ${allowed ? '' : 'disabled'}>${escape(p.name)}${allowed ? '' : ' · Без конца'}</option>`; }).join(''); select.innerHTML = `<option value="">Паттерны…</option><optgroup label="Простые">${group(false)}</optgroup><optgroup label="Сложнее">${group(true)}</optgroup>`; select.value = value; }
     setGame(game: Game) { if (this.game === game || this.readOnly && !!this.run?.result)
         return; this.game = game; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     private settingsContext() {
@@ -216,7 +217,7 @@ export class Runner {
     }
     setMapBusy(busy: boolean, writeBusy = busy) { if (this.mapBusy === busy && this.mapWriteBusy === writeBusy) return; this.mapBusy = busy; this.mapWriteBusy = writeBusy; this.updateEditor(); }
     setClock(offset: number) { this.nowOffset = offset; }
-    reset() { this.runTarget = null; this.run = null; this.draft = null; this.reviewed.clear(); this.cells.clear(); this.replays.clear(); this.pending.clear(); this.consumed.clear(); this.dirty = false; this.batsTouched = false; this.defaultContext = ''; this.benchmarks = null; this.mutation = this.selection = this.echo = this.pace = null; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
+    reset() { this.runTarget = null; this.run = null; this.draft = null; this.reviewed.clear(); this.cells.clear(); this.replays.clear(); this.pending.clear(); this.prefetchAttempted.clear(); this.consumed.clear(); this.dirty = false; this.batsTouched = false; this.defaultContext = ''; this.benchmarks = null; this.mutation = this.selection = this.echo = this.pace = null; this.editing = !this.readOnly; this.lastFrame = ''; this.updateEditor(); }
     acceptDraft(draft: Draft) { if (this.readOnly || this.consumed.has(draft.id) || this.draft?.id === draft.id)
         return; this.draft = draft; this.reviewed.clear(); this.game = draft.game; this.lifeMode = draft.life_mode || 'finite'; this.cells = new Set(draft.cells.map(c => c.join(','))); if (draft.game === 'bats') { this.batsTouched = true; this.mutation = draft.mutation; this.selection = draft.selection; this.echo = draft.echo ?? null; this.pace = draft.pace ?? null; } this.editing = true; this.dirty = false; this.error = ''; this.camera.fit(this.seedCells()); this.updatePresets(); this.updateEditor(); }
     applySlot(slot: Slot) {
@@ -258,7 +259,7 @@ export class Runner {
         this.find<HTMLElement>('.seed-grid').hidden = this.lifeMode === 'endless';
         this.find<HTMLElement>('.free-hint').hidden = this.lifeMode !== 'endless';
         this.find<HTMLSelectElement>('.life-mode').value = this.lifeMode;
-        this.find<HTMLElement>('.cell-count').textContent = `${this.cells.size}${this.lifeMode === 'finite' ? ' / 12' : ''}`;
+        this.find<HTMLElement>('.cell-count').textContent = String(this.cells.size);
         const unresolved = this.unreviewed();
         this.element.querySelectorAll<HTMLButtonElement>('.seed-cell').forEach(button => {
             button.setAttribute('aria-pressed', String(this.cells.has(`${button.dataset.x},${button.dataset.y}`)));
@@ -277,7 +278,7 @@ export class Runner {
             const value = key === 'mutation' || key === 'selection' || key === 'echo' || key === 'pace' ? this[key] : null;
             button.setAttribute('aria-pressed', String(Number(button.dataset.value) === value));
         });
-        const valid = this.game === 'bats' ? [this.mutation, this.selection, this.echo, this.pace].every(value => [1, 2, 3].includes(value ?? 0)) : this.cells.size > 0 && (this.lifeMode === 'endless' || this.cells.size <= 12 && this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
+        const valid = this.game === 'bats' ? [this.mutation, this.selection, this.echo, this.pace].every(value => [1, 2, 3].includes(value ?? 0)) : this.cells.size > 0 && (this.lifeMode === 'endless' || this.seedCells().every(([x, y]) => x >= 0 && x < 8 && y >= 0 && y < 8));
         this.find<HTMLButtonElement>('.start-button').disabled = this.busy || !valid || unresolved.length > 0 || this.game === 'bats' && this.mapBusy;
         this.find<HTMLElement>('.start-button').hidden = !this.editing;
         this.find<HTMLElement>('.edit-button').hidden = this.editing || !this.run;
@@ -413,6 +414,7 @@ export class Runner {
             }
             if (fresh) {
                 this.replays.clear();
+                this.prefetchAttempted.clear();
                 this.repeat = -1;
                 this.lastMetrics = '';
                 if (run.result?.kind === 'life') {
@@ -511,6 +513,14 @@ export class Runner {
                 drawBats(this.canvas, replay, portion, Date.now() + this.nowOffset);
                 this.updateHunger(replay, portion, finished);
                 this.find<HTMLElement>('.scene-status').textContent = this.runError() || (finished ? '' : `Поколение ${generation}`);
+                const nextGeneration = generations[segment + 1];
+                if (!finished && nextGeneration !== undefined) {
+                    const nextKey = `${run.id}:${repeat}:${nextGeneration}`;
+                    if (!this.replays.has(nextKey) && !this.prefetchAttempted.has(nextKey)) {
+                        this.prefetchAttempted.add(nextKey);
+                        void this.loadReplay(nextKey, repeat, nextGeneration, true);
+                    }
+                }
             }
             else
                 this.loadReplay(key, repeat, generation);
@@ -530,7 +540,7 @@ export class Runner {
         meter.style.setProperty('--hunger', `${Math.max(0, Math.min(100, hunger / Math.max(1, rules.limit) * 100))}%`);
         meter.classList.toggle('hungry', hunger >= rules.limit * .8);
     }
-    private async loadReplay(key: string, repeat: number, generation: number) { if (!this.run || this.pending.has(key) || (this.failedReplay.get(key) || 0) > performance.now())
+    private async loadReplay(key: string, repeat: number, generation: number, prefetch = false) { if (!this.run || this.pending.has(key) || (this.failedReplay.get(key) || 0) > performance.now())
         return; this.pending.add(key); const id = this.run.id; try {
         const replay = await api<Replay>(`/api/runs/${encodeURIComponent(id)}/replay?repeat=${repeat}&generation=${generation}`);
         if (this.run?.id !== id)
@@ -540,8 +550,12 @@ export class Runner {
             this.replays.delete(this.replays.keys().next().value!);
     }
     catch (error) {
-        this.failedReplay.set(key, performance.now() + 3000);
-        this.showError(error);
+        // A speculative failure must not interrupt the current real flight.
+        // Its ordinary request will retry when that generation becomes active.
+        if (!prefetch) {
+            this.failedReplay.set(key, performance.now() + 3000);
+            this.showError(error);
+        }
     }
     finally {
         this.pending.delete(key);
