@@ -46,6 +46,8 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 | R5-CHECKS | Review, fix and verify revised offline teacher handoff — #27 | done | main | R5-CALIB, R5-UI, R5-REVIEW-FIXES |
 | R5-LAUNCH | Make main launcher select reviewed package; verify isolated startup and stopped app | done | main | R4-FINAL |
 | R5-PLAYBACK | Correct rushing/stepped bat playback with public regression and separate reviewed build — #31 | done | /root/smooth_bat_playback | R5-LAUNCH |
+| R5-INPUT-TRANSITIONS | Permit any nonempty 8×8 Life seed and remove bat boundary loading waits — #32 | active | /root/classroom_input_transitions | R5-PLAYBACK |
+| R5-APPLE-PDF | Add optional one-page Apple scan input with native local rendering — #33 | active | /root/apple_pdf_input | R5-PLAYBACK |
 | R5-TRIAL | Record actual revised-game and fresh physical scanner/classroom observations | active | Teacher | R4-FINAL |
 
 ## Outcome criteria
@@ -76,3 +78,7 @@ The user explicitly authorized replacing the main launcher and stopping the curr
 The user reports bats rushing during actual flights while fast starts are acceptable; the rest looks good and blank tests follow. The [playback correction](specs/smooth-bat-playback.md) is authorized at existing public HTTP/real-Chrome seams. Diagnose and correct readable pacing/continuous motion separately from calculation. Preserve the old package and current scanner session; stage a separately reviewed replacement and update the normal launcher for the next manual start. Fresh blank results remain unverified.
 
 Playback correction #31 is complete: 2 focused plus 12 existing Chrome cases, 6 HTTP cases, strict builds, independent source/package review, six actual new-package default scores and the original development-photo check pass. New runtime model files are byte-identical to the original package. The main launcher selects the separately staged smooth-flight build for the next manual start; the current user session has not been stopped or replaced. Physical blank/projector observations remain unverified.
+
+## Current input/capture refinements
+
+The user removes the Life twelve-cell cap (minimum one within the fixed 8×8 seed) and explicitly keeps all five full smooth bat flights with brief generation switches. #32 is active in its isolated worktree. Q48 is answered: observed capture failures concern corners/QR/wrong angle; successful captures had correct cells. One fully rejected sheet/file is promised but not available yet. Keep that pending diagnosis distinct from broad real-photo validation. Primary Apple research supports optional one-page PDF import via native Mac rasterization, preserving ordinary camera input and the current mark model. No direct Notes scanner API exists in the browser upload path; a Shortcuts action is promising but its output remains unverified.

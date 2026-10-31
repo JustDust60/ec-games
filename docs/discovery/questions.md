@@ -746,3 +746,28 @@ The unresolved release condition is different: the same competing strategies mus
 **Answer / any correction to the definition of one solution:**
 
 **Recorded agreement:** Q46 A selects the reviewed classroom runtime and parks further controller tuning. The minimum is one passing recipe per offered map/audited start triplet; retain the existing stronger three-recipe certificates and initial score bands. Strict repeated near-best cross-family ranking is research, not a release blocker. Preserve its failed reports without relabeling them. Fresh physical scanner and teacher observations remain unverified. This does not authorize launching or restarting the user's server.
+
+## Round 9 — Life minimum, bat transitions and Apple scans
+
+**Confirmed from current trial feedback:** Life requires at least one live cell and no twelve-cell cap; keep the existing 8×8 paper seed and forty-step scored run. All five bat flights remain full, smooth eight-second flights; generation changes should be brief. These changes are authorized. Existing game/scanner rules, layouts, raw scores and manual launch remain.
+
+### Q47 — Full flights or brief early examples?
+
+- [ ] Brief early examples and one full final flight.
+- [X] All five full flights, with very brief generation transitions.
+
+**User answer:** “All five full flights, just keep transitions really brief.” No further playback product decision is open. Engineering will measure/remove boundary loading waits without shortening flights or increasing flight speed.
+
+### Q48 — Optional: what happens on a failed first scan?
+
+This is diagnosis, not a prerequisite for the Life/playback changes or optional Apple-scan import. A corrected input format does not by itself prove recognition improved.
+
+- [X] The phone says the QR/corner targets cannot be found.
+- [ ] It asks for a retake because of blur, glare, framing or low quality.
+- [ ] A preview arrives but has wrong cells, choices or team.
+
+**Exact message / what happens:** The user reports corner/QR or wrong-angle failures. Whenever those checks passed, cells were correct in every observed trial. One sheet was fully refused; the user will provide that file and announce it. This is useful observed feedback, not a measured general accuracy estimate.
+
+**Optional existing local filename of a failed photo, if one has been saved:**
+
+Apple-native document scanning is being checked against primary documentation. Keep the ordinary photo path and existing paper unchanged. An optional one-page PDF import is an engineering option; a one-tap native Shortcut must not be promised until its actual action output is verified. Fresh real reliability remains unverified until the user tests it.
