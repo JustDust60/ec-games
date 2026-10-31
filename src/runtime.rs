@@ -427,11 +427,11 @@ fn validate_choices(s: &Submission, complete: bool) -> Result<(), AppError> {
     match s.game {
         Game::Life => {
             let finite = s.life_mode == LifeMode::Finite;
-            if s.cells.is_empty() || s.cells.len() > if finite { 12 } else { 20000 } {
+            if s.cells.is_empty() || (!finite && s.cells.len() > 20000) {
                 return Err(AppError::bad(
                     "invalid_cells",
                     if finite {
-                        "Отметьте от 1 до 12 клеток."
+                        "Отметьте хотя бы одну клетку."
                     } else {
                         "Нужно от 1 до 20000 клеток."
                     },

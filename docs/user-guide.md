@@ -75,7 +75,7 @@ The clean wall is for viewing. Inputs, uploads, settings, and playback controls 
 
 Use whole portrait A4 sheets at **100% / Actual Size**, one sheet per page:
 
-- **Life:** the original DB-2 sheet; mark one team and 1–12 cells in the 8×8 grid.
+- **Life:** the original DB-2 sheet; mark one team and at least one cell in the 8×8 grid; all 64 cells are allowed. The older printed twelve-cell instruction no longer applies.
 - **New bats sheet:** [print-ready four-choice PDF](../output/pdf/bats-form-v4.pdf); mark one team and one option each for Изменения, Родители, Эхо and Темп. The selected classroom package recognizes this exact four-choice layout; the older checkout installation still requires manual entry.
 - **Legacy bats sheet:** camera-preview support remains available for the old two-choice layout. It cannot encode Эхо or Темп. The old printed mutation percentages describe the previous game model; review choices against the current controls.
 
@@ -104,7 +104,7 @@ To import an image already on the Mac, use **Загрузить бланк** on 
 
 Check the team, game, and selected cells or all four bats choices. Compare any highlighted uncertain fields with the actual sheet. Locally uncertain marks stay unselected; Start remains blocked until you review them. Clear empty cells do not require individual confirmation. Confidence is not proof that every mark is correct.
 
-For Life, click a cell to fill or clear it. A highlighted uncertain cell starts empty: click it if it should be filled, or use **Оставить пустыми** after checking that the remaining highlighted cells are empty. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs 1–12 unique cells inside that 8×8 area.
+For Life, click a cell to fill or clear it. A highlighted uncertain cell starts empty: click it if it should be filled, or use **Оставить пустыми** after checking that the remaining highlighted cells are empty. Rows A–H run top to bottom; columns 1–8 run left to right. **A1 is top-left.** A scored 40-step run needs at least one unique cell inside that 8×8 area; there is no twelve-cell cap, and all 64 can be used.
 
 For bats, choose one option each for **Изменения**, **Родители**, **Эхо**, and **Темп**. An old scan leaves the last two unselected; Start stays unavailable until you choose both explicitly. If the team is wrong, move the preview to the correct team. Your current corrections and completed review move with it; fields you have not reviewed still require attention. If no team was read, use the unassigned-sheet area to choose a destination.
 
@@ -253,12 +253,12 @@ This lesson uses a fixed simple single-wall castle course with hunger off and se
 | Wall differs from teacher | Use the same server/port; keep the connection active. Reopen `/wall` after a server restart. |
 | Phone URL will not open | Check Tailscale on both devices, the Mac server, and the Mac's sleep state. Use the rehearsed LAN/hotspot fallback if needed. |
 | Uploaded sheet is missing | Check all team previews and the unassigned-sheet area. No group selector is needed. |
-| Start is unavailable | Check finite Life's 1–12-cell/paper rules, or all four bats choices. If a legacy preview is missing echo/pace, select them explicitly; also wait for a conflicting map/settings confirmation to finish. Resolve team warnings and wait for current work if necessary. |
+| Start is unavailable | Check finite Life's nonempty 8×8 seed rule, or all four bats choices. If a legacy preview is missing echo/pace, select them explicitly; also wait for a conflicting map/settings confirmation to finish. Resolve team warnings and wait for current work if necessary. |
 | Stale/used preview message | Create a fresh preview or reupload; identical intentional runs are allowed. |
 | Photo rejected | Use a supported image below 15 MB, keep all page targets visible, or try JPEG/PNG. |
 | Lost connection | Keep the page open to reconnect. A server restart clears transient runs; review inputs again. |
 | All projected Life cells moved away | Use Fit, or let the camera follow when the view contains no active cells. |
-| Large seed refused in 40-step mode | Switch to **Без конца**, or use 1–12 cells within the paper area. |
+| Large seed refused in 40-step mode | Use a nonempty seed within the paper area, or switch to **Без конца** for a larger starting area. |
 | Score vanished after restarting | Expected: no data persistence. Keep competition scores in your own notes. |
 
 ## Before the lesson
