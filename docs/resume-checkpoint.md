@@ -53,14 +53,14 @@ GitHub remains authoritative for published tickets. This table is the sole selec
 
 ## Outcome criteria
 
-Goal revision 4 records answered Q46 A with the same six outcome IDs and preserved evidence history. Design, prototype, classroom tradeoffs and software checks are verified against the selected source and actual evidence. Fresh physical observations remain unverified.
+Current goal revision 6 keeps the six outcome IDs and earlier evidence history. The agreed/published design is verified; current combined implementation/package checks and physical observations require their own evidence.
 
-- **design — verified:** Answered Q46 A and published #23 amendment select classroom solvability and preserve costs/budgets, initial bands and scanner limits.
-- **prototype — verified:** Exact reviewed offline package/source provides six independent unique runners, passing defaults, real four-choice evolution and immutable replays.
-- **tradeoffs — verified:** Actual native certificates prove the retained three passing recipes on every offered map/profile and all initial score bands. Failed strict-ranking studies remain failed research.
-- **checks — verified:** Public HTTP/real-Chrome/model-data regressions, independent review/fixes, package identity, offline six-run/upload evidence and clean manual handoff.
-- **teacher-trial — unverified:** Teacher records actual counts, usability and acceptance/corrections for the revised build.
-- **forms-scanner — unverified physical readiness:** Delivered measured software and synthetic pipeline do not establish fresh phone/daylight performance. Reserve distinct spare sheets before tuning.
+- **design — verified:** Latest user decisions and published #32/#33/#34 specify minimum-one full-grid Life, all five full flights/brief switches, optional one-page Apple scans and same-simple-map resource/parameter teaching. The scanner backup preceded PDF source edits; f2 weights remain frozen.
+- **prototype:** Deliver/review the combined offline refinement build and keep the original game/scanner guarantees.
+- **tradeoffs:** Preserve engine-bound native solvability, three-recipe certificates, initial grade examples and raw scores; keep failed ranking research as failed history.
+- **checks:** Relevant public HTTP/Chrome/native PDF/image checks, independent review/fixes, actual new-package/launcher checks and clean isolated handoff.
+- **teacher-trial — in progress, unverified:** User liked the baseline and observed correct detected cells; revised Life/transitions/resource-demo build still needs actual classroom observations.
+- **forms-scanner — in progress, unverified physical readiness:** IMG_3800 reads exactly under the unchanged frozen reader, but its camera rejection is unreproduced. Optional PDF input needs actual Apple-captured files/retry observations in addition to synthetic and development tests.
 
 ## Evidence and next actions
 
